@@ -3217,6 +3217,40 @@ pub fn generate_alias_of_type(
         quote!(pub type #name_ident = #alias_ident;)
     })
 }
+
+/// Collects all `types` for which `is_seed` holds, and all types that transitively contain them:
+/// aliases of such a type, and types with a member of such a type for which `is_edge` holds.
+///
+/// Uses a child -> parents mapping, as `vk.xml` doesn't define types before they are used.
+fn propagate_to_parents(
+    types: &[(&vk_parse::Type, Vec<vkxml::Field>)],
+    is_seed: impl Fn(&vk_parse::Type, &[vkxml::Field]) -> bool,
+    is_edge: impl Fn(&vk_parse::Type, &vkxml::Field) -> bool,
+) -> HashSet<Ident> {
+    let mut parents = HashMap::<&str, Vec<&str>>::new();
+    let mut pending = vec![];
+    for (type_, members) in types {
+        let name = type_.name.as_deref().unwrap();
+        if let Some(alias) = &type_.alias {
+            parents.entry(alias).or_default().push(name);
+        } else if is_seed(type_, members) {
+            pending.push(name);
+        } else {
+            for member in members.iter().filter(|m| is_edge(type_, m)) {
+                parents.entry(&member.basetype).or_default().push(name);
+            }
+        }
+    }
+
+    let mut found = HashSet::new();
+    while let Some(name) = pending.pop() {
+        if found.insert(name) {
+            pending.extend(parents.get(name).into_iter().flatten());
+        }
+    }
+    found.into_iter().map(name_to_tokens).collect()
+}
+
 pub fn write_source_code<P: AsRef<Path>>(vk_headers_dir: &Path, src_dir: P) {
     let vk_xml = vk_headers_dir.join("registry/vk.xml");
     use std::fs::File;
@@ -3448,57 +3482,53 @@ pub fn write_source_code<P: AsRef<Path>>(vk_headers_dir: &Path, src_dir: P) {
 
     let mut identifier_renames = BTreeMap::new();
 
-    // Identify structs that need a lifetime annotation
-    // Note that this relies on `vk.xml` defining types before they are used,
-    // as is required in C(++) too.
-    let mut has_lifetimes = definitions
-        .iter()
-        .filter_map(get_variant!(vkxml::DefinitionsElement::Struct))
-        .filter(|s| {
-            s.elements
-                .iter()
-                .filter_map(get_variant!(vkxml::StructElement::Member))
-                .filter(|x| {
-                    x.name.as_deref() == Some("pNext")
-                        // Opaque types (typically external system handles) are treated as pointers
-                        // rather than borrows. They don't carry a lifetime, unless they are wrapped
-                        // in a slice which inherently is lifetime-bounded.
-                        || x.size.is_some()
-                        || !is_opaque_type(&x.basetype)
-                })
-                .any(|x| x.reference.is_some())
-        })
-        .map(|s| name_to_tokens(&s.name))
-        .collect::<HashSet<Ident>>();
-    for def in &definitions {
-        match def {
-            vkxml::DefinitionsElement::Struct(s) => s
-                .elements
-                .iter()
-                .filter_map(get_variant!(vkxml::StructElement::Member))
-                .any(|field| has_lifetimes.contains(&name_to_tokens(&field.basetype)))
-                .then(|| has_lifetimes.insert(name_to_tokens(&s.name))),
-            vkxml::DefinitionsElement::Union(u) => u
-                .elements
-                .iter()
-                .any(|field| has_lifetimes.contains(&name_to_tokens(&field.basetype)))
-                .then(|| has_lifetimes.insert(name_to_tokens(&u.name))),
-            _ => continue,
-        };
-    }
-    for type_ in spec2
+    // All structs and unions including their aliases, which `definitions` doesn't contain.
+    // `vk.xml` doesn't define types before they are used (nor aliases before their target):
+    // the C headers are only emitted in definition order because `reg.py` recursively emits
+    // the `alias`, `requires` and member types of every type first.  Lookup tables derived
+    // from this are hence propagated through a child -> parent mapping rather than in a
+    // single pass over the types in order.
+    let struct_and_union_types = spec2
         .0
         .iter()
         .filter_map(get_variant!(vk_parse::RegistryChild::Types))
         .flat_map(|types| &types.children)
         .filter_map(get_variant!(vk_parse::TypesChild::Type))
-    {
-        if let (Some(name), Some(alias)) = (&type_.name, &type_.alias) {
-            if has_lifetimes.contains(&name_to_tokens(alias)) {
-                has_lifetimes.insert(name_to_tokens(name));
-            }
-        }
-    }
+        .filter(|t| matches!(t.category.as_deref(), Some("struct" | "union")))
+        .map(|t| {
+            let members = match &t.spec {
+                vk_parse::TypeSpec::Members(members) => members
+                    .iter()
+                    .filter(|m| matches!(m, vk_parse::TypeMember::Definition(_)))
+                    .map(|m| match vkxml::StructElement::from(m.clone()) {
+                        vkxml::StructElement::Member(field) => field,
+                        _ => unreachable!(),
+                    })
+                    .collect(),
+                _ => vec![],
+            };
+            (t, members)
+        })
+        .collect::<Vec<(&vk_parse::Type, Vec<vkxml::Field>)>>();
+
+    // Identify structs that need a lifetime annotation: structs with borrows, and structs,
+    // unions and aliases containing those (through any member, also by reference).
+    let has_lifetimes = propagate_to_parents(
+        &struct_and_union_types,
+        |type_, members| {
+            type_.category.as_deref() == Some("struct")
+                && members.iter().any(|x| {
+                    x.reference.is_some()
+                        && (x.name.as_deref() == Some("pNext")
+                            // Opaque types (typically external system handles) are treated as pointers
+                            // rather than borrows. They don't carry a lifetime, unless they are wrapped
+                            // in a slice which inherently is lifetime-bounded.
+                            || x.size.is_some()
+                            || !is_opaque_type(&x.basetype))
+                })
+        },
+        |_, _| true,
+    );
 
     let extension_constants = extensions
         .iter()
