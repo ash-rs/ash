@@ -325,11 +325,18 @@ impl ExampleBase {
                 })
                 .expect("Couldn't find suitable device.");
             let queue_family_index = queue_family_index as u32;
-            let device_extension_names_raw = [
-                swapchain::NAME.as_ptr(),
-                #[cfg(any(target_os = "macos", target_os = "ios"))]
-                ash::khr::portability_subset::NAME.as_ptr(),
-            ];
+            let mut device_extension_names_raw = vec![swapchain::NAME.as_ptr()];
+            // `VK_KHR_portability_subset` was removed from the Vulkan registry, but drivers such
+            // as MoltenVK still advertise it, in which case the spec requires it to be enabled.
+            const KHR_PORTABILITY_SUBSET_NAME: &ffi::CStr = c"VK_KHR_portability_subset";
+            if instance
+                .enumerate_device_extension_properties(pdevice)
+                .unwrap()
+                .iter()
+                .any(|ext| ext.extension_name_as_c_str() == Ok(KHR_PORTABILITY_SUBSET_NAME))
+            {
+                device_extension_names_raw.push(KHR_PORTABILITY_SUBSET_NAME.as_ptr());
+            }
             let features = vk::PhysicalDeviceFeatures {
                 shader_clip_distance: 1,
                 ..Default::default()
