@@ -57,6 +57,7 @@ pub type OpacityMicromapSpecialIndexEXT = OpacityMicromapSpecialIndexKHR;
 pub type DeviceFaultVendorBinaryHeaderVersionEXT = DeviceFaultVendorBinaryHeaderVersionKHR;
 pub type ScopeNV = ScopeKHR;
 pub type ComponentTypeNV = ComponentTypeKHR;
+pub type CooperativeVectorMatrixLayoutNV = CooperativeVectorMatrixLayoutEXT;
 pub type TessellationDomainOriginKHR = TessellationDomainOrigin;
 pub type SamplerYcbcrModelConversionKHR = SamplerYcbcrModelConversion;
 pub type SamplerYcbcrRangeKHR = SamplerYcbcrRange;
@@ -406,4 +407,8 @@ pub type RenderingAttachmentLocationInfoKHR<'a> = RenderingAttachmentLocationInf
 pub type RenderingInputAttachmentIndexInfoKHR<'a> = RenderingInputAttachmentIndexInfo<'a>;
 pub type PhysicalDevicePresentModeFifoLatestReadyFeaturesEXT<'a> =
     PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR<'a>;
+pub type CooperativeVectorPropertiesNV<'a> = CooperativeVectorPropertiesEXT<'a>;
+pub type PhysicalDeviceCooperativeVectorPropertiesNV<'a> =
+    PhysicalDeviceCooperativeVectorPropertiesEXT<'a>;
+pub type ConvertCooperativeVectorMatrixInfoNV<'a> = ConvertCooperativeVectorMatrixInfoEXT<'a>;
 pub type DeviceAddressRangeEXT = DeviceAddressRangeKHR;

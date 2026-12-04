@@ -1307,8 +1307,6 @@ impl fmt::Debug for ComponentTypeKHR {
             Self::UINT32 => Some("UINT32"),
             Self::UINT64 => Some("UINT64"),
             Self::BFLOAT16 => Some("BFLOAT16"),
-            Self::SINT8_PACKED_NV => Some("SINT8_PACKED_NV"),
-            Self::UINT8_PACKED_NV => Some("UINT8_PACKED_NV"),
             Self::FLOAT8_E4M3_EXT => Some("FLOAT8_E4M3_EXT"),
             Self::FLOAT8_E5M2_EXT => Some("FLOAT8_E5M2_EXT"),
             Self::FLOAT6_E2M3_EXT => Some("FLOAT6_E2M3_EXT"),
@@ -1316,6 +1314,8 @@ impl fmt::Debug for ComponentTypeKHR {
             Self::FLOAT4_E2M1_EXT => Some("FLOAT4_E2M1_EXT"),
             Self::FLOAT8_UNSIGNED_E8M0_EXT => Some("FLOAT8_UNSIGNED_E8M0_EXT"),
             Self::MXINT8_EXT => Some("MXINT8_EXT"),
+            Self::SINT8_PACKED_EXT => Some("SINT8_PACKED_EXT"),
+            Self::UINT8_PACKED_EXT => Some("UINT8_PACKED_EXT"),
             _ => None,
         };
         if let Some(x) = name {
@@ -1380,7 +1380,7 @@ impl fmt::Debug for CooperativeMatrixFlagsEXT {
         debug_flags(f, KNOWN, self.0)
     }
 }
-impl fmt::Debug for CooperativeVectorMatrixLayoutNV {
+impl fmt::Debug for CooperativeVectorMatrixLayoutEXT {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let name = match *self {
             Self::ROW_MAJOR => Some("ROW_MAJOR"),
@@ -2679,6 +2679,10 @@ impl fmt::Debug for ExternalSemaphoreHandleTypeFlags {
             (
                 ExternalSemaphoreHandleTypeFlags::ZIRCON_EVENT_FUCHSIA.0,
                 "ZIRCON_EVENT_FUCHSIA",
+            ),
+            (
+                ExternalSemaphoreHandleTypeFlags::DRM_SYNCOBJ_EXT.0,
+                "DRM_SYNCOBJ_EXT",
             ),
         ];
         debug_flags(f, KNOWN, self.0)
@@ -5514,10 +5518,6 @@ impl fmt::Debug for PipelineStageFlags2 {
                 "CLUSTER_CULLING_SHADER_HUAWEI",
             ),
             (PipelineStageFlags2::OPTICAL_FLOW_NV.0, "OPTICAL_FLOW_NV"),
-            (
-                PipelineStageFlags2::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV.0,
-                "CONVERT_COOPERATIVE_VECTOR_MATRIX_NV",
-            ),
             (PipelineStageFlags2::DATA_GRAPH_ARM.0, "DATA_GRAPH_ARM"),
             (
                 PipelineStageFlags2::COPY_INDIRECT_KHR.0,
@@ -5526,6 +5526,10 @@ impl fmt::Debug for PipelineStageFlags2 {
             (
                 PipelineStageFlags2::MEMORY_DECOMPRESSION_EXT.0,
                 "MEMORY_DECOMPRESSION_EXT",
+            ),
+            (
+                PipelineStageFlags2::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT.0,
+                "CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT",
             ),
         ];
         debug_flags(f, KNOWN, self.0)
@@ -7112,14 +7116,6 @@ impl fmt::Debug for StructureType {
             Self::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT => {
                 Some("SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT")
             }
-            #[cfg(feature = "provisional")]
-            Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR => {
-                Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR")
-            }
-            #[cfg(feature = "provisional")]
-            Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR => {
-                Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR")
-            }
             Self::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV => {
                 Some("PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV")
             }
@@ -8219,13 +8215,6 @@ impl fmt::Debug for StructureType {
             Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV => {
                 Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV")
             }
-            Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV => {
-                Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV")
-            }
-            Self::COOPERATIVE_VECTOR_PROPERTIES_NV => Some("COOPERATIVE_VECTOR_PROPERTIES_NV"),
-            Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV => {
-                Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV")
-            }
             Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV => {
                 Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV")
             }
@@ -8964,6 +8953,9 @@ impl fmt::Debug for StructureType {
             Self::PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM => {
                 Some("PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM")
             }
+            Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT => {
+                Some("PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT")
+            }
             Self::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT => {
                 Some("PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT")
             }
@@ -8985,6 +8977,19 @@ impl fmt::Debug for StructureType {
             Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV => {
                 Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV")
             }
+            Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT => {
+                Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT")
+            }
+            Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT => {
+                Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT")
+            }
+            Self::COOPERATIVE_VECTOR_PROPERTIES_EXT => Some("COOPERATIVE_VECTOR_PROPERTIES_EXT"),
+            Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT => {
+                Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT")
+            }
+            Self::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT => {
+                Some("PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT")
+            }
             Self::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV => {
                 Some("PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV")
             }
@@ -8999,6 +9004,12 @@ impl fmt::Debug for StructureType {
             }
             Self::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE => {
                 Some("BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE")
+            }
+            Self::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV => {
+                Some("PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV")
+            }
+            Self::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV => {
+                Some("YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV")
             }
             Self::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE => {
                 Some("PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE")

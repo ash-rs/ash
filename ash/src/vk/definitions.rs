@@ -63,7 +63,7 @@ pub const API_VERSION_1_3: u32 = make_api_version(0, 1, 3, 0);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_API_VERSION_1_4.html>"]
 pub const API_VERSION_1_4: u32 = make_api_version(0, 1, 4, 0);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION.html>"]
-pub const HEADER_VERSION: u32 = 369;
+pub const HEADER_VERSION: u32 = 370;
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION_COMPLETE.html>"]
 pub const HEADER_VERSION_COMPLETE: u32 = make_api_version(0, 1, 4, HEADER_VERSION);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleMask.html>"]
@@ -31101,6 +31101,93 @@ impl<'a> PhysicalDeviceYcbcrImageArraysFeaturesEXT<'a> {
 #[repr(C)]
 #[cfg_attr(feature = "debug", derive(Debug))]
 #[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV.html>"]
+#[must_use]
+pub struct PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub ycbcr_image_mipmaps: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'_> {}
+unsafe impl Sync for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'_> {}
+impl ::core::default::Default for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            ycbcr_image_mipmaps: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>> for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'_> {}
+unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'_> {}
+impl<'a> PhysicalDeviceYcbcrImageMipmapsFeaturesNV<'a> {
+    #[inline]
+    pub fn ycbcr_image_mipmaps(mut self, ycbcr_image_mipmaps: bool) -> Self {
+        self.ycbcr_image_mipmaps = ycbcr_image_mipmaps.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkYcbcrImageMipmapsImageFormatPropertiesNV.html>"]
+#[must_use]
+pub struct YcbcrImageMipmapsImageFormatPropertiesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub multi_level_views: Bool32,
+    pub multi_level_ycbcr_conversion: Bool32,
+    pub precise_level_dimensions: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for YcbcrImageMipmapsImageFormatPropertiesNV<'_> {}
+unsafe impl Sync for YcbcrImageMipmapsImageFormatPropertiesNV<'_> {}
+impl ::core::default::Default for YcbcrImageMipmapsImageFormatPropertiesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            multi_level_views: Bool32::default(),
+            multi_level_ycbcr_conversion: Bool32::default(),
+            precise_level_dimensions: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for YcbcrImageMipmapsImageFormatPropertiesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV;
+}
+unsafe impl Extends<ImageFormatProperties2<'_>> for YcbcrImageMipmapsImageFormatPropertiesNV<'_> {}
+impl<'a> YcbcrImageMipmapsImageFormatPropertiesNV<'a> {
+    #[inline]
+    pub fn multi_level_views(mut self, multi_level_views: bool) -> Self {
+        self.multi_level_views = multi_level_views.into();
+        self
+    }
+    #[inline]
+    pub fn multi_level_ycbcr_conversion(mut self, multi_level_ycbcr_conversion: bool) -> Self {
+        self.multi_level_ycbcr_conversion = multi_level_ycbcr_conversion.into();
+        self
+    }
+    #[inline]
+    pub fn precise_level_dimensions(mut self, precise_level_dimensions: bool) -> Self {
+        self.precise_level_dimensions = precise_level_dimensions.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkImageViewHandleInfoNVX.html>"]
 #[must_use]
 pub struct ImageViewHandleInfoNVX<'a> {
@@ -40115,214 +40202,6 @@ impl<'a> PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'a> {
     ) -> Self {
         self.workgroup_memory_explicit_layout16_bit_access =
             workgroup_memory_explicit_layout16_bit_access.into();
-        self
-    }
-}
-#[cfg(feature = "provisional")]
-#[repr(C)]
-#[cfg_attr(feature = "debug", derive(Debug))]
-#[derive(Copy, Clone)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePortabilitySubsetFeaturesKHR.html>"]
-#[must_use]
-pub struct PhysicalDevicePortabilitySubsetFeaturesKHR<'a> {
-    pub s_type: StructureType,
-    pub p_next: *mut c_void,
-    pub constant_alpha_color_blend_factors: Bool32,
-    pub events: Bool32,
-    pub image_view_format_reinterpretation: Bool32,
-    pub image_view_format_swizzle: Bool32,
-    pub image_view2_d_on3_d_image: Bool32,
-    pub multisample_array_image: Bool32,
-    pub mutable_comparison_samplers: Bool32,
-    pub point_polygons: Bool32,
-    pub sampler_mip_lod_bias: Bool32,
-    pub separate_stencil_mask_ref: Bool32,
-    pub shader_sample_rate_interpolation_functions: Bool32,
-    pub tessellation_isolines: Bool32,
-    pub tessellation_point_mode: Bool32,
-    pub triangle_fans: Bool32,
-    pub vertex_attribute_access_beyond_stride: Bool32,
-    pub _marker: PhantomData<&'a ()>,
-}
-#[cfg(feature = "provisional")]
-unsafe impl Send for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {}
-#[cfg(feature = "provisional")]
-unsafe impl Sync for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {}
-#[cfg(feature = "provisional")]
-impl ::core::default::Default for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {
-    #[inline]
-    fn default() -> Self {
-        Self {
-            s_type: Self::STRUCTURE_TYPE,
-            p_next: ::core::ptr::null_mut(),
-            constant_alpha_color_blend_factors: Bool32::default(),
-            events: Bool32::default(),
-            image_view_format_reinterpretation: Bool32::default(),
-            image_view_format_swizzle: Bool32::default(),
-            image_view2_d_on3_d_image: Bool32::default(),
-            multisample_array_image: Bool32::default(),
-            mutable_comparison_samplers: Bool32::default(),
-            point_polygons: Bool32::default(),
-            sampler_mip_lod_bias: Bool32::default(),
-            separate_stencil_mask_ref: Bool32::default(),
-            shader_sample_rate_interpolation_functions: Bool32::default(),
-            tessellation_isolines: Bool32::default(),
-            tessellation_point_mode: Bool32::default(),
-            triangle_fans: Bool32::default(),
-            vertex_attribute_access_beyond_stride: Bool32::default(),
-            _marker: PhantomData,
-        }
-    }
-}
-#[cfg(feature = "provisional")]
-unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePortabilitySubsetFeaturesKHR<'a> {
-    const STRUCTURE_TYPE: StructureType =
-        StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-}
-#[cfg(feature = "provisional")]
-unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
-    for PhysicalDevicePortabilitySubsetFeaturesKHR<'_>
-{
-}
-#[cfg(feature = "provisional")]
-unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDevicePortabilitySubsetFeaturesKHR<'_> {}
-#[cfg(feature = "provisional")]
-impl<'a> PhysicalDevicePortabilitySubsetFeaturesKHR<'a> {
-    #[inline]
-    pub fn constant_alpha_color_blend_factors(
-        mut self,
-        constant_alpha_color_blend_factors: bool,
-    ) -> Self {
-        self.constant_alpha_color_blend_factors = constant_alpha_color_blend_factors.into();
-        self
-    }
-    #[inline]
-    pub fn events(mut self, events: bool) -> Self {
-        self.events = events.into();
-        self
-    }
-    #[inline]
-    pub fn image_view_format_reinterpretation(
-        mut self,
-        image_view_format_reinterpretation: bool,
-    ) -> Self {
-        self.image_view_format_reinterpretation = image_view_format_reinterpretation.into();
-        self
-    }
-    #[inline]
-    pub fn image_view_format_swizzle(mut self, image_view_format_swizzle: bool) -> Self {
-        self.image_view_format_swizzle = image_view_format_swizzle.into();
-        self
-    }
-    #[inline]
-    pub fn image_view2_d_on3_d_image(mut self, image_view2_d_on3_d_image: bool) -> Self {
-        self.image_view2_d_on3_d_image = image_view2_d_on3_d_image.into();
-        self
-    }
-    #[inline]
-    pub fn multisample_array_image(mut self, multisample_array_image: bool) -> Self {
-        self.multisample_array_image = multisample_array_image.into();
-        self
-    }
-    #[inline]
-    pub fn mutable_comparison_samplers(mut self, mutable_comparison_samplers: bool) -> Self {
-        self.mutable_comparison_samplers = mutable_comparison_samplers.into();
-        self
-    }
-    #[inline]
-    pub fn point_polygons(mut self, point_polygons: bool) -> Self {
-        self.point_polygons = point_polygons.into();
-        self
-    }
-    #[inline]
-    pub fn sampler_mip_lod_bias(mut self, sampler_mip_lod_bias: bool) -> Self {
-        self.sampler_mip_lod_bias = sampler_mip_lod_bias.into();
-        self
-    }
-    #[inline]
-    pub fn separate_stencil_mask_ref(mut self, separate_stencil_mask_ref: bool) -> Self {
-        self.separate_stencil_mask_ref = separate_stencil_mask_ref.into();
-        self
-    }
-    #[inline]
-    pub fn shader_sample_rate_interpolation_functions(
-        mut self,
-        shader_sample_rate_interpolation_functions: bool,
-    ) -> Self {
-        self.shader_sample_rate_interpolation_functions =
-            shader_sample_rate_interpolation_functions.into();
-        self
-    }
-    #[inline]
-    pub fn tessellation_isolines(mut self, tessellation_isolines: bool) -> Self {
-        self.tessellation_isolines = tessellation_isolines.into();
-        self
-    }
-    #[inline]
-    pub fn tessellation_point_mode(mut self, tessellation_point_mode: bool) -> Self {
-        self.tessellation_point_mode = tessellation_point_mode.into();
-        self
-    }
-    #[inline]
-    pub fn triangle_fans(mut self, triangle_fans: bool) -> Self {
-        self.triangle_fans = triangle_fans.into();
-        self
-    }
-    #[inline]
-    pub fn vertex_attribute_access_beyond_stride(
-        mut self,
-        vertex_attribute_access_beyond_stride: bool,
-    ) -> Self {
-        self.vertex_attribute_access_beyond_stride = vertex_attribute_access_beyond_stride.into();
-        self
-    }
-}
-#[cfg(feature = "provisional")]
-#[repr(C)]
-#[cfg_attr(feature = "debug", derive(Debug))]
-#[derive(Copy, Clone)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePortabilitySubsetPropertiesKHR.html>"]
-#[must_use]
-pub struct PhysicalDevicePortabilitySubsetPropertiesKHR<'a> {
-    pub s_type: StructureType,
-    pub p_next: *mut c_void,
-    pub min_vertex_input_binding_stride_alignment: u32,
-    pub _marker: PhantomData<&'a ()>,
-}
-#[cfg(feature = "provisional")]
-unsafe impl Send for PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {}
-#[cfg(feature = "provisional")]
-unsafe impl Sync for PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {}
-#[cfg(feature = "provisional")]
-impl ::core::default::Default for PhysicalDevicePortabilitySubsetPropertiesKHR<'_> {
-    #[inline]
-    fn default() -> Self {
-        Self {
-            s_type: Self::STRUCTURE_TYPE,
-            p_next: ::core::ptr::null_mut(),
-            min_vertex_input_binding_stride_alignment: u32::default(),
-            _marker: PhantomData,
-        }
-    }
-}
-#[cfg(feature = "provisional")]
-unsafe impl<'a> TaggedStructure<'a> for PhysicalDevicePortabilitySubsetPropertiesKHR<'a> {
-    const STRUCTURE_TYPE: StructureType =
-        StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-}
-#[cfg(feature = "provisional")]
-unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-    for PhysicalDevicePortabilitySubsetPropertiesKHR<'_>
-{
-}
-#[cfg(feature = "provisional")]
-impl<'a> PhysicalDevicePortabilitySubsetPropertiesKHR<'a> {
-    #[inline]
-    pub fn min_vertex_input_binding_stride_alignment(
-        mut self,
-        min_vertex_input_binding_stride_alignment: u32,
-    ) -> Self {
-        self.min_vertex_input_binding_stride_alignment = min_vertex_input_binding_stride_alignment;
         self
     }
 }
@@ -59061,6 +58940,54 @@ impl<'a> PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD<'a> {
 #[repr(C)]
 #[cfg_attr(feature = "debug", derive(Debug))]
 #[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT.html>"]
+#[must_use]
+pub struct PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub shader_early_and_late_fragment_tests: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'_> {}
+unsafe impl Sync for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'_> {}
+impl ::core::default::Default for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            shader_early_and_late_fragment_tests: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a>
+    for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'a>
+{
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>>
+    for PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'_>
+{
+}
+impl<'a> PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT<'a> {
+    #[inline]
+    pub fn shader_early_and_late_fragment_tests(
+        mut self,
+        shader_early_and_late_fragment_tests: bool,
+    ) -> Self {
+        self.shader_early_and_late_fragment_tests = shader_early_and_late_fragment_tests.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalMemoryAcquireUnmodifiedEXT.html>"]
 #[must_use]
 pub struct ExternalMemoryAcquireUnmodifiedEXT<'a> {
@@ -68578,9 +68505,67 @@ impl<'a> PhysicalDeviceCooperativeVectorFeaturesNV<'a> {
 #[repr(C)]
 #[cfg_attr(feature = "debug", derive(Debug))]
 #[derive(Copy, Clone)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorPropertiesNV.html>"]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceCooperativeVectorFeaturesEXT.html>"]
 #[must_use]
-pub struct CooperativeVectorPropertiesNV<'a> {
+pub struct PhysicalDeviceCooperativeVectorFeaturesEXT<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub cooperative_vector: Bool32,
+    pub cooperative_vector_training: Bool32,
+    pub cooperative_vector_robust_buffer_access: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceCooperativeVectorFeaturesEXT<'_> {}
+unsafe impl Sync for PhysicalDeviceCooperativeVectorFeaturesEXT<'_> {}
+impl ::core::default::Default for PhysicalDeviceCooperativeVectorFeaturesEXT<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            cooperative_vector: Bool32::default(),
+            cooperative_vector_training: Bool32::default(),
+            cooperative_vector_robust_buffer_access: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeVectorFeaturesEXT<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceCooperativeVectorFeaturesEXT<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceCooperativeVectorFeaturesEXT<'_> {}
+impl<'a> PhysicalDeviceCooperativeVectorFeaturesEXT<'a> {
+    #[inline]
+    pub fn cooperative_vector(mut self, cooperative_vector: bool) -> Self {
+        self.cooperative_vector = cooperative_vector.into();
+        self
+    }
+    #[inline]
+    pub fn cooperative_vector_training(mut self, cooperative_vector_training: bool) -> Self {
+        self.cooperative_vector_training = cooperative_vector_training.into();
+        self
+    }
+    #[inline]
+    pub fn cooperative_vector_robust_buffer_access(
+        mut self,
+        cooperative_vector_robust_buffer_access: bool,
+    ) -> Self {
+        self.cooperative_vector_robust_buffer_access =
+            cooperative_vector_robust_buffer_access.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorPropertiesEXT.html>"]
+#[must_use]
+pub struct CooperativeVectorPropertiesEXT<'a> {
     pub s_type: StructureType,
     pub p_next: *mut c_void,
     pub input_type: ComponentTypeKHR,
@@ -68591,9 +68576,9 @@ pub struct CooperativeVectorPropertiesNV<'a> {
     pub transpose: Bool32,
     pub _marker: PhantomData<&'a ()>,
 }
-unsafe impl Send for CooperativeVectorPropertiesNV<'_> {}
-unsafe impl Sync for CooperativeVectorPropertiesNV<'_> {}
-impl ::core::default::Default for CooperativeVectorPropertiesNV<'_> {
+unsafe impl Send for CooperativeVectorPropertiesEXT<'_> {}
+unsafe impl Sync for CooperativeVectorPropertiesEXT<'_> {}
+impl ::core::default::Default for CooperativeVectorPropertiesEXT<'_> {
     #[inline]
     fn default() -> Self {
         Self {
@@ -68609,10 +68594,10 @@ impl ::core::default::Default for CooperativeVectorPropertiesNV<'_> {
         }
     }
 }
-unsafe impl<'a> TaggedStructure<'a> for CooperativeVectorPropertiesNV<'a> {
-    const STRUCTURE_TYPE: StructureType = StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV;
+unsafe impl<'a> TaggedStructure<'a> for CooperativeVectorPropertiesEXT<'a> {
+    const STRUCTURE_TYPE: StructureType = StructureType::COOPERATIVE_VECTOR_PROPERTIES_EXT;
 }
-impl<'a> CooperativeVectorPropertiesNV<'a> {
+impl<'a> CooperativeVectorPropertiesEXT<'a> {
     #[inline]
     pub fn input_type(mut self, input_type: ComponentTypeKHR) -> Self {
         self.input_type = input_type;
@@ -68647,9 +68632,9 @@ impl<'a> CooperativeVectorPropertiesNV<'a> {
 #[repr(C)]
 #[cfg_attr(feature = "debug", derive(Debug))]
 #[derive(Copy, Clone)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceCooperativeVectorPropertiesNV.html>"]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceCooperativeVectorPropertiesEXT.html>"]
 #[must_use]
-pub struct PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
+pub struct PhysicalDeviceCooperativeVectorPropertiesEXT<'a> {
     pub s_type: StructureType,
     pub p_next: *mut c_void,
     pub cooperative_vector_supported_stages: ShaderStageFlags,
@@ -68658,9 +68643,9 @@ pub struct PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
     pub max_cooperative_vector_components: u32,
     pub _marker: PhantomData<&'a ()>,
 }
-unsafe impl Send for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {}
-unsafe impl Sync for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {}
-impl ::core::default::Default for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {
+unsafe impl Send for PhysicalDeviceCooperativeVectorPropertiesEXT<'_> {}
+unsafe impl Sync for PhysicalDeviceCooperativeVectorPropertiesEXT<'_> {}
+impl ::core::default::Default for PhysicalDeviceCooperativeVectorPropertiesEXT<'_> {
     #[inline]
     fn default() -> Self {
         Self {
@@ -68674,15 +68659,15 @@ impl ::core::default::Default for PhysicalDeviceCooperativeVectorPropertiesNV<'_
         }
     }
 }
-unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceCooperativeVectorPropertiesEXT<'a> {
     const STRUCTURE_TYPE: StructureType =
-        StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
+        StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
 }
 unsafe impl Extends<PhysicalDeviceProperties2<'_>>
-    for PhysicalDeviceCooperativeVectorPropertiesNV<'_>
+    for PhysicalDeviceCooperativeVectorPropertiesEXT<'_>
 {
 }
-impl<'a> PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
+impl<'a> PhysicalDeviceCooperativeVectorPropertiesEXT<'a> {
     #[inline]
     pub fn cooperative_vector_supported_stages(
         mut self,
@@ -68720,9 +68705,9 @@ impl<'a> PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
 }
 #[repr(C)]
 #[derive(Copy, Clone)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkConvertCooperativeVectorMatrixInfoNV.html>"]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkConvertCooperativeVectorMatrixInfoEXT.html>"]
 #[must_use]
-pub struct ConvertCooperativeVectorMatrixInfoNV<'a> {
+pub struct ConvertCooperativeVectorMatrixInfoEXT<'a> {
     pub s_type: StructureType,
     pub p_next: *const c_void,
     pub src_size: usize,
@@ -68733,18 +68718,18 @@ pub struct ConvertCooperativeVectorMatrixInfoNV<'a> {
     pub dst_component_type: ComponentTypeKHR,
     pub num_rows: u32,
     pub num_columns: u32,
-    pub src_layout: CooperativeVectorMatrixLayoutNV,
+    pub src_layout: CooperativeVectorMatrixLayoutEXT,
     pub src_stride: usize,
-    pub dst_layout: CooperativeVectorMatrixLayoutNV,
+    pub dst_layout: CooperativeVectorMatrixLayoutEXT,
     pub dst_stride: usize,
     pub _marker: PhantomData<&'a ()>,
 }
-unsafe impl Send for ConvertCooperativeVectorMatrixInfoNV<'_> {}
-unsafe impl Sync for ConvertCooperativeVectorMatrixInfoNV<'_> {}
+unsafe impl Send for ConvertCooperativeVectorMatrixInfoEXT<'_> {}
+unsafe impl Sync for ConvertCooperativeVectorMatrixInfoEXT<'_> {}
 #[cfg(feature = "debug")]
-impl fmt::Debug for ConvertCooperativeVectorMatrixInfoNV<'_> {
+impl fmt::Debug for ConvertCooperativeVectorMatrixInfoEXT<'_> {
     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.debug_struct("ConvertCooperativeVectorMatrixInfoNV")
+        fmt.debug_struct("ConvertCooperativeVectorMatrixInfoEXT")
             .field("s_type", &self.s_type)
             .field("p_next", &self.p_next)
             .field("src_size", &self.src_size)
@@ -68762,7 +68747,7 @@ impl fmt::Debug for ConvertCooperativeVectorMatrixInfoNV<'_> {
             .finish()
     }
 }
-impl ::core::default::Default for ConvertCooperativeVectorMatrixInfoNV<'_> {
+impl ::core::default::Default for ConvertCooperativeVectorMatrixInfoEXT<'_> {
     #[inline]
     fn default() -> Self {
         Self {
@@ -68776,18 +68761,18 @@ impl ::core::default::Default for ConvertCooperativeVectorMatrixInfoNV<'_> {
             dst_component_type: ComponentTypeKHR::default(),
             num_rows: u32::default(),
             num_columns: u32::default(),
-            src_layout: CooperativeVectorMatrixLayoutNV::default(),
+            src_layout: CooperativeVectorMatrixLayoutEXT::default(),
             src_stride: usize::default(),
-            dst_layout: CooperativeVectorMatrixLayoutNV::default(),
+            dst_layout: CooperativeVectorMatrixLayoutEXT::default(),
             dst_stride: usize::default(),
             _marker: PhantomData,
         }
     }
 }
-unsafe impl<'a> TaggedStructure<'a> for ConvertCooperativeVectorMatrixInfoNV<'a> {
-    const STRUCTURE_TYPE: StructureType = StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
+unsafe impl<'a> TaggedStructure<'a> for ConvertCooperativeVectorMatrixInfoEXT<'a> {
+    const STRUCTURE_TYPE: StructureType = StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 }
-impl<'a> ConvertCooperativeVectorMatrixInfoNV<'a> {
+impl<'a> ConvertCooperativeVectorMatrixInfoEXT<'a> {
     #[inline]
     pub fn src_size(mut self, src_size: usize) -> Self {
         self.src_size = src_size;
@@ -68829,7 +68814,7 @@ impl<'a> ConvertCooperativeVectorMatrixInfoNV<'a> {
         self
     }
     #[inline]
-    pub fn src_layout(mut self, src_layout: CooperativeVectorMatrixLayoutNV) -> Self {
+    pub fn src_layout(mut self, src_layout: CooperativeVectorMatrixLayoutEXT) -> Self {
         self.src_layout = src_layout;
         self
     }
@@ -68839,7 +68824,7 @@ impl<'a> ConvertCooperativeVectorMatrixInfoNV<'a> {
         self
     }
     #[inline]
-    pub fn dst_layout(mut self, dst_layout: CooperativeVectorMatrixLayoutNV) -> Self {
+    pub fn dst_layout(mut self, dst_layout: CooperativeVectorMatrixLayoutEXT) -> Self {
         self.dst_layout = dst_layout;
         self
     }
@@ -77302,6 +77287,49 @@ impl<'a> PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'a> {
     #[inline]
     pub fn cooperative_matrix_arm_layouts(mut self, cooperative_matrix_arm_layouts: bool) -> Self {
         self.cooperative_matrix_arm_layouts = cooperative_matrix_arm_layouts.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT.html>"]
+#[must_use]
+pub struct PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub external_semaphore_drm_syncobj: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'_> {}
+unsafe impl Sync for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'_> {}
+impl ::core::default::Default for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            external_semaphore_drm_syncobj: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>>
+    for PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'_>
+{
+}
+impl<'a> PhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT<'a> {
+    #[inline]
+    pub fn external_semaphore_drm_syncobj(mut self, external_semaphore_drm_syncobj: bool) -> Self {
+        self.external_semaphore_drm_syncobj = external_semaphore_drm_syncobj.into();
         self
     }
 }

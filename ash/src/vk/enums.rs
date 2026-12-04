@@ -3016,9 +3016,9 @@ impl DepthClampModeEXT {
 }
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
-#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorMatrixLayoutNV.html>"]
-pub struct CooperativeVectorMatrixLayoutNV(pub(crate) i32);
-impl CooperativeVectorMatrixLayoutNV {
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorMatrixLayoutEXT.html>"]
+pub struct CooperativeVectorMatrixLayoutEXT(pub(crate) i32);
+impl CooperativeVectorMatrixLayoutEXT {
     #[inline]
     pub const fn from_raw(x: i32) -> Self {
         Self(x)

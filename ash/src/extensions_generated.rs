@@ -11264,6 +11264,13 @@ pub mod ext {
             crate::vk::EXT_SHADER_OCP_MICROSCALING_TYPES_SPEC_VERSION as SPEC_VERSION,
         };
     }
+    #[doc = "VK_EXT_external_semaphore_drm_syncobj"]
+    pub mod external_semaphore_drm_syncobj {
+        pub use {
+            crate::vk::EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_NAME as NAME,
+            crate::vk::EXT_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_SPEC_VERSION as SPEC_VERSION,
+        };
+    }
     #[doc = "VK_EXT_primitive_restart_index"]
     pub mod primitive_restart_index {
         use crate::vk::*;
@@ -11344,6 +11351,165 @@ pub mod ext {
         pub use {
             crate::vk::EXT_IMAGE_TILING_CONTROL_NAME as NAME,
             crate::vk::EXT_IMAGE_TILING_CONTROL_SPEC_VERSION as SPEC_VERSION,
+        };
+    }
+    #[doc = "VK_EXT_cooperative_vector"]
+    pub mod cooperative_vector {
+        use crate::vk::*;
+        use core::ffi::*;
+        pub use {
+            crate::vk::EXT_COOPERATIVE_VECTOR_NAME as NAME,
+            crate::vk::EXT_COOPERATIVE_VECTOR_SPEC_VERSION as SPEC_VERSION,
+        };
+        #[doc = "VK_EXT_cooperative_vector instance-level functions"]
+        #[derive(Clone)]
+        pub struct Instance {
+            pub(crate) fp: InstanceFn,
+            pub(crate) handle: crate::vk::Instance,
+        }
+        impl Instance {
+            pub fn load(entry: &crate::Entry, instance: &crate::Instance) -> Self {
+                let handle = instance.handle;
+                let fp = InstanceFn::load(|name| unsafe {
+                    core::mem::transmute(entry.get_instance_proc_addr(handle, name.as_ptr()))
+                });
+                Self { handle, fp }
+            }
+            #[inline]
+            pub fn fp(&self) -> &InstanceFn {
+                &self.fp
+            }
+            #[inline]
+            pub fn instance(&self) -> crate::vk::Instance {
+                self.handle
+            }
+        }
+        #[derive(Clone)]
+        #[doc = "Raw VK_EXT_cooperative_vector instance-level function pointers"]
+        pub struct InstanceFn {
+            pub get_physical_device_cooperative_vector_properties_ext:
+                PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT,
+        }
+        unsafe impl Send for InstanceFn {}
+        unsafe impl Sync for InstanceFn {}
+        impl InstanceFn {
+            pub fn load<F: FnMut(&CStr) -> *const c_void>(mut f: F) -> Self {
+                Self::load_erased(&mut f)
+            }
+            fn load_erased(_f: &mut dyn FnMut(&CStr) -> *const c_void) -> Self {
+                Self {
+                    get_physical_device_cooperative_vector_properties_ext: unsafe {
+                        unsafe extern "system" fn get_physical_device_cooperative_vector_properties_ext(
+                            _physical_device: PhysicalDevice,
+                            _p_property_count: *mut u32,
+                            _p_properties: *mut CooperativeVectorPropertiesEXT<'_>,
+                        ) -> Result {
+                            panic!(concat!(
+                                "Unable to load ",
+                                stringify!(get_physical_device_cooperative_vector_properties_ext)
+                            ))
+                        }
+                        let cname = CStr::from_bytes_with_nul_unchecked(
+                            b"vkGetPhysicalDeviceCooperativeVectorPropertiesEXT\0",
+                        );
+                        let val = _f(cname);
+                        if val.is_null() {
+                            get_physical_device_cooperative_vector_properties_ext
+                        } else {
+                            ::core::mem::transmute(val)
+                        }
+                    },
+                }
+            }
+        }
+        #[doc = "VK_EXT_cooperative_vector device-level functions"]
+        #[derive(Clone)]
+        pub struct Device {
+            pub(crate) fp: DeviceFn,
+            pub(crate) handle: crate::vk::Device,
+        }
+        impl Device {
+            pub fn load(instance: &crate::Instance, device: &crate::Device) -> Self {
+                let handle = device.handle;
+                let fp = DeviceFn::load(|name| unsafe {
+                    core::mem::transmute(instance.get_device_proc_addr(handle, name.as_ptr()))
+                });
+                Self { handle, fp }
+            }
+            #[inline]
+            pub fn fp(&self) -> &DeviceFn {
+                &self.fp
+            }
+            #[inline]
+            pub fn device(&self) -> crate::vk::Device {
+                self.handle
+            }
+        }
+        #[derive(Clone)]
+        #[doc = "Raw VK_EXT_cooperative_vector device-level function pointers"]
+        pub struct DeviceFn {
+            pub convert_cooperative_vector_matrix_ext: PFN_vkConvertCooperativeVectorMatrixEXT,
+            pub cmd_convert_cooperative_vector_matrix_ext:
+                PFN_vkCmdConvertCooperativeVectorMatrixEXT,
+        }
+        unsafe impl Send for DeviceFn {}
+        unsafe impl Sync for DeviceFn {}
+        impl DeviceFn {
+            pub fn load<F: FnMut(&CStr) -> *const c_void>(mut f: F) -> Self {
+                Self::load_erased(&mut f)
+            }
+            fn load_erased(_f: &mut dyn FnMut(&CStr) -> *const c_void) -> Self {
+                Self {
+                    convert_cooperative_vector_matrix_ext: unsafe {
+                        unsafe extern "system" fn convert_cooperative_vector_matrix_ext(
+                            _device: crate::vk::Device,
+                            _p_info: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
+                        ) -> Result {
+                            panic!(concat!(
+                                "Unable to load ",
+                                stringify!(convert_cooperative_vector_matrix_ext)
+                            ))
+                        }
+                        let cname = CStr::from_bytes_with_nul_unchecked(
+                            b"vkConvertCooperativeVectorMatrixEXT\0",
+                        );
+                        let val = _f(cname);
+                        if val.is_null() {
+                            convert_cooperative_vector_matrix_ext
+                        } else {
+                            ::core::mem::transmute(val)
+                        }
+                    },
+                    cmd_convert_cooperative_vector_matrix_ext: unsafe {
+                        unsafe extern "system" fn cmd_convert_cooperative_vector_matrix_ext(
+                            _command_buffer: CommandBuffer,
+                            _info_count: u32,
+                            _p_infos: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
+                        ) {
+                            panic!(concat!(
+                                "Unable to load ",
+                                stringify!(cmd_convert_cooperative_vector_matrix_ext)
+                            ))
+                        }
+                        let cname = CStr::from_bytes_with_nul_unchecked(
+                            b"vkCmdConvertCooperativeVectorMatrixEXT\0",
+                        );
+                        let val = _f(cname);
+                        if val.is_null() {
+                            cmd_convert_cooperative_vector_matrix_ext
+                        } else {
+                            ::core::mem::transmute(val)
+                        }
+                    },
+                }
+            }
+        }
+    }
+    #[doc = "VK_EXT_shader_early_and_late_fragment_tests"]
+    pub mod shader_early_and_late_fragment_tests {
+        pub use {
+            crate::vk::EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_NAME as NAME,
+            crate::vk::EXT_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_SPEC_VERSION as SPEC_VERSION,
         };
     }
 }
@@ -17410,14 +17576,6 @@ pub mod khr {
                 }
             }
         }
-    }
-    #[doc = "VK_KHR_portability_subset"]
-    #[cfg(feature = "provisional")]
-    pub mod portability_subset {
-        pub use {
-            crate::vk::KHR_PORTABILITY_SUBSET_NAME as NAME,
-            crate::vk::KHR_PORTABILITY_SUBSET_SPEC_VERSION as SPEC_VERSION,
-        };
     }
     #[doc = "VK_KHR_maintenance3"]
     pub mod maintenance3 {
@@ -24000,7 +24158,7 @@ pub mod nv {
         #[doc = "Raw VK_NV_cooperative_vector instance-level function pointers"]
         pub struct InstanceFn {
             pub get_physical_device_cooperative_vector_properties_nv:
-                PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV,
+                PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT,
         }
         unsafe impl Send for InstanceFn {}
         unsafe impl Sync for InstanceFn {}
@@ -24014,7 +24172,7 @@ pub mod nv {
                         unsafe extern "system" fn get_physical_device_cooperative_vector_properties_nv(
                             _physical_device: PhysicalDevice,
                             _p_property_count: *mut u32,
-                            _p_properties: *mut CooperativeVectorPropertiesNV<'_>,
+                            _p_properties: *mut CooperativeVectorPropertiesEXT<'_>,
                         ) -> Result {
                             panic!(concat!(
                                 "Unable to load ",
@@ -24060,8 +24218,9 @@ pub mod nv {
         #[derive(Clone)]
         #[doc = "Raw VK_NV_cooperative_vector device-level function pointers"]
         pub struct DeviceFn {
-            pub convert_cooperative_vector_matrix_nv: PFN_vkConvertCooperativeVectorMatrixNV,
-            pub cmd_convert_cooperative_vector_matrix_nv: PFN_vkCmdConvertCooperativeVectorMatrixNV,
+            pub convert_cooperative_vector_matrix_nv: PFN_vkConvertCooperativeVectorMatrixEXT,
+            pub cmd_convert_cooperative_vector_matrix_nv:
+                PFN_vkCmdConvertCooperativeVectorMatrixEXT,
         }
         unsafe impl Send for DeviceFn {}
         unsafe impl Sync for DeviceFn {}
@@ -24074,7 +24233,7 @@ pub mod nv {
                     convert_cooperative_vector_matrix_nv: unsafe {
                         unsafe extern "system" fn convert_cooperative_vector_matrix_nv(
                             _device: crate::vk::Device,
-                            _p_info: *const ConvertCooperativeVectorMatrixInfoNV<'_>,
+                            _p_info: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
                         ) -> Result {
                             panic!(concat!(
                                 "Unable to load ",
@@ -24095,7 +24254,7 @@ pub mod nv {
                         unsafe extern "system" fn cmd_convert_cooperative_vector_matrix_nv(
                             _command_buffer: CommandBuffer,
                             _info_count: u32,
-                            _p_infos: *const ConvertCooperativeVectorMatrixInfoNV<'_>,
+                            _p_infos: *const ConvertCooperativeVectorMatrixInfoEXT<'_>,
                         ) {
                             panic!(concat!(
                                 "Unable to load ",
@@ -24981,6 +25140,13 @@ pub mod nv {
         pub use {
             crate::vk::NV_PRIVATE_DATA_BASE_HANDLE_NAME as NAME,
             crate::vk::NV_PRIVATE_DATA_BASE_HANDLE_SPEC_VERSION as SPEC_VERSION,
+        };
+    }
+    #[doc = "VK_NV_ycbcr_image_mipmaps"]
+    pub mod ycbcr_image_mipmaps {
+        pub use {
+            crate::vk::NV_YCBCR_IMAGE_MIPMAPS_NAME as NAME,
+            crate::vk::NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION as SPEC_VERSION,
         };
     }
 }
