@@ -175,7 +175,7 @@ impl SurfaceFactory {
                     Layer::Existing(layer) | Layer::Allocated(layer) => layer.cast(),
                 };
 
-                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(&*layer);
+                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(layer);
                 surface_fn.create_metal_surface(&surface_desc, allocation_callbacks)
             }
 
@@ -187,7 +187,7 @@ impl SurfaceFactory {
                     Layer::Existing(layer) | Layer::Allocated(layer) => layer.cast(),
                 };
 
-                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(&*layer);
+                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(layer);
                 surface_fn.create_metal_surface(&surface_desc, allocation_callbacks)
             }
 
