@@ -2065,6 +2065,19 @@ pub mod arm {
                 self.handle
             }
         }
+        #[allow(non_camel_case_types)]
+        #[doc = "Implemented for all types that can be passed as argument to `properties` in [`PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM`]"]
+        pub unsafe trait GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+        {
+        }
+        unsafe impl GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+            for QueueFamilyDataGraphTOSAPropertiesARM<'_>
+        {
+        }
+        unsafe impl GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+            for QueueFamilyDataGraphOpticalFlowPropertiesARM<'_>
+        {
+        }
         #[derive(Clone)]
         #[doc = "Raw VK_ARM_data_graph_instruction_set_tosa instance-level function pointers"]
         pub struct InstanceFn {
@@ -2462,6 +2475,19 @@ pub mod arm {
             pub fn instance(&self) -> crate::vk::Instance {
                 self.handle
             }
+        }
+        #[allow(non_camel_case_types)]
+        #[doc = "Implemented for all types that can be passed as argument to `properties` in [`PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM`]"]
+        pub unsafe trait GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+        {
+        }
+        unsafe impl GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+            for QueueFamilyDataGraphTOSAPropertiesARM<'_>
+        {
+        }
+        unsafe impl GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARMParamProperties
+            for QueueFamilyDataGraphOpticalFlowPropertiesARM<'_>
+        {
         }
         #[derive(Clone)]
         #[doc = "Raw VK_ARM_data_graph_optical_flow instance-level function pointers"]
@@ -23917,6 +23943,96 @@ pub mod nv {
             crate::vk::NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION as SPEC_VERSION,
         };
     }
+    #[doc = "VK_NV_application_driver_state"]
+    pub mod application_driver_state {
+        use crate::vk::*;
+        use core::ffi::*;
+        pub use {
+            crate::vk::NV_APPLICATION_DRIVER_STATE_NAME as NAME,
+            crate::vk::NV_APPLICATION_DRIVER_STATE_SPEC_VERSION as SPEC_VERSION,
+        };
+        #[doc = "VK_NV_application_driver_state instance-level functions"]
+        #[derive(Clone)]
+        pub struct Instance {
+            pub(crate) fp: InstanceFn,
+            pub(crate) handle: crate::vk::Instance,
+        }
+        impl Instance {
+            pub fn load(entry: &crate::Entry, instance: &crate::Instance) -> Self {
+                let handle = instance.handle;
+                let fp = InstanceFn::load(|name| unsafe {
+                    core::mem::transmute(entry.get_instance_proc_addr(handle, name.as_ptr()))
+                });
+                Self { handle, fp }
+            }
+            #[inline]
+            pub fn fp(&self) -> &InstanceFn {
+                &self.fp
+            }
+            #[inline]
+            pub fn instance(&self) -> crate::vk::Instance {
+                self.handle
+            }
+        }
+        #[derive(Clone)]
+        #[doc = "Raw VK_NV_application_driver_state instance-level function pointers"]
+        pub struct InstanceFn {
+            pub get_application_driver_state_data_nv: PFN_vkGetApplicationDriverStateDataNV,
+            pub restore_application_driver_state_nv: PFN_vkRestoreApplicationDriverStateNV,
+        }
+        unsafe impl Send for InstanceFn {}
+        unsafe impl Sync for InstanceFn {}
+        impl InstanceFn {
+            pub fn load<F: FnMut(&CStr) -> *const c_void>(mut f: F) -> Self {
+                Self::load_erased(&mut f)
+            }
+            fn load_erased(_f: &mut dyn FnMut(&CStr) -> *const c_void) -> Self {
+                Self {
+                    get_application_driver_state_data_nv: unsafe {
+                        unsafe extern "system" fn get_application_driver_state_data_nv(
+                            _physical_device: PhysicalDevice,
+                            _p_data_size: *mut usize,
+                            _p_data: *mut c_void,
+                        ) -> Result {
+                            panic!(concat!(
+                                "Unable to load ",
+                                stringify!(get_application_driver_state_data_nv)
+                            ))
+                        }
+                        let cname = CStr::from_bytes_with_nul_unchecked(
+                            b"vkGetApplicationDriverStateDataNV\0",
+                        );
+                        let val = _f(cname);
+                        if val.is_null() {
+                            get_application_driver_state_data_nv
+                        } else {
+                            ::core::mem::transmute(val)
+                        }
+                    },
+                    restore_application_driver_state_nv: unsafe {
+                        unsafe extern "system" fn restore_application_driver_state_nv(
+                            _physical_device: PhysicalDevice,
+                            _p_restore_info: *const ApplicationDriverStateRestoreInfoNV<'_>,
+                        ) -> Result {
+                            panic!(concat!(
+                                "Unable to load ",
+                                stringify!(restore_application_driver_state_nv)
+                            ))
+                        }
+                        let cname = CStr::from_bytes_with_nul_unchecked(
+                            b"vkRestoreApplicationDriverStateNV\0",
+                        );
+                        let val = _f(cname);
+                        if val.is_null() {
+                            restore_application_driver_state_nv
+                        } else {
+                            ::core::mem::transmute(val)
+                        }
+                    },
+                }
+            }
+        }
+    }
     #[doc = "VK_NV_optical_flow"]
     pub mod optical_flow {
         use crate::vk::*;
@@ -25147,6 +25263,20 @@ pub mod nv {
         pub use {
             crate::vk::NV_YCBCR_IMAGE_MIPMAPS_NAME as NAME,
             crate::vk::NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION as SPEC_VERSION,
+        };
+    }
+    #[doc = "VK_NV_video_encode_downsampled_pictures"]
+    pub mod video_encode_downsampled_pictures {
+        pub use {
+            crate::vk::NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_NAME as NAME,
+            crate::vk::NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SPEC_VERSION as SPEC_VERSION,
+        };
+    }
+    #[doc = "VK_NV_video_encode_rate_limited_quantization_map"]
+    pub mod video_encode_rate_limited_quantization_map {
+        pub use {
+            crate::vk::NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_NAME as NAME,
+            crate::vk::NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_SPEC_VERSION as SPEC_VERSION,
         };
     }
 }

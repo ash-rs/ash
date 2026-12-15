@@ -63,7 +63,7 @@ pub const API_VERSION_1_3: u32 = make_api_version(0, 1, 3, 0);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_API_VERSION_1_4.html>"]
 pub const API_VERSION_1_4: u32 = make_api_version(0, 1, 4, 0);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION.html>"]
-pub const HEADER_VERSION: u32 = 370;
+pub const HEADER_VERSION: u32 = 371;
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION_COMPLETE.html>"]
 pub const HEADER_VERSION_COMPLETE: u32 = make_api_version(0, 1, 4, HEADER_VERSION);
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkSampleMask.html>"]
@@ -48254,6 +48254,135 @@ impl<'a> PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'a> {
 #[repr(C)]
 #[cfg_attr(feature = "debug", derive(Debug))]
 #[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV.html>"]
+#[must_use]
+pub struct PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub video_encode_rate_limited_quantization_map: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'_> {}
+unsafe impl Sync for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'_> {}
+impl ::core::default::Default
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'_>
+{
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            video_encode_rate_limited_quantization_map: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a>
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'a>
+{
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>>
+    for PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'_>
+{
+}
+impl<'a> PhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV<'a> {
+    #[inline]
+    pub fn video_encode_rate_limited_quantization_map(
+        mut self,
+        video_encode_rate_limited_quantization_map: bool,
+    ) -> Self {
+        self.video_encode_rate_limited_quantization_map =
+            video_encode_rate_limited_quantization_map.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV.html>"]
+#[must_use]
+pub struct VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub rate_limited_delta_flags: VideoEncodeRateLimitedQuantizationMapFlagsNV,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'_> {}
+unsafe impl Sync for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'_> {}
+impl ::core::default::Default for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            rate_limited_delta_flags: VideoEncodeRateLimitedQuantizationMapFlagsNV::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV;
+}
+unsafe impl Extends<VideoCapabilitiesKHR<'_>>
+    for VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'_>
+{
+}
+impl<'a> VideoEncodeRateLimitedQuantizationMapCapabilitiesNV<'a> {
+    #[inline]
+    pub fn rate_limited_delta_flags(
+        mut self,
+        rate_limited_delta_flags: VideoEncodeRateLimitedQuantizationMapFlagsNV,
+    ) -> Self {
+        self.rate_limited_delta_flags = rate_limited_delta_flags;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRateLimitedQuantizationMapInfoNV.html>"]
+#[must_use]
+pub struct VideoEncodeRateLimitedQuantizationMapInfoNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *const c_void,
+    pub rate_limited: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeRateLimitedQuantizationMapInfoNV<'_> {}
+unsafe impl Sync for VideoEncodeRateLimitedQuantizationMapInfoNV<'_> {}
+impl ::core::default::Default for VideoEncodeRateLimitedQuantizationMapInfoNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null(),
+            rate_limited: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeRateLimitedQuantizationMapInfoNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV;
+}
+unsafe impl Extends<VideoEncodeInfoKHR<'_>> for VideoEncodeRateLimitedQuantizationMapInfoNV<'_> {}
+impl<'a> VideoEncodeRateLimitedQuantizationMapInfoNV<'a> {
+    #[inline]
+    pub fn rate_limited(mut self, rate_limited: bool) -> Self {
+        self.rate_limited = rate_limited.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.html>"]
 #[must_use]
 pub struct QueryPoolVideoEncodeFeedbackCreateInfoKHR<'a> {
@@ -52121,6 +52250,357 @@ impl<'a> PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'a> {
     #[inline]
     pub fn video_encode_intra_refresh(mut self, video_encode_intra_refresh: bool) -> Self {
         self.video_encode_intra_refresh = video_encode_intra_refresh.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV.html>"]
+#[must_use]
+pub struct PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub video_encode_downsampled_pictures: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'_> {}
+unsafe impl Sync for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'_> {}
+impl ::core::default::Default for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            video_encode_downsampled_pictures: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>>
+    for PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'_>
+{
+}
+impl<'a> PhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV<'a> {
+    #[inline]
+    pub fn video_encode_downsampled_pictures(
+        mut self,
+        video_encode_downsampled_pictures: bool,
+    ) -> Self {
+        self.video_encode_downsampled_pictures = video_encode_downsampled_pictures.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPicturesCapabilitiesNV.html>"]
+#[must_use]
+pub struct VideoEncodeDownsampledPicturesCapabilitiesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub flags: VideoEncodeDownsampledPicturesCapabilityFlagsNV,
+    pub supported_reference_sources: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    pub min_encode_input_coded_extent: Extent2D,
+    pub supported_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    pub required_components: VideoEncodeDownsampledPictureComponentFlagsNV,
+    pub downsampled_picture_granularity: Extent2D,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeDownsampledPicturesCapabilitiesNV<'_> {}
+unsafe impl Sync for VideoEncodeDownsampledPicturesCapabilitiesNV<'_> {}
+impl ::core::default::Default for VideoEncodeDownsampledPicturesCapabilitiesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            flags: VideoEncodeDownsampledPicturesCapabilityFlagsNV::default(),
+            supported_reference_sources: VideoEncodeDownsampledReferenceSourceFlagsNV::default(),
+            min_encode_input_coded_extent: Extent2D::default(),
+            supported_downsample_factors: VideoEncodeDownsampleFactorFlagsNV::default(),
+            required_components: VideoEncodeDownsampledPictureComponentFlagsNV::default(),
+            downsampled_picture_granularity: Extent2D::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeDownsampledPicturesCapabilitiesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV;
+}
+unsafe impl Extends<VideoCapabilitiesKHR<'_>> for VideoEncodeDownsampledPicturesCapabilitiesNV<'_> {}
+impl<'a> VideoEncodeDownsampledPicturesCapabilitiesNV<'a> {
+    #[inline]
+    pub fn flags(mut self, flags: VideoEncodeDownsampledPicturesCapabilityFlagsNV) -> Self {
+        self.flags = flags;
+        self
+    }
+    #[inline]
+    pub fn supported_reference_sources(
+        mut self,
+        supported_reference_sources: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.supported_reference_sources = supported_reference_sources;
+        self
+    }
+    #[inline]
+    pub fn min_encode_input_coded_extent(
+        mut self,
+        min_encode_input_coded_extent: Extent2D,
+    ) -> Self {
+        self.min_encode_input_coded_extent = min_encode_input_coded_extent;
+        self
+    }
+    #[inline]
+    pub fn supported_downsample_factors(
+        mut self,
+        supported_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.supported_downsample_factors = supported_downsample_factors;
+        self
+    }
+    #[inline]
+    pub fn required_components(
+        mut self,
+        required_components: VideoEncodeDownsampledPictureComponentFlagsNV,
+    ) -> Self {
+        self.required_components = required_components;
+        self
+    }
+    #[inline]
+    pub fn downsampled_picture_granularity(
+        mut self,
+        downsampled_picture_granularity: Extent2D,
+    ) -> Self {
+        self.downsampled_picture_granularity = downsampled_picture_granularity;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV.html>"]
+#[must_use]
+pub struct VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub prefers_downsampled_pictures: Bool32,
+    pub preferred_reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    pub used_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'_> {}
+unsafe impl Sync for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'_> {}
+impl ::core::default::Default for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            prefers_downsampled_pictures: Bool32::default(),
+            preferred_reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV::default(),
+            used_downsample_factors: VideoEncodeDownsampleFactorFlagsNV::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV;
+}
+unsafe impl Extends<VideoEncodeQualityLevelPropertiesKHR<'_>>
+    for VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'_>
+{
+}
+impl<'a> VideoEncodeQualityLevelDownsampledPicturesPropertiesNV<'a> {
+    #[inline]
+    pub fn prefers_downsampled_pictures(mut self, prefers_downsampled_pictures: bool) -> Self {
+        self.prefers_downsampled_pictures = prefers_downsampled_pictures.into();
+        self
+    }
+    #[inline]
+    pub fn preferred_reference_source(
+        mut self,
+        preferred_reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.preferred_reference_source = preferred_reference_source;
+        self
+    }
+    #[inline]
+    pub fn used_downsample_factors(
+        mut self,
+        used_downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.used_downsample_factors = used_downsample_factors;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPicturesInfoNV.html>"]
+#[must_use]
+pub struct VideoEncodeDownsampledPicturesInfoNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *const c_void,
+    pub downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    pub downsampled_input_picture_count: u32,
+    pub p_downsampled_input_pictures: *const VideoPictureResourceInfoKHR<'a>,
+    pub filter_class: VideoEncodeDownsamplingFilterClassNV,
+    pub reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    pub components: VideoEncodeDownsampledPictureComponentFlagsNV,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeDownsampledPicturesInfoNV<'_> {}
+unsafe impl Sync for VideoEncodeDownsampledPicturesInfoNV<'_> {}
+impl ::core::default::Default for VideoEncodeDownsampledPicturesInfoNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null(),
+            downsample_factors: VideoEncodeDownsampleFactorFlagsNV::default(),
+            downsampled_input_picture_count: u32::default(),
+            p_downsampled_input_pictures: ::core::ptr::null(),
+            filter_class: VideoEncodeDownsamplingFilterClassNV::default(),
+            reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV::default(),
+            components: VideoEncodeDownsampledPictureComponentFlagsNV::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeDownsampledPicturesInfoNV<'a> {
+    const STRUCTURE_TYPE: StructureType = StructureType::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV;
+}
+unsafe impl Extends<VideoEncodeInfoKHR<'_>> for VideoEncodeDownsampledPicturesInfoNV<'_> {}
+impl<'a> VideoEncodeDownsampledPicturesInfoNV<'a> {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.downsample_factors = downsample_factors;
+        self
+    }
+    #[inline]
+    pub fn downsampled_input_pictures(
+        mut self,
+        downsampled_input_pictures: &'a [VideoPictureResourceInfoKHR<'a>],
+    ) -> Self {
+        self.downsampled_input_picture_count = downsampled_input_pictures.len() as _;
+        self.p_downsampled_input_pictures = downsampled_input_pictures.as_ptr();
+        self
+    }
+    #[inline]
+    pub fn filter_class(mut self, filter_class: VideoEncodeDownsamplingFilterClassNV) -> Self {
+        self.filter_class = filter_class;
+        self
+    }
+    #[inline]
+    pub fn reference_source(
+        mut self,
+        reference_source: VideoEncodeDownsampledReferenceSourceFlagsNV,
+    ) -> Self {
+        self.reference_source = reference_source;
+        self
+    }
+    #[inline]
+    pub fn components(mut self, components: VideoEncodeDownsampledPictureComponentFlagsNV) -> Self {
+        self.components = components;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPicturesSessionCreateInfoNV.html>"]
+#[must_use]
+pub struct VideoEncodeDownsampledPicturesSessionCreateInfoNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *const c_void,
+    pub downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeDownsampledPicturesSessionCreateInfoNV<'_> {}
+unsafe impl Sync for VideoEncodeDownsampledPicturesSessionCreateInfoNV<'_> {}
+impl ::core::default::Default for VideoEncodeDownsampledPicturesSessionCreateInfoNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null(),
+            downsample_factors: VideoEncodeDownsampleFactorFlagsNV::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeDownsampledPicturesSessionCreateInfoNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV;
+}
+unsafe impl Extends<VideoSessionCreateInfoKHR<'_>>
+    for VideoEncodeDownsampledPicturesSessionCreateInfoNV<'_>
+{
+}
+impl<'a> VideoEncodeDownsampledPicturesSessionCreateInfoNV<'a> {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.downsample_factors = downsample_factors;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPictureImageCreateInfoNV.html>"]
+#[must_use]
+pub struct VideoEncodeDownsampledPictureImageCreateInfoNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *const c_void,
+    pub downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for VideoEncodeDownsampledPictureImageCreateInfoNV<'_> {}
+unsafe impl Sync for VideoEncodeDownsampledPictureImageCreateInfoNV<'_> {}
+impl ::core::default::Default for VideoEncodeDownsampledPictureImageCreateInfoNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null(),
+            downsample_factors: VideoEncodeDownsampleFactorFlagsNV::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for VideoEncodeDownsampledPictureImageCreateInfoNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV;
+}
+unsafe impl Extends<ImageCreateInfo<'_>> for VideoEncodeDownsampledPictureImageCreateInfoNV<'_> {}
+unsafe impl Extends<PhysicalDeviceImageFormatInfo2<'_>>
+    for VideoEncodeDownsampledPictureImageCreateInfoNV<'_>
+{
+}
+impl<'a> VideoEncodeDownsampledPictureImageCreateInfoNV<'a> {
+    #[inline]
+    pub fn downsample_factors(
+        mut self,
+        downsample_factors: VideoEncodeDownsampleFactorFlagsNV,
+    ) -> Self {
+        self.downsample_factors = downsample_factors;
         self
     }
 }
@@ -60868,6 +61348,122 @@ impl<'a> PhysicalDeviceFaultFeaturesEXT<'a> {
     #[inline]
     pub fn device_fault_vendor_binary(mut self, device_fault_vendor_binary: bool) -> Self {
         self.device_fault_vendor_binary = device_fault_vendor_binary.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceApplicationDriverStateFeaturesNV.html>"]
+#[must_use]
+pub struct PhysicalDeviceApplicationDriverStateFeaturesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub application_driver_state: Bool32,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceApplicationDriverStateFeaturesNV<'_> {}
+unsafe impl Sync for PhysicalDeviceApplicationDriverStateFeaturesNV<'_> {}
+impl ::core::default::Default for PhysicalDeviceApplicationDriverStateFeaturesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            application_driver_state: Bool32::default(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceApplicationDriverStateFeaturesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV;
+}
+unsafe impl Extends<PhysicalDeviceFeatures2<'_>>
+    for PhysicalDeviceApplicationDriverStateFeaturesNV<'_>
+{
+}
+unsafe impl Extends<DeviceCreateInfo<'_>> for PhysicalDeviceApplicationDriverStateFeaturesNV<'_> {}
+impl<'a> PhysicalDeviceApplicationDriverStateFeaturesNV<'a> {
+    #[inline]
+    pub fn application_driver_state(mut self, application_driver_state: bool) -> Self {
+        self.application_driver_state = application_driver_state.into();
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceApplicationDriverStatePropertiesNV.html>"]
+#[must_use]
+pub struct PhysicalDeviceApplicationDriverStatePropertiesNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *mut c_void,
+    pub driver_state_compat_uuid: [u8; UUID_SIZE],
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for PhysicalDeviceApplicationDriverStatePropertiesNV<'_> {}
+unsafe impl Sync for PhysicalDeviceApplicationDriverStatePropertiesNV<'_> {}
+impl ::core::default::Default for PhysicalDeviceApplicationDriverStatePropertiesNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null_mut(),
+            driver_state_compat_uuid: unsafe { ::core::mem::zeroed() },
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for PhysicalDeviceApplicationDriverStatePropertiesNV<'a> {
+    const STRUCTURE_TYPE: StructureType =
+        StructureType::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV;
+}
+unsafe impl Extends<PhysicalDeviceProperties2<'_>>
+    for PhysicalDeviceApplicationDriverStatePropertiesNV<'_>
+{
+}
+impl<'a> PhysicalDeviceApplicationDriverStatePropertiesNV<'a> {
+    #[inline]
+    pub fn driver_state_compat_uuid(mut self, driver_state_compat_uuid: [u8; UUID_SIZE]) -> Self {
+        self.driver_state_compat_uuid = driver_state_compat_uuid;
+        self
+    }
+}
+#[repr(C)]
+#[cfg_attr(feature = "debug", derive(Debug))]
+#[derive(Copy, Clone)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkApplicationDriverStateRestoreInfoNV.html>"]
+#[must_use]
+pub struct ApplicationDriverStateRestoreInfoNV<'a> {
+    pub s_type: StructureType,
+    pub p_next: *const c_void,
+    pub restore_data_size: usize,
+    pub p_restore_data: *const c_void,
+    pub _marker: PhantomData<&'a ()>,
+}
+unsafe impl Send for ApplicationDriverStateRestoreInfoNV<'_> {}
+unsafe impl Sync for ApplicationDriverStateRestoreInfoNV<'_> {}
+impl ::core::default::Default for ApplicationDriverStateRestoreInfoNV<'_> {
+    #[inline]
+    fn default() -> Self {
+        Self {
+            s_type: Self::STRUCTURE_TYPE,
+            p_next: ::core::ptr::null(),
+            restore_data_size: usize::default(),
+            p_restore_data: ::core::ptr::null(),
+            _marker: PhantomData,
+        }
+    }
+}
+unsafe impl<'a> TaggedStructure<'a> for ApplicationDriverStateRestoreInfoNV<'a> {
+    const STRUCTURE_TYPE: StructureType = StructureType::APPLICATION_DRIVER_STATE_RESTORE_INFO_NV;
+}
+impl<'a> ApplicationDriverStateRestoreInfoNV<'a> {
+    #[inline]
+    pub fn restore_data(mut self, restore_data: &'a [u8]) -> Self {
+        self.restore_data_size = restore_data.len();
+        self.p_restore_data = restore_data.as_ptr().cast();
         self
     }
 }

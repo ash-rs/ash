@@ -2368,6 +2368,7 @@ impl fmt::Debug for DriverId {
             Self::NIKKI => Some("NIKKI"),
             Self::MOMOTEN => Some("MOMOTEN"),
             Self::AURORA_BOREALIS => Some("AURORA_BOREALIS"),
+            Self::MESA_DORAJI => Some("MESA_DORAJI"),
             _ => None,
         };
         if let Some(x) = name {
@@ -7983,6 +7984,15 @@ impl fmt::Debug for StructureType {
             Self::PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV => {
                 Some("PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV")
             }
+            Self::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV => {
+                Some("PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV")
+            }
+            Self::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV => {
+                Some("PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV")
+            }
+            Self::APPLICATION_DRIVER_STATE_RESTORE_INFO_NV => {
+                Some("APPLICATION_DRIVER_STATE_RESTORE_INFO_NV")
+            }
             Self::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR => {
                 Some("PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR")
             }
@@ -9010,6 +9020,33 @@ impl fmt::Debug for StructureType {
             }
             Self::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV => {
                 Some("YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV")
+            }
+            Self::PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV => {
+                Some("PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV")
+            }
+            Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV => {
+                Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV")
+            }
+            Self::VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV => {
+                Some("VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV")
+            }
+            Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV => {
+                Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV")
+            }
+            Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV => {
+                Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV")
+            }
+            Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV => {
+                Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV")
+            }
+            Self::PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV => {
+                Some("PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV")
+            }
+            Self::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV => {
+                Some("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV")
+            }
+            Self::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV => {
+                Some("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV")
             }
             Self::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE => {
                 Some("PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE")
@@ -10206,6 +10243,84 @@ impl fmt::Debug for VideoEncodeContentFlagsKHR {
         debug_flags(f, KNOWN, self.0)
     }
 }
+impl fmt::Debug for VideoEncodeDownsampleFactorFlagsNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        const KNOWN: &[(Flags, &str)] = &[
+            (VideoEncodeDownsampleFactorFlagsNV::TYPE_2X2.0, "TYPE_2X2"),
+            (VideoEncodeDownsampleFactorFlagsNV::TYPE_4X4.0, "TYPE_4X4"),
+            (VideoEncodeDownsampleFactorFlagsNV::TYPE_8X8.0, "TYPE_8X8"),
+            (
+                VideoEncodeDownsampleFactorFlagsNV::TYPE_16X16.0,
+                "TYPE_16X16",
+            ),
+        ];
+        debug_flags(f, KNOWN, self.0)
+    }
+}
+impl fmt::Debug for VideoEncodeDownsampledPictureComponentFlagsNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        const KNOWN: &[(Flags, &str)] = &[
+            (
+                VideoEncodeDownsampledPictureComponentFlagsNV::LUMA.0,
+                "LUMA",
+            ),
+            (
+                VideoEncodeDownsampledPictureComponentFlagsNV::CHROMA.0,
+                "CHROMA",
+            ),
+        ];
+        debug_flags(f, KNOWN, self.0)
+    }
+}
+impl fmt::Debug for VideoEncodeDownsampledPicturesCapabilityFlagsNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        const KNOWN: &[(Flags, &str)] = &[
+            (
+                VideoEncodeDownsampledPicturesCapabilityFlagsNV::DOWNSAMPLED_INPUT.0,
+                "DOWNSAMPLED_INPUT",
+            ),
+            (
+                VideoEncodeDownsampledPicturesCapabilityFlagsNV::IMPLEMENTATION_DOWNSAMPLING.0,
+                "IMPLEMENTATION_DOWNSAMPLING",
+            ),
+            (
+                VideoEncodeDownsampledPicturesCapabilityFlagsNV::ENCODE_INPUT_MARGIN_READ.0,
+                "ENCODE_INPUT_MARGIN_READ",
+            ),
+            (
+                VideoEncodeDownsampledPicturesCapabilityFlagsNV::DOWNSAMPLED_MARGIN_READ.0,
+                "DOWNSAMPLED_MARGIN_READ",
+            ),
+        ];
+        debug_flags(f, KNOWN, self.0)
+    }
+}
+impl fmt::Debug for VideoEncodeDownsampledReferenceSourceFlagsNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        const KNOWN: &[(Flags, &str)] = &[
+            (VideoEncodeDownsampledReferenceSourceFlagsNV::NONE.0, "NONE"),
+            (
+                VideoEncodeDownsampledReferenceSourceFlagsNV::IMPLEMENTATION.0,
+                "IMPLEMENTATION",
+            ),
+        ];
+        debug_flags(f, KNOWN, self.0)
+    }
+}
+impl fmt::Debug for VideoEncodeDownsamplingFilterClassNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let name = match *self {
+            Self::LOW_PASS => Some("LOW_PASS"),
+            Self::POINT_SAMPLED => Some("POINT_SAMPLED"),
+            _ => None,
+        };
+        if let Some(x) = name {
+            f.write_str(x)
+        } else {
+            self.0.fmt(f)
+        }
+    }
+}
 impl fmt::Debug for VideoEncodeFeedbackFlagsKHR {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         const KNOWN: &[(Flags, &str)] = &[
@@ -10691,6 +10806,21 @@ impl fmt::Debug for VideoEncodeRateControlModeFlagsKHR {
         debug_flags(f, KNOWN, self.0)
     }
 }
+impl fmt::Debug for VideoEncodeRateLimitedQuantizationMapFlagsNV {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        const KNOWN: &[(Flags, &str)] = &[
+            (
+                VideoEncodeRateLimitedQuantizationMapFlagsNV::LIMIT_NEGATIVE_DELTAS.0,
+                "LIMIT_NEGATIVE_DELTAS",
+            ),
+            (
+                VideoEncodeRateLimitedQuantizationMapFlagsNV::LIMIT_POSITIVE_DELTAS.0,
+                "LIMIT_POSITIVE_DELTAS",
+            ),
+        ];
+        debug_flags(f, KNOWN, self.0)
+    }
+}
 impl fmt::Debug for VideoEncodeRgbChromaOffsetFlagsVALVE {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         const KNOWN: &[(Flags, &str)] = &[
@@ -10806,6 +10936,10 @@ impl fmt::Debug for VideoSessionCreateFlagsKHR {
             (
                 VideoSessionCreateFlagsKHR::INLINE_SESSION_PARAMETERS.0,
                 "INLINE_SESSION_PARAMETERS",
+            ),
+            (
+                VideoSessionCreateFlagsKHR::ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV.0,
+                "ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV",
             ),
         ];
         debug_flags(f, KNOWN, self.0)

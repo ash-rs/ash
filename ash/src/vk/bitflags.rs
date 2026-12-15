@@ -1979,6 +1979,15 @@ vk_bitflags_wrapped!(DataGraphPipelineDispatchFlagsARM, Flags64);
 impl DataGraphPipelineDispatchFlagsARM {}
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV.html>"]
+pub struct VideoEncodeRateLimitedQuantizationMapFlagsNV(pub(crate) Flags);
+vk_bitflags_wrapped!(VideoEncodeRateLimitedQuantizationMapFlagsNV, Flags);
+impl VideoEncodeRateLimitedQuantizationMapFlagsNV {
+    pub const LIMIT_NEGATIVE_DELTAS: Self = Self(0b1);
+    pub const LIMIT_POSITIVE_DELTAS: Self = Self(0b10);
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRgbModelConversionFlagBitsVALVE.html>"]
 pub struct VideoEncodeRgbModelConversionFlagsVALVE(pub(crate) Flags);
 vk_bitflags_wrapped!(VideoEncodeRgbModelConversionFlagsVALVE, Flags);
@@ -2006,6 +2015,46 @@ vk_bitflags_wrapped!(VideoEncodeRgbChromaOffsetFlagsVALVE, Flags);
 impl VideoEncodeRgbChromaOffsetFlagsVALVE {
     pub const COSITED_EVEN: Self = Self(0b1);
     pub const MIDPOINT: Self = Self(0b10);
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV.html>"]
+pub struct VideoEncodeDownsampledPicturesCapabilityFlagsNV(pub(crate) Flags);
+vk_bitflags_wrapped!(VideoEncodeDownsampledPicturesCapabilityFlagsNV, Flags);
+impl VideoEncodeDownsampledPicturesCapabilityFlagsNV {
+    pub const DOWNSAMPLED_INPUT: Self = Self(0b1);
+    pub const IMPLEMENTATION_DOWNSAMPLING: Self = Self(0b10);
+    pub const ENCODE_INPUT_MARGIN_READ: Self = Self(0b100);
+    pub const DOWNSAMPLED_MARGIN_READ: Self = Self(0b1000);
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledReferenceSourceFlagBitsNV.html>"]
+pub struct VideoEncodeDownsampledReferenceSourceFlagsNV(pub(crate) Flags);
+vk_bitflags_wrapped!(VideoEncodeDownsampledReferenceSourceFlagsNV, Flags);
+impl VideoEncodeDownsampledReferenceSourceFlagsNV {
+    pub const NONE: Self = Self(0);
+    pub const IMPLEMENTATION: Self = Self(0b100);
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampleFactorFlagBitsNV.html>"]
+pub struct VideoEncodeDownsampleFactorFlagsNV(pub(crate) Flags);
+vk_bitflags_wrapped!(VideoEncodeDownsampleFactorFlagsNV, Flags);
+impl VideoEncodeDownsampleFactorFlagsNV {
+    pub const TYPE_2X2: Self = Self(0b1);
+    pub const TYPE_4X4: Self = Self(0b10);
+    pub const TYPE_8X8: Self = Self(0b100);
+    pub const TYPE_16X16: Self = Self(0b1000);
+}
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[doc = "<https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeDownsampledPictureComponentFlagBitsNV.html>"]
+pub struct VideoEncodeDownsampledPictureComponentFlagsNV(pub(crate) Flags);
+vk_bitflags_wrapped!(VideoEncodeDownsampledPictureComponentFlagsNV, Flags);
+impl VideoEncodeDownsampledPictureComponentFlagsNV {
+    pub const LUMA: Self = Self(0b1);
+    pub const CHROMA: Self = Self(0b10);
 }
 #[repr(transparent)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

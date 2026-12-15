@@ -3929,6 +3929,16 @@ impl FormatFeatureFlags2 {
 impl StructureType {
     pub const PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV: Self = Self(1_000_430_000);
 }
+#[doc = "Generated from 'VK_NV_application_driver_state'"]
+impl Result {
+    pub const ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV: Self = Self(-1_000_432_000);
+}
+#[doc = "Generated from 'VK_NV_application_driver_state'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV: Self = Self(1_000_432_000);
+    pub const PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV: Self = Self(1_000_432_001);
+    pub const APPLICATION_DRIVER_STATE_RESTORE_INFO_NV: Self = Self(1_000_432_002);
+}
 #[doc = "Generated from 'VK_KHR_shader_maximal_reconvergence'"]
 impl StructureType {
     pub const PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR: Self = Self(1_000_434_000);
@@ -5846,6 +5856,29 @@ impl StructureType {
 impl StructureType {
     pub const PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV: Self = Self(1_000_714_000);
     pub const YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV: Self = Self(1_000_714_001);
+}
+#[doc = "Generated from 'VK_NV_video_encode_downsampled_pictures'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV: Self =
+        Self(1_000_715_000);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV: Self = Self(1_000_715_001);
+    pub const VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV: Self =
+        Self(1_000_715_002);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV: Self = Self(1_000_715_003);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV: Self = Self(1_000_715_005);
+    pub const VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV: Self = Self(1_000_715_006);
+}
+#[doc = "Generated from 'VK_NV_video_encode_downsampled_pictures'"]
+impl VideoSessionCreateFlagsKHR {
+    pub const ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV: Self = Self(0b1000_0000);
+}
+#[doc = "Generated from 'VK_NV_video_encode_rate_limited_quantization_map'"]
+impl StructureType {
+    pub const PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV: Self =
+        Self(1_000_717_000);
+    pub const VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV: Self =
+        Self(1_000_717_001);
+    pub const VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV: Self = Self(1_000_717_002);
 }
 #[doc = "Generated from 'VK_GOOGLE_hdr_smpte_st_209450_metadata'"]
 impl StructureType {
@@ -9759,6 +9792,20 @@ pub const NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_SPEC_VERSION: u32 = 1u32;
 pub const NV_LINEAR_COLOR_ATTACHMENT_NAME: &CStr =
     unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_NV_linear_color_attachment\0") };
 pub const NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION: u32 = 1u32;
+pub const NV_APPLICATION_DRIVER_STATE_NAME: &CStr =
+    unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_NV_application_driver_state\0") };
+pub const NV_APPLICATION_DRIVER_STATE_SPEC_VERSION: u32 = 1u32;
+#[allow(non_camel_case_types)]
+pub type PFN_vkGetApplicationDriverStateDataNV = unsafe extern "system" fn(
+    physical_device: PhysicalDevice,
+    p_data_size: *mut usize,
+    p_data: *mut c_void,
+) -> Result;
+#[allow(non_camel_case_types)]
+pub type PFN_vkRestoreApplicationDriverStateNV = unsafe extern "system" fn(
+    physical_device: PhysicalDevice,
+    p_restore_info: *const ApplicationDriverStateRestoreInfoNV<'_>,
+) -> Result;
 pub const GOOGLE_SURFACELESS_QUERY_NAME: &CStr =
     unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_GOOGLE_surfaceless_query\0") };
 pub const GOOGLE_SURFACELESS_QUERY_SPEC_VERSION: u32 = 2u32;
@@ -11042,6 +11089,13 @@ pub const VALVE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_SPEC_VERSION: u32 = 1
 pub const NV_YCBCR_IMAGE_MIPMAPS_NAME: &CStr =
     unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_NV_ycbcr_image_mipmaps\0") };
 pub const NV_YCBCR_IMAGE_MIPMAPS_SPEC_VERSION: u32 = 1u32;
+pub const NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_NAME: &CStr =
+    unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_NV_video_encode_downsampled_pictures\0") };
+pub const NV_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SPEC_VERSION: u32 = 1u32;
+pub const NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_NAME: &CStr = unsafe {
+    CStr::from_bytes_with_nul_unchecked(b"VK_NV_video_encode_rate_limited_quantization_map\0")
+};
+pub const NV_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_SPEC_VERSION: u32 = 1u32;
 pub const GOOGLE_HDR_SMPTE_ST_209450_METADATA_NAME: &CStr =
     unsafe { CStr::from_bytes_with_nul_unchecked(b"VK_GOOGLE_hdr_smpte_st_209450_metadata\0") };
 pub const GOOGLE_HDR_SMPTE_ST_209450_METADATA_SPEC_VERSION: u32 = 1u32;
