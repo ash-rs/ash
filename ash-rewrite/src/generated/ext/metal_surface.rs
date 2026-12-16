@@ -104,9 +104,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::METAL_SURFACE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                p_layer: Default::default(),
+                p_layer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

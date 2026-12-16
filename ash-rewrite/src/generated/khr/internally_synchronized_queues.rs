@@ -49,7 +49,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_INTERNALLY_SYNCHRONIZED_QUEUES_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 internally_synchronized_queues: Default::default(),
                 _marker: PhantomData,
             }

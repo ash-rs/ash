@@ -494,7 +494,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_generated_commands: Default::default(),
                 dynamic_generated_pipeline_layout: Default::default(),
                 _marker: PhantomData,
@@ -551,7 +551,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_indirect_pipeline_count: Default::default(),
                 max_indirect_shader_object_count: Default::default(),
                 max_indirect_sequence_count: Default::default(),
@@ -679,7 +679,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_PIPELINE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline: Default::default(),
                 _marker: PhantomData,
             }
@@ -715,9 +715,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_SHADER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_count: Default::default(),
-                p_shaders: Default::default(),
+                p_shaders: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -752,7 +752,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 indirect_execution_set: Default::default(),
                 indirect_commands_layout: Default::default(),
                 max_sequence_count: Default::default(),
@@ -805,7 +805,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_EXECUTION_SET_PIPELINE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 initial_pipeline: Default::default(),
                 max_pipeline_count: Default::default(),
                 _marker: PhantomData,
@@ -842,9 +842,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 set_layout_count: Default::default(),
-                p_set_layouts: Default::default(),
+                p_set_layouts: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -883,13 +883,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_EXECUTION_SET_SHADER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 shader_count: Default::default(),
-                p_initial_shaders: Default::default(),
-                p_set_layout_infos: Default::default(),
+                p_initial_shaders: ptr::null(),
+                p_set_layout_infos: ptr::null(),
                 max_shader_count: Default::default(),
                 push_constant_range_count: Default::default(),
-                p_push_constant_ranges: Default::default(),
+                p_push_constant_ranges: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -941,7 +941,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_EXECUTION_SET_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 info: Default::default(),
                 _marker: PhantomData,
@@ -986,7 +986,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 shader_stages: Default::default(),
                 indirect_execution_set: Default::default(),
                 indirect_commands_layout: Default::default(),
@@ -1078,7 +1078,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 index: Default::default(),
                 pipeline: Default::default(),
                 _marker: PhantomData,
@@ -1115,7 +1115,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 index: Default::default(),
                 shader: Default::default(),
                 _marker: PhantomData,
@@ -1156,13 +1156,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 shader_stages: Default::default(),
                 indirect_stride: Default::default(),
                 pipeline_layout: Default::default(),
                 token_count: Default::default(),
-                p_tokens: Default::default(),
+                p_tokens: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1214,7 +1214,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_COMMANDS_LAYOUT_TOKEN_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 data: Default::default(),
                 offset: Default::default(),

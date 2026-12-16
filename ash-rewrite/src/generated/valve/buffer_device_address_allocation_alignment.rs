@@ -48,7 +48,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 buffer_device_address_allocation_alignment: Default::default(),
                 _marker: PhantomData,
             }
@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_buffer_device_address_allocation_alignment: Default::default(),
                 _marker: PhantomData,
             }
@@ -128,7 +128,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 alignment: Default::default(),
                 _marker: PhantomData,
             }

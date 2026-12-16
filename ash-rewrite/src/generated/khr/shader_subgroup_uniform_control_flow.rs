@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_subgroup_uniform_control_flow: Default::default(),
                 _marker: PhantomData,
             }

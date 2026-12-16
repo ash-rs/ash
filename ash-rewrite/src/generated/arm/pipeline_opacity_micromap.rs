@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_opacity_micromap: Default::default(),
                 _marker: PhantomData,
             }

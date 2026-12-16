@@ -200,7 +200,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LATENCY_SLEEP_MODE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 low_latency_mode: Default::default(),
                 low_latency_boost: Default::default(),
                 minimum_interval_us: Default::default(),
@@ -242,7 +242,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LATENCY_SLEEP_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 signal_semaphore: Default::default(),
                 value: Default::default(),
                 _marker: PhantomData,
@@ -279,7 +279,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SET_LATENCY_MARKER_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 present_id: Default::default(),
                 marker: Default::default(),
                 _marker: PhantomData,
@@ -316,9 +316,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GET_LATENCY_MARKER_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 timing_count: Default::default(),
-                p_timings: Default::default(),
+                p_timings: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -365,7 +365,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LATENCY_TIMINGS_FRAME_REPORT_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_id: Default::default(),
                 input_sample_time_us: Default::default(),
                 sim_start_time_us: Default::default(),
@@ -476,7 +476,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OUT_OF_BAND_QUEUE_TYPE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 queue_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -509,7 +509,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LATENCY_SUBMISSION_PRESENT_ID_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 present_id: Default::default(),
                 _marker: PhantomData,
             }
@@ -542,7 +542,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_LATENCY_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 latency_mode_enable: Default::default(),
                 _marker: PhantomData,
             }
@@ -576,9 +576,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LATENCY_SURFACE_CAPABILITIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 present_mode_count: Default::default(),
-                p_present_modes: Default::default(),
+                p_present_modes: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

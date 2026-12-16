@@ -121,7 +121,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_density_map_offset: Default::default(),
                 _marker: PhantomData,
             }
@@ -158,7 +158,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_density_offset_granularity: Default::default(),
                 _marker: PhantomData,
             }
@@ -198,9 +198,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 fragment_density_offset_count: Default::default(),
-                p_fragment_density_offsets: Default::default(),
+                p_fragment_density_offsets: ptr::null(),
                 _marker: PhantomData,
             }
         }

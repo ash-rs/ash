@@ -110,7 +110,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 advanced_blend_coherent_operations: Default::default(),
                 _marker: PhantomData,
             }
@@ -153,7 +153,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 advanced_blend_max_color_attachments: Default::default(),
                 advanced_blend_independent_blend: Default::default(),
                 advanced_blend_non_premultiplied_src_color: Default::default(),
@@ -236,7 +236,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_premultiplied: Default::default(),
                 dst_premultiplied: Default::default(),
                 blend_overlap: Default::default(),

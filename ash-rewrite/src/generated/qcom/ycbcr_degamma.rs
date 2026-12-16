@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_YCBCR_DEGAMMA_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ycbcr_degamma: Default::default(),
                 _marker: PhantomData,
             }
@@ -74,7 +74,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_YCBCR_CONVERSION_YCBCR_DEGAMMA_CREATE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 enable_y_degamma: Default::default(),
                 enable_cb_cr_degamma: Default::default(),
                 _marker: PhantomData,

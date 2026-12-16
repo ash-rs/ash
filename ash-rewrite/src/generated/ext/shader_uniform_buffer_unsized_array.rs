@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_UNIFORM_BUFFER_UNSIZED_ARRAY_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_uniform_buffer_unsized_array: Default::default(),
                 _marker: PhantomData,
             }

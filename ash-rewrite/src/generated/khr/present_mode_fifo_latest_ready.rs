@@ -43,7 +43,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_mode_fifo_latest_ready: Default::default(),
                 _marker: PhantomData,
             }

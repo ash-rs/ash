@@ -204,7 +204,7 @@ pub(crate) mod items {
     use crate::internal_prelude::*;
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkShadingRatePaletteNV.html) · Struct
     pub struct ShadingRatePaletteNV<'a> {
         pub shading_rate_palette_entry_count: u32,
@@ -213,6 +213,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for ShadingRatePaletteNV<'_> {}
     unsafe impl Sync for ShadingRatePaletteNV<'_> {}
+    impl<'a> Default for ShadingRatePaletteNV<'a> {
+        fn default() -> Self {
+            Self {
+                shading_rate_palette_entry_count: Default::default(),
+                p_shading_rate_palette_entries: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> ShadingRatePaletteNV<'a> {
         pub fn shading_rate_palette_entries(
             mut self,
@@ -248,10 +257,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 shading_rate_image_enable: Default::default(),
                 viewport_count: Default::default(),
-                p_shading_rate_palettes: Default::default(),
+                p_shading_rate_palettes: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -298,7 +307,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shading_rate_image: Default::default(),
                 shading_rate_coarse_sample_order: Default::default(),
                 _marker: PhantomData,
@@ -343,7 +352,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADING_RATE_IMAGE_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shading_rate_texel_size: Default::default(),
                 shading_rate_palette_size: Default::default(),
                 shading_rate_max_coarse_samples: Default::default(),
@@ -401,7 +410,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCoarseSampleOrderCustomNV.html) · Struct
     pub struct CoarseSampleOrderCustomNV<'a> {
         pub shading_rate: vk::ShadingRatePaletteEntryNV,
@@ -412,6 +421,17 @@ pub(crate) mod items {
     }
     unsafe impl Send for CoarseSampleOrderCustomNV<'_> {}
     unsafe impl Sync for CoarseSampleOrderCustomNV<'_> {}
+    impl<'a> Default for CoarseSampleOrderCustomNV<'a> {
+        fn default() -> Self {
+            Self {
+                shading_rate: Default::default(),
+                sample_count: Default::default(),
+                sample_location_count: Default::default(),
+                p_sample_locations: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> CoarseSampleOrderCustomNV<'a> {
         pub fn shading_rate(
             mut self,
@@ -457,10 +477,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 sample_order_type: Default::default(),
                 custom_sample_order_count: Default::default(),
-                p_custom_sample_orders: Default::default(),
+                p_custom_sample_orders: ptr::null(),
                 _marker: PhantomData,
             }
         }

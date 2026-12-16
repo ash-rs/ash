@@ -160,7 +160,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tile_properties: Default::default(),
                 _marker: PhantomData,
             }
@@ -193,7 +193,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TILE_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tile_size: Default::default(),
                 apron_size: Default::default(),
                 origin: Default::default(),

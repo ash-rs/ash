@@ -99,7 +99,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERF_HINT_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ty: Default::default(),
                 scale: Default::default(),
                 _marker: PhantomData,
@@ -139,7 +139,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 queue_perf_hint: Default::default(),
                 _marker: PhantomData,
             }
@@ -173,7 +173,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_queues: Default::default(),
                 _marker: PhantomData,
             }

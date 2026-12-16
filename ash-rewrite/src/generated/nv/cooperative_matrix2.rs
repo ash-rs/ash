@@ -141,7 +141,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_matrix_workgroup_scope: Default::default(),
                 cooperative_matrix_flexible_dimensions: Default::default(),
                 cooperative_matrix_reductions: Default::default(),
@@ -232,7 +232,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_2_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_matrix_workgroup_scope_max_workgroup_size: Default::default(),
                 cooperative_matrix_flexible_dimensions_max_dimension: Default::default(),
                 cooperative_matrix_workgroup_scope_reserved_shared_memory: Default::default(),
@@ -292,7 +292,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COOPERATIVE_MATRIX_FLEXIBLE_DIMENSIONS_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 m_granularity: Default::default(),
                 n_granularity: Default::default(),
                 k_granularity: Default::default(),

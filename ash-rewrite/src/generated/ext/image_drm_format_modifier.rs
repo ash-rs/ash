@@ -141,9 +141,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 drm_format_modifier_count: Default::default(),
-                p_drm_format_modifier_properties: Default::default(),
+                p_drm_format_modifier_properties: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -215,11 +215,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 drm_format_modifier: Default::default(),
                 sharing_mode: Default::default(),
                 queue_family_index_count: Default::default(),
-                p_queue_family_indices: Default::default(),
+                p_queue_family_indices: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -261,9 +261,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 drm_format_modifier_count: Default::default(),
-                p_drm_format_modifiers: Default::default(),
+                p_drm_format_modifiers: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -299,10 +299,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 drm_format_modifier: Default::default(),
                 drm_format_modifier_plane_count: Default::default(),
-                p_plane_layouts: Default::default(),
+                p_plane_layouts: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -340,7 +340,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 drm_format_modifier: Default::default(),
                 _marker: PhantomData,
             }
@@ -374,9 +374,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 drm_format_modifier_count: Default::default(),
-                p_drm_format_modifier_properties: Default::default(),
+                p_drm_format_modifier_properties: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

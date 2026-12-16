@@ -34,7 +34,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TEXTURE_LOD_GATHER_FORMAT_PROPERTIES_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supports_texture_gather_lod_bias_amd: Default::default(),
                 _marker: PhantomData,
             }

@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 components: Default::default(),
                 srgb: Default::default(),
                 _marker: PhantomData,
@@ -81,7 +81,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BORDER_COLOR_SWIZZLE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 border_color_swizzle: Default::default(),
                 border_color_swizzle_from_image: Default::default(),
                 _marker: PhantomData,

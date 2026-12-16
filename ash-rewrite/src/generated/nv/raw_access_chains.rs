@@ -36,7 +36,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_raw_access_chains: Default::default(),
                 _marker: PhantomData,
             }

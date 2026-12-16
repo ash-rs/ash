@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_UNTYPED_POINTERS_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_untyped_pointers: Default::default(),
                 _marker: PhantomData,
             }

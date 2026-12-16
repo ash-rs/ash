@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_matrix_decode_vector: Default::default(),
                 _marker: PhantomData,
             }

@@ -244,10 +244,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 pfn_callback: Default::default(),
-                p_user_data: Default::default(),
+                p_user_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_priority: Default::default(),
                 _marker: PhantomData,
             }
@@ -70,7 +70,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_PRIORITY_ALLOCATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 priority: Default::default(),
                 _marker: PhantomData,
             }

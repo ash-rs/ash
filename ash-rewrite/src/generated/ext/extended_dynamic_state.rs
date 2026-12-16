@@ -382,7 +382,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 extended_dynamic_state: Default::default(),
                 _marker: PhantomData,
             }

@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 extended_sparse_address_space: Default::default(),
                 _marker: PhantomData,
             }
@@ -81,7 +81,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 extended_sparse_address_space_size: Default::default(),
                 extended_sparse_image_usage_flags: Default::default(),
                 extended_sparse_buffer_usage_flags: Default::default(),

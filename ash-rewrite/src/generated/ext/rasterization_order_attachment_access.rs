@@ -90,7 +90,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 rasterization_order_color_attachment_access: Default::default(),
                 rasterization_order_depth_attachment_access: Default::default(),
                 rasterization_order_stencil_attachment_access: Default::default(),

@@ -186,7 +186,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_decompression: Default::default(),
                 _marker: PhantomData,
             }
@@ -221,7 +221,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 decompression_methods: Default::default(),
                 max_decompression_indirect_count: Default::default(),
                 _marker: PhantomData,
@@ -295,10 +295,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DECOMPRESS_MEMORY_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 decompression_method: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }

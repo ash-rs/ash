@@ -140,7 +140,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_density_map: Default::default(),
                 fragment_density_map_dynamic: Default::default(),
                 fragment_density_map_non_subsampled_images: Default::default(),
@@ -193,7 +193,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_fragment_density_texel_size: Default::default(),
                 max_fragment_density_texel_size: Default::default(),
                 fragment_density_invocations: Default::default(),
@@ -248,7 +248,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 fragment_density_map_attachment: Default::default(),
                 _marker: PhantomData,
             }
@@ -286,7 +286,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_view: Default::default(),
                 image_layout: Default::default(),
                 _marker: PhantomData,

@@ -351,7 +351,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_instrumentation: Default::default(),
                 _marker: PhantomData,
             }
@@ -386,7 +386,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 num_metrics: Default::default(),
                 per_basic_block_granularity: Default::default(),
                 _marker: PhantomData,
@@ -424,7 +424,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_INSTRUMENTATION_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -450,7 +450,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 name: unsafe { zeroed() },
                 description: unsafe { zeroed() },
                 _marker: PhantomData,

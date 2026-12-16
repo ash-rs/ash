@@ -241,7 +241,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_MAINTENANCE_1_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_maintenance1: Default::default(),
                 ray_tracing_pipeline_trace_rays_indirect2: Default::default(),
                 _marker: PhantomData,

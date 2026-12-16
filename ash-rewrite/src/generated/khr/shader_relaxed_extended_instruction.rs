@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_relaxed_extended_instruction: Default::default(),
                 _marker: PhantomData,
             }

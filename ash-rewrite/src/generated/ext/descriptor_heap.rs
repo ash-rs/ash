@@ -538,7 +538,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_VIEW_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 tensor: Default::default(),
                 format: Default::default(),
@@ -562,7 +562,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHostAddressRangeEXT.html) · Struct
     pub struct HostAddressRangeEXT<'a> {
         pub address: *mut ffi::c_void,
@@ -571,6 +571,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for HostAddressRangeEXT<'_> {}
     unsafe impl Sync for HostAddressRangeEXT<'_> {}
+    impl<'a> Default for HostAddressRangeEXT<'a> {
+        fn default() -> Self {
+            Self {
+                address: ptr::null_mut(),
+                size: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> HostAddressRangeEXT<'a> {
         pub fn address(mut self, address: &'a mut [u8]) -> Self {
             self.size = address.len() as _;
@@ -580,7 +589,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHostAddressRangeConstEXT.html) · Struct
     pub struct HostAddressRangeConstEXT<'a> {
         pub address: *const ffi::c_void,
@@ -589,6 +598,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for HostAddressRangeConstEXT<'_> {}
     unsafe impl Sync for HostAddressRangeConstEXT<'_> {}
+    impl<'a> Default for HostAddressRangeConstEXT<'a> {
+        fn default() -> Self {
+            Self {
+                address: ptr::null(),
+                size: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> HostAddressRangeConstEXT<'a> {
         pub fn address(mut self, address: &'a [u8]) -> Self {
             self.size = address.len() as _;
@@ -616,7 +634,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TEXEL_BUFFER_DESCRIPTOR_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 format: Default::default(),
                 address_range: Default::default(),
                 _marker: PhantomData,
@@ -656,8 +674,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_DESCRIPTOR_INFO_EXT,
-                p_next: Default::default(),
-                p_view: Default::default(),
+                p_next: ptr::null(),
+                p_view: ptr::null(),
                 layout: Default::default(),
                 _marker: PhantomData,
             }
@@ -693,7 +711,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RESOURCE_DESCRIPTOR_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 data: Default::default(),
                 _marker: PhantomData,
@@ -731,7 +749,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_HEAP_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 heap_range: Default::default(),
                 reserved_range_offset: Default::default(),
                 reserved_range_size: Default::default(),
@@ -779,7 +797,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PUSH_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 offset: Default::default(),
                 data: Default::default(),
                 _marker: PhantomData,
@@ -798,7 +816,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceConstantOffsetEXT.html) · Struct
     pub struct DescriptorMappingSourceConstantOffsetEXT<'a> {
         pub heap_offset: u32,
@@ -810,6 +828,18 @@ pub(crate) mod items {
     }
     unsafe impl Send for DescriptorMappingSourceConstantOffsetEXT<'_> {}
     unsafe impl Sync for DescriptorMappingSourceConstantOffsetEXT<'_> {}
+    impl<'a> Default for DescriptorMappingSourceConstantOffsetEXT<'a> {
+        fn default() -> Self {
+            Self {
+                heap_offset: Default::default(),
+                heap_array_stride: Default::default(),
+                p_embedded_sampler: ptr::null(),
+                sampler_heap_offset: Default::default(),
+                sampler_heap_array_stride: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DescriptorMappingSourceConstantOffsetEXT<'a> {
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
@@ -840,7 +870,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourcePushIndexEXT.html) · Struct
     pub struct DescriptorMappingSourcePushIndexEXT<'a> {
         pub heap_offset: u32,
@@ -857,6 +887,23 @@ pub(crate) mod items {
     }
     unsafe impl Send for DescriptorMappingSourcePushIndexEXT<'_> {}
     unsafe impl Sync for DescriptorMappingSourcePushIndexEXT<'_> {}
+    impl<'a> Default for DescriptorMappingSourcePushIndexEXT<'a> {
+        fn default() -> Self {
+            Self {
+                heap_offset: Default::default(),
+                push_offset: Default::default(),
+                heap_index_stride: Default::default(),
+                heap_array_stride: Default::default(),
+                p_embedded_sampler: ptr::null(),
+                use_combined_image_sampler_index: Default::default(),
+                sampler_heap_offset: Default::default(),
+                sampler_push_offset: Default::default(),
+                sampler_heap_index_stride: Default::default(),
+                sampler_heap_array_stride: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DescriptorMappingSourcePushIndexEXT<'a> {
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
@@ -914,7 +961,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceIndirectIndexEXT.html) · Struct
     pub struct DescriptorMappingSourceIndirectIndexEXT<'a> {
         pub heap_offset: u32,
@@ -933,6 +980,25 @@ pub(crate) mod items {
     }
     unsafe impl Send for DescriptorMappingSourceIndirectIndexEXT<'_> {}
     unsafe impl Sync for DescriptorMappingSourceIndirectIndexEXT<'_> {}
+    impl<'a> Default for DescriptorMappingSourceIndirectIndexEXT<'a> {
+        fn default() -> Self {
+            Self {
+                heap_offset: Default::default(),
+                push_offset: Default::default(),
+                address_offset: Default::default(),
+                heap_index_stride: Default::default(),
+                heap_array_stride: Default::default(),
+                p_embedded_sampler: ptr::null(),
+                use_combined_image_sampler_index: Default::default(),
+                sampler_heap_offset: Default::default(),
+                sampler_push_offset: Default::default(),
+                sampler_address_offset: Default::default(),
+                sampler_heap_index_stride: Default::default(),
+                sampler_heap_array_stride: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DescriptorMappingSourceIndirectIndexEXT<'a> {
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
@@ -998,7 +1064,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceIndirectIndexArrayEXT.html) · Struct
     pub struct DescriptorMappingSourceIndirectIndexArrayEXT<'a> {
         pub heap_offset: u32,
@@ -1015,6 +1081,23 @@ pub(crate) mod items {
     }
     unsafe impl Send for DescriptorMappingSourceIndirectIndexArrayEXT<'_> {}
     unsafe impl Sync for DescriptorMappingSourceIndirectIndexArrayEXT<'_> {}
+    impl<'a> Default for DescriptorMappingSourceIndirectIndexArrayEXT<'a> {
+        fn default() -> Self {
+            Self {
+                heap_offset: Default::default(),
+                push_offset: Default::default(),
+                address_offset: Default::default(),
+                heap_index_stride: Default::default(),
+                p_embedded_sampler: ptr::null(),
+                use_combined_image_sampler_index: Default::default(),
+                sampler_heap_offset: Default::default(),
+                sampler_push_offset: Default::default(),
+                sampler_address_offset: Default::default(),
+                sampler_heap_index_stride: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DescriptorMappingSourceIndirectIndexArrayEXT<'a> {
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
@@ -1089,7 +1172,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceShaderRecordIndexEXT.html) · Struct
     pub struct DescriptorMappingSourceShaderRecordIndexEXT<'a> {
         pub heap_offset: u32,
@@ -1106,6 +1189,23 @@ pub(crate) mod items {
     }
     unsafe impl Send for DescriptorMappingSourceShaderRecordIndexEXT<'_> {}
     unsafe impl Sync for DescriptorMappingSourceShaderRecordIndexEXT<'_> {}
+    impl<'a> Default for DescriptorMappingSourceShaderRecordIndexEXT<'a> {
+        fn default() -> Self {
+            Self {
+                heap_offset: Default::default(),
+                shader_record_offset: Default::default(),
+                heap_index_stride: Default::default(),
+                heap_array_stride: Default::default(),
+                p_embedded_sampler: ptr::null(),
+                use_combined_image_sampler_index: Default::default(),
+                sampler_heap_offset: Default::default(),
+                sampler_shader_record_offset: Default::default(),
+                sampler_heap_index_stride: Default::default(),
+                sampler_heap_array_stride: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DescriptorMappingSourceShaderRecordIndexEXT<'a> {
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
@@ -1208,7 +1308,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 descriptor_set: Default::default(),
                 first_binding: Default::default(),
                 binding_count: Default::default(),
@@ -1276,9 +1376,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mapping_count: Default::default(),
-                p_mappings: Default::default(),
+                p_mappings: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1315,7 +1415,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 index: Default::default(),
                 _marker: PhantomData,
             }
@@ -1350,8 +1450,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT,
-                p_next: Default::default(),
-                p_data: Default::default(),
+                p_next: ptr::null(),
+                p_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1384,7 +1484,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 push_data_offset: Default::default(),
                 push_data_size: Default::default(),
                 _marker: PhantomData,
@@ -1422,7 +1522,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 subsampled_image_descriptor_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -1461,7 +1561,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 descriptor_heap: Default::default(),
                 descriptor_heap_capture_replay: Default::default(),
                 _marker: PhantomData,
@@ -1521,7 +1621,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 sampler_heap_alignment: Default::default(),
                 resource_heap_alignment: Default::default(),
                 max_sampler_heap_size: Default::default(),
@@ -1697,9 +1797,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT,
-                p_next: Default::default(),
-                p_sampler_heap_bind_info: Default::default(),
-                p_resource_heap_bind_info: Default::default(),
+                p_next: ptr::null(),
+                p_sampler_heap_bind_info: ptr::null(),
+                p_resource_heap_bind_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1744,7 +1844,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tensor_descriptor_size: Default::default(),
                 tensor_descriptor_alignment: Default::default(),
                 tensor_capture_replay_opaque_data_size: Default::default(),

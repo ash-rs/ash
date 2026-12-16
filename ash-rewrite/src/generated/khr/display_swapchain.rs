@@ -119,7 +119,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_PRESENT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_rect: Default::default(),
                 dst_rect: Default::default(),
                 persistent: Default::default(),

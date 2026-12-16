@@ -35,7 +35,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SET_PRESENT_CONFIG_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 num_frames_per_batch: Default::default(),
                 present_config_feedback: Default::default(),
                 _marker: PhantomData,
@@ -75,7 +75,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_metering: Default::default(),
                 _marker: PhantomData,
             }

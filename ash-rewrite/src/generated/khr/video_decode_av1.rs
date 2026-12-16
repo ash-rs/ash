@@ -51,7 +51,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_profile: Default::default(),
                 film_grain_support: Default::default(),
                 _marker: PhantomData,
@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_level: Default::default(),
                 _marker: PhantomData,
             }
@@ -123,8 +123,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
-                p_std_sequence_header: Default::default(),
+                p_next: ptr::null(),
+                p_std_sequence_header: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -165,13 +165,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_PICTURE_INFO_KHR,
-                p_next: Default::default(),
-                p_std_picture_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_picture_info: ptr::null(),
                 reference_name_slot_indices: unsafe { zeroed() },
                 frame_header_offset: Default::default(),
                 tile_count: Default::default(),
-                p_tile_offsets: Default::default(),
-                p_tile_sizes: Default::default(),
+                p_tile_offsets: ptr::null(),
+                p_tile_sizes: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -228,8 +228,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR,
-                p_next: Default::default(),
-                p_std_reference_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_reference_info: ptr::null(),
                 _marker: PhantomData,
             }
         }

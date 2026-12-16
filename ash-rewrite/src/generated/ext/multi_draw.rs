@@ -194,7 +194,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_multi_draw_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -229,7 +229,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 multi_draw: Default::default(),
                 _marker: PhantomData,
             }

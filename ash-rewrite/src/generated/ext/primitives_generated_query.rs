@@ -45,7 +45,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 primitives_generated_query: Default::default(),
                 primitives_generated_query_with_rasterizer_discard: Default::default(),
                 primitives_generated_query_with_non_zero_streams: Default::default(),

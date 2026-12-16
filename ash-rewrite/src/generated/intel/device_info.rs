@@ -36,7 +36,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_ip_version_arch: Default::default(),
                 device_ip_version_release: Default::default(),
                 device_ip_version_revision: Default::default(),

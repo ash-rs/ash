@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 texel_buffer_alignment: Default::default(),
                 _marker: PhantomData,
             }

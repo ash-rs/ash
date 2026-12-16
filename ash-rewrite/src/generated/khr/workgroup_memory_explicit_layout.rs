@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 workgroup_memory_explicit_layout: Default::default(),
                 workgroup_memory_explicit_layout_scalar_block_layout: Default::default(),
                 workgroup_memory_explicit_layout8_bit_access: Default::default(),

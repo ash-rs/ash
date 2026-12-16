@@ -60,7 +60,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 diagnostics_config: Default::default(),
                 _marker: PhantomData,
             }
@@ -93,7 +93,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }

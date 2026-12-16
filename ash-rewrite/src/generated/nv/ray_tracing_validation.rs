@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_validation: Default::default(),
                 _marker: PhantomData,
             }

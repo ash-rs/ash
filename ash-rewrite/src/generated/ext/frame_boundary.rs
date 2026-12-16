@@ -53,16 +53,16 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FRAME_BOUNDARY_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 frame_id: Default::default(),
                 image_count: Default::default(),
-                p_images: Default::default(),
+                p_images: ptr::null(),
                 buffer_count: Default::default(),
-                p_buffers: Default::default(),
+                p_buffers: ptr::null(),
                 tag_name: Default::default(),
                 tag_size: Default::default(),
-                p_tag: Default::default(),
+                p_tag: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -119,7 +119,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAME_BOUNDARY_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 frame_boundary: Default::default(),
                 _marker: PhantomData,
             }

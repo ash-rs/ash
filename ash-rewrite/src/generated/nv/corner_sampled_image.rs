@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CORNER_SAMPLED_IMAGE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 corner_sampled_image: Default::default(),
                 _marker: PhantomData,
             }

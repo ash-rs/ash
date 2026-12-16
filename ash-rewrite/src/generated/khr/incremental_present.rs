@@ -34,9 +34,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_REGIONS_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -50,7 +50,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentRegionKHR.html) · Struct
     pub struct PresentRegionKHR<'a> {
         pub rectangle_count: u32,
@@ -59,6 +59,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for PresentRegionKHR<'_> {}
     unsafe impl Sync for PresentRegionKHR<'_> {}
+    impl<'a> Default for PresentRegionKHR<'a> {
+        fn default() -> Self {
+            Self {
+                rectangle_count: Default::default(),
+                p_rectangles: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> PresentRegionKHR<'a> {
         pub fn rectangles(mut self, rectangles: &'a [vk::RectLayerKHR]) -> Self {
             self.rectangle_count = rectangles.len() as _;

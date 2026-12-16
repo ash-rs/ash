@@ -185,7 +185,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TILE_SHADING_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tile_shading: Default::default(),
                 tile_shading_fragment_stage: Default::default(),
                 tile_shading_color_attachments: Default::default(),
@@ -321,7 +321,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TILE_SHADING_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_apron_size: Default::default(),
                 prefer_non_coherent: Default::default(),
                 tile_granularity: Default::default(),
@@ -379,7 +379,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_TILE_SHADING_CREATE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 tile_apron_size: Default::default(),
                 _marker: PhantomData,
@@ -414,7 +414,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PER_TILE_BEGIN_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -438,7 +438,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PER_TILE_END_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -462,7 +462,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPATCH_TILE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 _marker: PhantomData,
             }
         }

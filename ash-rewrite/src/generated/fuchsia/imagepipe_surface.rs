@@ -104,7 +104,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 image_pipe_handle: Default::default(),
                 _marker: PhantomData,

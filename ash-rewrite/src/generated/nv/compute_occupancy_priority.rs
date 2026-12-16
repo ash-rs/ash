@@ -97,7 +97,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 occupancy_priority: Default::default(),
                 occupancy_throttling: Default::default(),
                 _marker: PhantomData,
@@ -141,7 +141,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 compute_occupancy_priority: Default::default(),
                 _marker: PhantomData,
             }

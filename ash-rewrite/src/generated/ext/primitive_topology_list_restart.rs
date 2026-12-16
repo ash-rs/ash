@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 primitive_topology_list_restart: Default::default(),
                 primitive_topology_patch_list_restart: Default::default(),
                 _marker: PhantomData,

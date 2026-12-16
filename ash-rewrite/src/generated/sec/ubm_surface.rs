@@ -136,10 +136,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::UBM_SURFACE_CREATE_INFO_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                device: Default::default(),
-                surface: Default::default(),
+                device: ptr::null_mut(),
+                surface: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

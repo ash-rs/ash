@@ -322,7 +322,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 transform_feedback: Default::default(),
                 geometry_streams: Default::default(),
                 _marker: PhantomData,
@@ -370,7 +370,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_transform_feedback_streams: Default::default(),
                 max_transform_feedback_buffers: Default::default(),
                 max_transform_feedback_buffer_size: Default::default(),
@@ -479,7 +479,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 rasterization_stream: Default::default(),
                 _marker: PhantomData,

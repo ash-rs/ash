@@ -102,7 +102,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 anti_lag: Default::default(),
                 _marker: PhantomData,
             }
@@ -135,10 +135,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANTI_LAG_DATA_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mode: Default::default(),
                 max_fps: Default::default(),
-                p_presentation_info: Default::default(),
+                p_presentation_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -180,7 +180,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANTI_LAG_PRESENTATION_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 stage: Default::default(),
                 frame_index: Default::default(),
                 _marker: PhantomData,

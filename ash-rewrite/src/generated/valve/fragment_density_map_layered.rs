@@ -73,7 +73,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_PROPERTIES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_fragment_density_map_layers: Default::default(),
                 _marker: PhantomData,
             }
@@ -112,7 +112,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_LAYERED_FEATURES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_density_map_layered: Default::default(),
                 _marker: PhantomData,
             }
@@ -149,7 +149,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_fragment_density_map_layers: Default::default(),
                 _marker: PhantomData,
             }

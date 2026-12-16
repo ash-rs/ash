@@ -117,7 +117,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FAULT_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_fault: Default::default(),
                 device_fault_vendor_binary: Default::default(),
                 _marker: PhantomData,
@@ -158,7 +158,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_FAULT_COUNTS_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 address_info_count: Default::default(),
                 vendor_info_count: Default::default(),
                 vendor_binary_size: Default::default(),
@@ -201,11 +201,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_FAULT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 description: unsafe { zeroed() },
-                p_address_infos: Default::default(),
-                p_vendor_infos: Default::default(),
-                p_vendor_binary_data: Default::default(),
+                p_address_infos: ptr::null_mut(),
+                p_vendor_infos: ptr::null_mut(),
+                p_vendor_binary_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

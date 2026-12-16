@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_cache_incremental_mode: Default::default(),
                 _marker: PhantomData,
             }

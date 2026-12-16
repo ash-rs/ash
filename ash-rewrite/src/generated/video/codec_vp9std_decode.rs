@@ -158,9 +158,9 @@ pub(crate) mod items {
                 tile_cols_log2: Default::default(),
                 tile_rows_log2: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_color_config: Default::default(),
-                p_loop_filter: Default::default(),
-                p_segmentation: Default::default(),
+                p_color_config: ptr::null(),
+                p_loop_filter: ptr::null(),
+                p_segmentation: ptr::null(),
                 _marker: PhantomData,
             }
         }

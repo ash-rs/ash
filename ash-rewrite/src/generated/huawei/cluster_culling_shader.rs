@@ -165,7 +165,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_work_group_count: unsafe { zeroed() },
                 max_work_group_size: unsafe { zeroed() },
                 max_output_cluster_count: Default::default(),
@@ -229,7 +229,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 clusterculling_shader: Default::default(),
                 multiview_cluster_culling_shader: Default::default(),
                 _marker: PhantomData,
@@ -272,7 +272,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cluster_shading_rate: Default::default(),
                 _marker: PhantomData,
             }

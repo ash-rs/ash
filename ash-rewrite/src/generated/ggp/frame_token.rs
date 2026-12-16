@@ -33,7 +33,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_FRAME_TOKEN_GGP,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 frame_token: Default::default(),
                 _marker: PhantomData,
             }

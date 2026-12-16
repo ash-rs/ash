@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 multiview_per_view_viewports: Default::default(),
                 _marker: PhantomData,
             }

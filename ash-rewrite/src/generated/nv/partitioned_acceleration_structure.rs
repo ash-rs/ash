@@ -185,7 +185,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 partitioned_acceleration_structure: Default::default(),
                 _marker: PhantomData,
             }
@@ -223,7 +223,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PARTITIONED_ACCELERATION_STRUCTURE_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_partition_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -284,7 +284,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PARTITIONED_ACCELERATION_STRUCTURE_FLAGS_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 enable_partition_translation: Default::default(),
                 _marker: PhantomData,
             }
@@ -465,9 +465,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 acceleration_structure_count: Default::default(),
-                p_acceleration_structures: Default::default(),
+                p_acceleration_structures: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -506,7 +506,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PARTITIONED_ACCELERATION_STRUCTURE_INSTANCES_INPUT_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 instance_count: Default::default(),
                 max_instance_per_partition_count: Default::default(),
@@ -569,7 +569,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUILD_PARTITIONED_ACCELERATION_STRUCTURE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 input: Default::default(),
                 src_acceleration_structure_data: Default::default(),
                 dst_acceleration_structure_data: Default::default(),

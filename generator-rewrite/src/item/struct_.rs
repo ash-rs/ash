@@ -8,6 +8,7 @@ use analysis::{
     decl::{CPrimaryType, Mutability, Ty},
     item::struct_::{BitfieldMemberRange, Length, Member, RegularMember, Struct, Union},
     name::TypeName,
+    platform_types::PLATFORM_TYPES,
     rust::{Lifetime, RustTokens, RustTy},
 };
 use heck::ToSnekCase;
@@ -32,6 +33,20 @@ fn as_c_str_method_token(method_name: &Ident) -> Ident {
 
 fn bitfield_name_token(bitfield_i: usize) -> Ident {
     format_ident!("bitfield{bitfield_i}")
+}
+
+/// Returns the mutability of the pointer that `ty` is, if it is one.  Besides pointers themselves
+/// this includes platform types that are defined as pointers in their platform headers, such as
+/// `MTLDevice_id` and `LPCWSTR`.
+fn pointer_mutability(ty: &Ty) -> Option<Mutability> {
+    match ty {
+        Ty::Ptr(_, mutability) => Some(*mutability),
+        Ty::Platform(name) => match PLATFORM_TYPES.get(name) {
+            Some(Ty::Ptr(_, mutability)) => Some(*mutability),
+            _ => None,
+        },
+        _ => None,
+    }
 }
 
 impl Code for Struct {
@@ -141,6 +156,15 @@ impl Code for Struct {
                     {
                         custom_default = true;
                         quote! { #field_name: #enum_ }
+                    } else if let Some(mutability) = pointer_mutability(&decl.ty) {
+                        // Not `Default::default()`: `Default` is only implemented for raw pointers
+                        // since Rust 1.88, which is above the MSRV.
+                        custom_default = true;
+                        let null = match mutability {
+                            Mutability::Not => quote! { ptr::null() },
+                            Mutability::Mut => quote! { ptr::null_mut() },
+                        };
+                        quote! { #field_name: #null }
                     } else if let Ty::Array(_, _) = &decl.ty {
                         custom_default = true;
                         quote! { #field_name: unsafe { zeroed() } }

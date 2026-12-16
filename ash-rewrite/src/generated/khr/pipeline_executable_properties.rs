@@ -268,7 +268,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_executable_info: Default::default(),
                 _marker: PhantomData,
             }
@@ -302,7 +302,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline: Default::default(),
                 _marker: PhantomData,
             }
@@ -335,7 +335,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_EXECUTABLE_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 stages: Default::default(),
                 name: unsafe { zeroed() },
                 description: unsafe { zeroed() },
@@ -408,7 +408,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_EXECUTABLE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline: Default::default(),
                 executable_index: Default::default(),
                 _marker: PhantomData,
@@ -446,7 +446,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_EXECUTABLE_STATISTIC_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 name: unsafe { zeroed() },
                 description: unsafe { zeroed() },
                 format: Default::default(),
@@ -525,12 +525,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 name: unsafe { zeroed() },
                 description: unsafe { zeroed() },
                 is_text: Default::default(),
                 data_size: Default::default(),
-                p_data: Default::default(),
+                p_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

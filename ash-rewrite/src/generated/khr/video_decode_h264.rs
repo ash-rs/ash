@@ -72,7 +72,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_profile_idc: Default::default(),
                 picture_layout: Default::default(),
                 _marker: PhantomData,
@@ -114,7 +114,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_level_idc: Default::default(),
                 field_offset_granularity: Default::default(),
                 _marker: PhantomData,
@@ -159,11 +159,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_sps_count: Default::default(),
-                p_std_sp_ss: Default::default(),
+                p_std_sp_ss: ptr::null(),
                 std_pps_count: Default::default(),
-                p_std_pp_ss: Default::default(),
+                p_std_pp_ss: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -212,10 +212,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_std_sps_count: Default::default(),
                 max_std_pps_count: Default::default(),
-                p_parameters_add_info: Default::default(),
+                p_parameters_add_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -260,10 +260,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_PICTURE_INFO_KHR,
-                p_next: Default::default(),
-                p_std_picture_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_picture_info: ptr::null(),
                 slice_count: Default::default(),
-                p_slice_offsets: Default::default(),
+                p_slice_offsets: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -303,8 +303,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR,
-                p_next: Default::default(),
-                p_std_reference_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_reference_info: ptr::null(),
                 _marker: PhantomData,
             }
         }

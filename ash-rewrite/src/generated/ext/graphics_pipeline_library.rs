@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 graphics_pipeline_library: Default::default(),
                 _marker: PhantomData,
             }
@@ -127,7 +127,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 graphics_pipeline_library_fast_linking: Default::default(),
                 graphics_pipeline_library_independent_interpolation_decoration: Default::default(),
                 _marker: PhantomData,
@@ -173,7 +173,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }

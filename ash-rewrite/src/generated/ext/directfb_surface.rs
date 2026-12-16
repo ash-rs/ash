@@ -138,10 +138,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DIRECTFB_SURFACE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                dfb: Default::default(),
-                surface: Default::default(),
+                dfb: ptr::null_mut(),
+                surface: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

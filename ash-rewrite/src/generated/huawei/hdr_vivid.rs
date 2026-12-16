@@ -36,9 +36,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::HDR_VIVID_DYNAMIC_METADATA_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dynamic_metadata_size: Default::default(),
-                p_dynamic_metadata: Default::default(),
+                p_dynamic_metadata: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -73,7 +73,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_HDR_VIVID_FEATURES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 hdr_vivid: Default::default(),
                 _marker: PhantomData,
             }

@@ -44,9 +44,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::HDR_SMPTE_ST_209450_GOOGLE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 metadata_size: Default::default(),
-                p_metadata: Default::default(),
+                p_metadata: ptr::null(),
                 power_preference: Default::default(),
                 _marker: PhantomData,
             }
@@ -88,7 +88,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 hdr_smpte_st209450_supported: Default::default(),
                 _marker: PhantomData,
             }
@@ -127,7 +127,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 hdr_smpte_st209450: Default::default(),
                 _marker: PhantomData,
             }

@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_library_group_handles: Default::default(),
                 _marker: PhantomData,
             }

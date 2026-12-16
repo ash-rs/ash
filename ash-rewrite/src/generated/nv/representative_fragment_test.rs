@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_REPRESENTATIVE_FRAGMENT_TEST_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 representative_fragment_test: Default::default(),
                 _marker: PhantomData,
             }
@@ -79,7 +79,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 representative_fragment_test_enable: Default::default(),
                 _marker: PhantomData,
             }

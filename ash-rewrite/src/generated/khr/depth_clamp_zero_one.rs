@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 depth_clamp_zero_one: Default::default(),
                 _marker: PhantomData,
             }

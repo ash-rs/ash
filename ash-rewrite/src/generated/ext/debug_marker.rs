@@ -160,10 +160,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_MARKER_OBJECT_NAME_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 object_type: Default::default(),
                 object: Default::default(),
-                p_object_name: Default::default(),
+                p_object_name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -212,12 +212,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_MARKER_OBJECT_TAG_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 object_type: Default::default(),
                 object: Default::default(),
                 tag_name: Default::default(),
                 tag_size: Default::default(),
-                p_tag: Default::default(),
+                p_tag: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -261,8 +261,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_MARKER_MARKER_INFO_EXT,
-                p_next: Default::default(),
-                p_marker_name: Default::default(),
+                p_next: ptr::null(),
+                p_marker_name: ptr::null(),
                 color: unsafe { zeroed() },
                 _marker: PhantomData,
             }

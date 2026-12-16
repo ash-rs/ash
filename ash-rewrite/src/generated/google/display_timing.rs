@@ -176,9 +176,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_TIMES_INFO_GOOGLE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_times: Default::default(),
+                p_times: ptr::null(),
                 _marker: PhantomData,
             }
         }

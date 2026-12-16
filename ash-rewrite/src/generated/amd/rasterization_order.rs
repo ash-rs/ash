@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 rasterization_order: Default::default(),
                 _marker: PhantomData,
             }

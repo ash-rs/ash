@@ -78,10 +78,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 viewport_count: Default::default(),
-                p_viewport_swizzles: Default::default(),
+                p_viewport_swizzles: ptr::null(),
                 _marker: PhantomData,
             }
         }

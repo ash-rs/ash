@@ -144,7 +144,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 render_pass: Default::default(),
                 subpass: Default::default(),
                 _marker: PhantomData,
@@ -183,7 +183,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_PROPERTIES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_subpass_shading_workgroup_size_aspect_ratio: Default::default(),
                 _marker: PhantomData,
             }
@@ -222,7 +222,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 subpass_shading: Default::default(),
                 _marker: PhantomData,
             }

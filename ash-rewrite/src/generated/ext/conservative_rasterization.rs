@@ -54,7 +54,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 primitive_overestimation_size: Default::default(),
                 max_extra_primitive_overestimation_size: Default::default(),
                 extra_primitive_overestimation_size_granularity: Default::default(),
@@ -161,7 +161,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 conservative_rasterization_mode: Default::default(),
                 extra_primitive_overestimation_size: Default::default(),

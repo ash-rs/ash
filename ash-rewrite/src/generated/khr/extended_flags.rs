@@ -190,7 +190,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -237,7 +237,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -270,7 +270,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shared_present_supported_usage_flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -306,7 +306,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -341,7 +341,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 stencil_usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -376,7 +376,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 extended_flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -410,7 +410,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FORMAT_PROPERTIES_4_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 linear_tiling_features: Default::default(),
                 optimal_tiling_features: Default::default(),
                 buffer_features: Default::default(),

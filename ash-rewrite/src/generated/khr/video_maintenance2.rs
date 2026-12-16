@@ -56,7 +56,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_maintenance2: Default::default(),
                 _marker: PhantomData,
             }
@@ -91,9 +91,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR,
-                p_next: Default::default(),
-                p_std_sps: Default::default(),
-                p_std_pps: Default::default(),
+                p_next: ptr::null(),
+                p_std_sps: ptr::null(),
+                p_std_pps: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -132,10 +132,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR,
-                p_next: Default::default(),
-                p_std_vps: Default::default(),
-                p_std_sps: Default::default(),
-                p_std_pps: Default::default(),
+                p_next: ptr::null(),
+                p_std_vps: ptr::null(),
+                p_std_sps: ptr::null(),
+                p_std_pps: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -176,8 +176,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR,
-                p_next: Default::default(),
-                p_std_sequence_header: Default::default(),
+                p_next: ptr::null(),
+                p_std_sequence_header: ptr::null(),
                 _marker: PhantomData,
             }
         }

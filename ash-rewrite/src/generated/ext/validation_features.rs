@@ -66,11 +66,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VALIDATION_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 enabled_validation_feature_count: Default::default(),
-                p_enabled_validation_features: Default::default(),
+                p_enabled_validation_features: ptr::null(),
                 disabled_validation_feature_count: Default::default(),
-                p_disabled_validation_features: Default::default(),
+                p_disabled_validation_features: ptr::null(),
                 _marker: PhantomData,
             }
         }

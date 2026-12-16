@@ -508,7 +508,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_GPA_FEATURES_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 perf_counters: Default::default(),
                 streaming_perf_counters: Default::default(),
                 sq_thread_tracing: Default::default(),
@@ -560,12 +560,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_GPA_PROPERTIES_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 max_sqtt_se_buffer_size: Default::default(),
                 shader_engine_count: Default::default(),
                 perf_block_count: Default::default(),
-                p_perf_blocks: Default::default(),
+                p_perf_blocks: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -616,7 +616,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 revision_id: Default::default(),
                 _marker: PhantomData,
             }
@@ -685,14 +685,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GPA_SAMPLE_BEGIN_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 sample_type: Default::default(),
                 sample_internal_operations: Default::default(),
                 cache_flush_on_counter_collection: Default::default(),
                 sq_shader_mask_enable: Default::default(),
                 sq_shader_mask: Default::default(),
                 perf_counter_count: Default::default(),
-                p_perf_counters: Default::default(),
+                p_perf_counters: ptr::null(),
                 streaming_perf_trace_sample_interval: Default::default(),
                 perf_counter_device_memory_limit: Default::default(),
                 sq_thread_trace_enable: Default::default(),
@@ -812,7 +812,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GPA_DEVICE_CLOCK_MODE_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 clock_mode: Default::default(),
                 memory_clock_ratio_to_peak: Default::default(),
                 engine_clock_ratio_to_peak: Default::default(),
@@ -862,7 +862,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GPA_DEVICE_GET_CLOCK_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_clock_ratio_to_peak: Default::default(),
                 engine_clock_ratio_to_peak: Default::default(),
                 memory_clock_frequency: Default::default(),
@@ -914,7 +914,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GPA_SESSION_CREATE_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 secondary_copy_source: Default::default(),
                 _marker: PhantomData,
             }

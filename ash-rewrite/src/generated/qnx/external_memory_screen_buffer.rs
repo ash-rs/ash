@@ -108,8 +108,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_SCREEN_BUFFER_INFO_QNX,
-                p_next: Default::default(),
-                buffer: Default::default(),
+                p_next: ptr::null(),
+                buffer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -140,7 +140,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SCREEN_BUFFER_PROPERTIES_QNX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 allocation_size: Default::default(),
                 memory_type_bits: Default::default(),
                 _marker: PhantomData,
@@ -186,7 +186,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SCREEN_BUFFER_FORMAT_PROPERTIES_QNX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 external_format: Default::default(),
                 screen_usage: Default::default(),
@@ -278,7 +278,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_FORMAT_QNX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_format: Default::default(),
                 _marker: PhantomData,
             }
@@ -314,7 +314,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_SCREEN_BUFFER_FEATURES_QNX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 screen_buffer_import: Default::default(),
                 _marker: PhantomData,
             }

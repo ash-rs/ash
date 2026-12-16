@@ -35,7 +35,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_2_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_core_features: Default::default(),
                 active_compute_unit_count: Default::default(),
                 _marker: PhantomData,

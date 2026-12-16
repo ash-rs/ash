@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_COMMAND_TRANSFORM_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 transform: Default::default(),
                 _marker: PhantomData,
             }

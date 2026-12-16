@@ -151,7 +151,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_matrix: Default::default(),
                 cooperative_matrix_robust_buffer_access: Default::default(),
                 _marker: PhantomData,
@@ -194,7 +194,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_matrix_supported_stages: Default::default(),
                 _marker: PhantomData,
             }
@@ -235,7 +235,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COOPERATIVE_MATRIX_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 m_size: Default::default(),
                 n_size: Default::default(),
                 k_size: Default::default(),

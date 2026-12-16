@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 relaxed_line_rasterization: Default::default(),
                 _marker: PhantomData,
             }

@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_INHERITED_VIEWPORT_SCISSOR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 inherited_viewport_scissor2_d: Default::default(),
                 _marker: PhantomData,
             }
@@ -81,10 +81,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 viewport_scissor2_d: Default::default(),
                 viewport_depth_count: Default::default(),
-                p_viewport_depths: Default::default(),
+                p_viewport_depths: ptr::null(),
                 _marker: PhantomData,
             }
         }

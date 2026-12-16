@@ -57,7 +57,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_map_placed: Default::default(),
                 memory_map_range_placed: Default::default(),
                 memory_unmap_reserve: Default::default(),
@@ -101,7 +101,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAP_MEMORY_PLACED_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_placed_memory_map_alignment: Default::default(),
                 _marker: PhantomData,
             }
@@ -136,8 +136,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_MAP_PLACED_INFO_EXT,
-                p_next: Default::default(),
-                p_placed_address: Default::default(),
+                p_next: ptr::null(),
+                p_placed_address: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

@@ -46,7 +46,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 texture_block_match2: Default::default(),
                 _marker: PhantomData,
             }
@@ -80,7 +80,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_2_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_block_match_window: Default::default(),
                 _marker: PhantomData,
             }
@@ -117,7 +117,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 window_extent: Default::default(),
                 window_compare_mode: Default::default(),
                 _marker: PhantomData,

@@ -99,7 +99,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEPTH_BIAS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 depth_bias_constant_factor: Default::default(),
                 depth_bias_clamp: Default::default(),
                 depth_bias_slope_factor: Default::default(),
@@ -151,7 +151,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEPTH_BIAS_REPRESENTATION_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 depth_bias_representation: Default::default(),
                 depth_bias_exact: Default::default(),
                 _marker: PhantomData,
@@ -198,7 +198,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEPTH_BIAS_CONTROL_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 depth_bias_control: Default::default(),
                 least_representable_value_force_unorm_representation: Default::default(),
                 float_representation: Default::default(),

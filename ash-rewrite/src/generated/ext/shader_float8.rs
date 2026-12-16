@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_float8: Default::default(),
                 shader_float8_cooperative_matrix: Default::default(),
                 _marker: PhantomData,

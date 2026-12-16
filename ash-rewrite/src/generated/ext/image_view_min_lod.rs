@@ -38,7 +38,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_VIEW_MIN_LOD_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_lod: Default::default(),
                 _marker: PhantomData,
             }
@@ -71,7 +71,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_MIN_LOD_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 min_lod: Default::default(),
                 _marker: PhantomData,
             }

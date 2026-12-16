@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_shader_barycentric: Default::default(),
                 _marker: PhantomData,
             }
@@ -79,7 +79,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tri_strip_vertex_order_independent_of_provoking_vertex: Default::default(),
                 _marker: PhantomData,
             }

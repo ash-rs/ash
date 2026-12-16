@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acquire_unmodified_memory: Default::default(),
                 _marker: PhantomData,
             }

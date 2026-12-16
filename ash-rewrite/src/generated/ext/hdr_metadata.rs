@@ -126,7 +126,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::HDR_METADATA_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 display_primary_red: Default::default(),
                 display_primary_green: Default::default(),
                 display_primary_blue: Default::default(),

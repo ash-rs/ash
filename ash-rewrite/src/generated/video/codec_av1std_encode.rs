@@ -600,15 +600,15 @@ pub(crate) mod items {
                 ref_frame_idx: unsafe { zeroed() },
                 reserved1: unsafe { zeroed() },
                 delta_frame_id_minus_1: unsafe { zeroed() },
-                p_tile_info: Default::default(),
-                p_quantization: Default::default(),
-                p_segmentation: Default::default(),
-                p_loop_filter: Default::default(),
-                p_cdef: Default::default(),
-                p_loop_restoration: Default::default(),
-                p_global_motion: Default::default(),
-                p_extension_header: Default::default(),
-                p_buffer_removal_times: Default::default(),
+                p_tile_info: ptr::null(),
+                p_quantization: ptr::null(),
+                p_segmentation: ptr::null(),
+                p_loop_filter: ptr::null(),
+                p_cdef: ptr::null(),
+                p_loop_restoration: ptr::null(),
+                p_global_motion: ptr::null(),
+                p_extension_header: ptr::null(),
+                p_buffer_removal_times: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -807,7 +807,7 @@ pub(crate) mod items {
                 frame_type: Default::default(),
                 order_hint: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_extension_header: Default::default(),
+                p_extension_header: ptr::null(),
                 _marker: PhantomData,
             }
         }

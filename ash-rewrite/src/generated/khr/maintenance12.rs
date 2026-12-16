@@ -36,7 +36,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_input_attachment_index: Default::default(),
                 _marker: PhantomData,
             }
@@ -74,7 +74,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance12: Default::default(),
                 _marker: PhantomData,
             }

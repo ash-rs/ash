@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 legacy_vertex_attributes: Default::default(),
                 _marker: PhantomData,
             }
@@ -79,7 +79,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 native_unaligned_performance: Default::default(),
                 _marker: PhantomData,
             }

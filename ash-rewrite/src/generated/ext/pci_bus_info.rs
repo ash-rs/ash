@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pci_domain: Default::default(),
                 pci_bus: Default::default(),
                 pci_device: Default::default(),

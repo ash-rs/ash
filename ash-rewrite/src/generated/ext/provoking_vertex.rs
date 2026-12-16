@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 provoking_vertex_last: Default::default(),
                 transform_feedback_preserves_provoking_vertex: Default::default(),
                 _marker: PhantomData,
@@ -91,7 +91,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PROVOKING_VERTEX_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 provoking_vertex_mode_per_pipeline: Default::default(),
                 transform_feedback_preserves_triangle_fan_provoking_vertex: Default::default(),
                 _marker: PhantomData,
@@ -138,7 +138,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 provoking_vertex_mode: Default::default(),
                 _marker: PhantomData,
             }

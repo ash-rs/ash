@@ -99,7 +99,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_PROPERTIES_IDENTIFIER_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_identifier: unsafe { zeroed() },
                 _marker: PhantomData,
             }
@@ -138,7 +138,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_PROPERTIES_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_properties_identifier: Default::default(),
                 _marker: PhantomData,
             }

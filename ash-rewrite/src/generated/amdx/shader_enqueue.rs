@@ -350,7 +350,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_execution_graph_depth: Default::default(),
                 max_execution_graph_shader_output_nodes: Default::default(),
                 max_execution_graph_shader_payload_size: Default::default(),
@@ -437,7 +437,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_enqueue: Default::default(),
                 shader_mesh_enqueue: Default::default(),
                 _marker: PhantomData,
@@ -481,11 +481,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 stage_count: Default::default(),
-                p_stages: Default::default(),
-                p_library_info: Default::default(),
+                p_stages: ptr::null(),
+                p_library_info: ptr::null(),
                 layout: Default::default(),
                 base_pipeline_handle: Default::default(),
                 base_pipeline_index: Default::default(),
@@ -551,8 +551,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX,
-                p_next: Default::default(),
-                p_name: Default::default(),
+                p_next: ptr::null(),
+                p_name: ptr::null(),
                 index: Default::default(),
                 _marker: PhantomData,
             }
@@ -592,7 +592,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_size: Default::default(),
                 max_size: Default::default(),
                 size_granularity: Default::default(),

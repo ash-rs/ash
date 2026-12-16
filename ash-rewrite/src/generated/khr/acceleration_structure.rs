@@ -825,9 +825,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acceleration_structure_count: Default::default(),
-                p_acceleration_structures: Default::default(),
+                p_acceleration_structures: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -870,7 +870,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 acceleration_structure: Default::default(),
                 acceleration_structure_capture_replay: Default::default(),
                 acceleration_structure_indirect_build: Default::default(),
@@ -947,7 +947,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_geometry_count: Default::default(),
                 max_instance_count: Default::default(),
                 max_primitive_count: Default::default(),
@@ -1035,7 +1035,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 vertex_format: Default::default(),
                 vertex_data: Default::default(),
                 vertex_stride: Default::default(),
@@ -1107,7 +1107,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 data: Default::default(),
                 stride: Default::default(),
                 _marker: PhantomData,
@@ -1145,7 +1145,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 array_of_pointers: Default::default(),
                 data: Default::default(),
                 _marker: PhantomData,
@@ -1183,7 +1183,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 geometry_type: Default::default(),
                 geometry: Default::default(),
                 flags: Default::default(),
@@ -1236,15 +1236,15 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 flags: Default::default(),
                 mode: Default::default(),
                 src_acceleration_structure: Default::default(),
                 dst_acceleration_structure: Default::default(),
                 geometry_count: Default::default(),
-                p_geometries: Default::default(),
-                pp_geometries: Default::default(),
+                p_geometries: ptr::null(),
+                pp_geometries: ptr::null(),
                 scratch_data: Default::default(),
                 _marker: PhantomData,
             }
@@ -1352,7 +1352,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 create_flags: Default::default(),
                 buffer: Default::default(),
                 offset: Default::default(),
@@ -1557,7 +1557,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acceleration_structure: Default::default(),
                 _marker: PhantomData,
             }
@@ -1591,8 +1591,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_VERSION_INFO_KHR,
-                p_next: Default::default(),
-                p_version_data: Default::default(),
+                p_next: ptr::null(),
+                p_version_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1627,7 +1627,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_ACCELERATION_STRUCTURE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -1671,7 +1671,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -1715,7 +1715,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -1758,7 +1758,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_BUILD_SIZES_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 acceleration_structure_size: Default::default(),
                 update_scratch_size: Default::default(),
                 build_scratch_size: Default::default(),

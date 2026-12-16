@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEPTH_CLIP_ENABLE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 depth_clip_enable: Default::default(),
                 _marker: PhantomData,
             }
@@ -75,7 +75,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 depth_clip_enable: Default::default(),
                 _marker: PhantomData,

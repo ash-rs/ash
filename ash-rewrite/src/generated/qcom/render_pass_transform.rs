@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_TRANSFORM_BEGIN_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 transform: Default::default(),
                 _marker: PhantomData,
             }
@@ -82,7 +82,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 transform: Default::default(),
                 render_area: Default::default(),
                 _marker: PhantomData,

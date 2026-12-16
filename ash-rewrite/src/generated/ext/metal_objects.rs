@@ -143,7 +143,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_OBJECT_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 export_object_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -176,7 +176,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_OBJECTS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -203,8 +203,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_DEVICE_INFO_EXT,
-                p_next: Default::default(),
-                mtl_device: Default::default(),
+                p_next: ptr::null(),
+                mtl_device: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -237,9 +237,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_COMMAND_QUEUE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 queue: Default::default(),
-                mtl_command_queue: Default::default(),
+                mtl_command_queue: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -279,9 +279,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_BUFFER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
-                mtl_buffer: Default::default(),
+                mtl_buffer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -317,8 +317,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_METAL_BUFFER_INFO_EXT,
-                p_next: Default::default(),
-                mtl_buffer: Default::default(),
+                p_next: ptr::null(),
+                mtl_buffer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -354,12 +354,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_TEXTURE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image: Default::default(),
                 image_view: Default::default(),
                 buffer_view: Default::default(),
                 plane: Default::default(),
-                mtl_texture: Default::default(),
+                mtl_texture: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -407,9 +407,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_METAL_TEXTURE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 plane: Default::default(),
-                mtl_texture: Default::default(),
+                mtl_texture: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -446,9 +446,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_IO_SURFACE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image: Default::default(),
-                io_surface: Default::default(),
+                io_surface: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -484,8 +484,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_METAL_IO_SURFACE_INFO_EXT,
-                p_next: Default::default(),
-                io_surface: Default::default(),
+                p_next: ptr::null(),
+                io_surface: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -519,10 +519,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_METAL_SHARED_EVENT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 event: Default::default(),
-                mtl_shared_event: Default::default(),
+                mtl_shared_event: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -567,8 +567,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_METAL_SHARED_EVENT_INFO_EXT,
-                p_next: Default::default(),
-                mtl_shared_event: Default::default(),
+                p_next: ptr::null(),
+                mtl_shared_event: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

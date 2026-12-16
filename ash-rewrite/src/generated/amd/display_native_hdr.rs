@@ -97,7 +97,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 local_dimming_support: Default::default(),
                 _marker: PhantomData,
             }
@@ -130,7 +130,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 local_dimming_enable: Default::default(),
                 _marker: PhantomData,
             }

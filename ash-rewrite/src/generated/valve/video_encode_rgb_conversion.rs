@@ -96,7 +96,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_RGB_CONVERSION_FEATURES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_encode_rgb_conversion: Default::default(),
                 _marker: PhantomData,
             }
@@ -136,7 +136,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_RGB_CONVERSION_CAPABILITIES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 rgb_models: Default::default(),
                 rgb_ranges: Default::default(),
                 x_chroma_offsets: Default::default(),
@@ -197,7 +197,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 perform_encode_rgb_conversion: Default::default(),
                 _marker: PhantomData,
             }
@@ -237,7 +237,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 rgb_model: Default::default(),
                 rgb_range: Default::default(),
                 x_chroma_offset: Default::default(),

@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_tile_image_color_read_access: Default::default(),
                 shader_tile_image_depth_read_access: Default::default(),
                 shader_tile_image_stencil_read_access: Default::default(),
@@ -98,7 +98,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_TILE_IMAGE_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_tile_image_coherent_read_accelerated: Default::default(),
                 shader_tile_image_read_sample_from_pixel_rate_invocation: Default::default(),
                 shader_tile_image_read_from_helper_invocation: Default::default(),

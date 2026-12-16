@@ -184,7 +184,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 rgba4_opaque_black_swizzled: Default::default(),
                 resolve_srgb_format_applies_transfer_function: Default::default(),
                 resolve_srgb_format_supports_transfer_function_control: Default::default(),
@@ -240,7 +240,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance10: Default::default(),
                 _marker: PhantomData,
             }
@@ -270,7 +270,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_END_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -297,7 +297,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_ATTACHMENT_FLAGS_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -331,7 +331,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RESOLVE_IMAGE_MODE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 resolve_mode: Default::default(),
                 stencil_resolve_mode: Default::default(),

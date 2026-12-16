@@ -108,7 +108,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 stream_descriptor: Default::default(),
                 _marker: PhantomData,

@@ -277,7 +277,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cluster_acceleration_structure: Default::default(),
                 _marker: PhantomData,
             }
@@ -321,7 +321,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CLUSTER_ACCELERATION_STRUCTURE_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_vertices_per_cluster: Default::default(),
                 max_triangles_per_cluster: Default::default(),
                 cluster_scratch_byte_alignment: Default::default(),
@@ -431,7 +431,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_PIPELINE_CLUSTER_ACCELERATION_STRUCTURE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 allow_cluster_acceleration_structure: Default::default(),
                 _marker: PhantomData,
             }
@@ -1018,7 +1018,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CLUSTER_ACCELERATION_STRUCTURE_CLUSTERS_BOTTOM_LEVEL_INPUT_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_total_cluster_count: Default::default(),
                 max_cluster_count_per_acceleration_structure: Default::default(),
                 _marker: PhantomData,
@@ -1065,7 +1065,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CLUSTER_ACCELERATION_STRUCTURE_TRIANGLE_CLUSTER_INPUT_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 vertex_format: Default::default(),
                 max_geometry_index_value: Default::default(),
                 max_cluster_unique_geometry_count: Default::default(),
@@ -1152,7 +1152,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CLUSTER_ACCELERATION_STRUCTURE_MOVE_OBJECTS_INPUT_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ty: Default::default(),
                 no_move_overlap: Default::default(),
                 max_moved_bytes: Default::default(),
@@ -1197,7 +1197,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CLUSTER_ACCELERATION_STRUCTURE_INPUT_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_acceleration_structure_count: Default::default(),
                 flags: Default::default(),
                 op_type: Default::default(),
@@ -1268,7 +1268,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CLUSTER_ACCELERATION_STRUCTURE_COMMANDS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 input: Default::default(),
                 dst_implicit_data: Default::default(),
                 scratch_data: Default::default(),

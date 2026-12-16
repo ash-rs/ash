@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 compiler_control_flags: Default::default(),
                 _marker: PhantomData,
             }

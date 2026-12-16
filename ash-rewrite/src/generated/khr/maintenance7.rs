@@ -62,7 +62,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance7: Default::default(),
                 _marker: PhantomData,
             }
@@ -102,7 +102,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 robust_fragment_shading_rate_attachment_access: Default::default(),
                 separate_depth_stencil_attachment_access: Default::default(),
                 max_descriptor_set_total_uniform_buffers_dynamic: Default::default(),
@@ -198,9 +198,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 layered_api_count: Default::default(),
-                p_layered_apis: Default::default(),
+                p_layered_apis: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -236,7 +236,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 vendor_id: Default::default(),
                 device_id: Default::default(),
                 layered_api: Default::default(),
@@ -309,7 +309,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 properties: Default::default(),
                 _marker: PhantomData,
             }

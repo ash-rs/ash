@@ -475,9 +475,9 @@ pub(crate) mod items {
                 ref_list1_mod_op_count: Default::default(),
                 ref_pic_marking_op_count: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_ref_list0_mod_operations: Default::default(),
-                p_ref_list1_mod_operations: Default::default(),
-                p_ref_pic_marking_operations: Default::default(),
+                p_ref_list0_mod_operations: ptr::null(),
+                p_ref_list1_mod_operations: ptr::null(),
+                p_ref_pic_marking_operations: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -575,7 +575,7 @@ pub(crate) mod items {
                 pic_order_cnt: Default::default(),
                 temporal_id: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_ref_lists: Default::default(),
+                p_ref_lists: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -678,7 +678,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct EncodeH264SliceHeader<'a> {
         pub flags: vk::EncodeH264SliceHeaderFlags,
@@ -695,6 +695,23 @@ pub(crate) mod items {
     }
     unsafe impl Send for EncodeH264SliceHeader<'_> {}
     unsafe impl Sync for EncodeH264SliceHeader<'_> {}
+    impl<'a> Default for EncodeH264SliceHeader<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                first_mb_in_slice: Default::default(),
+                slice_type: Default::default(),
+                slice_alpha_c0_offset_div2: Default::default(),
+                slice_beta_offset_div2: Default::default(),
+                slice_qp_delta: Default::default(),
+                reserved1: Default::default(),
+                cabac_init_idc: Default::default(),
+                disable_deblocking_filter_idc: Default::default(),
+                p_weight_table: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> EncodeH264SliceHeader<'a> {
         pub fn flags(mut self, flags: vk::EncodeH264SliceHeaderFlags) -> Self {
             self.flags = flags;

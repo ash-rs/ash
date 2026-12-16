@@ -43,7 +43,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_alignment_control: Default::default(),
                 _marker: PhantomData,
             }
@@ -77,7 +77,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_image_alignment_mask: Default::default(),
                 _marker: PhantomData,
             }
@@ -113,7 +113,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 maximum_requested_alignment: Default::default(),
                 _marker: PhantomData,
             }

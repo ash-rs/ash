@@ -135,10 +135,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 usage_counts_count: Default::default(),
-                p_usage_counts: Default::default(),
-                pp_usage_counts: Default::default(),
+                p_usage_counts: ptr::null(),
+                pp_usage_counts: ptr::null(),
                 data: Default::default(),
                 triangle_array: Default::default(),
                 triangle_array_stride: Default::default(),
@@ -250,7 +250,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 micromap: Default::default(),
                 _marker: PhantomData,
             }
@@ -287,7 +287,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_opacity2_state_subdivision_level: Default::default(),
                 max_opacity4_state_subdivision_level: Default::default(),
                 max_opacity_lossy4_state_subdivision_level: Default::default(),
@@ -354,7 +354,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 index_type: Default::default(),
                 index_buffer: Default::default(),
                 index_stride: Default::default(),

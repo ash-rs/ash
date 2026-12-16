@@ -1483,7 +1483,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_object: Default::default(),
                 _marker: PhantomData,
             }
@@ -1517,7 +1517,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_binary_uuid: unsafe { zeroed() },
                 shader_binary_version: Default::default(),
                 _marker: PhantomData,
@@ -1567,19 +1567,19 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 stage: Default::default(),
                 next_stage: Default::default(),
                 code_type: Default::default(),
                 code_size: Default::default(),
-                p_code: Default::default(),
-                p_name: Default::default(),
+                p_code: ptr::null(),
+                p_name: ptr::null(),
                 set_layout_count: Default::default(),
-                p_set_layouts: Default::default(),
+                p_set_layouts: ptr::null(),
                 push_constant_range_count: Default::default(),
-                p_push_constant_ranges: Default::default(),
-                p_specialization_info: Default::default(),
+                p_push_constant_ranges: ptr::null(),
+                p_specialization_info: ptr::null(),
                 _marker: PhantomData,
             }
         }

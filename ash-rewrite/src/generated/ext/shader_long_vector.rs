@@ -38,7 +38,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 long_vector: Default::default(),
                 _marker: PhantomData,
             }
@@ -72,7 +72,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_vector_components: Default::default(),
                 _marker: PhantomData,
             }

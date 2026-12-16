@@ -267,7 +267,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 collection: Default::default(),
                 index: Default::default(),
                 _marker: PhantomData,
@@ -306,7 +306,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 collection: Default::default(),
                 index: Default::default(),
                 _marker: PhantomData,
@@ -345,7 +345,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 collection: Default::default(),
                 index: Default::default(),
                 _marker: PhantomData,
@@ -381,7 +381,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COLLECTION_CREATE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 collection_token: Default::default(),
                 _marker: PhantomData,
             }
@@ -422,7 +422,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COLLECTION_PROPERTIES_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_type_bits: Default::default(),
                 buffer_count: Default::default(),
                 create_info_index: Default::default(),
@@ -528,7 +528,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_CONSTRAINTS_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 create_info: Default::default(),
                 required_format_features: Default::default(),
                 buffer_collection_constraints: Default::default(),
@@ -575,7 +575,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SYSMEM_COLOR_SPACE_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 color_space: Default::default(),
                 _marker: PhantomData,
             }
@@ -611,13 +611,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_create_info: Default::default(),
                 required_format_features: Default::default(),
                 flags: Default::default(),
                 sysmem_pixel_format: Default::default(),
                 color_space_count: Default::default(),
-                p_color_spaces: Default::default(),
+                p_color_spaces: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -678,9 +678,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_CONSTRAINTS_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 format_constraints_count: Default::default(),
-                p_format_constraints: Default::default(),
+                p_format_constraints: ptr::null(),
                 buffer_collection_constraints: Default::default(),
                 flags: Default::default(),
                 _marker: PhantomData,
@@ -731,7 +731,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 min_buffer_count: Default::default(),
                 max_buffer_count: Default::default(),
                 min_buffer_count_for_camping: Default::default(),

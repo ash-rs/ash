@@ -106,7 +106,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 color_write_enable: Default::default(),
                 _marker: PhantomData,
             }
@@ -140,9 +140,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_COLOR_WRITE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 attachment_count: Default::default(),
-                p_color_write_enables: Default::default(),
+                p_color_write_enables: ptr::null(),
                 _marker: PhantomData,
             }
         }

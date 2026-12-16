@@ -145,7 +145,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 exclusive_scissor: Default::default(),
                 _marker: PhantomData,
             }
@@ -180,9 +180,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 exclusive_scissor_count: Default::default(),
-                p_exclusive_scissors: Default::default(),
+                p_exclusive_scissors: ptr::null(),
                 _marker: PhantomData,
             }
         }

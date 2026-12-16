@@ -49,7 +49,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_subgroup_partitioned: Default::default(),
                 _marker: PhantomData,
             }

@@ -139,9 +139,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::XCB_SURFACE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                connection: Default::default(),
+                connection: ptr::null_mut(),
                 window: Default::default(),
                 _marker: PhantomData,
             }

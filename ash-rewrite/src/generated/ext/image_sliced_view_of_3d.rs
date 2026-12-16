@@ -38,7 +38,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_SLICED_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 slice_offset: Default::default(),
                 slice_count: Default::default(),
                 _marker: PhantomData,
@@ -79,7 +79,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_sliced_view_of3_d: Default::default(),
                 _marker: PhantomData,
             }

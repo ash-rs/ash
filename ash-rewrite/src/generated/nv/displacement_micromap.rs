@@ -75,7 +75,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 displacement_micromap: Default::default(),
                 _marker: PhantomData,
             }
@@ -109,7 +109,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_displacement_micromap_subdivision_level: Default::default(),
                 _marker: PhantomData,
             }
@@ -161,7 +161,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 displacement_bias_and_scale_format: Default::default(),
                 displacement_vector_format: Default::default(),
                 displacement_bias_and_scale_buffer: Default::default(),
@@ -175,8 +175,8 @@ pub(crate) mod items {
                 index_stride: Default::default(),
                 base_triangle: Default::default(),
                 usage_counts_count: Default::default(),
-                p_usage_counts: Default::default(),
-                pp_usage_counts: Default::default(),
+                p_usage_counts: ptr::null(),
+                pp_usage_counts: ptr::null(),
                 micromap: Default::default(),
                 _marker: PhantomData,
             }

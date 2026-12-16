@@ -140,7 +140,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_SET_HOST_MAPPING_FEATURES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 descriptor_set_host_mapping: Default::default(),
                 _marker: PhantomData,
             }
@@ -175,7 +175,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_SET_BINDING_REFERENCE_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 descriptor_set_layout: Default::default(),
                 binding: Default::default(),
                 _marker: PhantomData,
@@ -215,7 +215,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_SET_LAYOUT_HOST_MAPPING_INFO_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 descriptor_offset: Default::default(),
                 descriptor_size: Default::default(),
                 _marker: PhantomData,

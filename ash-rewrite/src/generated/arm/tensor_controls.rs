@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 brick16_tiling_tensor_features: Default::default(),
                 brick8_tiling_tensor_features: Default::default(),
                 brick4_tiling_tensor_features: Default::default(),
@@ -115,7 +115,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_ROLLING_BACKING_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 wraps: unsafe { zeroed() },
                 _marker: PhantomData,
             }

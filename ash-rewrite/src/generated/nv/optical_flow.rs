@@ -440,7 +440,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 optical_flow: Default::default(),
                 _marker: PhantomData,
             }
@@ -483,7 +483,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPTICAL_FLOW_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_output_grid_sizes: Default::default(),
                 supported_hint_grid_sizes: Default::default(),
                 hint_supported: Default::default(),
@@ -580,7 +580,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPTICAL_FLOW_IMAGE_FORMAT_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -611,7 +611,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 _marker: PhantomData,
             }
@@ -650,7 +650,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPTICAL_FLOW_SESSION_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 width: Default::default(),
                 height: Default::default(),
                 image_format: Default::default(),
@@ -735,10 +735,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 id: Default::default(),
                 size: Default::default(),
-                p_private_data: Default::default(),
+                p_private_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -778,10 +778,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPTICAL_FLOW_EXECUTE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }

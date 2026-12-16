@@ -43,7 +43,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 compute_derivative_group_quads: Default::default(),
                 compute_derivative_group_linear: Default::default(),
                 _marker: PhantomData,
@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 mesh_and_task_shader_derivatives: Default::default(),
                 _marker: PhantomData,
             }

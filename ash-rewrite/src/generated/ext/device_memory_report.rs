@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_memory_report: Default::default(),
                 _marker: PhantomData,
             }
@@ -82,10 +82,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_DEVICE_MEMORY_REPORT_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 pfn_user_callback: Default::default(),
-                p_user_data: Default::default(),
+                p_user_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -132,7 +132,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_MEMORY_REPORT_CALLBACK_DATA_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 ty: Default::default(),
                 memory_object_id: Default::default(),

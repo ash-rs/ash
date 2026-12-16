@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 swapchain_supported_flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -86,7 +86,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 multisampled_render_to_swapchain: Default::default(),
                 _marker: PhantomData,
             }

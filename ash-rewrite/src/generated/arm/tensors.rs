@@ -535,12 +535,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_DESCRIPTION_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tiling: Default::default(),
                 format: Default::default(),
                 dimension_count: Default::default(),
-                p_dimensions: Default::default(),
-                p_strides: Default::default(),
+                p_dimensions: ptr::null(),
+                p_strides: ptr::null(),
                 usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -593,12 +593,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                p_description: Default::default(),
+                p_description: ptr::null(),
                 sharing_mode: Default::default(),
                 queue_family_index_count: Default::default(),
-                p_queue_family_indices: Default::default(),
+                p_queue_family_indices: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -644,7 +644,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_MEMORY_REQUIREMENTS_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor: Default::default(),
                 _marker: PhantomData,
             }
@@ -677,7 +677,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_TENSOR_MEMORY_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor: Default::default(),
                 memory: Default::default(),
                 memory_offset: Default::default(),
@@ -721,9 +721,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_DESCRIPTOR_SET_TENSOR_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor_view_count: Default::default(),
-                p_tensor_views: Default::default(),
+                p_tensor_views: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -757,7 +757,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_FORMAT_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 optimal_tiling_tensor_features: Default::default(),
                 linear_tiling_tensor_features: Default::default(),
                 _marker: PhantomData,
@@ -813,7 +813,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TENSOR_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_tensor_dimension_count: Default::default(),
                 max_tensor_elements: Default::default(),
                 max_per_dimension_tensor_elements: Default::default(),
@@ -942,7 +942,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_MEMORY_BARRIER_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_stage_mask: Default::default(),
                 src_access_mask: Default::default(),
                 dst_stage_mask: Default::default(),
@@ -1011,9 +1011,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_DEPENDENCY_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor_memory_barrier_count: Default::default(),
-                p_tensor_memory_barriers: Default::default(),
+                p_tensor_memory_barriers: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1056,7 +1056,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TENSOR_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tensor_non_packed: Default::default(),
                 shader_tensor_access: Default::default(),
                 shader_storage_tensor_array_dynamic_indexing: Default::default(),
@@ -1124,8 +1124,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_TENSOR_MEMORY_REQUIREMENTS_ARM,
-                p_next: Default::default(),
-                p_create_info: Default::default(),
+                p_next: ptr::null(),
+                p_create_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1161,11 +1161,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_TENSOR_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_tensor: Default::default(),
                 dst_tensor: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1207,11 +1207,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_COPY_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dimension_count: Default::default(),
-                p_src_offset: Default::default(),
-                p_dst_offset: Default::default(),
-                p_extent: Default::default(),
+                p_src_offset: ptr::null(),
+                p_dst_offset: ptr::null(),
+                p_extent: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1254,7 +1254,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor: Default::default(),
                 _marker: PhantomData,
             }
@@ -1290,7 +1290,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tensor_capture_replay_descriptor_data_size: Default::default(),
                 tensor_view_capture_replay_descriptor_data_size: Default::default(),
                 tensor_descriptor_size: Default::default(),
@@ -1342,7 +1342,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_TENSOR_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 descriptor_buffer_tensor_descriptors: Default::default(),
                 _marker: PhantomData,
             }
@@ -1377,7 +1377,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor: Default::default(),
                 _marker: PhantomData,
             }
@@ -1408,7 +1408,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor_view: Default::default(),
                 _marker: PhantomData,
             }
@@ -1441,7 +1441,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_GET_TENSOR_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor_view: Default::default(),
                 _marker: PhantomData,
             }
@@ -1477,9 +1477,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FRAME_BOUNDARY_TENSORS_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tensor_count: Default::default(),
-                p_tensors: Default::default(),
+                p_tensors: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1512,9 +1512,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                p_description: Default::default(),
+                p_description: ptr::null(),
                 handle_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -1559,7 +1559,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_TENSOR_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 external_memory_properties: Default::default(),
                 _marker: PhantomData,
             }
@@ -1595,7 +1595,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_types: Default::default(),
                 _marker: PhantomData,
             }

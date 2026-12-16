@@ -230,13 +230,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SET_DESCRIPTOR_BUFFER_OFFSETS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stage_flags: Default::default(),
                 layout: Default::default(),
                 first_set: Default::default(),
                 set_count: Default::default(),
-                p_buffer_indices: Default::default(),
-                p_offsets: Default::default(),
+                p_buffer_indices: ptr::null(),
+                p_offsets: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -287,7 +287,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stage_flags: Default::default(),
                 layout: Default::default(),
                 set: Default::default(),

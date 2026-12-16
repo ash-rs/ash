@@ -141,7 +141,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 flags: Default::default(),
                 handle_type: Default::default(),
@@ -191,7 +191,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

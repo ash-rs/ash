@@ -113,7 +113,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_SEMAPHORE_FD_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 flags: Default::default(),
                 handle_type: Default::default(),
@@ -163,7 +163,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SEMAPHORE_GET_FD_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

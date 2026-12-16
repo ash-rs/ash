@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 overallocation_behavior: Default::default(),
                 _marker: PhantomData,
             }

@@ -138,7 +138,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COVERAGE_REDUCTION_MODE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 coverage_reduction_mode: Default::default(),
                 _marker: PhantomData,
             }
@@ -173,7 +173,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 coverage_reduction_mode: Default::default(),
                 _marker: PhantomData,
@@ -218,7 +218,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FRAMEBUFFER_MIXED_SAMPLES_COMBINATION_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 coverage_reduction_mode: Default::default(),
                 rasterization_samples: Default::default(),
                 depth_stencil_samples: Default::default(),

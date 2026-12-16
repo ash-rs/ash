@@ -46,9 +46,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::LAYER_SETTINGS_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 setting_count: Default::default(),
-                p_settings: Default::default(),
+                p_settings: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -62,7 +62,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkLayerSettingEXT.html) · Struct
     pub struct LayerSettingEXT<'a> {
         pub p_layer_name: *const ffi::c_char,
@@ -74,6 +74,18 @@ pub(crate) mod items {
     }
     unsafe impl Send for LayerSettingEXT<'_> {}
     unsafe impl Sync for LayerSettingEXT<'_> {}
+    impl<'a> Default for LayerSettingEXT<'a> {
+        fn default() -> Self {
+            Self {
+                p_layer_name: ptr::null(),
+                p_setting_name: ptr::null(),
+                ty: Default::default(),
+                value_count: Default::default(),
+                p_values: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> LayerSettingEXT<'a> {
         pub fn layer_name(mut self, layer_name: &'a CStr) -> Self {
             self.p_layer_name = layer_name.as_ptr();

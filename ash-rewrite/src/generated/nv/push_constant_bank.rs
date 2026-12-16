@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PUSH_CONSTANT_BANK_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 bank: Default::default(),
                 _marker: PhantomData,
             }
@@ -76,7 +76,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 push_constant_bank: Default::default(),
                 _marker: PhantomData,
             }
@@ -113,7 +113,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PUSH_CONSTANT_BANK_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_graphics_push_constant_banks: Default::default(),
                 max_compute_push_constant_banks: Default::default(),
                 max_graphics_push_data_banks: Default::default(),

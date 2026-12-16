@@ -42,14 +42,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acquire_count: Default::default(),
-                p_acquire_syncs: Default::default(),
-                p_acquire_keys: Default::default(),
-                p_acquire_timeout_milliseconds: Default::default(),
+                p_acquire_syncs: ptr::null(),
+                p_acquire_keys: ptr::null(),
+                p_acquire_timeout_milliseconds: ptr::null(),
                 release_count: Default::default(),
-                p_release_syncs: Default::default(),
-                p_release_keys: Default::default(),
+                p_release_syncs: ptr::null(),
+                p_release_keys: ptr::null(),
                 _marker: PhantomData,
             }
         }

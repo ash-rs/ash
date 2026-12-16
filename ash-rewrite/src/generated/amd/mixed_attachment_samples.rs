@@ -38,9 +38,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ATTACHMENT_SAMPLE_COUNT_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 color_attachment_count: Default::default(),
-                p_color_attachment_samples: Default::default(),
+                p_color_attachment_samples: ptr::null(),
                 depth_stencil_attachment_samples: Default::default(),
                 _marker: PhantomData,
             }

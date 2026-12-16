@@ -40,7 +40,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_LAYERED_DRIVER_PROPERTIES_MSFT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 underlying_api: Default::default(),
                 _marker: PhantomData,
             }

@@ -134,7 +134,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BEGIN_CUSTOM_RESOLVE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -163,7 +163,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUSTOM_RESOLVE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 custom_resolve: Default::default(),
                 _marker: PhantomData,
             }
@@ -204,10 +204,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CUSTOM_RESOLVE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 custom_resolve: Default::default(),
                 color_attachment_count: Default::default(),
-                p_color_attachment_formats: Default::default(),
+                p_color_attachment_formats: ptr::null(),
                 depth_attachment_format: Default::default(),
                 stencil_attachment_format: Default::default(),
                 _marker: PhantomData,

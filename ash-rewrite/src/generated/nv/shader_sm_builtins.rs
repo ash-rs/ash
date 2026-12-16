@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_sm_count: Default::default(),
                 shader_warps_per_sm: Default::default(),
                 _marker: PhantomData,
@@ -78,7 +78,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_SM_BUILTINS_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_sm_builtins: Default::default(),
                 _marker: PhantomData,
             }

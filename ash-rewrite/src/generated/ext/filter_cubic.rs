@@ -52,7 +52,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_VIEW_IMAGE_FORMAT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_view_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -87,7 +87,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 filter_cubic: Default::default(),
                 filter_cubic_minmax: Default::default(),
                 _marker: PhantomData,

@@ -76,7 +76,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_PRESENT_MODE_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_mode: Default::default(),
                 _marker: PhantomData,
             }
@@ -113,7 +113,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_PRESENT_SCALING_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_present_scaling: Default::default(),
                 supported_present_gravity_x: Default::default(),
                 supported_present_gravity_y: Default::default(),
@@ -182,9 +182,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_PRESENT_MODE_COMPATIBILITY_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_mode_count: Default::default(),
-                p_present_modes: Default::default(),
+                p_present_modes: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

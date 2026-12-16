@@ -251,9 +251,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CUDA_MODULE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 data_size: Default::default(),
-                p_data: Default::default(),
+                p_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -285,9 +285,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CUDA_FUNCTION_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 module: Default::default(),
-                p_name: Default::default(),
+                p_name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -335,7 +335,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CUDA_LAUNCH_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 function: Default::default(),
                 grid_dim_x: Default::default(),
                 grid_dim_y: Default::default(),
@@ -345,9 +345,9 @@ pub(crate) mod items {
                 block_dim_z: Default::default(),
                 shared_mem_bytes: Default::default(),
                 param_count: Default::default(),
-                p_params: Default::default(),
+                p_params: ptr::null(),
                 extra_count: Default::default(),
-                p_extras: Default::default(),
+                p_extras: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -420,7 +420,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cuda_kernel_launch_features: Default::default(),
                 _marker: PhantomData,
             }
@@ -458,7 +458,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 compute_capability_minor: Default::default(),
                 compute_capability_major: Default::default(),
                 _marker: PhantomData,

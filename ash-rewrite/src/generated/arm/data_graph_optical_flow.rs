@@ -332,7 +332,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 layout: Default::default(),
                 _marker: PhantomData,
             }
@@ -366,7 +366,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 set: Default::default(),
                 binding: Default::default(),
                 connection: Default::default(),
@@ -415,7 +415,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 data_graph_optical_flow: Default::default(),
                 _marker: PhantomData,
             }
@@ -454,7 +454,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_output_grid_sizes: Default::default(),
                 supported_hint_grid_sizes: Default::default(),
                 hint_supported: Default::default(),
@@ -530,7 +530,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -565,7 +565,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 _marker: PhantomData,
             }
@@ -601,10 +601,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 node_type: Default::default(),
                 connection_count: Default::default(),
-                p_connections: Default::default(),
+                p_connections: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -653,7 +653,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 width: Default::default(),
                 height: Default::default(),
                 image_format: Default::default(),
@@ -737,7 +737,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 mean_flow_l1_norm_hint: Default::default(),
                 _marker: PhantomData,

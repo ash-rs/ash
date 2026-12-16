@@ -120,7 +120,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_2_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_image_count: Default::default(),
                 max_image_count: Default::default(),
                 current_extent: Default::default(),

@@ -50,7 +50,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PER_STAGE_DESCRIPTOR_SET_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 per_stage_descriptor_set: Default::default(),
                 dynamic_pipeline_layout: Default::default(),
                 _marker: PhantomData,

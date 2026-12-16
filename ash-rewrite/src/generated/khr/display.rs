@@ -298,7 +298,7 @@ pub(crate) mod items {
     use crate::internal_prelude::*;
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayPropertiesKHR.html) · Struct
     pub struct DisplayPropertiesKHR<'a> {
         pub display: vk::DisplayKHR,
@@ -312,6 +312,20 @@ pub(crate) mod items {
     }
     unsafe impl Send for DisplayPropertiesKHR<'_> {}
     unsafe impl Sync for DisplayPropertiesKHR<'_> {}
+    impl<'a> Default for DisplayPropertiesKHR<'a> {
+        fn default() -> Self {
+            Self {
+                display: Default::default(),
+                display_name: ptr::null(),
+                physical_dimensions: Default::default(),
+                physical_resolution: Default::default(),
+                supported_transforms: Default::default(),
+                plane_reorder_possible: Default::default(),
+                persistent_content: Default::default(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> DisplayPropertiesKHR<'a> {
         pub fn display(mut self, display: vk::DisplayKHR) -> Self {
             self.display = display;
@@ -432,7 +446,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_MODE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 parameters: Default::default(),
                 _marker: PhantomData,
@@ -533,7 +547,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_SURFACE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 display_mode: Default::default(),
                 plane_index: Default::default(),

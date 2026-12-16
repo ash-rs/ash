@@ -259,7 +259,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_PROPERTIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 display_properties: Default::default(),
                 _marker: PhantomData,
             }
@@ -293,7 +293,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_PLANE_PROPERTIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 display_plane_properties: Default::default(),
                 _marker: PhantomData,
             }
@@ -327,7 +327,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_MODE_PROPERTIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 display_mode_properties: Default::default(),
                 _marker: PhantomData,
             }
@@ -362,7 +362,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_PLANE_INFO_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mode: Default::default(),
                 plane_index: Default::default(),
                 _marker: PhantomData,
@@ -398,7 +398,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_PLANE_CAPABILITIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 capabilities: Default::default(),
                 _marker: PhantomData,
             }

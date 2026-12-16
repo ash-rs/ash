@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_multiple_wait_queues: Default::default(),
                 _marker: PhantomData,
             }
@@ -79,7 +79,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_shader_wait_queues: Default::default(),
                 _marker: PhantomData,
             }

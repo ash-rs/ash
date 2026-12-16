@@ -104,9 +104,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IOS_SURFACE_CREATE_INFO_MVK,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                p_view: Default::default(),
+                p_view: ptr::null(),
                 _marker: PhantomData,
             }
         }

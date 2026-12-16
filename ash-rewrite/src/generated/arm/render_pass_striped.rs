@@ -43,7 +43,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 render_pass_striped: Default::default(),
                 _marker: PhantomData,
             }
@@ -78,7 +78,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 render_pass_stripe_granularity: Default::default(),
                 max_render_pass_stripes: Default::default(),
                 _marker: PhantomData,
@@ -117,7 +117,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_STRIPE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stripe_area: Default::default(),
                 _marker: PhantomData,
             }
@@ -152,9 +152,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_STRIPE_BEGIN_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stripe_info_count: Default::default(),
-                p_stripe_infos: Default::default(),
+                p_stripe_infos: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -191,9 +191,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_STRIPE_SUBMIT_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stripe_semaphore_info_count: Default::default(),
-                p_stripe_semaphore_infos: Default::default(),
+                p_stripe_semaphore_infos: ptr::null(),
                 _marker: PhantomData,
             }
         }

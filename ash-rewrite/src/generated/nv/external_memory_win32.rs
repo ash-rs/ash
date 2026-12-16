@@ -104,7 +104,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_MEMORY_WIN32_HANDLE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_type: Default::default(),
                 handle: Default::default(),
                 _marker: PhantomData,
@@ -146,8 +146,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_MEMORY_WIN32_HANDLE_INFO_NV,
-                p_next: Default::default(),
-                p_attributes: Default::default(),
+                p_next: ptr::null(),
+                p_attributes: ptr::null(),
                 dw_access: Default::default(),
                 _marker: PhantomData,
             }

@@ -45,7 +45,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUBIC_WEIGHTS_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 selectable_cubic_weights: Default::default(),
                 _marker: PhantomData,
             }
@@ -81,7 +81,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_CUBIC_WEIGHTS_CREATE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 cubic_weights: Default::default(),
                 _marker: PhantomData,
             }
@@ -117,7 +117,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BLIT_IMAGE_CUBIC_WEIGHTS_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 cubic_weights: Default::default(),
                 _marker: PhantomData,
             }

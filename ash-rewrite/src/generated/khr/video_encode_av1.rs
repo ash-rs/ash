@@ -168,7 +168,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 max_level: Default::default(),
                 coded_picture_alignment: Default::default(),
@@ -375,7 +375,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 preferred_rate_control_flags: Default::default(),
                 preferred_gop_frame_count: Default::default(),
                 preferred_key_frame_period: Default::default(),
@@ -525,7 +525,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_encode_av1: Default::default(),
                 _marker: PhantomData,
             }
@@ -559,7 +559,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_max_level: Default::default(),
                 max_level: Default::default(),
                 _marker: PhantomData,
@@ -601,11 +601,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
-                p_std_sequence_header: Default::default(),
-                p_std_decoder_model_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_sequence_header: ptr::null(),
+                p_std_decoder_model_info: ptr::null(),
                 std_operating_point_count: Default::default(),
-                p_std_operating_points: Default::default(),
+                p_std_operating_points: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -655,8 +655,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR,
-                p_next: Default::default(),
-                p_std_reference_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_reference_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -698,11 +698,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_PICTURE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 prediction_mode: Default::default(),
                 rate_control_group: Default::default(),
                 constant_q_index: Default::default(),
-                p_std_picture_info: Default::default(),
+                p_std_picture_info: ptr::null(),
                 reference_name_slot_indices: unsafe { zeroed() },
                 primary_reference_cdf_only: Default::default(),
                 generate_obu_extension_header: Default::default(),
@@ -782,7 +782,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_profile: Default::default(),
                 _marker: PhantomData,
             }
@@ -821,7 +821,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 gop_frame_count: Default::default(),
                 key_frame_period: Default::default(),
@@ -930,7 +930,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_gop_remaining_frames: Default::default(),
                 gop_remaining_intra: Default::default(),
                 gop_remaining_predictive: Default::default(),
@@ -992,7 +992,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_min_q_index: Default::default(),
                 min_q_index: Default::default(),
                 use_max_q_index: Default::default(),

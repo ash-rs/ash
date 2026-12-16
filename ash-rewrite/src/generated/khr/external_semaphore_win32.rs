@@ -132,12 +132,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 flags: Default::default(),
                 handle_type: Default::default(),
                 handle: Default::default(),
-                name: Default::default(),
+                name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -190,10 +190,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
-                p_attributes: Default::default(),
+                p_next: ptr::null(),
+                p_attributes: ptr::null(),
                 dw_access: Default::default(),
-                name: Default::default(),
+                name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -235,11 +235,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::D3D12_FENCE_SUBMIT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 wait_semaphore_values_count: Default::default(),
-                p_wait_semaphore_values: Default::default(),
+                p_wait_semaphore_values: ptr::null(),
                 signal_semaphore_values_count: Default::default(),
-                p_signal_semaphore_values: Default::default(),
+                p_signal_semaphore_values: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -282,7 +282,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

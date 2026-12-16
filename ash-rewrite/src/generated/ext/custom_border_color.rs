@@ -44,7 +44,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 custom_border_color: Default::default(),
                 format: Default::default(),
                 _marker: PhantomData,
@@ -86,7 +86,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_custom_border_color_samplers: Default::default(),
                 _marker: PhantomData,
             }
@@ -126,7 +126,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CUSTOM_BORDER_COLOR_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 custom_border_colors: Default::default(),
                 custom_border_color_without_format: Default::default(),
                 _marker: PhantomData,

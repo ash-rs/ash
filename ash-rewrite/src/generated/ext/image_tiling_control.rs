@@ -44,7 +44,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_tiling_control: Default::default(),
                 _marker: PhantomData,
             }
@@ -77,7 +77,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_TILING_CONTROL_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 tiling_control: Default::default(),
                 _marker: PhantomData,
             }

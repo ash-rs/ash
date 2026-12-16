@@ -182,7 +182,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 reserved_external_queues: Default::default(),
                 _marker: PhantomData,
             }
@@ -216,7 +216,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 preferred_queue: Default::default(),
                 _marker: PhantomData,
             }
@@ -247,7 +247,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 device_index: Default::default(),
                 _marker: PhantomData,
             }
@@ -282,7 +282,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_data_size: Default::default(),
                 max_external_queues: Default::default(),
                 _marker: PhantomData,

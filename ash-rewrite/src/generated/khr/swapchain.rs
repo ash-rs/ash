@@ -438,7 +438,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 surface: Default::default(),
                 min_image_count: Default::default(),
@@ -449,7 +449,7 @@ pub(crate) mod items {
                 image_usage: Default::default(),
                 image_sharing_mode: Default::default(),
                 queue_family_index_count: Default::default(),
-                p_queue_family_indices: Default::default(),
+                p_queue_family_indices: ptr::null(),
                 pre_transform: Default::default(),
                 composite_alpha: Default::default(),
                 present_mode: Default::default(),
@@ -558,13 +558,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 wait_semaphore_count: Default::default(),
-                p_wait_semaphores: Default::default(),
+                p_wait_semaphores: ptr::null(),
                 swapchain_count: Default::default(),
-                p_swapchains: Default::default(),
-                p_image_indices: Default::default(),
-                p_results: Default::default(),
+                p_swapchains: ptr::null(),
+                p_image_indices: ptr::null(),
+                p_results: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -611,7 +611,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_GROUP_PRESENT_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_mask: unsafe { zeroed() },
                 modes: Default::default(),
                 _marker: PhantomData,
@@ -652,7 +652,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_SWAPCHAIN_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain: Default::default(),
                 _marker: PhantomData,
             }
@@ -686,7 +686,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain: Default::default(),
                 image_index: Default::default(),
                 _marker: PhantomData,
@@ -726,7 +726,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACQUIRE_NEXT_IMAGE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain: Default::default(),
                 timeout: Default::default(),
                 semaphore: Default::default(),
@@ -780,9 +780,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_GROUP_PRESENT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_device_masks: Default::default(),
+                p_device_masks: ptr::null(),
                 mode: Default::default(),
                 _marker: PhantomData,
             }
@@ -820,7 +820,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 modes: Default::default(),
                 _marker: PhantomData,
             }

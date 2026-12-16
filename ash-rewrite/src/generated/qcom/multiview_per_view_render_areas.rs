@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 multiview_per_view_render_areas: Default::default(),
                 _marker: PhantomData,
             }
@@ -83,9 +83,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 per_view_render_area_count: Default::default(),
-                p_per_view_render_areas: Default::default(),
+                p_per_view_render_areas: ptr::null(),
                 _marker: PhantomData,
             }
         }

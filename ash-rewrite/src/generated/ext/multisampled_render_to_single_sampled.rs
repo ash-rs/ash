@@ -51,7 +51,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 multisampled_render_to_single_sampled: Default::default(),
                 _marker: PhantomData,
             }
@@ -88,7 +88,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SUBPASS_RESOLVE_PERFORMANCE_QUERY_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 optimal: Default::default(),
                 _marker: PhantomData,
             }
@@ -125,7 +125,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 multisampled_render_to_single_sampled_enable: Default::default(),
                 rasterization_samples: Default::default(),
                 _marker: PhantomData,

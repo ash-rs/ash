@@ -53,7 +53,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 constant_alpha_color_blend_factors: Default::default(),
                 events: Default::default(),
                 image_view_format_reinterpretation: Default::default(),
@@ -185,7 +185,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_vertex_input_binding_stride_alignment: Default::default(),
                 _marker: PhantomData,
             }

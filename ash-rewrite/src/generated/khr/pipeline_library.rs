@@ -43,9 +43,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_LIBRARY_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 library_count: Default::default(),
-                p_libraries: Default::default(),
+                p_libraries: ptr::null(),
                 _marker: PhantomData,
             }
         }

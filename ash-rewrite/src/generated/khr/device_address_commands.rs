@@ -752,7 +752,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_MEMORY_COPY_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_range: Default::default(),
                 src_flags: Default::default(),
                 dst_range: Default::default(),
@@ -799,9 +799,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_DEVICE_MEMORY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -839,7 +839,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_MEMORY_IMAGE_COPY_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 address_row_length: Default::default(),
@@ -916,10 +916,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_DEVICE_MEMORY_IMAGE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -959,9 +959,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_RANGE_BARRIERS_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory_range_barrier_count: Default::default(),
-                p_memory_range_barriers: Default::default(),
+                p_memory_range_barriers: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1002,7 +1002,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_RANGE_BARRIER_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_stage_mask: Default::default(),
                 src_access_mask: Default::default(),
                 dst_stage_mask: Default::default(),
@@ -1085,7 +1085,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_ADDRESS_COMMANDS_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_address_commands: Default::default(),
                 _marker: PhantomData,
             }
@@ -1118,7 +1118,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 flags: Default::default(),
@@ -1168,7 +1168,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_CREATE_INFO_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 create_flags: Default::default(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
@@ -1225,7 +1225,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_INDEX_BUFFER_3_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 index_type: Default::default(),
@@ -1274,7 +1274,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_VERTEX_BUFFER_3_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 set_stride: Default::default(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
@@ -1323,7 +1323,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DRAW_INDIRECT_2_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 draw_count: Default::default(),
@@ -1374,7 +1374,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DRAW_INDIRECT_COUNT_2_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 count_address_range: Default::default(),
@@ -1438,7 +1438,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPATCH_INDIRECT_2_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 _marker: PhantomData,
@@ -1481,7 +1481,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_TRANSFORM_FEEDBACK_BUFFER_2_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address_range: Default::default(),
                 address_flags: Default::default(),
                 _marker: PhantomData,
@@ -1526,7 +1526,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_MARKER_INFO_AMD,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stage: Default::default(),
                 dst_range: Default::default(),
                 dst_flags: Default::default(),

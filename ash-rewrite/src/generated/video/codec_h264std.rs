@@ -445,7 +445,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H264SequenceParameterSetVui<'a> {
         pub flags: vk::H264SpsVuiFlags,
@@ -468,6 +468,29 @@ pub(crate) mod items {
     }
     unsafe impl Send for H264SequenceParameterSetVui<'_> {}
     unsafe impl Sync for H264SequenceParameterSetVui<'_> {}
+    impl<'a> Default for H264SequenceParameterSetVui<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                aspect_ratio_idc: Default::default(),
+                sar_width: Default::default(),
+                sar_height: Default::default(),
+                video_format: Default::default(),
+                colour_primaries: Default::default(),
+                transfer_characteristics: Default::default(),
+                matrix_coefficients: Default::default(),
+                num_units_in_tick: Default::default(),
+                time_scale: Default::default(),
+                max_num_reorder_frames: Default::default(),
+                max_dec_frame_buffering: Default::default(),
+                chroma_sample_loc_type_top_field: Default::default(),
+                chroma_sample_loc_type_bottom_field: Default::default(),
+                reserved1: Default::default(),
+                p_hrd_parameters: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H264SequenceParameterSetVui<'a> {
         pub fn flags(mut self, flags: vk::H264SpsVuiFlags) -> Self {
             self.flags = flags;
@@ -835,7 +858,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H264SequenceParameterSet<'a> {
         pub flags: vk::H264SpsFlags,
@@ -867,6 +890,38 @@ pub(crate) mod items {
     }
     unsafe impl Send for H264SequenceParameterSet<'_> {}
     unsafe impl Sync for H264SequenceParameterSet<'_> {}
+    impl<'a> Default for H264SequenceParameterSet<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                profile_idc: Default::default(),
+                level_idc: Default::default(),
+                chroma_format_idc: Default::default(),
+                seq_parameter_set_id: Default::default(),
+                bit_depth_luma_minus8: Default::default(),
+                bit_depth_chroma_minus8: Default::default(),
+                log2_max_frame_num_minus4: Default::default(),
+                pic_order_cnt_type: Default::default(),
+                offset_for_non_ref_pic: Default::default(),
+                offset_for_top_to_bottom_field: Default::default(),
+                log2_max_pic_order_cnt_lsb_minus4: Default::default(),
+                num_ref_frames_in_pic_order_cnt_cycle: Default::default(),
+                max_num_ref_frames: Default::default(),
+                reserved1: Default::default(),
+                pic_width_in_mbs_minus1: Default::default(),
+                pic_height_in_map_units_minus1: Default::default(),
+                frame_crop_left_offset: Default::default(),
+                frame_crop_right_offset: Default::default(),
+                frame_crop_top_offset: Default::default(),
+                frame_crop_bottom_offset: Default::default(),
+                reserved2: Default::default(),
+                p_offset_for_ref_frame: ptr::null(),
+                p_scaling_lists: ptr::null(),
+                p_sequence_parameter_set_vui: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H264SequenceParameterSet<'a> {
         pub fn flags(mut self, flags: vk::H264SpsFlags) -> Self {
             self.flags = flags;
@@ -1126,7 +1181,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H264PictureParameterSet<'a> {
         pub flags: vk::H264PpsFlags,
@@ -1144,6 +1199,24 @@ pub(crate) mod items {
     }
     unsafe impl Send for H264PictureParameterSet<'_> {}
     unsafe impl Sync for H264PictureParameterSet<'_> {}
+    impl<'a> Default for H264PictureParameterSet<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                seq_parameter_set_id: Default::default(),
+                pic_parameter_set_id: Default::default(),
+                num_ref_idx_l0_default_active_minus1: Default::default(),
+                num_ref_idx_l1_default_active_minus1: Default::default(),
+                weighted_bipred_idc: Default::default(),
+                pic_init_qp_minus26: Default::default(),
+                pic_init_qs_minus26: Default::default(),
+                chroma_qp_index_offset: Default::default(),
+                second_chroma_qp_index_offset: Default::default(),
+                p_scaling_lists: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H264PictureParameterSet<'a> {
         pub fn flags(mut self, flags: vk::H264PpsFlags) -> Self {
             self.flags = flags;

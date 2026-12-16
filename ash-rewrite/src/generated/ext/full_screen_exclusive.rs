@@ -232,7 +232,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 full_screen_exclusive: Default::default(),
                 _marker: PhantomData,
             }
@@ -270,7 +270,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 hmonitor: Default::default(),
                 _marker: PhantomData,
             }
@@ -304,7 +304,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 full_screen_exclusive_supported: Default::default(),
                 _marker: PhantomData,
             }

@@ -159,7 +159,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SURFACE_INFO_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 surface: Default::default(),
                 _marker: PhantomData,
             }
@@ -190,7 +190,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 surface_capabilities: Default::default(),
                 _marker: PhantomData,
             }
@@ -224,7 +224,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_FORMAT_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 surface_format: Default::default(),
                 _marker: PhantomData,
             }

@@ -277,8 +277,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR,
-                p_next: Default::default(),
-                p_fragment_shading_rate_attachment: Default::default(),
+                p_next: ptr::null(),
+                p_fragment_shading_rate_attachment: ptr::null(),
                 shading_rate_attachment_texel_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -323,7 +323,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 fragment_size: Default::default(),
                 combiner_ops: unsafe { zeroed() },
                 _marker: PhantomData,
@@ -369,7 +369,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_fragment_shading_rate: Default::default(),
                 primitive_fragment_shading_rate: Default::default(),
                 attachment_fragment_shading_rate: Default::default(),
@@ -440,7 +440,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_fragment_shading_rate_attachment_texel_size: Default::default(),
                 max_fragment_shading_rate_attachment_texel_size: Default::default(),
                 max_fragment_shading_rate_attachment_texel_size_aspect_ratio: Default::default(),
@@ -610,7 +610,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 sample_counts: Default::default(),
                 fragment_size: Default::default(),
                 _marker: PhantomData,
@@ -651,7 +651,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_view: Default::default(),
                 image_layout: Default::default(),
                 shading_rate_attachment_texel_size: Default::default(),

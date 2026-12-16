@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_decode_vp9: Default::default(),
                 _marker: PhantomData,
             }
@@ -82,7 +82,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_VP9_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_profile: Default::default(),
                 _marker: PhantomData,
             }
@@ -115,7 +115,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_VP9_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_level: Default::default(),
                 _marker: PhantomData,
             }
@@ -153,8 +153,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_DECODE_VP9_PICTURE_INFO_KHR,
-                p_next: Default::default(),
-                p_std_picture_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_picture_info: ptr::null(),
                 reference_name_slot_indices: unsafe { zeroed() },
                 uncompressed_header_offset: Default::default(),
                 compressed_header_offset: Default::default(),

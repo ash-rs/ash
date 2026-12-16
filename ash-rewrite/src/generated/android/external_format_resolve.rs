@@ -55,7 +55,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_format_resolve: Default::default(),
                 _marker: PhantomData,
             }
@@ -91,7 +91,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 null_color_attachment_with_external_format_resolve: Default::default(),
                 external_format_resolve_chroma_offset_x: Default::default(),
                 external_format_resolve_chroma_offset_y: Default::default(),
@@ -145,7 +145,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 color_attachment_format: Default::default(),
                 _marker: PhantomData,
             }

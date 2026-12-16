@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_FUNCTIONS_2_FEATURES_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_integer_functions2: Default::default(),
                 _marker: PhantomData,
             }

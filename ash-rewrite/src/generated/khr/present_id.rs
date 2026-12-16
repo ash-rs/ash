@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_id: Default::default(),
                 _marker: PhantomData,
             }
@@ -70,9 +70,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_ID_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_present_ids: Default::default(),
+                p_present_ids: ptr::null(),
                 _marker: PhantomData,
             }
         }

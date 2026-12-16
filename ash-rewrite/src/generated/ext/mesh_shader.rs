@@ -232,7 +232,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 task_shader: Default::default(),
                 mesh_shader: Default::default(),
                 multiview_mesh_shader: Default::default(),
@@ -316,7 +316,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_task_work_group_total_count: Default::default(),
                 max_task_work_group_count: unsafe { zeroed() },
                 max_task_work_group_invocations: Default::default(),

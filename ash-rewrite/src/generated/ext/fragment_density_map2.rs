@@ -52,7 +52,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_density_map_deferred: Default::default(),
                 _marker: PhantomData,
             }
@@ -92,7 +92,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 subsampled_loads: Default::default(),
                 subsampled_coarse_reconstruction_early_access: Default::default(),
                 max_subsampled_array_layers: Default::default(),

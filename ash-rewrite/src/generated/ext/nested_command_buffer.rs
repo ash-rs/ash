@@ -58,7 +58,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 nested_command_buffer: Default::default(),
                 nested_command_buffer_rendering: Default::default(),
                 nested_command_buffer_simultaneous_use: Default::default(),
@@ -110,7 +110,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_command_buffer_nesting_level: Default::default(),
                 _marker: PhantomData,
             }

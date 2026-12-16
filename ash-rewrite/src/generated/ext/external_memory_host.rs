@@ -125,9 +125,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_MEMORY_HOST_POINTER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_type: Default::default(),
-                p_host_pointer: Default::default(),
+                p_host_pointer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -164,7 +164,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_HOST_POINTER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_type_bits: Default::default(),
                 _marker: PhantomData,
             }
@@ -198,7 +198,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_imported_host_pointer_alignment: Default::default(),
                 _marker: PhantomData,
             }

@@ -47,7 +47,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_invocation_reorder: Default::default(),
                 _marker: PhantomData,
             }
@@ -84,7 +84,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_invocation_reorder_reordering_hint: Default::default(),
                 _marker: PhantomData,
             }

@@ -50,7 +50,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_float4: Default::default(),
                 shader_float6: Default::default(),
                 shader_float8_unsigned_e8m0: Default::default(),

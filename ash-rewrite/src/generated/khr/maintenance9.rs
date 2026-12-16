@@ -61,7 +61,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance9: Default::default(),
                 _marker: PhantomData,
             }
@@ -95,7 +95,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image2_d_view_of3_d_sparse: Default::default(),
                 default_vertex_attribute_value: Default::default(),
                 _marker: PhantomData,
@@ -140,7 +140,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 optimal_image_transfer_to_queue_families: Default::default(),
                 _marker: PhantomData,
             }

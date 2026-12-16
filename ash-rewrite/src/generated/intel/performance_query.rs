@@ -317,8 +317,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INITIALIZE_PERFORMANCE_API_INFO_INTEL,
-                p_next: Default::default(),
-                p_user_data: Default::default(),
+                p_next: ptr::null(),
+                p_user_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -351,7 +351,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 performance_counters_sampling: Default::default(),
                 _marker: PhantomData,
             }
@@ -385,7 +385,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_MARKER_INFO_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 marker: Default::default(),
                 _marker: PhantomData,
             }
@@ -416,7 +416,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_STREAM_MARKER_INFO_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 marker: Default::default(),
                 _marker: PhantomData,
             }
@@ -449,7 +449,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_OVERRIDE_INFO_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 enable: Default::default(),
                 parameter: Default::default(),
@@ -491,7 +491,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 _marker: PhantomData,
             }

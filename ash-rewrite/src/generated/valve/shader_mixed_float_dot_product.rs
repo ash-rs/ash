@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_mixed_float_dot_product_float16_acc_float32: Default::default(),
                 shader_mixed_float_dot_product_float16_acc_float16: Default::default(),
                 shader_mixed_float_dot_product_b_float16_acc: Default::default(),

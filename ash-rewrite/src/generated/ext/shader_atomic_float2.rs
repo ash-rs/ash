@@ -50,7 +50,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_buffer_float16_atomics: Default::default(),
                 shader_buffer_float16_atomic_add: Default::default(),
                 shader_buffer_float16_atomic_min_max: Default::default(),

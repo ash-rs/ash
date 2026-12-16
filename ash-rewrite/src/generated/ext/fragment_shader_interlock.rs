@@ -41,7 +41,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_shader_sample_interlock: Default::default(),
                 fragment_shader_pixel_interlock: Default::default(),
                 fragment_shader_shading_rate_interlock: Default::default(),

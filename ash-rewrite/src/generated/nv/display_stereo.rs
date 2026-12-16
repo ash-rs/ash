@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_SURFACE_STEREO_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stereo_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -78,7 +78,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_MODE_STEREO_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 hdmi3_d_supported: Default::default(),
                 _marker: PhantomData,
             }

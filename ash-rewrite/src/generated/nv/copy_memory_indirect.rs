@@ -148,7 +148,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 indirect_copy: Default::default(),
                 _marker: PhantomData,
             }

@@ -72,7 +72,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 texture_compression_astc_3d: Default::default(),
                 _marker: PhantomData,
             }

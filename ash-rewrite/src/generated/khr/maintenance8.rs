@@ -65,7 +65,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance8: Default::default(),
                 _marker: PhantomData,
             }
@@ -107,7 +107,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_BARRIER_ACCESS_FLAGS_3_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_access_mask3: Default::default(),
                 dst_access_mask3: Default::default(),
                 _marker: PhantomData,

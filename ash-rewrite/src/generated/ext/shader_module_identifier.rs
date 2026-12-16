@@ -134,7 +134,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_module_identifier: Default::default(),
                 _marker: PhantomData,
             }
@@ -171,7 +171,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_MODULE_IDENTIFIER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_module_identifier_algorithm_uuid: unsafe { zeroed() },
                 _marker: PhantomData,
             }
@@ -209,9 +209,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 identifier_size: Default::default(),
-                p_identifier: Default::default(),
+                p_identifier: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -243,7 +243,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_MODULE_IDENTIFIER_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 identifier_size: Default::default(),
                 identifier: unsafe { zeroed() },
                 _marker: PhantomData,

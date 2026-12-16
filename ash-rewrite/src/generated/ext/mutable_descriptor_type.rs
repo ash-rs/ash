@@ -64,7 +64,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 mutable_descriptor_type: Default::default(),
                 _marker: PhantomData,
             }
@@ -78,7 +78,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMutableDescriptorTypeListEXT.html) · Struct
     pub struct MutableDescriptorTypeListEXT<'a> {
         pub descriptor_type_count: u32,
@@ -87,6 +87,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for MutableDescriptorTypeListEXT<'_> {}
     unsafe impl Sync for MutableDescriptorTypeListEXT<'_> {}
+    impl<'a> Default for MutableDescriptorTypeListEXT<'a> {
+        fn default() -> Self {
+            Self {
+                descriptor_type_count: Default::default(),
+                p_descriptor_types: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> MutableDescriptorTypeListEXT<'a> {
         pub fn descriptor_types(
             mut self,
@@ -121,9 +130,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mutable_descriptor_type_list_count: Default::default(),
-                p_mutable_descriptor_type_lists: Default::default(),
+                p_mutable_descriptor_type_lists: ptr::null(),
                 _marker: PhantomData,
             }
         }

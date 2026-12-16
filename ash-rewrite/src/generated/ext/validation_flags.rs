@@ -39,9 +39,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VALIDATION_FLAGS_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 disabled_validation_check_count: Default::default(),
-                p_disabled_validation_checks: Default::default(),
+                p_disabled_validation_checks: ptr::null(),
                 _marker: PhantomData,
             }
         }

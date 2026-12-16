@@ -124,7 +124,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 buffer_device_address: Default::default(),
                 buffer_device_address_capture_replay: Default::default(),
                 buffer_device_address_multi_device: Default::default(),
@@ -175,7 +175,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_DEVICE_ADDRESS_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 device_address: Default::default(),
                 _marker: PhantomData,
             }

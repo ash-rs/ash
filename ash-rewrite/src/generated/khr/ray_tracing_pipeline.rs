@@ -450,13 +450,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 general_shader: Default::default(),
                 closest_hit_shader: Default::default(),
                 any_hit_shader: Default::default(),
                 intersection_shader: Default::default(),
-                p_shader_group_capture_replay_handle: Default::default(),
+                p_shader_group_capture_replay_handle: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -522,16 +522,16 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_PIPELINE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 stage_count: Default::default(),
-                p_stages: Default::default(),
+                p_stages: ptr::null(),
                 group_count: Default::default(),
-                p_groups: Default::default(),
+                p_groups: ptr::null(),
                 max_pipeline_ray_recursion_depth: Default::default(),
-                p_library_info: Default::default(),
-                p_library_interface: Default::default(),
-                p_dynamic_state: Default::default(),
+                p_library_info: ptr::null(),
+                p_library_interface: ptr::null(),
+                p_dynamic_state: ptr::null(),
                 layout: Default::default(),
                 base_pipeline_handle: Default::default(),
                 base_pipeline_index: Default::default(),
@@ -632,7 +632,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_pipeline: Default::default(),
                 ray_tracing_pipeline_shader_group_handle_capture_replay: Default::default(),
                 ray_tracing_pipeline_shader_group_handle_capture_replay_mixed: Default::default(),
@@ -709,7 +709,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_PIPELINE_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_group_handle_size: Default::default(),
                 max_ray_recursion_depth: Default::default(),
                 max_shader_group_stride: Default::default(),
@@ -845,7 +845,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_pipeline_ray_payload_size: Default::default(),
                 max_pipeline_ray_hit_attribute_size: Default::default(),
                 _marker: PhantomData,

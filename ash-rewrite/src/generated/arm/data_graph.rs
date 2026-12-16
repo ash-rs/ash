@@ -680,7 +680,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DATA_GRAPH_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 data_graph: Default::default(),
                 data_graph_update_after_bind: Default::default(),
                 data_graph_specialization_constants: Default::default(),
@@ -752,7 +752,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dimension: Default::default(),
                 zero_count: Default::default(),
                 group_size: Default::default(),
@@ -794,9 +794,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_CONSTANT_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 id: Default::default(),
-                p_constant_data: Default::default(),
+                p_constant_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -832,7 +832,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 descriptor_set: Default::default(),
                 binding: Default::default(),
                 array_element: Default::default(),
@@ -876,8 +876,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO_ARM,
-                p_next: Default::default(),
-                p_vendor_options: Default::default(),
+                p_next: ptr::null(),
+                p_vendor_options: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -917,11 +917,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 layout: Default::default(),
                 resource_info_count: Default::default(),
-                p_resource_infos: Default::default(),
+                p_resource_infos: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -970,12 +970,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 module: Default::default(),
-                p_name: Default::default(),
-                p_specialization_info: Default::default(),
+                p_name: ptr::null(),
+                p_specialization_info: ptr::null(),
                 constant_count: Default::default(),
-                p_constants: Default::default(),
+                p_constants: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1028,7 +1028,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 data_graph_pipeline: Default::default(),
                 _marker: PhantomData,
@@ -1068,7 +1068,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 session: Default::default(),
                 _marker: PhantomData,
             }
@@ -1102,7 +1102,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENT_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 bind_point: Default::default(),
                 bind_point_type: Default::default(),
                 num_objects: Default::default(),
@@ -1152,7 +1152,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 session: Default::default(),
                 bind_point: Default::default(),
                 object_index: Default::default(),
@@ -1201,7 +1201,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 session: Default::default(),
                 bind_point: Default::default(),
                 object_index: Default::default(),
@@ -1255,7 +1255,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 data_graph_pipeline: Default::default(),
                 _marker: PhantomData,
             }
@@ -1289,11 +1289,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_PROPERTY_QUERY_RESULT_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 property: Default::default(),
                 is_text: Default::default(),
                 data_size: Default::default(),
-                p_data: Default::default(),
+                p_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -1336,9 +1336,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 identifier_size: Default::default(),
-                p_identifier: Default::default(),
+                p_identifier: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1369,7 +1369,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_DISPATCH_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -1476,7 +1476,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 engine: Default::default(),
                 operation: Default::default(),
                 _marker: PhantomData,
@@ -1520,7 +1520,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 queue_family_index: Default::default(),
                 engine_type: Default::default(),
                 _marker: PhantomData,
@@ -1561,7 +1561,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 foreign_semaphore_handle_types: Default::default(),
                 foreign_memory_handle_types: Default::default(),
                 _marker: PhantomData,
@@ -1610,9 +1610,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PROCESSING_ENGINE_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 processing_engine_count: Default::default(),
-                p_processing_engines: Default::default(),
+                p_processing_engines: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

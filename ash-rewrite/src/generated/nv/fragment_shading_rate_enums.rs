@@ -136,7 +136,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 fragment_shading_rate_enums: Default::default(),
                 supersample_fragment_shading_rates: Default::default(),
                 no_invocation_fragment_shading_rates: Default::default(),
@@ -191,7 +191,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_fragment_shading_rate_invocation_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -230,7 +230,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 shading_rate_type: Default::default(),
                 shading_rate: Default::default(),
                 combiner_ops: unsafe { zeroed() },

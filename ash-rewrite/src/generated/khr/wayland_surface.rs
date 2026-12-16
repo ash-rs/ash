@@ -138,10 +138,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WAYLAND_SURFACE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                display: Default::default(),
-                surface: Default::default(),
+                display: ptr::null_mut(),
+                surface: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

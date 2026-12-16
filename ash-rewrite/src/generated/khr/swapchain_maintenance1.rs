@@ -110,7 +110,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 swapchain_maintenance1: Default::default(),
                 _marker: PhantomData,
             }
@@ -144,9 +144,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_PRESENT_FENCE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_fences: Default::default(),
+                p_fences: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -180,9 +180,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 present_mode_count: Default::default(),
-                p_present_modes: Default::default(),
+                p_present_modes: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -215,9 +215,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_PRESENT_MODE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_present_modes: Default::default(),
+                p_present_modes: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -252,7 +252,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 scaling_behavior: Default::default(),
                 present_gravity_x: Default::default(),
                 present_gravity_y: Default::default(),
@@ -304,10 +304,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RELEASE_SWAPCHAIN_IMAGES_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain: Default::default(),
                 image_index_count: Default::default(),
-                p_image_indices: Default::default(),
+                p_image_indices: ptr::null(),
                 _marker: PhantomData,
             }
         }

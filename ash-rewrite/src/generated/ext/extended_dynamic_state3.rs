@@ -925,7 +925,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 extended_dynamic_state3_tessellation_domain_origin: Default::default(),
                 extended_dynamic_state3_depth_clamp_enable: Default::default(),
                 extended_dynamic_state3_polygon_mode: Default::default(),
@@ -1233,7 +1233,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 dynamic_primitive_topology_unrestricted: Default::default(),
                 _marker: PhantomData,
             }

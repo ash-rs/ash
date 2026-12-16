@@ -103,7 +103,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_WAIT_2_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 present_id: Default::default(),
                 timeout: Default::default(),
                 _marker: PhantomData,
@@ -143,7 +143,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_wait2: Default::default(),
                 _marker: PhantomData,
             }
@@ -176,7 +176,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_wait2_supported: Default::default(),
                 _marker: PhantomData,
             }

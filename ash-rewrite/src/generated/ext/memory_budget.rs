@@ -35,7 +35,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 heap_budget: unsafe { zeroed() },
                 heap_usage: unsafe { zeroed() },
                 _marker: PhantomData,

@@ -93,7 +93,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_encode_feedback2: Default::default(),
                 _marker: PhantomData,
             }
@@ -127,7 +127,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_per_partition_feedback_entries: Default::default(),
                 supported_per_partition_encode_feedback_flags: Default::default(),
                 _marker: PhantomData,
@@ -173,7 +173,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_per_partition_feedback_entries: Default::default(),
                 per_partition_encode_feedback_flags: Default::default(),
                 _marker: PhantomData,

@@ -137,7 +137,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TILE_MEMORY_BIND_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
                 _marker: PhantomData,
             }
@@ -173,7 +173,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 tile_memory_heap: Default::default(),
                 _marker: PhantomData,
             }
@@ -208,7 +208,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 queue_submit_boundary: Default::default(),
                 tile_buffer_transfers: Default::default(),
                 _marker: PhantomData,
@@ -249,7 +249,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TILE_MEMORY_SIZE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 size: Default::default(),
                 _marker: PhantomData,
             }
@@ -283,7 +283,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::TILE_MEMORY_REQUIREMENTS_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 size: Default::default(),
                 alignment: Default::default(),
                 _marker: PhantomData,

@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_float16_vector_atomics: Default::default(),
                 _marker: PhantomData,
             }

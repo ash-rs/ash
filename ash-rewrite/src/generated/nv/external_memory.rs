@@ -35,7 +35,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_types: Default::default(),
                 _marker: PhantomData,
             }
@@ -71,7 +71,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_MEMORY_ALLOCATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_types: Default::default(),
                 _marker: PhantomData,
             }

@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DIRECT_DRIVER_LOADING_INFO_LUNARG,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 pfn_get_instance_proc_addr: Default::default(),
                 _marker: PhantomData,
@@ -82,10 +82,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DIRECT_DRIVER_LOADING_LIST_LUNARG,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mode: Default::default(),
                 driver_count: Default::default(),
-                p_drivers: Default::default(),
+                p_drivers: ptr::null(),
                 _marker: PhantomData,
             }
         }

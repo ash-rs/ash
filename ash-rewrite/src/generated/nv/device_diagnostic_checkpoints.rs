@@ -174,7 +174,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 checkpoint_execution_stage_mask: Default::default(),
                 _marker: PhantomData,
             }
@@ -209,9 +209,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CHECKPOINT_DATA_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 stage: Default::default(),
-                p_checkpoint_marker: Default::default(),
+                p_checkpoint_marker: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -247,7 +247,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_CHECKPOINT_PROPERTIES_2_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 checkpoint_execution_stage_mask: Default::default(),
                 _marker: PhantomData,
             }
@@ -282,9 +282,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CHECKPOINT_DATA_2_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 stage: Default::default(),
-                p_checkpoint_marker: Default::default(),
+                p_checkpoint_marker: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

@@ -533,7 +533,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 descriptor_buffer: Default::default(),
                 descriptor_buffer_capture_replay: Default::default(),
                 descriptor_buffer_image_layout_ignored: Default::default(),
@@ -626,7 +626,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 combined_image_sampler_descriptor_single_array: Default::default(),
                 bufferless_push_descriptors: Default::default(),
                 allow_sampler_image_view_post_submit_creation: Default::default(),
@@ -921,7 +921,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 combined_image_sampler_density_map_descriptor_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -957,7 +957,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_ADDRESS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 address: Default::default(),
                 range: Default::default(),
                 format: Default::default(),
@@ -999,7 +999,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_BUFFER_BINDING_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 address: Default::default(),
                 usage: Default::default(),
                 _marker: PhantomData,
@@ -1038,7 +1038,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 buffer: Default::default(),
                 _marker: PhantomData,
             }
@@ -1070,7 +1070,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_GET_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 data: Default::default(),
                 _marker: PhantomData,
@@ -1106,7 +1106,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 buffer: Default::default(),
                 _marker: PhantomData,
             }
@@ -1137,7 +1137,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image: Default::default(),
                 _marker: PhantomData,
             }
@@ -1168,7 +1168,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_view: Default::default(),
                 _marker: PhantomData,
             }
@@ -1199,7 +1199,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 sampler: Default::default(),
                 _marker: PhantomData,
             }
@@ -1232,7 +1232,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acceleration_structure: Default::default(),
                 acceleration_structure_nv: Default::default(),
                 _marker: PhantomData,
@@ -1293,8 +1293,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT,
-                p_next: Default::default(),
-                opaque_capture_descriptor_data: Default::default(),
+                p_next: ptr::null(),
+                opaque_capture_descriptor_data: ptr::null(),
                 _marker: PhantomData,
             }
         }

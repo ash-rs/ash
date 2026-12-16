@@ -123,7 +123,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_EXTERNAL_MEMORY_RDMA_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_memory_rdma: Default::default(),
                 _marker: PhantomData,
             }
@@ -155,7 +155,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_GET_REMOTE_ADDRESS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

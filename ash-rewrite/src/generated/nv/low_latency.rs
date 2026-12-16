@@ -212,8 +212,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUERY_LOW_LATENCY_SUPPORT_NV,
-                p_next: Default::default(),
-                p_queried_low_latency_data: Default::default(),
+                p_next: ptr::null(),
+                p_queried_low_latency_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

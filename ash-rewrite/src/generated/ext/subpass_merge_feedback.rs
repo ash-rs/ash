@@ -58,7 +58,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_CREATION_CONTROL_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 disallow_merging: Default::default(),
                 _marker: PhantomData,
             }
@@ -109,8 +109,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT,
-                p_next: Default::default(),
-                p_render_pass_feedback: Default::default(),
+                p_next: ptr::null(),
+                p_render_pass_feedback: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -199,8 +199,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT,
-                p_next: Default::default(),
-                p_subpass_feedback: Default::default(),
+                p_next: ptr::null(),
+                p_subpass_feedback: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -238,7 +238,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 subpass_merge_feedback: Default::default(),
                 _marker: PhantomData,
             }

@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_ROBUSTNESS_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 vertex_attribute_robustness: Default::default(),
                 _marker: PhantomData,
             }

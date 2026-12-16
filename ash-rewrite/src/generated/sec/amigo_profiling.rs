@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_AMIGO_PROFILING_FEATURES_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 amigo_profiling: Default::default(),
                 _marker: PhantomData,
             }
@@ -70,7 +70,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::AMIGO_PROFILING_SUBMIT_INFO_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 first_draw_timestamp: Default::default(),
                 swap_buffer_timestamp: Default::default(),
                 _marker: PhantomData,

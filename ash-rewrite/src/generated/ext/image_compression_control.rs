@@ -217,10 +217,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_COMPRESSION_CONTROL_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 compression_control_plane_count: Default::default(),
-                p_fixed_rate_flags: Default::default(),
+                p_fixed_rate_flags: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -263,7 +263,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_compression_control: Default::default(),
                 _marker: PhantomData,
             }
@@ -304,7 +304,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_COMPRESSION_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_compression_flags: Default::default(),
                 image_compression_fixed_rate_flags: Default::default(),
                 _marker: PhantomData,

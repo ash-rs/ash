@@ -207,7 +207,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_POWER_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 power_state: Default::default(),
                 _marker: PhantomData,
             }
@@ -238,7 +238,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_EVENT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 device_event: Default::default(),
                 _marker: PhantomData,
             }
@@ -269,7 +269,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPLAY_EVENT_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 display_event: Default::default(),
                 _marker: PhantomData,
             }
@@ -302,7 +302,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_COUNTER_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 surface_counters: Default::default(),
                 _marker: PhantomData,
             }

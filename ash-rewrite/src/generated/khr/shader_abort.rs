@@ -38,7 +38,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ABORT_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_abort: Default::default(),
                 _marker: PhantomData,
             }
@@ -71,7 +71,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_ABORT_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_shader_abort_message_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -108,9 +108,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_FAULT_SHADER_ABORT_MESSAGE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 message_data_size: Default::default(),
-                p_message_data: Default::default(),
+                p_message_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

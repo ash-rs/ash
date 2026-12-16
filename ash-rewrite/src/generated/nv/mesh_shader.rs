@@ -198,7 +198,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 task_shader: Default::default(),
                 mesh_shader: Default::default(),
                 _marker: PhantomData,
@@ -248,7 +248,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_draw_mesh_tasks_count: Default::default(),
                 max_task_work_group_invocations: Default::default(),
                 max_task_work_group_size: unsafe { zeroed() },

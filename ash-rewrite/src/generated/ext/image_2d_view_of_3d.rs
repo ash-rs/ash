@@ -48,7 +48,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_2D_VIEW_OF_3D_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image2_d_view_of3_d: Default::default(),
                 sampler2_d_view_of3_d: Default::default(),
                 _marker: PhantomData,

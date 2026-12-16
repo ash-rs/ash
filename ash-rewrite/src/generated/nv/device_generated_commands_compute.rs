@@ -176,7 +176,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 device_address: Default::default(),
                 size: Default::default(),
                 pipeline_device_address_capture_replay: Default::default(),
@@ -227,7 +227,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_generated_compute: Default::default(),
                 device_generated_compute_pipelines: Default::default(),
                 device_generated_compute_capture_replay: Default::default(),
@@ -280,7 +280,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline_bind_point: Default::default(),
                 pipeline: Default::default(),
                 _marker: PhantomData,

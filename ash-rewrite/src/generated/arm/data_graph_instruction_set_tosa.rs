@@ -176,11 +176,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 profile_count: Default::default(),
-                p_profiles: Default::default(),
+                p_profiles: ptr::null(),
                 extension_count: Default::default(),
-                p_extensions: Default::default(),
+                p_extensions: ptr::null(),
                 level: Default::default(),
                 _marker: PhantomData,
             }

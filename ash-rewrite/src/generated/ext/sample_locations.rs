@@ -201,11 +201,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SAMPLE_LOCATIONS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 sample_locations_per_pixel: Default::default(),
                 sample_location_grid_size: Default::default(),
                 sample_locations_count: Default::default(),
-                p_sample_locations: Default::default(),
+                p_sample_locations: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -308,11 +308,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 attachment_initial_sample_locations_count: Default::default(),
-                p_attachment_initial_sample_locations: Default::default(),
+                p_attachment_initial_sample_locations: ptr::null(),
                 post_subpass_sample_locations_count: Default::default(),
-                p_post_subpass_sample_locations: Default::default(),
+                p_post_subpass_sample_locations: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -364,7 +364,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 sample_locations_enable: Default::default(),
                 sample_locations_info: Default::default(),
                 _marker: PhantomData,
@@ -410,7 +410,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 sample_location_sample_counts: Default::default(),
                 max_sample_location_grid_size: Default::default(),
                 sample_location_coordinate_range: unsafe { zeroed() },
@@ -476,7 +476,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MULTISAMPLE_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_sample_location_grid_size: Default::default(),
                 _marker: PhantomData,
             }

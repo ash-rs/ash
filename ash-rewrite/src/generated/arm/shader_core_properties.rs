@@ -36,7 +36,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pixel_rate: Default::default(),
                 texel_rate: Default::default(),
                 fma_rate: Default::default(),

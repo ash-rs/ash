@@ -142,8 +142,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID,
-                p_next: Default::default(),
-                buffer: Default::default(),
+                p_next: ptr::null(),
+                buffer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -175,7 +175,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANDROID_HARDWARE_BUFFER_USAGE_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 android_hardware_buffer_usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -210,7 +210,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 allocation_size: Default::default(),
                 memory_type_bits: Default::default(),
                 _marker: PhantomData,
@@ -247,7 +247,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
                 _marker: PhantomData,
             }
@@ -288,7 +288,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 external_format: Default::default(),
                 format_features: Default::default(),
@@ -381,7 +381,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_FORMAT_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_format: Default::default(),
                 _marker: PhantomData,
             }
@@ -422,7 +422,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 external_format: Default::default(),
                 format_features: Default::default(),

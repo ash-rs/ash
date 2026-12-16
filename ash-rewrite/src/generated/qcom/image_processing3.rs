@@ -49,7 +49,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 image_gather_linear: Default::default(),
                 image_gather_extended_modes: Default::default(),
                 block_match_extended_clamp_to_edge: Default::default(),

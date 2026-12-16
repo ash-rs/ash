@@ -61,7 +61,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 dense_geometry_format: Default::default(),
                 _marker: PhantomData,
             }
@@ -101,7 +101,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 compressed_data: Default::default(),
                 data_size: Default::default(),
                 num_triangles: Default::default(),

@@ -108,7 +108,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 intra_refresh_modes: Default::default(),
                 max_intra_refresh_cycle_duration: Default::default(),
                 max_intra_refresh_active_reference_pictures: Default::default(),
@@ -179,7 +179,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 intra_refresh_mode: Default::default(),
                 _marker: PhantomData,
             }
@@ -216,7 +216,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 intra_refresh_cycle_duration: Default::default(),
                 intra_refresh_index: Default::default(),
                 _marker: PhantomData,
@@ -257,7 +257,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dirty_intra_refresh_regions: Default::default(),
                 _marker: PhantomData,
             }
@@ -296,7 +296,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_encode_intra_refresh: Default::default(),
                 _marker: PhantomData,
             }

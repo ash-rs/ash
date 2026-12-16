@@ -299,7 +299,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 performance_counter_query_pools: Default::default(),
                 performance_counter_multiple_query_pools: Default::default(),
                 _marker: PhantomData,
@@ -346,7 +346,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 allow_command_buffer_query_copies: Default::default(),
                 _marker: PhantomData,
             }
@@ -384,7 +384,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_COUNTER_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 unit: Default::default(),
                 scope: Default::default(),
                 storage: Default::default(),
@@ -432,7 +432,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_COUNTER_DESCRIPTION_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 name: unsafe { zeroed() },
                 category: unsafe { zeroed() },
@@ -518,10 +518,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 queue_family_index: Default::default(),
                 counter_index_count: Default::default(),
-                p_counter_indices: Default::default(),
+                p_counter_indices: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -557,7 +557,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACQUIRE_PROFILING_LOCK_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 timeout: Default::default(),
                 _marker: PhantomData,
@@ -595,7 +595,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_QUERY_SUBMIT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 counter_pass_index: Default::default(),
                 _marker: PhantomData,
             }

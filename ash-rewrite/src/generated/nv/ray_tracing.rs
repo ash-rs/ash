@@ -707,7 +707,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_SHADER_GROUP_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 general_shader: Default::default(),
                 closest_hit_shader: Default::default(),
@@ -766,12 +766,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RAY_TRACING_PIPELINE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 stage_count: Default::default(),
-                p_stages: Default::default(),
+                p_stages: ptr::null(),
                 group_count: Default::default(),
-                p_groups: Default::default(),
+                p_groups: ptr::null(),
                 max_recursion_depth: Default::default(),
                 layout: Default::default(),
                 base_pipeline_handle: Default::default(),
@@ -850,7 +850,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GEOMETRY_TRIANGLES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 vertex_data: Default::default(),
                 vertex_offset: Default::default(),
                 vertex_count: Default::default(),
@@ -934,7 +934,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GEOMETRY_AABB_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 aabb_data: Default::default(),
                 num_aab_bs: Default::default(),
                 stride: Default::default(),
@@ -1003,7 +1003,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GEOMETRY_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 geometry_type: Default::default(),
                 geometry: Default::default(),
                 flags: Default::default(),
@@ -1048,12 +1048,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 flags: Default::default(),
                 instance_count: Default::default(),
                 geometry_count: Default::default(),
-                p_geometries: Default::default(),
+                p_geometries: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1097,7 +1097,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 compacted_size: Default::default(),
                 info: Default::default(),
                 _marker: PhantomData,
@@ -1137,12 +1137,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_ACCELERATION_STRUCTURE_MEMORY_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acceleration_structure: Default::default(),
                 memory: Default::default(),
                 memory_offset: Default::default(),
                 device_index_count: Default::default(),
-                p_device_indices: Default::default(),
+                p_device_indices: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1192,9 +1192,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 acceleration_structure_count: Default::default(),
-                p_acceleration_structures: Default::default(),
+                p_acceleration_structures: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1230,7 +1230,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 acceleration_structure: Default::default(),
                 _marker: PhantomData,
@@ -1281,7 +1281,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_group_handle_size: Default::default(),
                 max_recursion_depth: Default::default(),
                 max_shader_group_stride: Default::default(),

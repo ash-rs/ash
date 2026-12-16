@@ -391,10 +391,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_UTILS_OBJECT_NAME_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 object_type: Default::default(),
                 object_handle: Default::default(),
-                p_object_name: Default::default(),
+                p_object_name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -440,12 +440,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_UTILS_OBJECT_TAG_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 object_type: Default::default(),
                 object_handle: Default::default(),
                 tag_name: Default::default(),
                 tag_size: Default::default(),
-                p_tag: Default::default(),
+                p_tag: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -486,8 +486,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_UTILS_LABEL_EXT,
-                p_next: Default::default(),
-                p_label_name: Default::default(),
+                p_next: ptr::null(),
+                p_label_name: ptr::null(),
                 color: unsafe { zeroed() },
                 _marker: PhantomData,
             }
@@ -535,12 +535,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 message_severity: Default::default(),
                 message_type: Default::default(),
                 pfn_user_callback: Default::default(),
-                p_user_data: Default::default(),
+                p_user_data: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -604,17 +604,17 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                p_message_id_name: Default::default(),
+                p_message_id_name: ptr::null(),
                 message_id_number: Default::default(),
-                p_message: Default::default(),
+                p_message: ptr::null(),
                 queue_label_count: Default::default(),
-                p_queue_labels: Default::default(),
+                p_queue_labels: ptr::null(),
                 cmd_buf_label_count: Default::default(),
-                p_cmd_buf_labels: Default::default(),
+                p_cmd_buf_labels: ptr::null(),
                 object_count: Default::default(),
-                p_objects: Default::default(),
+                p_objects: ptr::null(),
                 _marker: PhantomData,
             }
         }

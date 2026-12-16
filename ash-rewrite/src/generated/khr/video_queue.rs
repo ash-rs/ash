@@ -617,7 +617,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_VIDEO_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_codec_operations: Default::default(),
                 _marker: PhantomData,
             }
@@ -654,7 +654,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 query_result_status_support: Default::default(),
                 _marker: PhantomData,
             }
@@ -695,9 +695,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_PROFILE_LIST_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 profile_count: Default::default(),
-                p_profiles: Default::default(),
+                p_profiles: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -728,7 +728,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -764,7 +764,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_FORMAT_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 component_mapping: Default::default(),
                 image_create_flags: Default::default(),
@@ -833,7 +833,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 video_codec_operation: Default::default(),
                 chroma_subsampling: Default::default(),
                 luma_bit_depth: Default::default(),
@@ -899,7 +899,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 min_bitstream_buffer_offset_alignment: Default::default(),
                 min_bitstream_buffer_size_alignment: Default::default(),
@@ -986,7 +986,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_bind_index: Default::default(),
                 memory_requirements: Default::default(),
                 _marker: PhantomData,
@@ -1028,7 +1028,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BIND_VIDEO_SESSION_MEMORY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory_bind_index: Default::default(),
                 memory: Default::default(),
                 memory_offset: Default::default(),
@@ -1077,7 +1077,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_PICTURE_RESOURCE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 coded_offset: Default::default(),
                 coded_extent: Default::default(),
                 base_array_layer: Default::default(),
@@ -1124,9 +1124,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_REFERENCE_SLOT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 slot_index: Default::default(),
-                p_picture_resource: Default::default(),
+                p_picture_resource: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1171,16 +1171,16 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_SESSION_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 queue_family_index: Default::default(),
                 flags: Default::default(),
-                p_video_profile: Default::default(),
+                p_video_profile: ptr::null(),
                 picture_format: Default::default(),
                 max_coded_extent: Default::default(),
                 reference_picture_format: Default::default(),
                 max_dpb_slots: Default::default(),
                 max_active_reference_pictures: Default::default(),
-                p_std_header_version: Default::default(),
+                p_std_header_version: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1256,7 +1256,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 video_session_parameters_template: Default::default(),
                 video_session: Default::default(),
@@ -1300,7 +1300,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 update_sequence_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -1335,12 +1335,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_BEGIN_CODING_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 video_session: Default::default(),
                 video_session_parameters: Default::default(),
                 reference_slot_count: Default::default(),
-                p_reference_slots: Default::default(),
+                p_reference_slots: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1389,7 +1389,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_END_CODING_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -1420,7 +1420,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_CODING_CONTROL_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }

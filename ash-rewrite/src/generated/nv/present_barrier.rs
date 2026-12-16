@@ -38,7 +38,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_BARRIER_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_barrier: Default::default(),
                 _marker: PhantomData,
             }
@@ -71,7 +71,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SURFACE_CAPABILITIES_PRESENT_BARRIER_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_barrier_supported: Default::default(),
                 _marker: PhantomData,
             }
@@ -107,7 +107,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_PRESENT_BARRIER_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_barrier_enable: Default::default(),
                 _marker: PhantomData,
             }

@@ -258,10 +258,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_BINARY_CREATE_INFO_KHR,
-                p_next: Default::default(),
-                p_keys_and_data_info: Default::default(),
+                p_next: ptr::null(),
+                p_keys_and_data_info: ptr::null(),
                 pipeline: Default::default(),
-                p_pipeline_create_info: Default::default(),
+                p_pipeline_create_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -306,9 +306,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_BINARY_HANDLES_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline_binary_count: Default::default(),
-                p_pipeline_binaries: Default::default(),
+                p_pipeline_binaries: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -325,7 +325,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineBinaryDataKHR.html) · Struct
     pub struct PipelineBinaryDataKHR<'a> {
         pub data_size: usize,
@@ -334,6 +334,15 @@ pub(crate) mod items {
     }
     unsafe impl Send for PipelineBinaryDataKHR<'_> {}
     unsafe impl Sync for PipelineBinaryDataKHR<'_> {}
+    impl<'a> Default for PipelineBinaryDataKHR<'a> {
+        fn default() -> Self {
+            Self {
+                data_size: Default::default(),
+                p_data: ptr::null_mut(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> PipelineBinaryDataKHR<'a> {
         pub fn data(mut self, data: &'a mut [u8]) -> Self {
             self.data_size = data.len() as _;
@@ -343,7 +352,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineBinaryKeysAndDataKHR.html) · Struct
     pub struct PipelineBinaryKeysAndDataKHR<'a> {
         pub binary_count: u32,
@@ -353,6 +362,16 @@ pub(crate) mod items {
     }
     unsafe impl Send for PipelineBinaryKeysAndDataKHR<'_> {}
     unsafe impl Sync for PipelineBinaryKeysAndDataKHR<'_> {}
+    impl<'a> Default for PipelineBinaryKeysAndDataKHR<'a> {
+        fn default() -> Self {
+            Self {
+                binary_count: Default::default(),
+                p_pipeline_binary_keys: ptr::null(),
+                p_pipeline_binary_data: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> PipelineBinaryKeysAndDataKHR<'a> {
         pub fn pipeline_binary_keys(
             mut self,
@@ -391,7 +410,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_BINARY_KEY_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 key_size: Default::default(),
                 key: unsafe { zeroed() },
                 _marker: PhantomData,
@@ -434,9 +453,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_BINARY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 binary_count: Default::default(),
-                p_pipeline_binaries: Default::default(),
+                p_pipeline_binaries: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -470,7 +489,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RELEASE_CAPTURED_PIPELINE_DATA_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline: Default::default(),
                 _marker: PhantomData,
             }
@@ -501,7 +520,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_BINARY_DATA_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_binary: Default::default(),
                 _marker: PhantomData,
             }
@@ -534,7 +553,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -563,7 +582,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_binaries: Default::default(),
                 _marker: PhantomData,
             }
@@ -597,7 +616,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 disable_internal_cache: Default::default(),
                 _marker: PhantomData,
             }
@@ -635,7 +654,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_BINARY_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_binary_internal_cache: Default::default(),
                 pipeline_binary_internal_cache_control: Default::default(),
                 pipeline_binary_prefers_internal_cache: Default::default(),

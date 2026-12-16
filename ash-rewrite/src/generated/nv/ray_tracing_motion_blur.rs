@@ -80,7 +80,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_MOTION_BLUR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_motion_blur: Default::default(),
                 ray_tracing_motion_blur_pipeline_trace_rays_indirect: Default::default(),
                 _marker: PhantomData,
@@ -123,7 +123,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 vertex_data: Default::default(),
                 _marker: PhantomData,
             }
@@ -160,7 +160,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_MOTION_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_instances: Default::default(),
                 flags: Default::default(),
                 _marker: PhantomData,

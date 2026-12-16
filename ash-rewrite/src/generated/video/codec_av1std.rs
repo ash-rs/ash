@@ -628,8 +628,8 @@ pub(crate) mod items {
                 seq_force_integer_mv: Default::default(),
                 seq_force_screen_content_tools: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_color_config: Default::default(),
-                p_timing_info: Default::default(),
+                p_color_config: ptr::null(),
+                p_timing_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1012,10 +1012,10 @@ pub(crate) mod items {
                 context_update_tile_id: Default::default(),
                 tile_size_bytes_minus_1: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_mi_col_starts: Default::default(),
-                p_mi_row_starts: Default::default(),
-                p_width_in_sbs_minus1: Default::default(),
-                p_height_in_sbs_minus1: Default::default(),
+                p_mi_col_starts: ptr::null(),
+                p_mi_row_starts: ptr::null(),
+                p_width_in_sbs_minus1: ptr::null(),
+                p_height_in_sbs_minus1: ptr::null(),
                 _marker: PhantomData,
             }
         }

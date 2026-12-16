@@ -159,7 +159,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_HANDLE_INFO_NVX,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_view: Default::default(),
                 descriptor_type: Default::default(),
                 sampler: Default::default(),
@@ -201,7 +201,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_ADDRESS_PROPERTIES_NVX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_address: Default::default(),
                 size: Default::default(),
                 _marker: PhantomData,

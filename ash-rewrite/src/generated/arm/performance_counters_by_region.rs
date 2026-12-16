@@ -150,7 +150,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 performance_counters_by_region: Default::default(),
                 _marker: PhantomData,
             }
@@ -191,7 +191,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PERFORMANCE_COUNTERS_BY_REGION_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_per_region_performance_counters: Default::default(),
                 performance_counter_region_size: Default::default(),
                 row_stride_alignment: Default::default(),
@@ -251,7 +251,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_COUNTER_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 counter_id: Default::default(),
                 _marker: PhantomData,
             }
@@ -282,7 +282,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PERFORMANCE_COUNTER_DESCRIPTION_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 name: unsafe { zeroed() },
                 _marker: PhantomData,
@@ -346,12 +346,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDER_PASS_PERFORMANCE_COUNTERS_BY_REGION_BEGIN_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 counter_address_count: Default::default(),
-                p_counter_addresses: Default::default(),
+                p_counter_addresses: ptr::null(),
                 serialize_regions: Default::default(),
                 counter_index_count: Default::default(),
-                p_counter_indices: Default::default(),
+                p_counter_indices: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

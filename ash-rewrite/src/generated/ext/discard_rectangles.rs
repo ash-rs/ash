@@ -165,7 +165,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_discard_rectangles: Default::default(),
                 _marker: PhantomData,
             }
@@ -202,11 +202,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 discard_rectangle_mode: Default::default(),
                 discard_rectangle_count: Default::default(),
-                p_discard_rectangles: Default::default(),
+                p_discard_rectangles: ptr::null(),
                 _marker: PhantomData,
             }
         }

@@ -256,7 +256,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_vector: Default::default(),
                 cooperative_vector_training: Default::default(),
                 _marker: PhantomData,
@@ -300,7 +300,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 input_type: Default::default(),
                 input_interpretation: Default::default(),
                 matrix_interpretation: Default::default(),
@@ -371,7 +371,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 cooperative_vector_supported_stages: Default::default(),
                 cooperative_vector_training_float16_accumulation: Default::default(),
                 cooperative_vector_training_float32_accumulation: Default::default(),
@@ -442,10 +442,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_size: Default::default(),
                 src_data: Default::default(),
-                p_dst_size: Default::default(),
+                p_dst_size: ptr::null_mut(),
                 dst_data: Default::default(),
                 src_component_type: Default::default(),
                 dst_component_type: Default::default(),

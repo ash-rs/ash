@@ -113,8 +113,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM,
-                p_next: Default::default(),
-                p_operation: Default::default(),
+                p_next: ptr::null(),
+                p_operation: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -152,7 +152,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 data_graph_model: Default::default(),
                 _marker: PhantomData,
             }

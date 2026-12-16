@@ -280,7 +280,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_timing: Default::default(),
                 present_at_absolute_time: Default::default(),
                 present_at_relative_time: Default::default(),
@@ -332,7 +332,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_TIMING_SURFACE_CAPABILITIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_timing_supported: Default::default(),
                 present_at_absolute_time_supported: Default::default(),
                 present_at_relative_time_supported: Default::default(),
@@ -393,7 +393,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_TIMING_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 refresh_duration: Default::default(),
                 refresh_interval: Default::default(),
                 _marker: PhantomData,
@@ -431,10 +431,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_TIME_DOMAIN_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 time_domain_count: Default::default(),
-                p_time_domains: Default::default(),
-                p_time_domain_ids: Default::default(),
+                p_time_domains: ptr::null_mut(),
+                p_time_domain_ids: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -494,7 +494,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PAST_PRESENTATION_TIMING_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 swapchain: Default::default(),
                 _marker: PhantomData,
@@ -533,11 +533,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PAST_PRESENTATION_TIMING_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 timing_properties_counter: Default::default(),
                 time_domains_counter: Default::default(),
                 presentation_timing_count: Default::default(),
-                p_presentation_timings: Default::default(),
+                p_presentation_timings: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -588,11 +588,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PAST_PRESENTATION_TIMING_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 present_id: Default::default(),
                 target_time: Default::default(),
                 present_stage_count: Default::default(),
-                p_present_stages: Default::default(),
+                p_present_stages: ptr::null_mut(),
                 time_domain: Default::default(),
                 time_domain_id: Default::default(),
                 report_complete: Default::default(),
@@ -651,9 +651,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_TIMINGS_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain_count: Default::default(),
-                p_timing_infos: Default::default(),
+                p_timing_infos: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -691,7 +691,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRESENT_TIMING_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 target_time: Default::default(),
                 time_domain_id: Default::default(),
@@ -752,7 +752,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 swapchain: Default::default(),
                 present_stage: Default::default(),
                 time_domain_id: Default::default(),

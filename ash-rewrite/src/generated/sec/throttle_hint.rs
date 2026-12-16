@@ -43,7 +43,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 throttle_hint: Default::default(),
                 _marker: PhantomData,
             }
@@ -75,7 +75,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::THROTTLE_HINT_SUBMIT_INFO_SEC,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 throttle_hint: Default::default(),
                 _marker: PhantomData,
             }

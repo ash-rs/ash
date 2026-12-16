@@ -65,7 +65,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ADDRESS_BINDING_REPORT_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 report_address_binding: Default::default(),
                 _marker: PhantomData,
             }
@@ -101,7 +101,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 base_address: Default::default(),
                 size: Default::default(),

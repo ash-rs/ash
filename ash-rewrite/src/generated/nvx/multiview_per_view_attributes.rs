@@ -52,7 +52,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES_NVX,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 per_view_position_all_components: Default::default(),
                 _marker: PhantomData,
             }
@@ -94,7 +94,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO_NVX,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 per_view_attributes: Default::default(),
                 per_view_attributes_position_x_only: Default::default(),
                 _marker: PhantomData,

@@ -1522,7 +1522,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_PRIVATE_DATA_CREATE_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 private_data_slot_request_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -1556,7 +1556,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PRIVATE_DATA_SLOT_CREATE_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -1591,7 +1591,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 private_data: Default::default(),
                 _marker: PhantomData,
             }
@@ -1622,8 +1622,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_BUFFER_MEMORY_REQUIREMENTS,
-                p_next: Default::default(),
-                p_create_info: Default::default(),
+                p_next: ptr::null(),
+                p_create_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1654,8 +1654,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_IMAGE_MEMORY_REQUIREMENTS,
-                p_next: Default::default(),
-                p_create_info: Default::default(),
+                p_next: ptr::null(),
+                p_create_info: ptr::null(),
                 plane_aspect: Default::default(),
                 _marker: PhantomData,
             }
@@ -1696,7 +1696,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 inline_uniform_block: Default::default(),
                 descriptor_binding_inline_uniform_block_update_after_bind: Default::default(),
                 _marker: PhantomData,
@@ -1743,7 +1743,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_inline_uniform_block_size: Default::default(),
                 max_per_stage_descriptor_inline_uniform_blocks: Default::default(),
                 max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: Default::default(),
@@ -1812,9 +1812,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 data_size: Default::default(),
-                p_data: Default::default(),
+                p_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -1848,7 +1848,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_inline_uniform_block_bindings: Default::default(),
                 _marker: PhantomData,
             }
@@ -1886,7 +1886,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 maintenance4: Default::default(),
                 _marker: PhantomData,
             }
@@ -1919,7 +1919,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_buffer_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -1955,7 +1955,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 texture_compression_astc_hdr: Default::default(),
                 _marker: PhantomData,
             }
@@ -2024,10 +2024,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_CREATION_FEEDBACK_CREATE_INFO,
-                p_next: Default::default(),
-                p_pipeline_creation_feedback: Default::default(),
+                p_next: ptr::null(),
+                p_pipeline_creation_feedback: ptr::null_mut(),
                 pipeline_stage_creation_feedback_count: Default::default(),
-                p_pipeline_stage_creation_feedbacks: Default::default(),
+                p_pipeline_stage_creation_feedbacks: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -2075,7 +2075,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_demote_to_helper_invocation: Default::default(),
                 _marker: PhantomData,
             }
@@ -2116,7 +2116,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 storage_texel_buffer_offset_alignment_bytes: Default::default(),
                 storage_texel_buffer_offset_single_texel_alignment: Default::default(),
                 uniform_texel_buffer_offset_alignment_bytes: Default::default(),
@@ -2182,7 +2182,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 subgroup_size_control: Default::default(),
                 compute_full_subgroups: Default::default(),
                 _marker: PhantomData,
@@ -2224,7 +2224,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_subgroup_size: Default::default(),
                 max_subgroup_size: Default::default(),
                 max_compute_workgroup_subgroups: Default::default(),
@@ -2281,7 +2281,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 required_subgroup_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -2317,7 +2317,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 pipeline_creation_cache_control: Default::default(),
                 _marker: PhantomData,
             }
@@ -2370,7 +2370,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VULKAN_1_3_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 robust_image_access: Default::default(),
                 inline_uniform_block: Default::default(),
                 descriptor_binding_inline_uniform_block_update_after_bind: Default::default(),
@@ -2542,7 +2542,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_subgroup_size: Default::default(),
                 max_subgroup_size: Default::default(),
                 max_compute_workgroup_subgroups: Default::default(),
@@ -2964,7 +2964,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_TOOL_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 name: unsafe { zeroed() },
                 version: unsafe { zeroed() },
                 purposes: Default::default(),
@@ -3059,7 +3059,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_zero_initialize_workgroup_memory: Default::default(),
                 _marker: PhantomData,
             }
@@ -3098,7 +3098,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 robust_image_access: Default::default(),
                 _marker: PhantomData,
             }
@@ -3131,7 +3131,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_COPY_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_offset: Default::default(),
                 dst_offset: Default::default(),
                 size: Default::default(),
@@ -3176,7 +3176,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_COPY_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_subresource: Default::default(),
                 src_offset: Default::default(),
                 dst_subresource: Default::default(),
@@ -3236,7 +3236,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_BLIT_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_subresource: Default::default(),
                 src_offsets: unsafe { zeroed() },
                 dst_subresource: Default::default(),
@@ -3293,7 +3293,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_IMAGE_COPY_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 buffer_offset: Default::default(),
                 buffer_row_length: Default::default(),
                 buffer_image_height: Default::default(),
@@ -3356,7 +3356,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_RESOLVE_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_subresource: Default::default(),
                 src_offset: Default::default(),
                 dst_subresource: Default::default(),
@@ -3416,11 +3416,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_BUFFER_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_buffer: Default::default(),
                 dst_buffer: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -3464,13 +3464,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_IMAGE_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_image: Default::default(),
                 src_image_layout: Default::default(),
                 dst_image: Default::default(),
                 dst_image_layout: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -3523,13 +3523,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BLIT_IMAGE_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_image: Default::default(),
                 src_image_layout: Default::default(),
                 dst_image: Default::default(),
                 dst_image_layout: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 filter: Default::default(),
                 _marker: PhantomData,
             }
@@ -3585,12 +3585,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_BUFFER_TO_IMAGE_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_buffer: Default::default(),
                 dst_image: Default::default(),
                 dst_image_layout: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -3637,12 +3637,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_IMAGE_TO_BUFFER_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_image: Default::default(),
                 src_image_layout: Default::default(),
                 dst_buffer: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -3690,13 +3690,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RESOLVE_IMAGE_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_image: Default::default(),
                 src_image_layout: Default::default(),
                 dst_image: Default::default(),
                 dst_image_layout: Default::default(),
                 region_count: Default::default(),
-                p_regions: Default::default(),
+                p_regions: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -3748,7 +3748,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_terminate_invocation: Default::default(),
                 _marker: PhantomData,
             }
@@ -3786,7 +3786,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_BARRIER_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_stage_mask: Default::default(),
                 src_access_mask: Default::default(),
                 dst_stage_mask: Default::default(),
@@ -3847,7 +3847,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_MEMORY_BARRIER_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_stage_mask: Default::default(),
                 src_access_mask: Default::default(),
                 dst_stage_mask: Default::default(),
@@ -3940,7 +3940,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::BUFFER_MEMORY_BARRIER_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_stage_mask: Default::default(),
                 src_access_mask: Default::default(),
                 dst_stage_mask: Default::default(),
@@ -4023,14 +4023,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEPENDENCY_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dependency_flags: Default::default(),
                 memory_barrier_count: Default::default(),
-                p_memory_barriers: Default::default(),
+                p_memory_barriers: ptr::null(),
                 buffer_memory_barrier_count: Default::default(),
-                p_buffer_memory_barriers: Default::default(),
+                p_buffer_memory_barriers: ptr::null(),
                 image_memory_barrier_count: Default::default(),
-                p_image_memory_barriers: Default::default(),
+                p_image_memory_barriers: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -4090,7 +4090,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SEMAPHORE_SUBMIT_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 semaphore: Default::default(),
                 value: Default::default(),
                 stage_mask: Default::default(),
@@ -4137,7 +4137,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_SUBMIT_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 command_buffer: Default::default(),
                 device_mask: Default::default(),
                 _marker: PhantomData,
@@ -4179,14 +4179,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SUBMIT_INFO_2,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 wait_semaphore_info_count: Default::default(),
-                p_wait_semaphore_infos: Default::default(),
+                p_wait_semaphore_infos: ptr::null(),
                 command_buffer_info_count: Default::default(),
-                p_command_buffer_infos: Default::default(),
+                p_command_buffer_infos: ptr::null(),
                 signal_semaphore_info_count: Default::default(),
-                p_signal_semaphore_infos: Default::default(),
+                p_signal_semaphore_infos: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -4244,7 +4244,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 synchronization2: Default::default(),
                 _marker: PhantomData,
             }
@@ -4280,7 +4280,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_integer_dot_product: Default::default(),
                 _marker: PhantomData,
             }
@@ -4346,7 +4346,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 integer_dot_product8_bit_unsigned_accelerated: Default::default(),
                 integer_dot_product8_bit_signed_accelerated: Default::default(),
                 integer_dot_product8_bit_mixed_signedness_accelerated: Default::default(),
@@ -4655,7 +4655,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FORMAT_PROPERTIES_3,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 linear_tiling_features: Default::default(),
                 optimal_tiling_features: Default::default(),
                 buffer_features: Default::default(),
@@ -4711,10 +4711,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_RENDERING_CREATE_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 view_mask: Default::default(),
                 color_attachment_count: Default::default(),
-                p_color_attachment_formats: Default::default(),
+                p_color_attachment_formats: ptr::null(),
                 depth_attachment_format: Default::default(),
                 stencil_attachment_format: Default::default(),
                 _marker: PhantomData,
@@ -4775,15 +4775,15 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 render_area: Default::default(),
                 layer_count: Default::default(),
                 view_mask: Default::default(),
                 color_attachment_count: Default::default(),
-                p_color_attachments: Default::default(),
-                p_depth_attachment: Default::default(),
-                p_stencil_attachment: Default::default(),
+                p_color_attachments: ptr::null(),
+                p_depth_attachment: ptr::null(),
+                p_stencil_attachment: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -4854,7 +4854,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::RENDERING_ATTACHMENT_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image_view: Default::default(),
                 image_layout: Default::default(),
                 resolve_mode: Default::default(),
@@ -4927,7 +4927,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 dynamic_rendering: Default::default(),
                 _marker: PhantomData,
             }
@@ -4966,11 +4966,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_INHERITANCE_RENDERING_INFO,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 view_mask: Default::default(),
                 color_attachment_count: Default::default(),
-                p_color_attachment_formats: Default::default(),
+                p_color_attachment_formats: ptr::null(),
                 depth_attachment_format: Default::default(),
                 stencil_attachment_format: Default::default(),
                 rasterization_samples: Default::default(),

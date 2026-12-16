@@ -36,7 +36,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEDICATED_ALLOCATION_IMAGE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dedicated_allocation: Default::default(),
                 _marker: PhantomData,
             }
@@ -69,7 +69,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEDICATED_ALLOCATION_BUFFER_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 dedicated_allocation: Default::default(),
                 _marker: PhantomData,
             }
@@ -103,7 +103,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 image: Default::default(),
                 buffer: Default::default(),
                 _marker: PhantomData,

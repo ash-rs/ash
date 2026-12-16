@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEDICATED_ALLOCATION_IMAGE_ALIASING_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 dedicated_allocation_image_aliasing: Default::default(),
                 _marker: PhantomData,
             }

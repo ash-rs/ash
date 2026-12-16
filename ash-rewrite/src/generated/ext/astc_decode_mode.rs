@@ -35,7 +35,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_ASTC_DECODE_MODE_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 decode_mode: Default::default(),
                 _marker: PhantomData,
             }
@@ -70,7 +70,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 decode_mode_shared_exponent: Default::default(),
                 _marker: PhantomData,
             }

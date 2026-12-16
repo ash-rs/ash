@@ -128,10 +128,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 viewport_w_scaling_enable: Default::default(),
                 viewport_count: Default::default(),
-                p_viewport_w_scalings: Default::default(),
+                p_viewport_w_scalings: ptr::null(),
                 _marker: PhantomData,
             }
         }

@@ -467,8 +467,8 @@ pub(crate) mod items {
                 cpb_cnt_minus1: unsafe { zeroed() },
                 elemental_duration_in_tc_minus1: unsafe { zeroed() },
                 reserved: unsafe { zeroed() },
-                p_sub_layer_hrd_parameters_nal: Default::default(),
-                p_sub_layer_hrd_parameters_vcl: Default::default(),
+                p_sub_layer_hrd_parameters_nal: ptr::null(),
+                p_sub_layer_hrd_parameters_vcl: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -648,7 +648,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H265VideoParameterSet<'a> {
         pub flags: vk::H265VpsFlags,
@@ -667,6 +667,25 @@ pub(crate) mod items {
     }
     unsafe impl Send for H265VideoParameterSet<'_> {}
     unsafe impl Sync for H265VideoParameterSet<'_> {}
+    impl<'a> Default for H265VideoParameterSet<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                vps_video_parameter_set_id: Default::default(),
+                vps_max_sub_layers_minus1: Default::default(),
+                reserved1: Default::default(),
+                reserved2: Default::default(),
+                vps_num_units_in_tick: Default::default(),
+                vps_time_scale: Default::default(),
+                vps_num_ticks_poc_diff_one_minus1: Default::default(),
+                reserved3: Default::default(),
+                p_dec_pic_buf_mgr: ptr::null(),
+                p_hrd_parameters: ptr::null(),
+                p_profile_tier_level: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H265VideoParameterSet<'a> {
         pub fn flags(mut self, flags: vk::H265VpsFlags) -> Self {
             self.flags = flags;
@@ -1308,7 +1327,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H265SequenceParameterSetVui<'a> {
         pub flags: vk::H265SpsVuiFlags,
@@ -1341,6 +1360,39 @@ pub(crate) mod items {
     }
     unsafe impl Send for H265SequenceParameterSetVui<'_> {}
     unsafe impl Sync for H265SequenceParameterSetVui<'_> {}
+    impl<'a> Default for H265SequenceParameterSetVui<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                aspect_ratio_idc: Default::default(),
+                sar_width: Default::default(),
+                sar_height: Default::default(),
+                video_format: Default::default(),
+                colour_primaries: Default::default(),
+                transfer_characteristics: Default::default(),
+                matrix_coeffs: Default::default(),
+                chroma_sample_loc_type_top_field: Default::default(),
+                chroma_sample_loc_type_bottom_field: Default::default(),
+                reserved1: Default::default(),
+                reserved2: Default::default(),
+                def_disp_win_left_offset: Default::default(),
+                def_disp_win_right_offset: Default::default(),
+                def_disp_win_top_offset: Default::default(),
+                def_disp_win_bottom_offset: Default::default(),
+                vui_num_units_in_tick: Default::default(),
+                vui_time_scale: Default::default(),
+                vui_num_ticks_poc_diff_one_minus1: Default::default(),
+                min_spatial_segmentation_idc: Default::default(),
+                reserved3: Default::default(),
+                max_bytes_per_pic_denom: Default::default(),
+                max_bits_per_min_cu_denom: Default::default(),
+                log2_max_mv_length_horizontal: Default::default(),
+                log2_max_mv_length_vertical: Default::default(),
+                p_hrd_parameters: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H265SequenceParameterSetVui<'a> {
         pub fn flags(mut self, flags: vk::H265SpsVuiFlags) -> Self {
             self.flags = flags;
@@ -2002,7 +2054,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct H265SequenceParameterSet<'a> {
         pub flags: vk::H265SpsFlags,
@@ -2048,6 +2100,52 @@ pub(crate) mod items {
     }
     unsafe impl Send for H265SequenceParameterSet<'_> {}
     unsafe impl Sync for H265SequenceParameterSet<'_> {}
+    impl<'a> Default for H265SequenceParameterSet<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                chroma_format_idc: Default::default(),
+                pic_width_in_luma_samples: Default::default(),
+                pic_height_in_luma_samples: Default::default(),
+                sps_video_parameter_set_id: Default::default(),
+                sps_max_sub_layers_minus1: Default::default(),
+                sps_seq_parameter_set_id: Default::default(),
+                bit_depth_luma_minus8: Default::default(),
+                bit_depth_chroma_minus8: Default::default(),
+                log2_max_pic_order_cnt_lsb_minus4: Default::default(),
+                log2_min_luma_coding_block_size_minus3: Default::default(),
+                log2_diff_max_min_luma_coding_block_size: Default::default(),
+                log2_min_luma_transform_block_size_minus2: Default::default(),
+                log2_diff_max_min_luma_transform_block_size: Default::default(),
+                max_transform_hierarchy_depth_inter: Default::default(),
+                max_transform_hierarchy_depth_intra: Default::default(),
+                num_short_term_ref_pic_sets: Default::default(),
+                num_long_term_ref_pics_sps: Default::default(),
+                pcm_sample_bit_depth_luma_minus1: Default::default(),
+                pcm_sample_bit_depth_chroma_minus1: Default::default(),
+                log2_min_pcm_luma_coding_block_size_minus3: Default::default(),
+                log2_diff_max_min_pcm_luma_coding_block_size: Default::default(),
+                reserved1: Default::default(),
+                reserved2: Default::default(),
+                palette_max_size: Default::default(),
+                delta_palette_max_predictor_size: Default::default(),
+                motion_vector_resolution_control_idc: Default::default(),
+                sps_num_palette_predictor_initializers_minus1: Default::default(),
+                conf_win_left_offset: Default::default(),
+                conf_win_right_offset: Default::default(),
+                conf_win_top_offset: Default::default(),
+                conf_win_bottom_offset: Default::default(),
+                p_profile_tier_level: ptr::null(),
+                p_dec_pic_buf_mgr: ptr::null(),
+                p_scaling_lists: ptr::null(),
+                p_short_term_ref_pic_set: ptr::null(),
+                p_long_term_ref_pics_sps: ptr::null(),
+                p_sequence_parameter_set_vui: ptr::null(),
+                p_predictor_palette_entries: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> H265SequenceParameterSet<'a> {
         pub fn flags(mut self, flags: vk::H265SpsFlags) -> Self {
             self.flags = flags;
@@ -2850,8 +2948,8 @@ pub(crate) mod items {
                 column_width_minus1: unsafe { zeroed() },
                 row_height_minus1: unsafe { zeroed() },
                 reserved3: Default::default(),
-                p_scaling_lists: Default::default(),
-                p_predictor_palette_entries: Default::default(),
+                p_scaling_lists: ptr::null(),
+                p_predictor_palette_entries: ptr::null(),
                 _marker: PhantomData,
             }
         }

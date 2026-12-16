@@ -199,10 +199,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VALIDATION_CACHE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 initial_data_size: Default::default(),
-                p_initial_data: Default::default(),
+                p_initial_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -242,7 +242,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 validation_cache: Default::default(),
                 _marker: PhantomData,
             }

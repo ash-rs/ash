@@ -146,7 +146,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 handle_type: Default::default(),
                 handle: Default::default(),
                 _marker: PhantomData,
@@ -185,7 +185,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 memory_type_bits: Default::default(),
                 _marker: PhantomData,
             }
@@ -217,7 +217,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

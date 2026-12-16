@@ -416,7 +416,7 @@ pub(crate) mod items {
     }
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
     pub struct EncodeH265SliceSegmentHeader<'a> {
         pub flags: vk::EncodeH265SliceSegmentHeaderFlags,
@@ -438,6 +438,28 @@ pub(crate) mod items {
     }
     unsafe impl Send for EncodeH265SliceSegmentHeader<'_> {}
     unsafe impl Sync for EncodeH265SliceSegmentHeader<'_> {}
+    impl<'a> Default for EncodeH265SliceSegmentHeader<'a> {
+        fn default() -> Self {
+            Self {
+                flags: Default::default(),
+                slice_type: Default::default(),
+                slice_segment_address: Default::default(),
+                collocated_ref_idx: Default::default(),
+                max_num_merge_cand: Default::default(),
+                slice_cb_qp_offset: Default::default(),
+                slice_cr_qp_offset: Default::default(),
+                slice_beta_offset_div2: Default::default(),
+                slice_tc_offset_div2: Default::default(),
+                slice_act_y_qp_offset: Default::default(),
+                slice_act_cb_qp_offset: Default::default(),
+                slice_act_cr_qp_offset: Default::default(),
+                slice_qp_delta: Default::default(),
+                reserved1: Default::default(),
+                p_weight_table: ptr::null(),
+                _marker: PhantomData,
+            }
+        }
+    }
     impl<'a> EncodeH265SliceSegmentHeader<'a> {
         pub fn flags(mut self, flags: vk::EncodeH265SliceSegmentHeaderFlags) -> Self {
             self.flags = flags;
@@ -797,9 +819,9 @@ pub(crate) mod items {
                 pic_order_cnt_val: Default::default(),
                 temporal_id: Default::default(),
                 reserved1: unsafe { zeroed() },
-                p_ref_lists: Default::default(),
-                p_short_term_ref_pic_set: Default::default(),
-                p_long_term_ref_pics: Default::default(),
+                p_ref_lists: ptr::null(),
+                p_short_term_ref_pic_set: ptr::null(),
+                p_long_term_ref_pics: ptr::null(),
                 _marker: PhantomData,
             }
         }

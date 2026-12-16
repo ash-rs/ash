@@ -42,7 +42,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_4444_FORMATS_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format_a4r4g4b4: Default::default(),
                 format_a4b4g4r4: Default::default(),
                 _marker: PhantomData,

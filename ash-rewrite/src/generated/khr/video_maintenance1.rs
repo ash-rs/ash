@@ -68,7 +68,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_maintenance1: Default::default(),
                 _marker: PhantomData,
             }
@@ -103,7 +103,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_INLINE_QUERY_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 query_pool: Default::default(),
                 first_query: Default::default(),
                 query_count: Default::default(),

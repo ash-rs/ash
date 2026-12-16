@@ -165,7 +165,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CONDITIONAL_RENDERING_BEGIN_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 buffer: Default::default(),
                 offset: Default::default(),
                 flags: Default::default(),
@@ -209,7 +209,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 conditional_rendering_enable: Default::default(),
                 _marker: PhantomData,
             }
@@ -249,7 +249,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_CONDITIONAL_RENDERING_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 conditional_rendering: Default::default(),
                 inherited_conditional_rendering: Default::default(),
                 _marker: PhantomData,

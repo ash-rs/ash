@@ -49,7 +49,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_POSITION_FETCH_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ray_tracing_position_fetch: Default::default(),
                 _marker: PhantomData,
             }

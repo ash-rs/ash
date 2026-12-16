@@ -616,14 +616,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MICROMAP_BUILD_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 ty: Default::default(),
                 flags: Default::default(),
                 mode: Default::default(),
                 dst_micromap: Default::default(),
                 usage_counts_count: Default::default(),
-                p_usage_counts: Default::default(),
-                pp_usage_counts: Default::default(),
+                p_usage_counts: ptr::null(),
+                pp_usage_counts: ptr::null(),
                 data: Default::default(),
                 scratch_data: Default::default(),
                 triangle_array: Default::default(),
@@ -709,7 +709,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MICROMAP_CREATE_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 create_flags: Default::default(),
                 buffer: Default::default(),
                 offset: Default::default(),
@@ -765,8 +765,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MICROMAP_VERSION_INFO_EXT,
-                p_next: Default::default(),
-                p_version_data: Default::default(),
+                p_next: ptr::null(),
+                p_version_data: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -801,7 +801,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MICROMAP_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -844,7 +844,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MICROMAP_TO_MEMORY_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -887,7 +887,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MEMORY_TO_MICROMAP_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src: Default::default(),
                 dst: Default::default(),
                 mode: Default::default(),
@@ -930,7 +930,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MICROMAP_BUILD_SIZES_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 micromap_size: Default::default(),
                 build_scratch_size: Default::default(),
                 discardable: Default::default(),
@@ -1003,7 +1003,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 micromap: Default::default(),
                 micromap_capture_replay: Default::default(),
                 micromap_host_commands: Default::default(),
@@ -1048,7 +1048,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_opacity2_state_subdivision_level: Default::default(),
                 max_opacity4_state_subdivision_level: Default::default(),
                 _marker: PhantomData,
@@ -1105,14 +1105,14 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 index_type: Default::default(),
                 index_buffer: Default::default(),
                 index_stride: Default::default(),
                 base_triangle: Default::default(),
                 usage_counts_count: Default::default(),
-                p_usage_counts: Default::default(),
-                pp_usage_counts: Default::default(),
+                p_usage_counts: ptr::null(),
+                pp_usage_counts: ptr::null(),
                 micromap: Default::default(),
                 _marker: PhantomData,
             }

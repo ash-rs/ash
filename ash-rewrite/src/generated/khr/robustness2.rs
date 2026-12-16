@@ -39,7 +39,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 robust_buffer_access2: Default::default(),
                 robust_image_access2: Default::default(),
                 null_descriptor: Default::default(),
@@ -83,7 +83,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 robust_storage_buffer_access_size_alignment: Default::default(),
                 robust_uniform_buffer_access_size_alignment: Default::default(),
                 _marker: PhantomData,

@@ -227,7 +227,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 flags: Default::default(),
                 max_level_idc: Default::default(),
                 max_slice_count: Default::default(),
@@ -351,7 +351,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 preferred_rate_control_flags: Default::default(),
                 preferred_gop_frame_count: Default::default(),
                 preferred_idr_period: Default::default(),
@@ -450,7 +450,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_max_level_idc: Default::default(),
                 max_level_idc: Default::default(),
                 _marker: PhantomData,
@@ -492,11 +492,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_sps_count: Default::default(),
-                p_std_sp_ss: Default::default(),
+                p_std_sp_ss: ptr::null(),
                 std_pps_count: Default::default(),
-                p_std_pp_ss: Default::default(),
+                p_std_pp_ss: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -545,10 +545,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 max_std_sps_count: Default::default(),
                 max_std_pps_count: Default::default(),
-                p_parameters_add_info: Default::default(),
+                p_parameters_add_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -595,7 +595,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 write_std_sps: Default::default(),
                 write_std_pps: Default::default(),
                 std_sps_id: Default::default(),
@@ -645,7 +645,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 has_std_sps_overrides: Default::default(),
                 has_std_pps_overrides: Default::default(),
                 _marker: PhantomData,
@@ -683,8 +683,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR,
-                p_next: Default::default(),
-                p_std_reference_info: Default::default(),
+                p_next: ptr::null(),
+                p_std_reference_info: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -722,10 +722,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_PICTURE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 nalu_slice_entry_count: Default::default(),
-                p_nalu_slice_entries: Default::default(),
-                p_std_picture_info: Default::default(),
+                p_nalu_slice_entries: ptr::null(),
+                p_std_picture_info: ptr::null(),
                 generate_prefix_nalu: Default::default(),
                 _marker: PhantomData,
             }
@@ -775,7 +775,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_PROFILE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 std_profile_idc: Default::default(),
                 _marker: PhantomData,
             }
@@ -807,9 +807,9 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 constant_qp: Default::default(),
-                p_std_slice_header: Default::default(),
+                p_std_slice_header: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -854,7 +854,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 gop_frame_count: Default::default(),
                 idr_period: Default::default(),
@@ -963,7 +963,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_gop_remaining_frames: Default::default(),
                 gop_remaining_i: Default::default(),
                 gop_remaining_p: Default::default(),
@@ -1019,7 +1019,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 use_min_qp: Default::default(),
                 min_qp: Default::default(),
                 use_max_qp: Default::default(),

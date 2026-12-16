@@ -37,7 +37,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_subgroup_clock: Default::default(),
                 shader_device_clock: Default::default(),
                 _marker: PhantomData,

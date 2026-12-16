@@ -122,12 +122,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_FENCE_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 fence: Default::default(),
                 flags: Default::default(),
                 handle_type: Default::default(),
                 handle: Default::default(),
-                name: Default::default(),
+                name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -180,10 +180,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXPORT_FENCE_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
-                p_attributes: Default::default(),
+                p_next: ptr::null(),
+                p_attributes: ptr::null(),
                 dw_access: Default::default(),
-                name: Default::default(),
+                name: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -222,7 +222,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::FENCE_GET_WIN32_HANDLE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 fence: Default::default(),
                 handle_type: Default::default(),
                 _marker: PhantomData,

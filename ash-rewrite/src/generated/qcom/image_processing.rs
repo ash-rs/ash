@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 filter_center: Default::default(),
                 filter_size: Default::default(),
                 num_phases: Default::default(),
@@ -137,7 +137,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_FEATURES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 texture_sample_weighted: Default::default(),
                 texture_box_filter: Default::default(),
                 texture_block_match: Default::default(),
@@ -184,7 +184,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_IMAGE_PROCESSING_PROPERTIES_QCOM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_weight_filter_phases: Default::default(),
                 max_weight_filter_dimension: Default::default(),
                 max_block_match_region: Default::default(),

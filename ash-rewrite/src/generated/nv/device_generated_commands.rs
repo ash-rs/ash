@@ -351,7 +351,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 device_generated_commands: Default::default(),
                 _marker: PhantomData,
             }
@@ -396,7 +396,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_graphics_shader_group_count: Default::default(),
                 max_indirect_sequence_count: Default::default(),
                 max_indirect_commands_token_count: Default::default(),
@@ -497,11 +497,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GRAPHICS_SHADER_GROUP_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 stage_count: Default::default(),
-                p_stages: Default::default(),
-                p_vertex_input_state: Default::default(),
-                p_tessellation_state: Default::default(),
+                p_stages: ptr::null(),
+                p_vertex_input_state: ptr::null(),
+                p_tessellation_state: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -555,11 +555,11 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 group_count: Default::default(),
-                p_groups: Default::default(),
+                p_groups: ptr::null(),
                 pipeline_count: Default::default(),
-                p_pipelines: Default::default(),
+                p_pipelines: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -710,7 +710,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_COMMANDS_LAYOUT_TOKEN_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 token_type: Default::default(),
                 stream: Default::default(),
                 offset: Default::default(),
@@ -722,8 +722,8 @@ pub(crate) mod items {
                 pushconstant_size: Default::default(),
                 indirect_state_flags: Default::default(),
                 index_type_count: Default::default(),
-                p_index_types: Default::default(),
-                p_index_type_values: Default::default(),
+                p_index_types: ptr::null(),
+                p_index_type_values: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -816,13 +816,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 pipeline_bind_point: Default::default(),
                 token_count: Default::default(),
-                p_tokens: Default::default(),
+                p_tokens: ptr::null(),
                 stream_count: Default::default(),
-                p_stream_strides: Default::default(),
+                p_stream_strides: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -884,12 +884,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline_bind_point: Default::default(),
                 pipeline: Default::default(),
                 indirect_commands_layout: Default::default(),
                 stream_count: Default::default(),
-                p_streams: Default::default(),
+                p_streams: ptr::null(),
                 sequences_count: Default::default(),
                 preprocess_buffer: Default::default(),
                 preprocess_offset: Default::default(),
@@ -994,7 +994,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 pipeline_bind_point: Default::default(),
                 pipeline: Default::default(),
                 indirect_commands_layout: Default::default(),

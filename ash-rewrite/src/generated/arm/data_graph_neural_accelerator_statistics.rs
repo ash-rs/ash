@@ -63,7 +63,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 data_graph_neural_accelerator_statistics: Default::default(),
                 _marker: PhantomData,
             }
@@ -101,7 +101,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 allow_neural_statistics: Default::default(),
                 _marker: PhantomData,
             }
@@ -135,7 +135,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 mode: Default::default(),
                 _marker: PhantomData,
             }

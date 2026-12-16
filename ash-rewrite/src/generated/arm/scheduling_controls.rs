@@ -116,7 +116,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shader_core_count: Default::default(),
                 _marker: PhantomData,
             }
@@ -152,7 +152,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 scheduling_controls: Default::default(),
                 _marker: PhantomData,
             }
@@ -186,7 +186,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 scheduling_controls_flags: Default::default(),
                 _marker: PhantomData,
             }
@@ -228,7 +228,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 scheduling_controls_max_warps_count: Default::default(),
                 scheduling_controls_max_queued_batches_count: Default::default(),
                 scheduling_controls_max_work_group_batch_size: Default::default(),
@@ -280,7 +280,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::DISPATCH_PARAMETERS_ARM,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 work_group_batch_size: Default::default(),
                 max_queued_work_group_batches: Default::default(),
                 max_warps_per_shader_core: Default::default(),

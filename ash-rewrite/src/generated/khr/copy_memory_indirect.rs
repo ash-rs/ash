@@ -182,7 +182,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MEMORY_INDIRECT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_copy_flags: Default::default(),
                 dst_copy_flags: Default::default(),
                 copy_count: Default::default(),
@@ -285,13 +285,13 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::COPY_MEMORY_TO_IMAGE_INDIRECT_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 src_copy_flags: Default::default(),
                 copy_count: Default::default(),
                 copy_address_range: Default::default(),
                 dst_image: Default::default(),
                 dst_image_layout: Default::default(),
-                p_image_subresources: Default::default(),
+                p_image_subresources: ptr::null(),
                 _marker: PhantomData,
             }
         }
@@ -353,7 +353,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 indirect_memory_copy: Default::default(),
                 indirect_memory_to_image_copy: Default::default(),
                 _marker: PhantomData,
@@ -395,7 +395,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 supported_queues: Default::default(),
                 _marker: PhantomData,
             }

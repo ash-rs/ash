@@ -89,7 +89,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 vertex_format: Default::default(),
                 vertex_data: Default::default(),
                 vertex_stride: Default::default(),
@@ -196,7 +196,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 vertex_format: Default::default(),
                 vertex_data: Default::default(),
                 vertex_stride: Default::default(),
@@ -282,7 +282,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_RAY_TRACING_LINEAR_SWEPT_SPHERES_FEATURES_NV,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 spheres: Default::default(),
                 linear_swept_spheres: Default::default(),
                 _marker: PhantomData,

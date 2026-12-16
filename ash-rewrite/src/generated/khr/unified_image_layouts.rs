@@ -41,7 +41,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 unified_image_layouts: Default::default(),
                 unified_image_layouts_video: Default::default(),
                 _marker: PhantomData,
@@ -82,7 +82,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::ATTACHMENT_FEEDBACK_LOOP_INFO_EXT,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 feedback_loop_enable: Default::default(),
                 _marker: PhantomData,
             }

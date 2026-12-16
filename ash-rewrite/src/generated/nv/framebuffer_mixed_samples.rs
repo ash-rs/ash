@@ -47,12 +47,12 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO_NV,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
                 coverage_modulation_mode: Default::default(),
                 coverage_modulation_table_enable: Default::default(),
                 coverage_modulation_table_count: Default::default(),
-                p_coverage_modulation_table: Default::default(),
+                p_coverage_modulation_table: ptr::null(),
                 _marker: PhantomData,
             }
         }

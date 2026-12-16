@@ -181,7 +181,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::CALIBRATED_TIMESTAMP_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 time_domain: Default::default(),
                 _marker: PhantomData,
             }

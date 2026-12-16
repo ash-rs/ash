@@ -99,7 +99,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SHARED_PRESENT_SURFACE_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 shared_present_supported_usage_flags: Default::default(),
                 _marker: PhantomData,
             }

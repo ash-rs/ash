@@ -138,10 +138,10 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::SCREEN_SURFACE_CREATE_INFO_QNX,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 flags: Default::default(),
-                context: Default::default(),
-                window: Default::default(),
+                context: ptr::null_mut(),
+                window: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }

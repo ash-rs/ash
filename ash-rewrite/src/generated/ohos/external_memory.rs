@@ -128,7 +128,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::NATIVE_BUFFER_USAGE_OHOS,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 ohos_native_buffer_usage: Default::default(),
                 _marker: PhantomData,
             }
@@ -163,7 +163,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::NATIVE_BUFFER_PROPERTIES_OHOS,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 allocation_size: Default::default(),
                 memory_type_bits: Default::default(),
                 _marker: PhantomData,
@@ -208,7 +208,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::NATIVE_BUFFER_FORMAT_PROPERTIES_OHOS,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 format: Default::default(),
                 external_format: Default::default(),
                 format_features: Default::default(),
@@ -294,8 +294,8 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::IMPORT_NATIVE_BUFFER_INFO_OHOS,
-                p_next: Default::default(),
-                buffer: Default::default(),
+                p_next: ptr::null(),
+                buffer: ptr::null_mut(),
                 _marker: PhantomData,
             }
         }
@@ -325,7 +325,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::MEMORY_GET_NATIVE_BUFFER_INFO_OHOS,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 memory: Default::default(),
                 _marker: PhantomData,
             }
@@ -364,7 +364,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::EXTERNAL_FORMAT_OHOS,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 external_format: Default::default(),
                 _marker: PhantomData,
             }

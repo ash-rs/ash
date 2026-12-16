@@ -158,7 +158,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 max_quantization_map_extent: Default::default(),
                 _marker: PhantomData,
             }
@@ -196,7 +196,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_qp_delta: Default::default(),
                 max_qp_delta: Default::default(),
                 _marker: PhantomData,
@@ -236,7 +236,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_qp_delta: Default::default(),
                 max_qp_delta: Default::default(),
                 _marker: PhantomData,
@@ -276,7 +276,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 min_q_index_delta: Default::default(),
                 max_q_index_delta: Default::default(),
                 _marker: PhantomData,
@@ -314,7 +314,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 quantization_map_texel_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -351,7 +351,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 compatible_ctb_sizes: Default::default(),
                 _marker: PhantomData,
             }
@@ -388,7 +388,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 compatible_superblock_sizes: Default::default(),
                 _marker: PhantomData,
             }
@@ -425,7 +425,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 quantization_map: Default::default(),
                 quantization_map_extent: Default::default(),
                 _marker: PhantomData,
@@ -467,7 +467,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null(),
                 quantization_map_texel_size: Default::default(),
                 _marker: PhantomData,
             }
@@ -506,7 +506,7 @@ pub(crate) mod items {
         fn default() -> Self {
             Self {
                 s_type: vk::StructureType::PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR,
-                p_next: Default::default(),
+                p_next: ptr::null_mut(),
                 video_encode_quantization_map: Default::default(),
                 _marker: PhantomData,
             }
