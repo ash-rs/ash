@@ -15150,14 +15150,6 @@ pub(crate) mod items {
                 Self::SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT => {
                     Some("SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT")
                 }
-                #[cfg(feature = "provisional")]
-                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR => {
-                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR")
-                }
-                #[cfg(feature = "provisional")]
-                Self::PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR => {
-                    Some("PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR")
-                }
                 Self::PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV => {
                     Some("PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO_NV")
                 }
@@ -16157,6 +16149,15 @@ pub(crate) mod items {
                 Self::PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV")
                 }
+                Self::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV")
+                }
+                Self::PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV => {
+                    Some("PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV")
+                }
+                Self::APPLICATION_DRIVER_STATE_RESTORE_INFO_NV => {
+                    Some("APPLICATION_DRIVER_STATE_RESTORE_INFO_NV")
+                }
                 Self::PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR => {
                     Some("PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR")
                 }
@@ -16436,15 +16437,6 @@ pub(crate) mod items {
                 }
                 Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV")
-                }
-                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV => {
-                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV")
-                }
-                Self::COOPERATIVE_VECTOR_PROPERTIES_NV => {
-                    Some("COOPERATIVE_VECTOR_PROPERTIES_NV")
-                }
-                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV => {
-                    Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV")
                 }
                 Self::PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV")
@@ -17215,6 +17207,12 @@ pub(crate) mod items {
                 Self::PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV")
                 }
+                #[cfg(feature = "provisional")]
+                Self::PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX => {
+                    Some(
+                        "PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX",
+                    )
+                }
                 Self::PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR => {
                     Some("PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR")
                 }
@@ -17284,6 +17282,9 @@ pub(crate) mod items {
                         "PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM",
                     )
                 }
+                Self::PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT")
+                }
                 Self::PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT => {
                     Some("PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT")
                 }
@@ -17307,6 +17308,23 @@ pub(crate) mod items {
                 Self::PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV")
                 }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT")
+                }
+                Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT => {
+                    Some("PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT")
+                }
+                Self::COOPERATIVE_VECTOR_PROPERTIES_EXT => {
+                    Some("COOPERATIVE_VECTOR_PROPERTIES_EXT")
+                }
+                Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT => {
+                    Some("CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT")
+                }
+                Self::PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT => {
+                    Some(
+                        "PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT",
+                    )
+                }
                 Self::PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV => {
                     Some("PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV")
                 }
@@ -17325,6 +17343,41 @@ pub(crate) mod items {
                 }
                 Self::BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE => {
                     Some("BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE")
+                }
+                Self::PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV")
+                }
+                Self::YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV => {
+                    Some("YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV => {
+                    Some("PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV")
+                }
+                Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV => {
+                    Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV")
+                }
+                Self::VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV => {
+                    Some("VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV")
+                }
+                Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV => {
+                    Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV")
+                }
+                Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV => {
+                    Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV")
+                }
+                Self::VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV => {
+                    Some("VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV")
+                }
+                Self::PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV => {
+                    Some(
+                        "PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV",
+                    )
+                }
+                Self::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV => {
+                    Some("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV")
+                }
+                Self::VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV => {
+                    Some("VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV")
                 }
                 Self::PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE => {
                     Some("PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE")
@@ -17466,6 +17519,9 @@ pub(crate) mod items {
                 }
                 Self::ERROR_COMPRESSION_EXHAUSTED_EXT => {
                     Some("ERROR_COMPRESSION_EXHAUSTED_EXT")
+                }
+                Self::ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV => {
+                    Some("ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV")
                 }
                 Self::INCOMPATIBLE_SHADER_BINARY_EXT => {
                     Some("INCOMPATIBLE_SHADER_BINARY_EXT")
@@ -25632,7 +25688,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_API_VERSION_1_0.html) · C Macro
     pub const API_VERSION_1_0: u32 = vk::make_api_version(0, 1, 0, 0);
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION.html) · C Macro
-    pub const HEADER_VERSION: u32 = 368;
+    pub const HEADER_VERSION: u32 = 371;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_HEADER_VERSION_COMPLETE.html) · C Macro
     pub const HEADER_VERSION_COMPLETE: u32 = vk::make_api_version(
         0,

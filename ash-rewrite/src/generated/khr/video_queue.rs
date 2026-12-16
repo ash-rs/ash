@@ -1779,6 +1779,10 @@ pub(crate) mod items {
                     ),
                     (Self::ALLOW_ENCODE_EMPHASIS_MAP.0, "ALLOW_ENCODE_EMPHASIS_MAP"),
                     (Self::INLINE_SESSION_PARAMETERS.0, "INLINE_SESSION_PARAMETERS"),
+                    (
+                        Self::ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV.0,
+                        "ALLOW_ENCODE_DOWNSAMPLED_PICTURES_NV",
+                    ),
                 ],
                 self.0,
             )

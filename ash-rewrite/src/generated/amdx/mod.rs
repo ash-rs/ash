@@ -2,4 +2,5 @@
 #![cfg_attr(rustfmt, rustfmt_skip)]
 //!Extensions tagged AMDX
 pub mod dense_geometry_format;
+pub mod multi_level_acceleration_structure;
 pub mod shader_enqueue;

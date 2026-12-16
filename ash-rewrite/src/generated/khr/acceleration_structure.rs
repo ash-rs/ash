@@ -2024,6 +2024,8 @@ pub(crate) mod items {
                 Self::BOTTOM_LEVEL => Some("BOTTOM_LEVEL"),
                 Self::GENERIC => Some("GENERIC"),
                 Self::OPACITY_MICROMAP => Some("OPACITY_MICROMAP"),
+                #[cfg(feature = "provisional")]
+                Self::MID_LEVEL_AMDX => Some("MID_LEVEL_AMDX"),
                 _ => None,
             } {
                 f.write_str(x)

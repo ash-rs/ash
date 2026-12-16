@@ -4031,6 +4031,12 @@ pub(crate) mod items {
                         "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_KHR",
                     ),
                     (Self::TYPE_64_INDEXING_EXT.0, "TYPE_64_INDEXING_EXT"),
+                    #[cfg(feature = "provisional")]
+                    (
+                        Self::RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX
+                            .0,
+                        "RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_AMDX",
+                    ),
                 ],
                 self.0,
             )

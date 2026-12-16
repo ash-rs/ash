@@ -6,9 +6,9 @@ use crate::internal_prelude::*;
 ///Provided by [VK_NV_cooperative_vector](crate::nv::cooperative_vector)
 impl vk::StructureType {
     pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV: Self = Self(1000491000);
-    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491001);
-    pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self(1000491002);
-    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self(1000491004);
+    pub const PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    pub const COOPERATIVE_VECTOR_PROPERTIES_NV: Self = Self::COOPERATIVE_VECTOR_PROPERTIES_EXT;
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV: Self = Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT;
 }
 ///Provided by [VK_NV_cooperative_vector](crate::nv::cooperative_vector)
 impl ComponentTypeKHR {
@@ -23,17 +23,17 @@ impl ComponentTypeKHR {
     pub const UINT16: Self = Self(8);
     pub const UINT32: Self = Self(9);
     pub const UINT64: Self = Self(10);
-    pub const SINT8_PACKED_NV: Self = Self(1000491000);
-    pub const UINT8_PACKED_NV: Self = Self(1000491001);
+    pub const SINT8_PACKED_NV: Self = Self::SINT8_PACKED_EXT;
+    pub const UINT8_PACKED_NV: Self = Self::UINT8_PACKED_EXT;
     pub const FLOAT_E4M3_NV: Self = Self::FLOAT8_E4M3_EXT;
     pub const FLOAT_E5M2_NV: Self = Self::FLOAT8_E5M2_EXT;
 }
 ///Provided by [VK_NV_cooperative_vector](crate::nv::cooperative_vector)
-impl CooperativeVectorMatrixLayoutNV {
-    pub const ROW_MAJOR: Self = Self(0);
-    pub const COLUMN_MAJOR: Self = Self(1);
-    pub const INFERENCING_OPTIMAL: Self = Self(2);
-    pub const TRAINING_OPTIMAL: Self = Self(3);
+impl vk::CooperativeVectorMatrixLayoutEXT {
+    pub const ROW_MAJOR_NV: Self = Self::ROW_MAJOR;
+    pub const COLUMN_MAJOR_NV: Self = Self::COLUMN_MAJOR;
+    pub const INFERENCING_OPTIMAL_NV: Self = Self::INFERENCING_OPTIMAL;
+    pub const TRAINING_OPTIMAL_NV: Self = Self::TRAINING_OPTIMAL;
 }
 ///Provided by [VK_NV_cooperative_vector](crate::nv::cooperative_vector)
 impl vk::PipelineStageFlags2 {
@@ -43,7 +43,7 @@ impl vk::PipelineStageFlags2 {
 }
 ///Provided by [VK_NV_cooperative_vector](crate::nv::cooperative_vector)
 impl vk::PipelineStageFlagBits2 {
-    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV: Self = Self(1 << 44);
+    pub const CONVERT_COOPERATIVE_VECTOR_MATRIX_NV: Self = Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT;
 }
 ///<s>Vulkan Manual Page</s> · Constant
 pub const SPEC_VERSION: u32 = 4;
@@ -66,7 +66,7 @@ impl InstanceFn {
                 unsafe extern "system" fn get_physical_device_cooperative_vector_properties(
                     _: vk::PhysicalDevice,
                     _: *mut u32,
-                    _: *mut vk::CooperativeVectorPropertiesNV<'_>,
+                    _: *mut vk::CooperativeVectorPropertiesEXT<'_>,
                 ) -> vk::Result {
                     panic!(
                         "unable to load vkGetPhysicalDeviceCooperativeVectorPropertiesNV"
@@ -104,7 +104,7 @@ impl Instance {
     pub fn instance(&self) -> vk::Instance {
         self.handle
     }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html) · Instance Function
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html) · Instance Function
     #[inline]
     pub unsafe fn get_physical_device_cooperative_vector_properties_len(
         &self,
@@ -121,12 +121,12 @@ impl Instance {
             .assume_init_on_success(property_count)
             .map(|c| c as usize)
     }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html) · Instance Function
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesEXT.html) · Instance Function
     #[inline]
     pub unsafe fn get_physical_device_cooperative_vector_properties(
         &self,
         physical_device: vk::PhysicalDevice,
-        properties: &mut [vk::CooperativeVectorPropertiesNV<'_>],
+        properties: &mut [vk::CooperativeVectorPropertiesEXT<'_>],
     ) -> VkResult<()> {
         let mut property_count = properties.len() as u32;
         (self
@@ -158,7 +158,7 @@ impl DeviceFn {
             convert_cooperative_vector_matrix: unsafe {
                 unsafe extern "system" fn convert_cooperative_vector_matrix(
                     _: vk::Device,
-                    _: *const vk::ConvertCooperativeVectorMatrixInfoNV<'_>,
+                    _: *const vk::ConvertCooperativeVectorMatrixInfoEXT<'_>,
                 ) -> vk::Result {
                     panic!("unable to load vkConvertCooperativeVectorMatrixNV")
                 }
@@ -173,7 +173,7 @@ impl DeviceFn {
                 unsafe extern "system" fn cmd_convert_cooperative_vector_matrix(
                     _: vk::CommandBuffer,
                     _: u32,
-                    _: *const vk::ConvertCooperativeVectorMatrixInfoNV<'_>,
+                    _: *const vk::ConvertCooperativeVectorMatrixInfoEXT<'_>,
                 ) {
                     panic!("unable to load vkCmdConvertCooperativeVectorMatrixNV")
                 }
@@ -209,20 +209,20 @@ impl Device {
     pub fn device(&self) -> vk::Device {
         self.handle
     }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkConvertCooperativeVectorMatrixNV.html) · Device Function
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkConvertCooperativeVectorMatrixEXT.html) · Device Function
     #[inline]
     pub unsafe fn convert_cooperative_vector_matrix(
         &self,
-        info: &vk::ConvertCooperativeVectorMatrixInfoNV<'_>,
+        info: &vk::ConvertCooperativeVectorMatrixInfoEXT<'_>,
     ) -> VkResult<()> {
         (self.fp.convert_cooperative_vector_matrix)(self.handle, info).result()
     }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdConvertCooperativeVectorMatrixNV.html) · Device Function
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdConvertCooperativeVectorMatrixEXT.html) · Device Function
     #[inline]
     pub unsafe fn cmd_convert_cooperative_vector_matrix(
         &self,
         command_buffer: vk::CommandBuffer,
-        infos: &[vk::ConvertCooperativeVectorMatrixInfoNV<'_>],
+        infos: &[vk::ConvertCooperativeVectorMatrixInfoEXT<'_>],
     ) {
         (self
             .fp
@@ -283,276 +283,16 @@ pub(crate) mod items {
             self
         }
     }
-    #[repr(C)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy)]
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorPropertiesNV.html) · Struct
-    #[must_use]
-    pub struct CooperativeVectorPropertiesNV<'a> {
-        pub s_type: vk::StructureType,
-        pub p_next: *mut ffi::c_void,
-        pub input_type: vk::ComponentTypeKHR,
-        pub input_interpretation: vk::ComponentTypeKHR,
-        pub matrix_interpretation: vk::ComponentTypeKHR,
-        pub bias_interpretation: vk::ComponentTypeKHR,
-        pub result_type: vk::ComponentTypeKHR,
-        pub transpose: vk::Bool32,
-        pub _marker: PhantomData<&'a ()>,
-    }
-    unsafe impl Send for CooperativeVectorPropertiesNV<'_> {}
-    unsafe impl Sync for CooperativeVectorPropertiesNV<'_> {}
-    unsafe impl<'a> TaggedStructure<'a> for CooperativeVectorPropertiesNV<'a> {
-        const STRUCTURE_TYPE: vk::StructureType = vk::StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV;
-    }
-    impl<'a> Default for CooperativeVectorPropertiesNV<'a> {
-        fn default() -> Self {
-            Self {
-                s_type: vk::StructureType::COOPERATIVE_VECTOR_PROPERTIES_NV,
-                p_next: ptr::null_mut(),
-                input_type: Default::default(),
-                input_interpretation: Default::default(),
-                matrix_interpretation: Default::default(),
-                bias_interpretation: Default::default(),
-                result_type: Default::default(),
-                transpose: Default::default(),
-                _marker: PhantomData,
-            }
-        }
-    }
-    impl<'a> CooperativeVectorPropertiesNV<'a> {
-        #[inline]
-        pub fn input_type(mut self, input_type: vk::ComponentTypeKHR) -> Self {
-            self.input_type = input_type;
-            self
-        }
-        #[inline]
-        pub fn input_interpretation(
-            mut self,
-            input_interpretation: vk::ComponentTypeKHR,
-        ) -> Self {
-            self.input_interpretation = input_interpretation;
-            self
-        }
-        #[inline]
-        pub fn matrix_interpretation(
-            mut self,
-            matrix_interpretation: vk::ComponentTypeKHR,
-        ) -> Self {
-            self.matrix_interpretation = matrix_interpretation;
-            self
-        }
-        #[inline]
-        pub fn bias_interpretation(
-            mut self,
-            bias_interpretation: vk::ComponentTypeKHR,
-        ) -> Self {
-            self.bias_interpretation = bias_interpretation;
-            self
-        }
-        #[inline]
-        pub fn result_type(mut self, result_type: vk::ComponentTypeKHR) -> Self {
-            self.result_type = result_type;
-            self
-        }
-        #[inline]
-        pub fn transpose(mut self, transpose: bool) -> Self {
-            self.transpose = transpose.into();
-            self
-        }
-    }
-    #[repr(C)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy)]
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceCooperativeVectorPropertiesNV.html) · Struct
-    #[must_use]
-    pub struct PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
-        pub s_type: vk::StructureType,
-        pub p_next: *mut ffi::c_void,
-        pub cooperative_vector_supported_stages: vk::ShaderStageFlags,
-        pub cooperative_vector_training_float16_accumulation: vk::Bool32,
-        pub cooperative_vector_training_float32_accumulation: vk::Bool32,
-        pub max_cooperative_vector_components: u32,
-        pub _marker: PhantomData<&'a ()>,
-    }
-    unsafe impl Send for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {}
-    unsafe impl Sync for PhysicalDeviceCooperativeVectorPropertiesNV<'_> {}
-    unsafe impl<'a> TaggedStructure<'a>
-    for PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
-        const STRUCTURE_TYPE: vk::StructureType = vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV;
-    }
-    unsafe impl<'a> Extends<vk::PhysicalDeviceProperties2<'_>>
-    for PhysicalDeviceCooperativeVectorPropertiesNV<'a> {}
-    impl<'a> Default for PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
-        fn default() -> Self {
-            Self {
-                s_type: vk::StructureType::PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV,
-                p_next: ptr::null_mut(),
-                cooperative_vector_supported_stages: Default::default(),
-                cooperative_vector_training_float16_accumulation: Default::default(),
-                cooperative_vector_training_float32_accumulation: Default::default(),
-                max_cooperative_vector_components: Default::default(),
-                _marker: PhantomData,
-            }
-        }
-    }
-    impl<'a> PhysicalDeviceCooperativeVectorPropertiesNV<'a> {
-        #[inline]
-        pub fn cooperative_vector_supported_stages(
-            mut self,
-            cooperative_vector_supported_stages: vk::ShaderStageFlags,
-        ) -> Self {
-            self.cooperative_vector_supported_stages = cooperative_vector_supported_stages;
-            self
-        }
-        #[inline]
-        pub fn cooperative_vector_training_float16_accumulation(
-            mut self,
-            cooperative_vector_training_float16_accumulation: bool,
-        ) -> Self {
-            self.cooperative_vector_training_float16_accumulation = cooperative_vector_training_float16_accumulation
-                .into();
-            self
-        }
-        #[inline]
-        pub fn cooperative_vector_training_float32_accumulation(
-            mut self,
-            cooperative_vector_training_float32_accumulation: bool,
-        ) -> Self {
-            self.cooperative_vector_training_float32_accumulation = cooperative_vector_training_float32_accumulation
-                .into();
-            self
-        }
-        #[inline]
-        pub fn max_cooperative_vector_components(
-            mut self,
-            max_cooperative_vector_components: u32,
-        ) -> Self {
-            self.max_cooperative_vector_components = max_cooperative_vector_components;
-            self
-        }
-    }
-    #[repr(C)]
-    #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy)]
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkConvertCooperativeVectorMatrixInfoNV.html) · Struct
-    #[must_use]
-    pub struct ConvertCooperativeVectorMatrixInfoNV<'a> {
-        pub s_type: vk::StructureType,
-        pub p_next: *const ffi::c_void,
-        pub src_size: usize,
-        pub src_data: vk::DeviceOrHostAddressConstKHR,
-        pub p_dst_size: *mut usize,
-        pub dst_data: vk::DeviceOrHostAddressKHR,
-        pub src_component_type: vk::ComponentTypeKHR,
-        pub dst_component_type: vk::ComponentTypeKHR,
-        pub num_rows: u32,
-        pub num_columns: u32,
-        pub src_layout: vk::CooperativeVectorMatrixLayoutNV,
-        pub src_stride: usize,
-        pub dst_layout: vk::CooperativeVectorMatrixLayoutNV,
-        pub dst_stride: usize,
-        pub _marker: PhantomData<&'a ()>,
-    }
-    unsafe impl Send for ConvertCooperativeVectorMatrixInfoNV<'_> {}
-    unsafe impl Sync for ConvertCooperativeVectorMatrixInfoNV<'_> {}
-    unsafe impl<'a> TaggedStructure<'a> for ConvertCooperativeVectorMatrixInfoNV<'a> {
-        const STRUCTURE_TYPE: vk::StructureType = vk::StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV;
-    }
-    impl<'a> Default for ConvertCooperativeVectorMatrixInfoNV<'a> {
-        fn default() -> Self {
-            Self {
-                s_type: vk::StructureType::CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV,
-                p_next: ptr::null(),
-                src_size: Default::default(),
-                src_data: Default::default(),
-                p_dst_size: ptr::null_mut(),
-                dst_data: Default::default(),
-                src_component_type: Default::default(),
-                dst_component_type: Default::default(),
-                num_rows: Default::default(),
-                num_columns: Default::default(),
-                src_layout: Default::default(),
-                src_stride: Default::default(),
-                dst_layout: Default::default(),
-                dst_stride: Default::default(),
-                _marker: PhantomData,
-            }
-        }
-    }
-    impl<'a> ConvertCooperativeVectorMatrixInfoNV<'a> {
-        #[inline]
-        pub fn src_size(mut self, src_size: usize) -> Self {
-            self.src_size = src_size;
-            self
-        }
-        #[inline]
-        pub fn src_data(mut self, src_data: vk::DeviceOrHostAddressConstKHR) -> Self {
-            self.src_data = src_data;
-            self
-        }
-        #[inline]
-        pub fn dst_size(mut self, dst_size: &'a mut usize) -> Self {
-            self.p_dst_size = dst_size;
-            self
-        }
-        #[inline]
-        pub fn dst_data(mut self, dst_data: vk::DeviceOrHostAddressKHR) -> Self {
-            self.dst_data = dst_data;
-            self
-        }
-        #[inline]
-        pub fn src_component_type(
-            mut self,
-            src_component_type: vk::ComponentTypeKHR,
-        ) -> Self {
-            self.src_component_type = src_component_type;
-            self
-        }
-        #[inline]
-        pub fn dst_component_type(
-            mut self,
-            dst_component_type: vk::ComponentTypeKHR,
-        ) -> Self {
-            self.dst_component_type = dst_component_type;
-            self
-        }
-        #[inline]
-        pub fn num_rows(mut self, num_rows: u32) -> Self {
-            self.num_rows = num_rows;
-            self
-        }
-        #[inline]
-        pub fn num_columns(mut self, num_columns: u32) -> Self {
-            self.num_columns = num_columns;
-            self
-        }
-        #[inline]
-        pub fn src_layout(
-            mut self,
-            src_layout: vk::CooperativeVectorMatrixLayoutNV,
-        ) -> Self {
-            self.src_layout = src_layout;
-            self
-        }
-        #[inline]
-        pub fn src_stride(mut self, src_stride: usize) -> Self {
-            self.src_stride = src_stride;
-            self
-        }
-        #[inline]
-        pub fn dst_layout(
-            mut self,
-            dst_layout: vk::CooperativeVectorMatrixLayoutNV,
-        ) -> Self {
-            self.dst_layout = dst_layout;
-            self
-        }
-        #[inline]
-        pub fn dst_stride(mut self, dst_stride: usize) -> Self {
-            self.dst_stride = dst_stride;
-            self
-        }
-    }
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorPropertiesNV.html) · Type alias
+    pub type CooperativeVectorPropertiesNV<'a> = vk::CooperativeVectorPropertiesEXT<'a>;
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceCooperativeVectorPropertiesNV.html) · Type alias
+    pub type PhysicalDeviceCooperativeVectorPropertiesNV<'a> = vk::PhysicalDeviceCooperativeVectorPropertiesEXT<
+        'a,
+    >;
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkConvertCooperativeVectorMatrixInfoNV.html) · Type alias
+    pub type ConvertCooperativeVectorMatrixInfoNV<'a> = vk::ConvertCooperativeVectorMatrixInfoEXT<
+        'a,
+    >;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkComponentTypeKHR.html) · Enum
     #[repr(transparent)]
     #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -573,8 +313,6 @@ pub(crate) mod items {
                 Self::UINT32 => Some("UINT32"),
                 Self::UINT64 => Some("UINT64"),
                 Self::BFLOAT16 => Some("BFLOAT16"),
-                Self::SINT8_PACKED_NV => Some("SINT8_PACKED_NV"),
-                Self::UINT8_PACKED_NV => Some("UINT8_PACKED_NV"),
                 Self::FLOAT8_E4M3_EXT => Some("FLOAT8_E4M3_EXT"),
                 Self::FLOAT8_E5M2_EXT => Some("FLOAT8_E5M2_EXT"),
                 Self::FLOAT6_E2M3_EXT => Some("FLOAT6_E2M3_EXT"),
@@ -582,6 +320,8 @@ pub(crate) mod items {
                 Self::FLOAT4_E2M1_EXT => Some("FLOAT4_E2M1_EXT"),
                 Self::FLOAT8_UNSIGNED_E8M0_EXT => Some("FLOAT8_UNSIGNED_E8M0_EXT"),
                 Self::MXINT8_EXT => Some("MXINT8_EXT"),
+                Self::SINT8_PACKED_EXT => Some("SINT8_PACKED_EXT"),
+                Self::UINT8_PACKED_EXT => Some("UINT8_PACKED_EXT"),
                 _ => None,
             } {
                 f.write_str(x)
@@ -600,52 +340,13 @@ pub(crate) mod items {
             self.0
         }
     }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorMatrixLayoutNV.html) · Enum
-    #[repr(transparent)]
-    #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
-    pub struct CooperativeVectorMatrixLayoutNV(pub(crate) i32);
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for CooperativeVectorMatrixLayoutNV {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            if let Some(x) = match *self {
-                Self::ROW_MAJOR => Some("ROW_MAJOR"),
-                Self::COLUMN_MAJOR => Some("COLUMN_MAJOR"),
-                Self::INFERENCING_OPTIMAL => Some("INFERENCING_OPTIMAL"),
-                Self::TRAINING_OPTIMAL => Some("TRAINING_OPTIMAL"),
-                _ => None,
-            } {
-                f.write_str(x)
-            } else {
-                fmtd::Debug::fmt(&self.0, f)
-            }
-        }
-    }
-    impl CooperativeVectorMatrixLayoutNV {
-        #[inline]
-        pub const fn from_raw(x: i32) -> Self {
-            Self(x)
-        }
-        #[inline]
-        pub const fn as_raw(self) -> i32 {
-            self.0
-        }
-    }
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html) · Command type
-    pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = unsafe extern "system" fn(
-        physical_device: vk::PhysicalDevice,
-        p_property_count: *mut u32,
-        p_properties: *mut vk::CooperativeVectorPropertiesNV<'_>,
-    ) -> vk::Result;
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkConvertCooperativeVectorMatrixNV.html) · Command type
-    pub type PFN_vkConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
-        device: vk::Device,
-        p_info: *const vk::ConvertCooperativeVectorMatrixInfoNV<'_>,
-    ) -> vk::Result;
-    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdConvertCooperativeVectorMatrixNV.html) · Command type
-    pub type PFN_vkCmdConvertCooperativeVectorMatrixNV = unsafe extern "system" fn(
-        command_buffer: vk::CommandBuffer,
-        info_count: u32,
-        p_infos: *const vk::ConvertCooperativeVectorMatrixInfoNV<'_>,
-    );
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCooperativeVectorMatrixLayoutNV.html) · Type alias
+    pub type CooperativeVectorMatrixLayoutNV = vk::CooperativeVectorMatrixLayoutEXT;
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeVectorPropertiesNV.html) · Command alias
+    pub type PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV = vk::PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkConvertCooperativeVectorMatrixNV.html) · Command alias
+    pub type PFN_vkConvertCooperativeVectorMatrixNV = vk::PFN_vkConvertCooperativeVectorMatrixEXT;
+    ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdConvertCooperativeVectorMatrixNV.html) · Command alias
+    pub type PFN_vkCmdConvertCooperativeVectorMatrixNV = vk::PFN_vkCmdConvertCooperativeVectorMatrixEXT;
 }
 pub use items::*;

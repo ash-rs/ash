@@ -5375,6 +5375,7 @@ pub(crate) mod items {
                     (Self::D3D12_FENCE.0, "D3D12_FENCE"),
                     (Self::SYNC_FD.0, "SYNC_FD"),
                     (Self::ZIRCON_EVENT_FUCHSIA.0, "ZIRCON_EVENT_FUCHSIA"),
+                    (Self::DRM_SYNCOBJ_EXT.0, "DRM_SYNCOBJ_EXT"),
                 ],
                 self.0,
             )

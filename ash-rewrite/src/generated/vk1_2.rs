@@ -165,6 +165,8 @@ impl DriverId {
     pub const MOMOTEN: Self = Self(34);
     ///Aurora Silicon
     pub const AURORA_BOREALIS: Self = Self(35);
+    ///Mesa open source project
+    pub const MESA_DORAJI: Self = Self(36);
 }
 ///Provided by [Vulkan 1.2](crate::vk1_2)
 impl ShaderFloatControlsIndependence {
@@ -5181,6 +5183,7 @@ pub(crate) mod items {
                 Self::NIKKI => Some("NIKKI"),
                 Self::MOMOTEN => Some("MOMOTEN"),
                 Self::AURORA_BOREALIS => Some("AURORA_BOREALIS"),
+                Self::MESA_DORAJI => Some("MESA_DORAJI"),
                 _ => None,
             } {
                 f.write_str(x)

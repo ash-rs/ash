@@ -5841,13 +5841,13 @@ pub(crate) mod items {
                         "CLUSTER_CULLING_SHADER_HUAWEI",
                     ),
                     (Self::OPTICAL_FLOW_NV.0, "OPTICAL_FLOW_NV"),
-                    (
-                        Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_NV.0,
-                        "CONVERT_COOPERATIVE_VECTOR_MATRIX_NV",
-                    ),
                     (Self::DATA_GRAPH_ARM.0, "DATA_GRAPH_ARM"),
                     (Self::COPY_INDIRECT_KHR.0, "COPY_INDIRECT_KHR"),
                     (Self::MEMORY_DECOMPRESSION_EXT.0, "MEMORY_DECOMPRESSION_EXT"),
+                    (
+                        Self::CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT.0,
+                        "CONVERT_COOPERATIVE_VECTOR_MATRIX_EXT",
+                    ),
                 ],
                 self.0,
             )

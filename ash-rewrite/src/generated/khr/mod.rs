@@ -77,7 +77,6 @@ pub mod pipeline_executable_properties;
 pub mod pipeline_library;
 pub mod pipeline_library_group_handles;
 pub mod portability_enumeration;
-pub mod portability_subset;
 pub mod present_id;
 pub mod present_id2;
 pub mod present_mode_fifo_latest_ready;

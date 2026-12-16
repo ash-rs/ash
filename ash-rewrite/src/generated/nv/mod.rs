@@ -2,6 +2,7 @@
 #![cfg_attr(rustfmt, rustfmt_skip)]
 //!Extensions tagged NV
 pub mod acquire_winrt_display;
+pub mod application_driver_state;
 pub mod clip_space_w_scaling;
 pub mod cluster_acceleration_structure;
 pub mod command_buffer_inheritance;
@@ -65,6 +66,9 @@ pub mod shader_image_footprint;
 pub mod shader_sm_builtins;
 pub mod shader_subgroup_partitioned;
 pub mod shading_rate_image;
+pub mod video_encode_downsampled_pictures;
+pub mod video_encode_rate_limited_quantization_map;
 pub mod viewport_array2;
 pub mod viewport_swizzle;
 pub mod win32_keyed_mutex;
+pub mod ycbcr_image_mipmaps;
