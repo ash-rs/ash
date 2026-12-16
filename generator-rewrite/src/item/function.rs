@@ -41,6 +41,10 @@ impl Code for Command {
         let octx = codemap.octx(output, ctx);
 
         let doc = crate::ref_page_doc_comment(self.name.original(), "Command type");
+        let deprecated = self
+            .deprecated
+            .map(crate::deprecation_doc_comment)
+            .unwrap_or_default();
         let name = octx.command_tokens(self.name, false);
         let params = self
             .params
@@ -53,6 +57,7 @@ impl Code for Command {
 
         octx.emit_tokens(quote! {
             #[doc = #doc]
+            #deprecated
             pub type #name = unsafe extern "system" fn(#( #params ),*) #ret;
         });
     }

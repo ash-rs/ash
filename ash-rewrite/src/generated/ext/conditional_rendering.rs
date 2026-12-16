@@ -122,6 +122,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginConditionalRenderingEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_begin_conditional_rendering(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -368,6 +369,7 @@ pub(crate) mod items {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginConditionalRenderingEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdBeginConditionalRenderingEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_conditional_rendering_begin: *const vk::ConditionalRenderingBeginInfoEXT<'_>,

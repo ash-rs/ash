@@ -137,6 +137,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDescriptorBufferOffsets2EXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_set_descriptor_buffer_offsets2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -150,6 +151,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBufferEmbeddedSamplers2EXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_buffer_embedded_samplers2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -165,6 +167,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_sets2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -173,6 +176,7 @@ impl Device {
         (self.fp.cmd_bind_descriptor_sets2)(command_buffer, bind_descriptor_sets_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_push_constants2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -332,6 +336,7 @@ pub(crate) mod items {
         'a,
     >;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDescriptorBufferOffsets2EXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdSetDescriptorBufferOffsets2EXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_set_descriptor_buffer_offsets_info: *const vk::SetDescriptorBufferOffsetsInfoEXT<
@@ -339,6 +344,7 @@ pub(crate) mod items {
         >,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBufferEmbeddedSamplers2EXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_bind_descriptor_buffer_embedded_samplers_info: *const vk::BindDescriptorBufferEmbeddedSamplersInfoEXT<

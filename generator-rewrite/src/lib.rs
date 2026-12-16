@@ -64,6 +64,23 @@ fn ref_page_doc_comment(target: &str, description: impl Display) -> String {
     format!("{} · {}", refpage, description)
 }
 
+/// Doc comment for a command that a feature or extension deprecates, pointing to the section of
+/// the specification that explains why.  Commands are deliberately not marked with
+/// `#[deprecated]`: the older functionality is still valid and widely supported.
+fn deprecation_doc_comment(explanationlink: &str) -> TokenStream {
+    let doc = format!(
+        "Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#{explanationlink}>"
+    );
+    quote! { #[doc = #doc] }
+}
+
+/// Attribute for a C macro that a feature or extension deprecates.
+fn deprecation_attribute(explanationlink: &str) -> TokenStream {
+    let reason =
+        format!("<https://docs.vulkan.org/spec/latest/appendices/legacy.html#{explanationlink}>");
+    quote! { #[deprecated = #reason] }
+}
+
 fn expand_doc_comment(doc: &str) -> Cow<'_, str> {
     static DOC_LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<<([\w-]+)>>").unwrap());
     DOC_LINK.replace_all(

@@ -10,6 +10,7 @@ use analysis::{
     name::TypeName,
     platform_types::PLATFORM_TYPES,
     rust::{Lifetime, RustTokens, RustTy},
+    xml::Deprecated,
 };
 use heck::ToSnekCase;
 use proc_macro2::{Literal, TokenStream};
@@ -49,6 +50,17 @@ fn pointer_mutability(ty: &Ty) -> Option<Mutability> {
     }
 }
 
+/// Attribute for a member that the registry marks as deprecated.
+fn member_deprecation_attribute(deprecated: Deprecated) -> TokenStream {
+    match deprecated {
+        Deprecated::True => quote! { #[deprecated] },
+        Deprecated::Unused => {
+            quote! { #[deprecated = "functionality described by this member no longer operates"] }
+        }
+        Deprecated::Aliased => unimplemented!("deprecated=aliased on a struct member"),
+    }
+}
+
 impl Code for Struct {
     #[instrument(skip(ctx, codemap))]
     fn code(&self, ctx: &Context, codemap: &mut CodeMap) {
@@ -68,11 +80,12 @@ impl Code for Struct {
         let mut contains_static_array = false;
         let mut contains_bitfield = false;
         let members = (self.members.iter()).map(|member| match member {
-            Member::Regular(RegularMember { decl, .. }) => {
+            Member::Regular(member @ RegularMember { decl, .. }) => {
                 contains_static_array |= matches!(decl.ty, Ty::Array(..));
 
+                let deprecated = member.deprecated.map(member_deprecation_attribute);
                 let decl = decl.to_rust().tokens(&*octx, Some(&lifetime));
-                quote! { pub #decl }
+                quote! { #deprecated pub #decl }
             }
             Member::Bitfield(ranges) => {
                 contains_bitfield = true;
@@ -149,6 +162,18 @@ impl Code for Struct {
         };
 
         let mut bitfield_i = 0;
+        // The implementations below name every member, including deprecated ones.
+        let has_deprecated_member = self.members.iter().any(|member| {
+            matches!(
+                member,
+                Member::Regular(RegularMember {
+                    deprecated: Some(_),
+                    ..
+                })
+            )
+        });
+        let allow_deprecated = has_deprecated_member.then_some(quote! { #[allow(deprecated)] });
+
         let mut custom_default = false;
         let default = {
             let defaults = self.members.iter().map(|member| match member {
@@ -183,6 +208,7 @@ impl Code for Struct {
             });
 
             quote! {
+                #allow_deprecated
                 impl #lifetime_brackets Default for #name {
                     fn default() -> Self {
                         Self {
@@ -229,6 +255,7 @@ impl Code for Struct {
             let name_string = name.to_string();
             quote! {
                 #[cfg(feature = "debug")]
+                #allow_deprecated
                 impl #lifetime_brackets fmtd::Debug for #name {
                     fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
                         f.debug_struct(#name_string)
@@ -275,6 +302,23 @@ impl Code for Struct {
                         let keep = matches!(rule, Some(BuilderRule::Keep));
                         regular_builder(&octx, member, &lifetime, keep)
                     }
+                };
+
+                // The setter of a deprecated member is deprecated itself, and has to touch it.
+                let deprecation = member.deprecated.map(|deprecated| {
+                    let attribute = member_deprecation_attribute(deprecated);
+                    quote! { #attribute #[allow(deprecated)] }
+                });
+                let methods = match deprecation {
+                    None => methods,
+                    Some(deprecation) => methods
+                        .into_iter()
+                        .map(|mut function| {
+                            let attributes = function.attributes;
+                            function.attributes = quote! { #deprecation #attributes };
+                            function
+                        })
+                        .collect(),
                 };
 
                 itertools::Either::Left(methods.into_iter().map(

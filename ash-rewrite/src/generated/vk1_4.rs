@@ -596,6 +596,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindIndexBuffer2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_bind_index_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -684,6 +685,7 @@ impl crate::Device {
         (self.device_fn_1_4.unmap_memory2)(self.handle, memory_unmap_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_sets2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -694,6 +696,7 @@ impl crate::Device {
             .cmd_bind_descriptor_sets2)(command_buffer, bind_descriptor_sets_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_push_constants2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4215,6 +4218,7 @@ pub(crate) mod items {
         line_stipple_pattern: u16,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindIndexBuffer2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdBindIndexBuffer2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,
@@ -4268,11 +4272,13 @@ pub(crate) mod items {
         p_memory_unmap_info: *const vk::MemoryUnmapInfo<'_>,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdBindDescriptorSets2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_bind_descriptor_sets_info: *const vk::BindDescriptorSetsInfo<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdPushConstants2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_push_constants_info: *const vk::PushConstantsInfo<'_>,

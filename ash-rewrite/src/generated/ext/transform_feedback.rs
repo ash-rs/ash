@@ -189,6 +189,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindTransformFeedbackBuffersEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_bind_transform_feedback_buffers(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -211,6 +212,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginTransformFeedbackEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_begin_transform_feedback(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -230,6 +232,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndTransformFeedbackEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_end_transform_feedback(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -272,6 +275,7 @@ impl Device {
         (self.fp.cmd_end_query_indexed)(command_buffer, query_pool, query, index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectByteCountEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_draw_indirect_byte_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -572,6 +576,7 @@ pub(crate) mod items {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindTransformFeedbackBuffersEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdBindTransformFeedbackBuffersEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         first_binding: u32,
@@ -581,6 +586,7 @@ pub(crate) mod items {
         p_sizes: *const vk::DeviceSize,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginTransformFeedbackEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdBeginTransformFeedbackEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         first_counter_buffer: u32,
@@ -589,6 +595,7 @@ pub(crate) mod items {
         p_counter_buffer_offsets: *const vk::DeviceSize,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndTransformFeedbackEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdEndTransformFeedbackEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         first_counter_buffer: u32,
@@ -612,6 +619,7 @@ pub(crate) mod items {
         index: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectByteCountEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDrawIndirectByteCountEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         instance_count: u32,

@@ -37,8 +37,14 @@ impl Code for Enum {
                     let provisional_guard =
                         is_provisional.then_some(quote! { #[cfg(feature = "provisional")] });
 
+                    let allow_deprecated = item
+                        .deprecated
+                        .is_some()
+                        .then_some(quote! { #[allow(deprecated)] });
+
                     quote! {
                         #provisional_guard
+                        #allow_deprecated
                         Self::#name => Some(#name_string),
                     }
                 });
@@ -149,8 +155,11 @@ impl Code for Enum {
                 let expanded = crate::expand_doc_comment(comment);
                 quote! { #[doc = #expanded] }
             });
+            // Only `Deprecated::True` reaches here, the other kinds are filtered out above.
+            let deprecated = item.deprecated.map(|_| quote! { #[deprecated] });
 
             octx.emit_tokens(quote! {
+               #deprecated
                #comment
                pub const #name: Self = #value;
             });

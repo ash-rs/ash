@@ -436,6 +436,7 @@ impl Device {
         (self.fp.cmd_build_micromaps)(command_buffer, infos.len() as _, infos.as_ptr())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildMicromapsEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn build_micromaps(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -477,6 +478,7 @@ impl Device {
         (self.fp.cmd_copy_micromap)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_micromap(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -493,6 +495,7 @@ impl Device {
         (self.fp.cmd_copy_micromap_to_memory)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapToMemoryEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_micromap_to_memory(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -509,6 +512,7 @@ impl Device {
         (self.fp.cmd_copy_memory_to_micromap)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToMicromapEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_memory_to_micromap(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -537,6 +541,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteMicromapsPropertiesEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn write_micromaps_properties(
         &self,
         micromaps: &[vk::MicromapEXT],
@@ -1507,6 +1512,7 @@ pub(crate) mod items {
         p_infos: *const vk::MicromapBuildInfoEXT<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildMicromapsEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkBuildMicromapsEXT = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -1525,6 +1531,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyMicromapInfoEXT<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyMicromapEXT = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -1536,6 +1543,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyMicromapToMemoryInfoEXT<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapToMemoryEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyMicromapToMemoryEXT = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -1547,6 +1555,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyMemoryToMicromapInfoEXT<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToMicromapEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyMemoryToMicromapEXT = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -1562,6 +1571,7 @@ pub(crate) mod items {
         first_query: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteMicromapsPropertiesEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkWriteMicromapsPropertiesEXT = unsafe extern "system" fn(
         device: vk::Device,
         micromap_count: u32,

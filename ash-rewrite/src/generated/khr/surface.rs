@@ -226,6 +226,7 @@ impl Instance {
         Ok(supported.assume_init() > 0)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilitiesKHR.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdsc2>
     pub unsafe fn get_physical_device_surface_capabilities(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -242,6 +243,7 @@ impl Instance {
             .assume_init_on_success(surface_capabilities)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormatsKHR.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdsc2>
     pub unsafe fn get_physical_device_surface_formats(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -418,6 +420,7 @@ pub(crate) mod items {
                 Self::BT709_NONLINEAR_EXT => Some("BT709_NONLINEAR_EXT"),
                 Self::BT2020_LINEAR_EXT => Some("BT2020_LINEAR_EXT"),
                 Self::HDR10_ST2084_EXT => Some("HDR10_ST2084_EXT"),
+                #[allow(deprecated)]
                 Self::DOLBYVISION_EXT => Some("DOLBYVISION_EXT"),
                 Self::HDR10_HLG_EXT => Some("HDR10_HLG_EXT"),
                 Self::ADOBERGB_LINEAR_EXT => Some("ADOBERGB_LINEAR_EXT"),
@@ -703,12 +706,14 @@ pub(crate) mod items {
         p_supported: *mut vk::Bool32,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilitiesKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdsc2>
     pub type PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         surface: vk::SurfaceKHR,
         p_surface_capabilities: *mut vk::SurfaceCapabilitiesKHR,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormatsKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdsc2>
     pub type PFN_vkGetPhysicalDeviceSurfaceFormatsKHR = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         surface: vk::SurfaceKHR,

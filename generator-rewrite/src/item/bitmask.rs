@@ -26,6 +26,7 @@ impl Code for BitMask {
         let mut bitmask_impl_map = CodeMap::default();
         let mut bits_impl_map = CodeMap::default();
         let mut debug_items = Vec::new();
+        let mut any_deprecated = false;
         if let Some(bits_name) = self.bits_name {
             let bits_name_tokens = octx.type_tokens(bits_name, false, None);
             bits_doc_link = Some(format!("[`{bits_name_tokens}`]"));
@@ -71,11 +72,17 @@ impl Code for BitMask {
                     required_by,
                     value,
                     // `Deprecated::Aliased` enums have degenerated names
-                    deprecated: None | Some(Deprecated::True),
+                    deprecated: deprecated @ (None | Some(Deprecated::True)),
                 } = item
                 else {
                     continue;
                 };
+
+                let deprecated_attr = deprecated.map(|_| {
+                    any_deprecated = true;
+                    quote! { #[deprecated] }
+                });
+                let allow_deprecated = deprecated.map(|_| quote! { #[allow(deprecated)] });
 
                 let name = octx.enumerator_tokens(name, bits_name, false);
                 let output = OutputLocation::primary_of(*required_by, GlobExport::No);
@@ -94,9 +101,10 @@ impl Code for BitMask {
                     }
                 };
 
-                bits_impl_map
-                    .octx(output, ctx)
-                    .emit_tokens(quote! { pub const #name: Self = #value_tokens; });
+                bits_impl_map.octx(output, ctx).emit_tokens(quote! {
+                    #deprecated_attr
+                    pub const #name: Self = #value_tokens;
+                });
 
                 let bits_path = octx.type_tokens(
                     bits_name,
@@ -104,9 +112,12 @@ impl Code for BitMask {
                     None,
                 );
 
-                bitmask_impl_map
-                    .octx(output, ctx)
-                    .emit_tokens(quote! { pub const #name: Self = Self(#bits_path::#name.0); });
+                // Reads the deprecated constant of the bits, hence the allowance.
+                bitmask_impl_map.octx(output, ctx).emit_tokens(quote! {
+                    #deprecated_attr
+                    #allow_deprecated
+                    pub const #name: Self = Self(#bits_path::#name.0);
+                });
 
                 if !matches!(value, Value::Alias(..)) {
                     let is_provisional = required_by.primary_location().is_provisional(ctx);
@@ -126,6 +137,8 @@ impl Code for BitMask {
             [] => quote! { fmtd::Debug::fmt(&self.0, f) },
             debug_items => quote! { crate::debug_flags(f, &[ #( #debug_items, )* ], self.0) },
         };
+        // The debug items name the deprecated constants.
+        let allow_deprecated = any_deprecated.then_some(quote! { #[allow(deprecated)] });
 
         let doc = crate::ref_page_doc_comment(
             self.bitmask_name.original(),
@@ -141,6 +154,7 @@ impl Code for BitMask {
             pub struct #name_tokens(pub(crate) #base_ty);
 
             #[cfg(feature = "debug")]
+            #allow_deprecated
             impl fmtd::Debug for #name_tokens {
                 fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
                     #debug_content

@@ -1296,6 +1296,7 @@ impl crate::Device {
         data.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBuffer2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_copy_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1320,6 +1321,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_blit_image2)(command_buffer, blit_image_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBufferToImage2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_copy_buffer_to_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1330,6 +1332,7 @@ impl crate::Device {
             .cmd_copy_buffer_to_image2)(command_buffer, copy_buffer_to_image_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImageToBuffer2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_copy_image_to_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -6347,6 +6350,7 @@ pub(crate) mod items {
         p_data: *mut u64,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBuffer2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdCopyBuffer2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_copy_buffer_info: *const vk::CopyBufferInfo2<'_>,
@@ -6362,11 +6366,13 @@ pub(crate) mod items {
         p_blit_image_info: *const vk::BlitImageInfo2<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBufferToImage2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdCopyBufferToImage2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_copy_buffer_to_image_info: *const vk::CopyBufferToImageInfo2<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImageToBuffer2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdCopyImageToBuffer2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_copy_image_to_buffer_info: *const vk::CopyImageToBufferInfo2<'_>,

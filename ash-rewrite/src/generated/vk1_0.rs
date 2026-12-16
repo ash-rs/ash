@@ -1545,6 +1545,7 @@ impl crate::Instance {
         (self.instance_fn_1_0.get_device_proc_addr)(device, p_name)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1556,6 +1557,7 @@ impl crate::Instance {
         properties.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_queue_family_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1576,6 +1578,7 @@ impl crate::Instance {
             .unwrap()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceMemoryProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_memory_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1590,6 +1593,7 @@ impl crate::Instance {
         memory_properties.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFeatures.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_features(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1601,6 +1605,7 @@ impl crate::Instance {
         features.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFormatProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_format_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1617,6 +1622,7 @@ impl crate::Instance {
         format_properties.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceImageFormatProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_image_format_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1674,6 +1680,7 @@ impl crate::Instance {
         Ok(crate::Device::load(&self.instance_fn_1_0, device))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateDeviceLayerProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-devicelayers>
     pub unsafe fn enumerate_device_layer_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1702,6 +1709,7 @@ impl crate::Instance {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSparseImageFormatProperties.html) · Instance Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub unsafe fn get_physical_device_sparse_image_format_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -3386,6 +3394,7 @@ impl crate::Device {
         queue.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSubmit.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn queue_submit(
         &self,
         queue: vk::Queue,
@@ -3843,6 +3852,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateBufferView.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub unsafe fn create_buffer_view(
         &self,
         create_info: &vk::BufferViewCreateInfo<'_>,
@@ -3863,6 +3873,7 @@ impl crate::Device {
             .assume_init_on_success(view)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBufferView.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub unsafe fn destroy_buffer_view(
         &self,
         buffer_view: vk::BufferView,
@@ -4146,6 +4157,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePipelineLayout.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn create_pipeline_layout(
         &self,
         create_info: &vk::PipelineLayoutCreateInfo<'_>,
@@ -4166,6 +4178,7 @@ impl crate::Device {
             .assume_init_on_success(pipeline_layout)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineLayout.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn destroy_pipeline_layout(
         &self,
         pipeline_layout: vk::PipelineLayout,
@@ -4183,6 +4196,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSampler.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub unsafe fn create_sampler(
         &self,
         create_info: &vk::SamplerCreateInfo<'_>,
@@ -4203,6 +4217,7 @@ impl crate::Device {
             .assume_init_on_success(sampler)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySampler.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub unsafe fn destroy_sampler(
         &self,
         sampler: vk::Sampler,
@@ -4220,6 +4235,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorSetLayout.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn create_descriptor_set_layout(
         &self,
         create_info: &vk::DescriptorSetLayoutCreateInfo<'_>,
@@ -4240,6 +4256,7 @@ impl crate::Device {
             .assume_init_on_success(set_layout)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorSetLayout.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn destroy_descriptor_set_layout(
         &self,
         descriptor_set_layout: vk::DescriptorSetLayout,
@@ -4257,6 +4274,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorPool.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn create_descriptor_pool(
         &self,
         create_info: &vk::DescriptorPoolCreateInfo<'_>,
@@ -4277,6 +4295,7 @@ impl crate::Device {
             .assume_init_on_success(descriptor_pool)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorPool.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn destroy_descriptor_pool(
         &self,
         descriptor_pool: vk::DescriptorPool,
@@ -4294,6 +4313,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkResetDescriptorPool.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn reset_descriptor_pool(
         &self,
         descriptor_pool: vk::DescriptorPool,
@@ -4303,6 +4323,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAllocateDescriptorSets.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn allocate_descriptor_sets(
         &self,
         allocate_info: &vk::DescriptorSetAllocateInfo<'_>,
@@ -4323,6 +4344,7 @@ impl crate::Device {
             )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeDescriptorSets.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn free_descriptor_sets(
         &self,
         descriptor_pool: vk::DescriptorPool,
@@ -4339,6 +4361,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUpdateDescriptorSets.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn update_descriptor_sets(
         &self,
         descriptor_writes: &[vk::WriteDescriptorSet<'_>],
@@ -4355,6 +4378,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateFramebuffer.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn create_framebuffer(
         &self,
         create_info: &vk::FramebufferCreateInfo<'_>,
@@ -4375,6 +4399,7 @@ impl crate::Device {
             .assume_init_on_success(framebuffer)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFramebuffer.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn destroy_framebuffer(
         &self,
         framebuffer: vk::Framebuffer,
@@ -4392,6 +4417,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRenderPass.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub unsafe fn create_render_pass(
         &self,
         create_info: &vk::RenderPassCreateInfo<'_>,
@@ -4412,6 +4438,7 @@ impl crate::Device {
             .assume_init_on_success(render_pass)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyRenderPass.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn destroy_render_pass(
         &self,
         render_pass: vk::RenderPass,
@@ -4429,6 +4456,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRenderAreaGranularity.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn get_render_area_granularity(
         &self,
         render_pass: vk::RenderPass,
@@ -4665,6 +4693,7 @@ impl crate::Device {
             .cmd_set_stencil_reference)(command_buffer, face_mask, reference)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_sets(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4759,6 +4788,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirect.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_draw_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4772,6 +4802,7 @@ impl crate::Device {
             .cmd_draw_indirect)(command_buffer, buffer, offset, draw_count, stride)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirect.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_draw_indexed_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4803,6 +4834,7 @@ impl crate::Device {
             .cmd_dispatch)(command_buffer, group_count_x, group_count_y, group_count_z)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchIndirect.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_dispatch_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4916,6 +4948,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdUpdateBuffer.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_update_buffer(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -4934,6 +4967,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdFillBuffer.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_fill_buffer(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5026,6 +5060,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetEvent.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn cmd_set_event(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5035,6 +5070,7 @@ impl crate::Device {
         (self.device_fn_1_0.cmd_set_event)(command_buffer, event, stage_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResetEvent.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn cmd_reset_event(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5044,6 +5080,7 @@ impl crate::Device {
         (self.device_fn_1_0.cmd_reset_event)(command_buffer, event, stage_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWaitEvents.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn cmd_wait_events(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5071,6 +5108,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPipelineBarrier.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn cmd_pipeline_barrier(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5128,6 +5166,7 @@ impl crate::Device {
             .cmd_reset_query_pool)(command_buffer, query_pool, first_query, query_count)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteTimestamp.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub unsafe fn cmd_write_timestamp(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5140,6 +5179,7 @@ impl crate::Device {
             .cmd_write_timestamp)(command_buffer, pipeline_stage, query_pool, query)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyQueryPoolResults.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_copy_query_pool_results(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5165,6 +5205,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_push_constants(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5185,6 +5226,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginRenderPass.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub unsafe fn cmd_begin_render_pass(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5196,6 +5238,7 @@ impl crate::Device {
             .cmd_begin_render_pass)(command_buffer, render_pass_begin, contents)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdNextSubpass.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub unsafe fn cmd_next_subpass(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5204,6 +5247,7 @@ impl crate::Device {
         (self.device_fn_1_0.cmd_next_subpass)(command_buffer, contents)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRenderPass.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub unsafe fn cmd_end_render_pass(&self, command_buffer: vk::CommandBuffer) {
         (self.device_fn_1_0.cmd_end_render_pass)(command_buffer)
     }
@@ -5870,7 +5914,9 @@ pub(crate) mod items {
         pub flags: vk::DeviceCreateFlags,
         pub queue_create_info_count: u32,
         pub p_queue_create_infos: *const vk::DeviceQueueCreateInfo<'a>,
+        #[deprecated = "functionality described by this member no longer operates"]
         pub enabled_layer_count: u32,
+        #[deprecated = "functionality described by this member no longer operates"]
         pub pp_enabled_layer_names: *const *const ffi::c_char,
         pub enabled_extension_count: u32,
         pub pp_enabled_extension_names: *const *const ffi::c_char,
@@ -5882,6 +5928,7 @@ pub(crate) mod items {
     unsafe impl<'a> TaggedStructure<'a> for DeviceCreateInfo<'a> {
         const STRUCTURE_TYPE: vk::StructureType = vk::StructureType::DEVICE_CREATE_INFO;
     }
+    #[allow(deprecated)]
     impl<'a> Default for DeviceCreateInfo<'a> {
         fn default() -> Self {
             Self {
@@ -5912,6 +5959,8 @@ pub(crate) mod items {
             self.p_queue_create_infos = queue_create_infos.as_ptr();
             self
         }
+        #[deprecated = "functionality described by this member no longer operates"]
+        #[allow(deprecated)]
         pub fn enabled_layer_names(
             mut self,
             enabled_layer_names: &'a [*const ffi::c_char],
@@ -23791,33 +23840,39 @@ pub(crate) mod items {
         p_name: *const ffi::c_char,
     ) -> vk::PFN_vkVoidFunction;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         p_properties: *mut vk::PhysicalDeviceProperties,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceQueueFamilyProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         p_queue_family_property_count: *mut u32,
         p_queue_family_properties: *mut vk::QueueFamilyProperties,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceMemoryProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceMemoryProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         p_memory_properties: *mut vk::PhysicalDeviceMemoryProperties,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFeatures.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceFeatures = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         p_features: *mut vk::PhysicalDeviceFeatures,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFormatProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceFormatProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         format: vk::Format,
         p_format_properties: *mut vk::FormatProperties,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceImageFormatProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceImageFormatProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         format: vk::Format,
@@ -23851,6 +23906,7 @@ pub(crate) mod items {
         p_properties: *mut vk::ExtensionProperties,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateDeviceLayerProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-devicelayers>
     pub type PFN_vkEnumerateDeviceLayerProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         p_property_count: *mut u32,
@@ -23871,6 +23927,7 @@ pub(crate) mod items {
         p_queue: *mut vk::Queue,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSubmit.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkQueueSubmit = unsafe extern "system" fn(
         queue: vk::Queue,
         submit_count: u32,
@@ -23964,6 +24021,7 @@ pub(crate) mod items {
         p_sparse_memory_requirements: *mut vk::SparseImageMemoryRequirements,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSparseImageFormatProperties.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-gpdp2>
     pub type PFN_vkGetPhysicalDeviceSparseImageFormatProperties = unsafe extern "system" fn(
         physical_device: vk::PhysicalDevice,
         format: vk::Format,
@@ -24092,6 +24150,7 @@ pub(crate) mod items {
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateBufferView.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub type PFN_vkCreateBufferView = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::BufferViewCreateInfo<'_>,
@@ -24099,6 +24158,7 @@ pub(crate) mod items {
         p_view: *mut vk::BufferView,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBufferView.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub type PFN_vkDestroyBufferView = unsafe extern "system" fn(
         device: vk::Device,
         buffer_view: vk::BufferView,
@@ -24202,6 +24262,7 @@ pub(crate) mod items {
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePipelineLayout.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCreatePipelineLayout = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::PipelineLayoutCreateInfo<'_>,
@@ -24209,12 +24270,14 @@ pub(crate) mod items {
         p_pipeline_layout: *mut vk::PipelineLayout,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineLayout.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkDestroyPipelineLayout = unsafe extern "system" fn(
         device: vk::Device,
         pipeline_layout: vk::PipelineLayout,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSampler.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub type PFN_vkCreateSampler = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::SamplerCreateInfo<'_>,
@@ -24222,12 +24285,14 @@ pub(crate) mod items {
         p_sampler: *mut vk::Sampler,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySampler.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-resource-objects>
     pub type PFN_vkDestroySampler = unsafe extern "system" fn(
         device: vk::Device,
         sampler: vk::Sampler,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorSetLayout.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCreateDescriptorSetLayout = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::DescriptorSetLayoutCreateInfo<'_>,
@@ -24235,12 +24300,14 @@ pub(crate) mod items {
         p_set_layout: *mut vk::DescriptorSetLayout,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorSetLayout.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkDestroyDescriptorSetLayout = unsafe extern "system" fn(
         device: vk::Device,
         descriptor_set_layout: vk::DescriptorSetLayout,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorPool.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCreateDescriptorPool = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::DescriptorPoolCreateInfo<'_>,
@@ -24248,24 +24315,28 @@ pub(crate) mod items {
         p_descriptor_pool: *mut vk::DescriptorPool,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorPool.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkDestroyDescriptorPool = unsafe extern "system" fn(
         device: vk::Device,
         descriptor_pool: vk::DescriptorPool,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkResetDescriptorPool.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkResetDescriptorPool = unsafe extern "system" fn(
         device: vk::Device,
         descriptor_pool: vk::DescriptorPool,
         flags: vk::DescriptorPoolResetFlags,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAllocateDescriptorSets.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkAllocateDescriptorSets = unsafe extern "system" fn(
         device: vk::Device,
         p_allocate_info: *const vk::DescriptorSetAllocateInfo<'_>,
         p_descriptor_sets: *mut vk::DescriptorSet,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkFreeDescriptorSets.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkFreeDescriptorSets = unsafe extern "system" fn(
         device: vk::Device,
         descriptor_pool: vk::DescriptorPool,
@@ -24273,6 +24344,7 @@ pub(crate) mod items {
         p_descriptor_sets: *const vk::DescriptorSet,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUpdateDescriptorSets.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkUpdateDescriptorSets = unsafe extern "system" fn(
         device: vk::Device,
         descriptor_write_count: u32,
@@ -24281,6 +24353,7 @@ pub(crate) mod items {
         p_descriptor_copies: *const vk::CopyDescriptorSet<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateFramebuffer.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkCreateFramebuffer = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::FramebufferCreateInfo<'_>,
@@ -24288,12 +24361,14 @@ pub(crate) mod items {
         p_framebuffer: *mut vk::Framebuffer,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyFramebuffer.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkDestroyFramebuffer = unsafe extern "system" fn(
         device: vk::Device,
         framebuffer: vk::Framebuffer,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRenderPass.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub type PFN_vkCreateRenderPass = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::RenderPassCreateInfo<'_>,
@@ -24301,12 +24376,14 @@ pub(crate) mod items {
         p_render_pass: *mut vk::RenderPass,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyRenderPass.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkDestroyRenderPass = unsafe extern "system" fn(
         device: vk::Device,
         render_pass: vk::RenderPass,
         p_allocator: *const vk::AllocationCallbacks<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRenderAreaGranularity.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkGetRenderAreaGranularity = unsafe extern "system" fn(
         device: vk::Device,
         render_pass: vk::RenderPass,
@@ -24420,6 +24497,7 @@ pub(crate) mod items {
         reference: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdBindDescriptorSets = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         pipeline_bind_point: vk::PipelineBindPoint,
@@ -24463,6 +24541,7 @@ pub(crate) mod items {
         first_instance: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirect.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDrawIndirect = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,
@@ -24471,6 +24550,7 @@ pub(crate) mod items {
         stride: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirect.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDrawIndexedIndirect = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,
@@ -24486,6 +24566,7 @@ pub(crate) mod items {
         group_count_z: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchIndirect.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDispatchIndirect = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,
@@ -24539,6 +24620,7 @@ pub(crate) mod items {
         p_regions: *const vk::BufferImageCopy,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdUpdateBuffer.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdUpdateBuffer = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         dst_buffer: vk::Buffer,
@@ -24547,6 +24629,7 @@ pub(crate) mod items {
         p_data: *const ffi::c_void,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdFillBuffer.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdFillBuffer = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         dst_buffer: vk::Buffer,
@@ -24591,18 +24674,21 @@ pub(crate) mod items {
         p_regions: *const vk::ImageResolve,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetEvent.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkCmdSetEvent = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         event: vk::Event,
         stage_mask: vk::PipelineStageFlags,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResetEvent.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkCmdResetEvent = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         event: vk::Event,
         stage_mask: vk::PipelineStageFlags,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWaitEvents.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkCmdWaitEvents = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         event_count: u32,
@@ -24617,6 +24703,7 @@ pub(crate) mod items {
         p_image_memory_barriers: *const vk::ImageMemoryBarrier<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPipelineBarrier.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkCmdPipelineBarrier = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         src_stage_mask: vk::PipelineStageFlags,
@@ -24650,6 +24737,7 @@ pub(crate) mod items {
         query_count: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteTimestamp.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#deprecation-sync2>
     pub type PFN_vkCmdWriteTimestamp = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         pipeline_stage: vk::PipelineStageFlagBits,
@@ -24657,6 +24745,7 @@ pub(crate) mod items {
         query: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyQueryPoolResults.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdCopyQueryPoolResults = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         query_pool: vk::QueryPool,
@@ -24668,6 +24757,7 @@ pub(crate) mod items {
         flags: vk::QueryResultFlags,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdPushConstants = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         layout: vk::PipelineLayout,
@@ -24677,17 +24767,20 @@ pub(crate) mod items {
         p_values: *const ffi::c_void,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginRenderPass.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub type PFN_vkCmdBeginRenderPass = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_render_pass_begin: *const vk::RenderPassBeginInfo<'_>,
         contents: vk::SubpassContents,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdNextSubpass.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub type PFN_vkCmdNextSubpass = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         contents: vk::SubpassContents,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRenderPass.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-renderpass2>
     pub type PFN_vkCmdEndRenderPass = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
     );
@@ -24727,18 +24820,22 @@ pub(crate) mod items {
     pub const QUEUE_FAMILY_IGNORED: u32 = (!0);
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_SUBPASS_EXTERNAL.html) · Constant
     pub const SUBPASS_EXTERNAL: u32 = (!0);
+    #[deprecated = "<https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-version-macros>"]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_MAKE_VERSION.html) · C Macro
     pub const fn make_version(major: u32, minor: u32, patch: u32) -> u32 {
         ((((major)) << 22) | (((minor)) << 12) | ((patch)))
     }
+    #[deprecated = "<https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-version-macros>"]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_VERSION_MAJOR.html) · C Macro
     pub const fn version_major(version: u32) -> u32 {
         ((version) >> 22)
     }
+    #[deprecated = "<https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-version-macros>"]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_VERSION_MINOR.html) · C Macro
     pub const fn version_minor(version: u32) -> u32 {
         (((version) >> 12) & 0x3FF)
     }
+    #[deprecated = "<https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-version-macros>"]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VK_VERSION_PATCH.html) · C Macro
     pub const fn version_patch(version: u32) -> u32 {
         ((version) & 0xFFF)

@@ -154,6 +154,10 @@ pub fn generate_code(ctx: &Context, codemap: &mut CodeMap) {
                     let name = name_override.as_ref().unwrap_or(&wrapper_name);
                     let manual_page =
                         crate::ref_page_doc_comment(command.name.original(), description);
+                    let deprecated = command
+                        .deprecated
+                        .map(crate::deprecation_doc_comment)
+                        .unwrap_or_default();
                     let content = crate::replace_ident(
                         content.clone(),
                         &format_ident!("__table"),
@@ -163,6 +167,7 @@ pub fn generate_code(ctx: &Context, codemap: &mut CodeMap) {
                     let generics = generic_params.as_ref().map(|params| quote! { <#params> });
                     quote! {
                         #[doc = #manual_page]
+                        #deprecated
                         #attributes
                         pub #safety fn #name #generics(#inputs) #output { #content }
                     }

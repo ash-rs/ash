@@ -349,6 +349,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutSizeEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_descriptor_set_layout_size(
         &self,
         layout: vk::DescriptorSetLayout,
@@ -364,6 +365,7 @@ impl Device {
         layout_size_in_bytes.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutBindingOffsetEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_descriptor_set_layout_binding_offset(
         &self,
         layout: vk::DescriptorSetLayout,
@@ -381,6 +383,7 @@ impl Device {
         offset.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_descriptor(
         &self,
         descriptor_info: &vk::DescriptorGetInfoEXT<'_>,
@@ -399,6 +402,7 @@ impl Device {
         descriptor
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBuffersEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_buffers(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -413,6 +417,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDescriptorBufferOffsetsEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_set_descriptor_buffer_offsets(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -436,6 +441,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBufferEmbeddedSamplersEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn cmd_bind_descriptor_buffer_embedded_samplers(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -453,6 +459,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferOpaqueCaptureDescriptorDataEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_buffer_opaque_capture_descriptor_data(
         &self,
         info: &vk::BufferCaptureDescriptorDataInfoEXT<'_>,
@@ -462,6 +469,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageOpaqueCaptureDescriptorDataEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_image_opaque_capture_descriptor_data(
         &self,
         info: &vk::ImageCaptureDescriptorDataInfoEXT<'_>,
@@ -471,6 +479,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageViewOpaqueCaptureDescriptorDataEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_image_view_opaque_capture_descriptor_data(
         &self,
         info: &vk::ImageViewCaptureDescriptorDataInfoEXT<'_>,
@@ -480,6 +489,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSamplerOpaqueCaptureDescriptorDataEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_sampler_opaque_capture_descriptor_data(
         &self,
         info: &vk::SamplerCaptureDescriptorDataInfoEXT<'_>,
@@ -489,6 +499,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub unsafe fn get_acceleration_structure_opaque_capture_descriptor_data(
         &self,
         info: &vk::AccelerationStructureCaptureDescriptorDataInfoEXT<'_>,
@@ -1349,12 +1360,14 @@ pub(crate) mod items {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutSizeEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetDescriptorSetLayoutSizeEXT = unsafe extern "system" fn(
         device: vk::Device,
         layout: vk::DescriptorSetLayout,
         p_layout_size_in_bytes: *mut vk::DeviceSize,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutBindingOffsetEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetDescriptorSetLayoutBindingOffsetEXT = unsafe extern "system" fn(
         device: vk::Device,
         layout: vk::DescriptorSetLayout,
@@ -1362,6 +1375,7 @@ pub(crate) mod items {
         p_offset: *mut vk::DeviceSize,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetDescriptorEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_descriptor_info: *const vk::DescriptorGetInfoEXT<'_>,
@@ -1369,12 +1383,14 @@ pub(crate) mod items {
         p_descriptor: *mut ffi::c_void,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBuffersEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdBindDescriptorBuffersEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer_count: u32,
         p_binding_infos: *const vk::DescriptorBufferBindingInfoEXT<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDescriptorBufferOffsetsEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdSetDescriptorBufferOffsetsEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         pipeline_bind_point: vk::PipelineBindPoint,
@@ -1385,6 +1401,7 @@ pub(crate) mod items {
         p_offsets: *const vk::DeviceSize,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBufferEmbeddedSamplersEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkCmdBindDescriptorBufferEmbeddedSamplersEXT = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         pipeline_bind_point: vk::PipelineBindPoint,
@@ -1392,30 +1409,35 @@ pub(crate) mod items {
         set: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferOpaqueCaptureDescriptorDataEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetBufferOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_info: *const vk::BufferCaptureDescriptorDataInfoEXT<'_>,
         p_data: *mut ffi::c_void,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageOpaqueCaptureDescriptorDataEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetImageOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_info: *const vk::ImageCaptureDescriptorDataInfoEXT<'_>,
         p_data: *mut ffi::c_void,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageViewOpaqueCaptureDescriptorDataEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetImageViewOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_info: *const vk::ImageViewCaptureDescriptorDataInfoEXT<'_>,
         p_data: *mut ffi::c_void,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSamplerOpaqueCaptureDescriptorDataEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetSamplerOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_info: *const vk::SamplerCaptureDescriptorDataInfoEXT<'_>,
         p_data: *mut ffi::c_void,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
     pub type PFN_vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT = unsafe extern "system" fn(
         device: vk::Device,
         p_info: *const vk::AccelerationStructureCaptureDescriptorDataInfoEXT<'_>,

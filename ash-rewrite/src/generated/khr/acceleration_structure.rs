@@ -550,6 +550,7 @@ impl Device {
         (self.fp.cmd_copy_acceleration_structure)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_acceleration_structure(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -567,6 +568,7 @@ impl Device {
         (self.fp.cmd_copy_acceleration_structure_to_memory)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureToMemoryKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_acceleration_structure_to_memory(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -590,6 +592,7 @@ impl Device {
         (self.fp.cmd_copy_memory_to_acceleration_structure)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToAccelerationStructureKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn copy_memory_to_acceleration_structure(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -625,6 +628,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteAccelerationStructuresPropertiesKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn write_acceleration_structures_properties(
         &self,
         acceleration_structures: &[vk::AccelerationStructureKHR],
@@ -662,6 +666,7 @@ impl Device {
         compatibility.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAccelerationStructureKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn create_acceleration_structure(
         &self,
         create_info: &vk::AccelerationStructureCreateInfoKHR<'_>,
@@ -742,6 +747,7 @@ impl Device {
         );
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildAccelerationStructuresKHR.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub unsafe fn build_acceleration_structures(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -2536,6 +2542,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyAccelerationStructureInfoKHR<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyAccelerationStructureKHR = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -2547,6 +2554,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyAccelerationStructureToMemoryInfoKHR<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureToMemoryKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyAccelerationStructureToMemoryKHR = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -2558,6 +2566,7 @@ pub(crate) mod items {
         p_info: *const vk::CopyMemoryToAccelerationStructureInfoKHR<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToAccelerationStructureKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkCopyMemoryToAccelerationStructureKHR = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,
@@ -2573,6 +2582,7 @@ pub(crate) mod items {
         first_query: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteAccelerationStructuresPropertiesKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkWriteAccelerationStructuresPropertiesKHR = unsafe extern "system" fn(
         device: vk::Device,
         acceleration_structure_count: u32,
@@ -2589,6 +2599,7 @@ pub(crate) mod items {
         p_compatibility: *mut vk::AccelerationStructureCompatibilityKHR,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAccelerationStructureKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCreateAccelerationStructureKHR = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::AccelerationStructureCreateInfoKHR<'_>,
@@ -2612,6 +2623,7 @@ pub(crate) mod items {
         pp_max_primitive_counts: *const *const u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildAccelerationStructuresKHR.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
     pub type PFN_vkBuildAccelerationStructuresKHR = unsafe extern "system" fn(
         device: vk::Device,
         deferred_operation: vk::DeferredOperationKHR,

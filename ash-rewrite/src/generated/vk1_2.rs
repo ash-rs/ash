@@ -492,6 +492,7 @@ impl crate::Device {
             .reset_query_pool)(self.handle, query_pool, first_query, query_count)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRenderPass2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn create_render_pass2(
         &self,
         create_info: &vk::RenderPassCreateInfo2<'_>,
@@ -512,6 +513,7 @@ impl crate::Device {
             .assume_init_on_success(render_pass)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginRenderPass2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn cmd_begin_render_pass2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -527,6 +529,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdNextSubpass2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn cmd_next_subpass2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -538,6 +541,7 @@ impl crate::Device {
             .cmd_next_subpass2)(command_buffer, subpass_begin_info, subpass_end_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRenderPass2.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub unsafe fn cmd_end_render_pass2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -572,6 +576,7 @@ impl crate::Device {
         (self.device_fn_1_2.signal_semaphore)(self.handle, signal_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectCount.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_draw_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -595,6 +600,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirectCount.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_draw_indexed_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -5231,6 +5237,7 @@ pub(crate) mod items {
         query_count: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRenderPass2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkCreateRenderPass2 = unsafe extern "system" fn(
         device: vk::Device,
         p_create_info: *const vk::RenderPassCreateInfo2<'_>,
@@ -5238,18 +5245,21 @@ pub(crate) mod items {
         p_render_pass: *mut vk::RenderPass,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginRenderPass2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkCmdBeginRenderPass2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_render_pass_begin: *const vk::RenderPassBeginInfo<'_>,
         p_subpass_begin_info: *const vk::SubpassBeginInfo<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdNextSubpass2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkCmdNextSubpass2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_subpass_begin_info: *const vk::SubpassBeginInfo<'_>,
         p_subpass_end_info: *const vk::SubpassEndInfo<'_>,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRenderPass2.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-dynamicrendering>
     pub type PFN_vkCmdEndRenderPass2 = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         p_subpass_end_info: *const vk::SubpassEndInfo<'_>,
@@ -5272,6 +5282,7 @@ pub(crate) mod items {
         p_signal_info: *const vk::SemaphoreSignalInfo<'_>,
     ) -> vk::Result;
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectCount.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDrawIndirectCount = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,
@@ -5282,6 +5293,7 @@ pub(crate) mod items {
         stride: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirectCount.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdDrawIndexedIndirectCount = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         buffer: vk::Buffer,

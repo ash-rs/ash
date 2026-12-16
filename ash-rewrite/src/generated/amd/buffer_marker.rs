@@ -92,6 +92,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteBufferMarker2AMD.html) · Device Function
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub unsafe fn cmd_write_buffer_marker2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -122,6 +123,7 @@ pub(crate) mod items {
         marker: u32,
     );
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteBufferMarker2AMD.html) · Command type
+    ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
     pub type PFN_vkCmdWriteBufferMarker2AMD = unsafe extern "system" fn(
         command_buffer: vk::CommandBuffer,
         stage: vk::PipelineStageFlags2,
