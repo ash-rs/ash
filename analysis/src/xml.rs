@@ -63,7 +63,7 @@ fn api_matches(node: &Node, expected: &str) -> bool {
         .unwrap_or(true)
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Deprecated {
     True,
     Aliased,
@@ -889,6 +889,33 @@ impl RequireCommand {
     }
 }
 
+/// A `<deprecate>` block of a feature or extension, listing the interface that it deprecates.
+#[derive(Debug)]
+pub struct Deprecate {
+    /// Fragment of the specification that explains why the interface is deprecated.
+    pub explanationlink: &'static str,
+    pub types: Vec<RequireType>,
+    pub commands: Vec<CommandName>,
+}
+
+impl Deprecate {
+    fn from_node(node: Node, library_name: LibraryName) -> Deprecate {
+        Deprecate {
+            explanationlink: attribute(node, "explanationlink").unwrap(),
+            types: node
+                .children()
+                .filter(|node| node.has_tag_name("type"))
+                .map(|child| RequireType::from_node(child, library_name))
+                .collect(),
+            commands: node
+                .children()
+                .filter(|node| node.has_tag_name("command"))
+                .map(|child| CommandName::new(attribute(child, "name").unwrap()))
+                .collect(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Version {
     /// a string like "VK_COMPUTE", "VK_BASE", or "VK"
@@ -957,6 +984,7 @@ pub struct Feature {
     pub version: Version,
     pub depends: Option<Depends>,
     pub requires: Vec<Require>,
+    pub deprecates: Vec<Deprecate>,
 }
 
 impl Feature {
@@ -969,6 +997,12 @@ impl Feature {
                 .filter(|child| child.has_tag_name("require"))
                 .filter(|node| api_matches(node, api))
                 .map(|child| Require::from_node(child, library_name, api, None))
+                .collect(),
+            deprecates: node
+                .children()
+                .filter(|child| child.has_tag_name("deprecate"))
+                .filter(|node| api_matches(node, api))
+                .map(|child| Deprecate::from_node(child, library_name))
                 .collect(),
         }
     }
@@ -983,6 +1017,7 @@ pub struct Extension {
     pub provisional: bool,
     pub depends: Option<Depends>,
     pub requires: Vec<Require>,
+    pub deprecates: Vec<Deprecate>,
 }
 
 impl Extension {
@@ -1004,6 +1039,12 @@ impl Extension {
                 .filter(|child| child.has_tag_name("require"))
                 .filter(|node| api_matches(node, api))
                 .map(|child| Require::from_node(child, library_name, api, extension_num))
+                .collect(),
+            deprecates: node
+                .children()
+                .filter(|child| child.has_tag_name("deprecate"))
+                .filter(|node| api_matches(node, api))
+                .map(|child| Deprecate::from_node(child, library_name))
                 .collect(),
         }
     }

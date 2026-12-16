@@ -2,7 +2,7 @@ use crate::{
     decl::{CPrimaryType, Decl, Mutability, Ty},
     item::{NamedType, RequireMap, RequiredBy},
     name::{EnumeratorName, TypeName, VariableName},
-    xml,
+    xml::{self, Deprecated},
 };
 use std::{cmp::Ordering, ops::Range};
 use tracing::{instrument, trace};
@@ -25,6 +25,7 @@ pub struct RegularMember {
     pub object_handle_of: Option<VariableName>,
     /// The object handle whose type is defined by this member
     pub object_type_of: Option<VariableName>,
+    pub deprecated: Option<Deprecated>,
 }
 
 impl RegularMember {
@@ -158,6 +159,7 @@ impl Struct {
                     length_of: Vec::new(), // filled in second pass
                     object_handle_of: member.objecttype,
                     object_type_of: None, // filled in second pass
+                    deprecated: member.deprecated,
                 }));
             }
         }

@@ -1,6 +1,6 @@
 use crate::{
     decl::{Decl, Ty},
-    item::{RequireMap, RequiredBy},
+    item::{Deprecations, RequireMap, RequiredBy},
     name::{CommandName, FuncPointerName, VariableName},
     xml::{
         self,
@@ -67,11 +67,17 @@ pub struct Command {
     pub name: CommandName,
     pub params: IndexMap<VariableName, CommandParam>,
     pub return_type: Option<Ty>,
+    /// Fragment of the specification that explains why the command is deprecated.
+    pub deprecated: Option<&'static str>,
 }
 
 impl Command {
-    #[instrument(skip(require_map))]
-    pub(crate) fn new(require_map: &RequireMap, xml: &xml::Command) -> Option<Command> {
+    #[instrument(skip(require_map, deprecations))]
+    pub(crate) fn new(
+        require_map: &RequireMap,
+        deprecations: &Deprecations,
+        xml: &xml::Command,
+    ) -> Option<Command> {
         let required_by = *require_map.command.get(&xml.name)?;
         trace!("constructing");
 
@@ -137,6 +143,7 @@ impl Command {
                 .map(|param| (param.decl.name, param))
                 .collect(),
             return_type: (xml.return_type.as_ref()).map(|c_type| Ty::from_c(require_map, c_type)),
+            deprecated: deprecations.commands.get(&xml.name).copied(),
         })
     }
 }

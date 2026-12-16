@@ -91,6 +91,45 @@ pub(crate) struct RequireMap {
     pub c_macro: HashMap<CMacroName, RequiredBy>,
 }
 
+/// The commands and C macros that features and extensions deprecate, mapped to the fragment of
+/// the specification that explains why.
+#[derive(Default, Debug)]
+pub struct Deprecations {
+    pub commands: HashMap<CommandName, &'static str>,
+    pub c_macros: HashMap<CMacroName, &'static str>,
+}
+
+impl Deprecations {
+    fn collect(libraries: &[&Library]) -> Deprecations {
+        let mut deprecations = Deprecations::default();
+
+        for library in libraries {
+            let deprecates = (library.xml.features.iter())
+                .map(|feature| &feature.deprecates)
+                .chain((library.xml.extensions.iter()).map(|extension| &extension.deprecates));
+
+            for deprecate in deprecates.flatten() {
+                // Types are deprecated as well, but ash doesn't annotate those.
+                for ty in &deprecate.types {
+                    if let RequireType::CMacro(name) = ty {
+                        deprecations
+                            .c_macros
+                            .insert(*name, deprecate.explanationlink);
+                    }
+                }
+
+                for name in &deprecate.commands {
+                    deprecations
+                        .commands
+                        .insert(*name, deprecate.explanationlink);
+                }
+            }
+        }
+
+        deprecations
+    }
+}
+
 trait NamedType {
     fn name(&self) -> TypeName;
 }
@@ -190,6 +229,8 @@ impl Items {
             }
         });
 
+        let deprecations = Deprecations::collect(libraries);
+
         let bitmask_bits_map: HashMap<TypeName, &xml::BitMaskBits> = (libraries.iter())
             .flat_map(|library| (library.xml.bitmask_bits.iter()).map(|item| (item.name, item)))
             .collect();
@@ -280,13 +321,13 @@ impl Items {
 
             items.cmacros.extend(
                 (library.xml.cmacros.iter())
-                    .filter_map(|xml| CMacro::new(&require_map, xml))
+                    .filter_map(|xml| CMacro::new(&require_map, &deprecations, xml))
                     .map(|ty| (ty.name, ty)),
             );
 
             items.commands.extend(
                 (library.xml.commands.iter())
-                    .filter_map(|xml| Command::new(&require_map, xml))
+                    .filter_map(|xml| Command::new(&require_map, &deprecations, xml))
                     .map(|cmd| (cmd.name, CommandItem::Command(cmd))),
             );
 
@@ -372,5 +413,59 @@ fn iter_requires(
                 f(library.name(), location, require);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{CommandItem, Items, TypeItem};
+    use crate::{
+        Analysis,
+        item::struct_::{Member, RegularMember},
+        name::{CMacroName, CommandName, TypeName},
+        xml::Deprecated,
+    };
+
+    #[test]
+    fn deprecations() {
+        let analysis = Analysis::new("../generator-rewrite/Vulkan-Headers");
+        let Items {
+            commands,
+            cmacros,
+            types,
+            ..
+        } = &analysis.result().items;
+
+        let CommandItem::Command(set_event) = &commands[&CommandName::new("vkCmdSetEvent")] else {
+            unreachable!()
+        };
+        assert_eq!(set_event.deprecated, Some("deprecation-sync2"));
+
+        assert_eq!(
+            cmacros[&CMacroName::new("VK_MAKE_VERSION")].deprecated,
+            Some("legacy-version-macros")
+        );
+
+        let TypeItem::Struct(device_create_info) = &types[&TypeName::new("VkDeviceCreateInfo")]
+        else {
+            unreachable!()
+        };
+        let deprecated = device_create_info
+            .members
+            .iter()
+            .filter_map(|member| match member {
+                Member::Regular(RegularMember {
+                    decl, deprecated, ..
+                }) => deprecated.map(|deprecated| (decl.name.original(), deprecated)),
+                Member::Bitfield(_) => None,
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            deprecated,
+            [
+                ("enabledLayerCount", Deprecated::Unused),
+                ("ppEnabledLayerNames", Deprecated::Unused),
+            ]
+        );
     }
 }
