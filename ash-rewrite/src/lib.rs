@@ -442,3 +442,9 @@ impl LayerSettingValue for u64 {}
 impl LayerSettingValue for f32 {}
 impl LayerSettingValue for f64 {}
 impl LayerSettingValue for *const core::ffi::c_char {}
+
+#[test]
+fn trybuild() {
+    let t = trybuild::TestCases::new();
+    t.compile_fail("tests/fail/long_lived_root_struct_borrow.rs");
+}
