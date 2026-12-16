@@ -89,7 +89,7 @@ impl Entry {
     /// # Example
     ///
     /// ```no_run
-    /// use ash_rewrite::{vk, Entry};
+    /// use ash::{vk, Entry};
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let entry = unsafe { Entry::load()? };
     /// let app_info = vk::ApplicationInfo {

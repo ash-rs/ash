@@ -527,7 +527,7 @@ impl crate::Entry {
     /// # Example
     ///
     /// ```no_run
-    /// # use ash_rewrite::{Entry, vk};
+    /// # use ash::{Entry, vk};
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// #[cfg(feature = "linked")]
     /// let entry = Entry::linked();

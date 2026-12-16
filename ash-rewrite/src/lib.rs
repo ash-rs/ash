@@ -33,7 +33,7 @@ pub trait Handle: Sized {
     /// # Example
     ///
     /// ```
-    /// # use ash_rewrite::vk::{Handle, Instance};
+    /// # use ash::vk::{Handle, Instance};
     /// let instance = Instance::null();
     /// assert!(instance.is_null());
     /// ```
