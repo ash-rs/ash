@@ -24,7 +24,7 @@ impl StaticFn {
                         stringify!(get_instance_proc_addr)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetInstanceProcAddr\0");
+                let cname = c"vkGetInstanceProcAddr";
                 let val = _f(cname);
                 if val.is_null() {
                     get_instance_proc_addr
@@ -58,7 +58,7 @@ impl EntryFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_instance)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateInstance\0");
+                let cname = c"vkCreateInstance";
                 let val = _f(cname);
                 if val.is_null() {
                     create_instance
@@ -77,9 +77,7 @@ impl EntryFnV1_0 {
                         stringify!(enumerate_instance_extension_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkEnumerateInstanceExtensionProperties\0",
-                );
+                let cname = c"vkEnumerateInstanceExtensionProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_instance_extension_properties
@@ -97,8 +95,7 @@ impl EntryFnV1_0 {
                         stringify!(enumerate_instance_layer_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkEnumerateInstanceLayerProperties\0");
+                let cname = c"vkEnumerateInstanceLayerProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_instance_layer_properties
@@ -150,7 +147,7 @@ impl InstanceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_instance)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyInstance\0");
+                let cname = c"vkDestroyInstance";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_instance
@@ -169,7 +166,7 @@ impl InstanceFnV1_0 {
                         stringify!(enumerate_physical_devices)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkEnumeratePhysicalDevices\0");
+                let cname = c"vkEnumeratePhysicalDevices";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_physical_devices
@@ -187,7 +184,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_features)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceFeatures\0");
+                let cname = c"vkGetPhysicalDeviceFeatures";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_features
@@ -206,8 +203,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_format_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceFormatProperties\0");
+                let cname = c"vkGetPhysicalDeviceFormatProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_format_properties
@@ -230,9 +226,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_image_format_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceImageFormatProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceImageFormatProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_image_format_properties
@@ -250,7 +244,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceProperties\0");
+                let cname = c"vkGetPhysicalDeviceProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_properties
@@ -269,9 +263,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_queue_family_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceQueueFamilyProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceQueueFamilyProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_queue_family_properties
@@ -289,8 +281,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_memory_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceMemoryProperties\0");
+                let cname = c"vkGetPhysicalDeviceMemoryProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_memory_properties
@@ -305,7 +296,7 @@ impl InstanceFnV1_0 {
                 ) -> PFN_vkVoidFunction {
                     panic!(concat!("Unable to load ", stringify!(get_device_proc_addr)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceProcAddr\0");
+                let cname = c"vkGetDeviceProcAddr";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_proc_addr
@@ -322,7 +313,7 @@ impl InstanceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_device)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateDevice\0");
+                let cname = c"vkCreateDevice";
                 let val = _f(cname);
                 if val.is_null() {
                     create_device
@@ -342,8 +333,7 @@ impl InstanceFnV1_0 {
                         stringify!(enumerate_device_extension_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkEnumerateDeviceExtensionProperties\0");
+                let cname = c"vkEnumerateDeviceExtensionProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_device_extension_properties
@@ -362,8 +352,7 @@ impl InstanceFnV1_0 {
                         stringify!(enumerate_device_layer_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkEnumerateDeviceLayerProperties\0");
+                let cname = c"vkEnumerateDeviceLayerProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_device_layer_properties
@@ -387,9 +376,7 @@ impl InstanceFnV1_0 {
                         stringify!(get_physical_device_sparse_image_format_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceSparseImageFormatProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceSparseImageFormatProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_sparse_image_format_properties
@@ -575,7 +562,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_device)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyDevice\0");
+                let cname = c"vkDestroyDevice";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_device
@@ -592,7 +579,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(get_device_queue)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceQueue\0");
+                let cname = c"vkGetDeviceQueue";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_queue
@@ -609,7 +596,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(queue_submit)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkQueueSubmit\0");
+                let cname = c"vkQueueSubmit";
                 let val = _f(cname);
                 if val.is_null() {
                     queue_submit
@@ -621,7 +608,7 @@ impl DeviceFnV1_0 {
                 unsafe extern "system" fn queue_wait_idle(_queue: Queue) -> Result {
                     panic!(concat!("Unable to load ", stringify!(queue_wait_idle)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkQueueWaitIdle\0");
+                let cname = c"vkQueueWaitIdle";
                 let val = _f(cname);
                 if val.is_null() {
                     queue_wait_idle
@@ -633,7 +620,7 @@ impl DeviceFnV1_0 {
                 unsafe extern "system" fn device_wait_idle(_device: crate::vk::Device) -> Result {
                     panic!(concat!("Unable to load ", stringify!(device_wait_idle)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDeviceWaitIdle\0");
+                let cname = c"vkDeviceWaitIdle";
                 let val = _f(cname);
                 if val.is_null() {
                     device_wait_idle
@@ -650,7 +637,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(allocate_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkAllocateMemory\0");
+                let cname = c"vkAllocateMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     allocate_memory
@@ -666,7 +653,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(free_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkFreeMemory\0");
+                let cname = c"vkFreeMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     free_memory
@@ -685,7 +672,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(map_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkMapMemory\0");
+                let cname = c"vkMapMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     map_memory
@@ -700,7 +687,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(unmap_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkUnmapMemory\0");
+                let cname = c"vkUnmapMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     unmap_memory
@@ -719,7 +706,7 @@ impl DeviceFnV1_0 {
                         stringify!(flush_mapped_memory_ranges)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkFlushMappedMemoryRanges\0");
+                let cname = c"vkFlushMappedMemoryRanges";
                 let val = _f(cname);
                 if val.is_null() {
                     flush_mapped_memory_ranges
@@ -738,8 +725,7 @@ impl DeviceFnV1_0 {
                         stringify!(invalidate_mapped_memory_ranges)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkInvalidateMappedMemoryRanges\0");
+                let cname = c"vkInvalidateMappedMemoryRanges";
                 let val = _f(cname);
                 if val.is_null() {
                     invalidate_mapped_memory_ranges
@@ -758,7 +744,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_device_memory_commitment)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceMemoryCommitment\0");
+                let cname = c"vkGetDeviceMemoryCommitment";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_memory_commitment
@@ -775,7 +761,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(bind_buffer_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkBindBufferMemory\0");
+                let cname = c"vkBindBufferMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     bind_buffer_memory
@@ -792,7 +778,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(bind_image_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkBindImageMemory\0");
+                let cname = c"vkBindImageMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     bind_image_memory
@@ -811,7 +797,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_buffer_memory_requirements)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetBufferMemoryRequirements\0");
+                let cname = c"vkGetBufferMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_buffer_memory_requirements
@@ -830,7 +816,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_image_memory_requirements)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetImageMemoryRequirements\0");
+                let cname = c"vkGetImageMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_memory_requirements
@@ -850,8 +836,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_image_sparse_memory_requirements)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetImageSparseMemoryRequirements\0");
+                let cname = c"vkGetImageSparseMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_sparse_memory_requirements
@@ -868,7 +853,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(queue_bind_sparse)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkQueueBindSparse\0");
+                let cname = c"vkQueueBindSparse";
                 let val = _f(cname);
                 if val.is_null() {
                     queue_bind_sparse
@@ -885,7 +870,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_fence)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateFence\0");
+                let cname = c"vkCreateFence";
                 let val = _f(cname);
                 if val.is_null() {
                     create_fence
@@ -901,7 +886,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_fence)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyFence\0");
+                let cname = c"vkDestroyFence";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_fence
@@ -917,7 +902,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(reset_fences)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetFences\0");
+                let cname = c"vkResetFences";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_fences
@@ -932,7 +917,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(get_fence_status)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetFenceStatus\0");
+                let cname = c"vkGetFenceStatus";
                 let val = _f(cname);
                 if val.is_null() {
                     get_fence_status
@@ -950,7 +935,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(wait_for_fences)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkWaitForFences\0");
+                let cname = c"vkWaitForFences";
                 let val = _f(cname);
                 if val.is_null() {
                     wait_for_fences
@@ -967,7 +952,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_semaphore)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateSemaphore\0");
+                let cname = c"vkCreateSemaphore";
                 let val = _f(cname);
                 if val.is_null() {
                     create_semaphore
@@ -983,7 +968,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_semaphore)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroySemaphore\0");
+                let cname = c"vkDestroySemaphore";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_semaphore
@@ -1000,7 +985,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_query_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateQueryPool\0");
+                let cname = c"vkCreateQueryPool";
                 let val = _f(cname);
                 if val.is_null() {
                     create_query_pool
@@ -1016,7 +1001,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_query_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyQueryPool\0");
+                let cname = c"vkDestroyQueryPool";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_query_pool
@@ -1040,7 +1025,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_query_pool_results)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetQueryPoolResults\0");
+                let cname = c"vkGetQueryPoolResults";
                 let val = _f(cname);
                 if val.is_null() {
                     get_query_pool_results
@@ -1057,7 +1042,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateBuffer\0");
+                let cname = c"vkCreateBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     create_buffer
@@ -1073,7 +1058,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyBuffer\0");
+                let cname = c"vkDestroyBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_buffer
@@ -1090,7 +1075,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateImage\0");
+                let cname = c"vkCreateImage";
                 let val = _f(cname);
                 if val.is_null() {
                     create_image
@@ -1106,7 +1091,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyImage\0");
+                let cname = c"vkDestroyImage";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_image
@@ -1126,7 +1111,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_image_subresource_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetImageSubresourceLayout\0");
+                let cname = c"vkGetImageSubresourceLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_subresource_layout
@@ -1143,7 +1128,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_image_view)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateImageView\0");
+                let cname = c"vkCreateImageView";
                 let val = _f(cname);
                 if val.is_null() {
                     create_image_view
@@ -1159,7 +1144,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_image_view)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyImageView\0");
+                let cname = c"vkDestroyImageView";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_image_view
@@ -1176,7 +1161,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_command_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateCommandPool\0");
+                let cname = c"vkCreateCommandPool";
                 let val = _f(cname);
                 if val.is_null() {
                     create_command_pool
@@ -1192,7 +1177,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_command_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyCommandPool\0");
+                let cname = c"vkDestroyCommandPool";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_command_pool
@@ -1208,7 +1193,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(reset_command_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetCommandPool\0");
+                let cname = c"vkResetCommandPool";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_command_pool
@@ -1227,7 +1212,7 @@ impl DeviceFnV1_0 {
                         stringify!(allocate_command_buffers)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkAllocateCommandBuffers\0");
+                let cname = c"vkAllocateCommandBuffers";
                 let val = _f(cname);
                 if val.is_null() {
                     allocate_command_buffers
@@ -1244,7 +1229,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(free_command_buffers)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkFreeCommandBuffers\0");
+                let cname = c"vkFreeCommandBuffers";
                 let val = _f(cname);
                 if val.is_null() {
                     free_command_buffers
@@ -1259,7 +1244,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(begin_command_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkBeginCommandBuffer\0");
+                let cname = c"vkBeginCommandBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     begin_command_buffer
@@ -1273,7 +1258,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(end_command_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkEndCommandBuffer\0");
+                let cname = c"vkEndCommandBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     end_command_buffer
@@ -1288,7 +1273,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(reset_command_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetCommandBuffer\0");
+                let cname = c"vkResetCommandBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_command_buffer
@@ -1306,7 +1291,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_copy_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyBuffer\0");
+                let cname = c"vkCmdCopyBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_buffer
@@ -1326,7 +1311,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_copy_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyImage\0");
+                let cname = c"vkCmdCopyImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_image
@@ -1348,7 +1333,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_copy_buffer_to_image)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyBufferToImage\0");
+                let cname = c"vkCmdCopyBufferToImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_buffer_to_image
@@ -1370,7 +1355,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_copy_image_to_buffer)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyImageToBuffer\0");
+                let cname = c"vkCmdCopyImageToBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_image_to_buffer
@@ -1388,7 +1373,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_update_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdUpdateBuffer\0");
+                let cname = c"vkCmdUpdateBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_update_buffer
@@ -1406,7 +1391,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_fill_buffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdFillBuffer\0");
+                let cname = c"vkCmdFillBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_fill_buffer
@@ -1429,7 +1414,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_pipeline_barrier)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPipelineBarrier\0");
+                let cname = c"vkCmdPipelineBarrier";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_pipeline_barrier
@@ -1446,7 +1431,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_begin_query)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBeginQuery\0");
+                let cname = c"vkCmdBeginQuery";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_begin_query
@@ -1462,7 +1447,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_end_query)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdEndQuery\0");
+                let cname = c"vkCmdEndQuery";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_end_query
@@ -1479,7 +1464,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_reset_query_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdResetQueryPool\0");
+                let cname = c"vkCmdResetQueryPool";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_reset_query_pool
@@ -1496,7 +1481,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_write_timestamp)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdWriteTimestamp\0");
+                let cname = c"vkCmdWriteTimestamp";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_write_timestamp
@@ -1520,7 +1505,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_copy_query_pool_results)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyQueryPoolResults\0");
+                let cname = c"vkCmdCopyQueryPoolResults";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_query_pool_results
@@ -1536,7 +1521,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_execute_commands)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdExecuteCommands\0");
+                let cname = c"vkCmdExecuteCommands";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_execute_commands
@@ -1553,7 +1538,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateEvent\0");
+                let cname = c"vkCreateEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     create_event
@@ -1569,7 +1554,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyEvent\0");
+                let cname = c"vkDestroyEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_event
@@ -1584,7 +1569,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(get_event_status)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetEventStatus\0");
+                let cname = c"vkGetEventStatus";
                 let val = _f(cname);
                 if val.is_null() {
                     get_event_status
@@ -1599,7 +1584,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(set_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkSetEvent\0");
+                let cname = c"vkSetEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     set_event
@@ -1614,7 +1599,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(reset_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetEvent\0");
+                let cname = c"vkResetEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_event
@@ -1631,7 +1616,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_buffer_view)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateBufferView\0");
+                let cname = c"vkCreateBufferView";
                 let val = _f(cname);
                 if val.is_null() {
                     create_buffer_view
@@ -1647,7 +1632,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_buffer_view)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyBufferView\0");
+                let cname = c"vkDestroyBufferView";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_buffer_view
@@ -1664,7 +1649,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_shader_module)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateShaderModule\0");
+                let cname = c"vkCreateShaderModule";
                 let val = _f(cname);
                 if val.is_null() {
                     create_shader_module
@@ -1683,7 +1668,7 @@ impl DeviceFnV1_0 {
                         stringify!(destroy_shader_module)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyShaderModule\0");
+                let cname = c"vkDestroyShaderModule";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_shader_module
@@ -1703,7 +1688,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_pipeline_cache)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreatePipelineCache\0");
+                let cname = c"vkCreatePipelineCache";
                 let val = _f(cname);
                 if val.is_null() {
                     create_pipeline_cache
@@ -1722,7 +1707,7 @@ impl DeviceFnV1_0 {
                         stringify!(destroy_pipeline_cache)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyPipelineCache\0");
+                let cname = c"vkDestroyPipelineCache";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_pipeline_cache
@@ -1742,7 +1727,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_pipeline_cache_data)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetPipelineCacheData\0");
+                let cname = c"vkGetPipelineCacheData";
                 let val = _f(cname);
                 if val.is_null() {
                     get_pipeline_cache_data
@@ -1762,7 +1747,7 @@ impl DeviceFnV1_0 {
                         stringify!(merge_pipeline_caches)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkMergePipelineCaches\0");
+                let cname = c"vkMergePipelineCaches";
                 let val = _f(cname);
                 if val.is_null() {
                     merge_pipeline_caches
@@ -1784,7 +1769,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_compute_pipelines)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateComputePipelines\0");
+                let cname = c"vkCreateComputePipelines";
                 let val = _f(cname);
                 if val.is_null() {
                     create_compute_pipelines
@@ -1800,7 +1785,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_pipeline)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyPipeline\0");
+                let cname = c"vkDestroyPipeline";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_pipeline
@@ -1820,7 +1805,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_pipeline_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreatePipelineLayout\0");
+                let cname = c"vkCreatePipelineLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     create_pipeline_layout
@@ -1839,7 +1824,7 @@ impl DeviceFnV1_0 {
                         stringify!(destroy_pipeline_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyPipelineLayout\0");
+                let cname = c"vkDestroyPipelineLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_pipeline_layout
@@ -1856,7 +1841,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_sampler)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateSampler\0");
+                let cname = c"vkCreateSampler";
                 let val = _f(cname);
                 if val.is_null() {
                     create_sampler
@@ -1872,7 +1857,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_sampler)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroySampler\0");
+                let cname = c"vkDestroySampler";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_sampler
@@ -1892,7 +1877,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_descriptor_set_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateDescriptorSetLayout\0");
+                let cname = c"vkCreateDescriptorSetLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     create_descriptor_set_layout
@@ -1911,7 +1896,7 @@ impl DeviceFnV1_0 {
                         stringify!(destroy_descriptor_set_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyDescriptorSetLayout\0");
+                let cname = c"vkDestroyDescriptorSetLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_descriptor_set_layout
@@ -1931,7 +1916,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_descriptor_pool)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateDescriptorPool\0");
+                let cname = c"vkCreateDescriptorPool";
                 let val = _f(cname);
                 if val.is_null() {
                     create_descriptor_pool
@@ -1950,7 +1935,7 @@ impl DeviceFnV1_0 {
                         stringify!(destroy_descriptor_pool)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyDescriptorPool\0");
+                let cname = c"vkDestroyDescriptorPool";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_descriptor_pool
@@ -1969,7 +1954,7 @@ impl DeviceFnV1_0 {
                         stringify!(reset_descriptor_pool)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetDescriptorPool\0");
+                let cname = c"vkResetDescriptorPool";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_descriptor_pool
@@ -1988,7 +1973,7 @@ impl DeviceFnV1_0 {
                         stringify!(allocate_descriptor_sets)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkAllocateDescriptorSets\0");
+                let cname = c"vkAllocateDescriptorSets";
                 let val = _f(cname);
                 if val.is_null() {
                     allocate_descriptor_sets
@@ -2005,7 +1990,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(free_descriptor_sets)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkFreeDescriptorSets\0");
+                let cname = c"vkFreeDescriptorSets";
                 let val = _f(cname);
                 if val.is_null() {
                     free_descriptor_sets
@@ -2026,7 +2011,7 @@ impl DeviceFnV1_0 {
                         stringify!(update_descriptor_sets)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkUpdateDescriptorSets\0");
+                let cname = c"vkUpdateDescriptorSets";
                 let val = _f(cname);
                 if val.is_null() {
                     update_descriptor_sets
@@ -2042,7 +2027,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_bind_pipeline)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindPipeline\0");
+                let cname = c"vkCmdBindPipeline";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_pipeline
@@ -2066,7 +2051,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_bind_descriptor_sets)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindDescriptorSets\0");
+                let cname = c"vkCmdBindDescriptorSets";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_descriptor_sets
@@ -2088,7 +2073,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_clear_color_image)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdClearColorImage\0");
+                let cname = c"vkCmdClearColorImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_clear_color_image
@@ -2105,7 +2090,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_dispatch)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDispatch\0");
+                let cname = c"vkCmdDispatch";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_dispatch
@@ -2124,7 +2109,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_dispatch_indirect)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDispatchIndirect\0");
+                let cname = c"vkCmdDispatchIndirect";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_dispatch_indirect
@@ -2140,7 +2125,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetEvent\0");
+                let cname = c"vkCmdSetEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_event
@@ -2156,7 +2141,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_reset_event)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdResetEvent\0");
+                let cname = c"vkCmdResetEvent";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_reset_event
@@ -2180,7 +2165,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_wait_events)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdWaitEvents\0");
+                let cname = c"vkCmdWaitEvents";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_wait_events
@@ -2199,7 +2184,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_push_constants)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPushConstants\0");
+                let cname = c"vkCmdPushConstants";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_constants
@@ -2221,7 +2206,7 @@ impl DeviceFnV1_0 {
                         stringify!(create_graphics_pipelines)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateGraphicsPipelines\0");
+                let cname = c"vkCreateGraphicsPipelines";
                 let val = _f(cname);
                 if val.is_null() {
                     create_graphics_pipelines
@@ -2238,7 +2223,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_framebuffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateFramebuffer\0");
+                let cname = c"vkCreateFramebuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     create_framebuffer
@@ -2254,7 +2239,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_framebuffer)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyFramebuffer\0");
+                let cname = c"vkDestroyFramebuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_framebuffer
@@ -2271,7 +2256,7 @@ impl DeviceFnV1_0 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_render_pass)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateRenderPass\0");
+                let cname = c"vkCreateRenderPass";
                 let val = _f(cname);
                 if val.is_null() {
                     create_render_pass
@@ -2287,7 +2272,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(destroy_render_pass)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyRenderPass\0");
+                let cname = c"vkDestroyRenderPass";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_render_pass
@@ -2306,7 +2291,7 @@ impl DeviceFnV1_0 {
                         stringify!(get_render_area_granularity)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetRenderAreaGranularity\0");
+                let cname = c"vkGetRenderAreaGranularity";
                 let val = _f(cname);
                 if val.is_null() {
                     get_render_area_granularity
@@ -2323,7 +2308,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_viewport)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetViewport\0");
+                let cname = c"vkCmdSetViewport";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_viewport
@@ -2340,7 +2325,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_scissor)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetScissor\0");
+                let cname = c"vkCmdSetScissor";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_scissor
@@ -2355,7 +2340,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_line_width)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetLineWidth\0");
+                let cname = c"vkCmdSetLineWidth";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_line_width
@@ -2372,7 +2357,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_depth_bias)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthBias\0");
+                let cname = c"vkCmdSetDepthBias";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_bias
@@ -2390,7 +2375,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_set_blend_constants)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetBlendConstants\0");
+                let cname = c"vkCmdSetBlendConstants";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_blend_constants
@@ -2406,7 +2391,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_depth_bounds)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthBounds\0");
+                let cname = c"vkCmdSetDepthBounds";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_bounds
@@ -2425,7 +2410,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_set_stencil_compare_mask)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetStencilCompareMask\0");
+                let cname = c"vkCmdSetStencilCompareMask";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_stencil_compare_mask
@@ -2444,7 +2429,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_set_stencil_write_mask)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetStencilWriteMask\0");
+                let cname = c"vkCmdSetStencilWriteMask";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_stencil_write_mask
@@ -2463,7 +2448,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_set_stencil_reference)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetStencilReference\0");
+                let cname = c"vkCmdSetStencilReference";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_stencil_reference
@@ -2483,7 +2468,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_bind_index_buffer)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindIndexBuffer\0");
+                let cname = c"vkCmdBindIndexBuffer";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_index_buffer
@@ -2504,7 +2489,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_bind_vertex_buffers)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindVertexBuffers\0");
+                let cname = c"vkCmdBindVertexBuffers";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_vertex_buffers
@@ -2522,7 +2507,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_draw)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDraw\0");
+                let cname = c"vkCmdDraw";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw
@@ -2541,7 +2526,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_draw_indexed)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDrawIndexed\0");
+                let cname = c"vkCmdDrawIndexed";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw_indexed
@@ -2559,7 +2544,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_draw_indirect)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDrawIndirect\0");
+                let cname = c"vkCmdDrawIndirect";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw_indirect
@@ -2580,7 +2565,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_draw_indexed_indirect)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDrawIndexedIndirect\0");
+                let cname = c"vkCmdDrawIndexedIndirect";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw_indexed_indirect
@@ -2601,7 +2586,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_blit_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBlitImage\0");
+                let cname = c"vkCmdBlitImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_blit_image
@@ -2623,7 +2608,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_clear_depth_stencil_image)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdClearDepthStencilImage\0");
+                let cname = c"vkCmdClearDepthStencilImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_clear_depth_stencil_image
@@ -2644,7 +2629,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_clear_attachments)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdClearAttachments\0");
+                let cname = c"vkCmdClearAttachments";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_clear_attachments
@@ -2664,7 +2649,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_resolve_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdResolveImage\0");
+                let cname = c"vkCmdResolveImage";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_resolve_image
@@ -2683,7 +2668,7 @@ impl DeviceFnV1_0 {
                         stringify!(cmd_begin_render_pass)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBeginRenderPass\0");
+                let cname = c"vkCmdBeginRenderPass";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_begin_render_pass
@@ -2698,7 +2683,7 @@ impl DeviceFnV1_0 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_next_subpass)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdNextSubpass\0");
+                let cname = c"vkCmdNextSubpass";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_next_subpass
@@ -2710,7 +2695,7 @@ impl DeviceFnV1_0 {
                 unsafe extern "system" fn cmd_end_render_pass(_command_buffer: CommandBuffer) {
                     panic!(concat!("Unable to load ", stringify!(cmd_end_render_pass)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdEndRenderPass\0");
+                let cname = c"vkCmdEndRenderPass";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_end_render_pass
@@ -2743,7 +2728,7 @@ impl EntryFnV1_1 {
                         stringify!(enumerate_instance_version)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkEnumerateInstanceVersion\0");
+                let cname = c"vkEnumerateInstanceVersion";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_instance_version
@@ -2792,8 +2777,7 @@ impl InstanceFnV1_1 {
                         stringify!(enumerate_physical_device_groups)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkEnumeratePhysicalDeviceGroups\0");
+                let cname = c"vkEnumeratePhysicalDeviceGroups";
                 let val = _f(cname);
                 if val.is_null() {
                     enumerate_physical_device_groups
@@ -2811,7 +2795,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_features2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceFeatures2\0");
+                let cname = c"vkGetPhysicalDeviceFeatures2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_features2
@@ -2829,8 +2813,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_properties2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceProperties2\0");
+                let cname = c"vkGetPhysicalDeviceProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_properties2
@@ -2849,8 +2832,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_format_properties2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceFormatProperties2\0");
+                let cname = c"vkGetPhysicalDeviceFormatProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_format_properties2
@@ -2869,9 +2851,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_image_format_properties2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceImageFormatProperties2\0",
-                );
+                let cname = c"vkGetPhysicalDeviceImageFormatProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_image_format_properties2
@@ -2890,9 +2870,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_queue_family_properties2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceQueueFamilyProperties2\0",
-                );
+                let cname = c"vkGetPhysicalDeviceQueueFamilyProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_queue_family_properties2
@@ -2910,8 +2888,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_memory_properties2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceMemoryProperties2\0");
+                let cname = c"vkGetPhysicalDeviceMemoryProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_memory_properties2
@@ -2931,9 +2908,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_sparse_image_format_properties2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceSparseImageFormatProperties2\0",
-                );
+                let cname = c"vkGetPhysicalDeviceSparseImageFormatProperties2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_sparse_image_format_properties2
@@ -2952,9 +2927,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_external_buffer_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceExternalBufferProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceExternalBufferProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_external_buffer_properties
@@ -2973,9 +2946,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_external_fence_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceExternalFenceProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceExternalFenceProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_external_fence_properties
@@ -2994,9 +2965,7 @@ impl InstanceFnV1_1 {
                         stringify!(get_physical_device_external_semaphore_properties)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetPhysicalDeviceExternalSemaphoreProperties\0",
-                );
+                let cname = c"vkGetPhysicalDeviceExternalSemaphoreProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_external_semaphore_properties
@@ -3043,7 +3012,7 @@ impl DeviceFnV1_1 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(bind_buffer_memory2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkBindBufferMemory2\0");
+                let cname = c"vkBindBufferMemory2";
                 let val = _f(cname);
                 if val.is_null() {
                     bind_buffer_memory2
@@ -3059,7 +3028,7 @@ impl DeviceFnV1_1 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(bind_image_memory2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkBindImageMemory2\0");
+                let cname = c"vkBindImageMemory2";
                 let val = _f(cname);
                 if val.is_null() {
                     bind_image_memory2
@@ -3080,8 +3049,7 @@ impl DeviceFnV1_1 {
                         stringify!(get_device_group_peer_memory_features)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceGroupPeerMemoryFeatures\0");
+                let cname = c"vkGetDeviceGroupPeerMemoryFeatures";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_group_peer_memory_features
@@ -3096,7 +3064,7 @@ impl DeviceFnV1_1 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_device_mask)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDeviceMask\0");
+                let cname = c"vkCmdSetDeviceMask";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_device_mask
@@ -3115,7 +3083,7 @@ impl DeviceFnV1_1 {
                         stringify!(get_image_memory_requirements2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetImageMemoryRequirements2\0");
+                let cname = c"vkGetImageMemoryRequirements2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_memory_requirements2
@@ -3134,8 +3102,7 @@ impl DeviceFnV1_1 {
                         stringify!(get_buffer_memory_requirements2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetBufferMemoryRequirements2\0");
+                let cname = c"vkGetBufferMemoryRequirements2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_buffer_memory_requirements2
@@ -3155,8 +3122,7 @@ impl DeviceFnV1_1 {
                         stringify!(get_image_sparse_memory_requirements2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetImageSparseMemoryRequirements2\0");
+                let cname = c"vkGetImageSparseMemoryRequirements2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_sparse_memory_requirements2
@@ -3172,7 +3138,7 @@ impl DeviceFnV1_1 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(trim_command_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkTrimCommandPool\0");
+                let cname = c"vkTrimCommandPool";
                 let val = _f(cname);
                 if val.is_null() {
                     trim_command_pool
@@ -3188,7 +3154,7 @@ impl DeviceFnV1_1 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(get_device_queue2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceQueue2\0");
+                let cname = c"vkGetDeviceQueue2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_queue2
@@ -3208,7 +3174,7 @@ impl DeviceFnV1_1 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_dispatch_base)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDispatchBase\0");
+                let cname = c"vkCmdDispatchBase";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_dispatch_base
@@ -3228,8 +3194,7 @@ impl DeviceFnV1_1 {
                         stringify!(create_descriptor_update_template)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCreateDescriptorUpdateTemplate\0");
+                let cname = c"vkCreateDescriptorUpdateTemplate";
                 let val = _f(cname);
                 if val.is_null() {
                     create_descriptor_update_template
@@ -3248,8 +3213,7 @@ impl DeviceFnV1_1 {
                         stringify!(destroy_descriptor_update_template)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkDestroyDescriptorUpdateTemplate\0");
+                let cname = c"vkDestroyDescriptorUpdateTemplate";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_descriptor_update_template
@@ -3269,8 +3233,7 @@ impl DeviceFnV1_1 {
                         stringify!(update_descriptor_set_with_template)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkUpdateDescriptorSetWithTemplate\0");
+                let cname = c"vkUpdateDescriptorSetWithTemplate";
                 let val = _f(cname);
                 if val.is_null() {
                     update_descriptor_set_with_template
@@ -3289,8 +3252,7 @@ impl DeviceFnV1_1 {
                         stringify!(get_descriptor_set_layout_support)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDescriptorSetLayoutSupport\0");
+                let cname = c"vkGetDescriptorSetLayoutSupport";
                 let val = _f(cname);
                 if val.is_null() {
                     get_descriptor_set_layout_support
@@ -3310,8 +3272,7 @@ impl DeviceFnV1_1 {
                         stringify!(create_sampler_ycbcr_conversion)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCreateSamplerYcbcrConversion\0");
+                let cname = c"vkCreateSamplerYcbcrConversion";
                 let val = _f(cname);
                 if val.is_null() {
                     create_sampler_ycbcr_conversion
@@ -3330,8 +3291,7 @@ impl DeviceFnV1_1 {
                         stringify!(destroy_sampler_ycbcr_conversion)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkDestroySamplerYcbcrConversion\0");
+                let cname = c"vkDestroySamplerYcbcrConversion";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_sampler_ycbcr_conversion
@@ -3388,7 +3348,7 @@ impl DeviceFnV1_2 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(reset_query_pool)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkResetQueryPool\0");
+                let cname = c"vkResetQueryPool";
                 let val = _f(cname);
                 if val.is_null() {
                     reset_query_pool
@@ -3407,7 +3367,7 @@ impl DeviceFnV1_2 {
                         stringify!(get_semaphore_counter_value)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetSemaphoreCounterValue\0");
+                let cname = c"vkGetSemaphoreCounterValue";
                 let val = _f(cname);
                 if val.is_null() {
                     get_semaphore_counter_value
@@ -3423,7 +3383,7 @@ impl DeviceFnV1_2 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(wait_semaphores)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkWaitSemaphores\0");
+                let cname = c"vkWaitSemaphores";
                 let val = _f(cname);
                 if val.is_null() {
                     wait_semaphores
@@ -3438,7 +3398,7 @@ impl DeviceFnV1_2 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(signal_semaphore)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkSignalSemaphore\0");
+                let cname = c"vkSignalSemaphore";
                 let val = _f(cname);
                 if val.is_null() {
                     signal_semaphore
@@ -3456,7 +3416,7 @@ impl DeviceFnV1_2 {
                         stringify!(get_buffer_device_address)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetBufferDeviceAddress\0");
+                let cname = c"vkGetBufferDeviceAddress";
                 let val = _f(cname);
                 if val.is_null() {
                     get_buffer_device_address
@@ -3474,8 +3434,7 @@ impl DeviceFnV1_2 {
                         stringify!(get_buffer_opaque_capture_address)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetBufferOpaqueCaptureAddress\0");
+                let cname = c"vkGetBufferOpaqueCaptureAddress";
                 let val = _f(cname);
                 if val.is_null() {
                     get_buffer_opaque_capture_address
@@ -3493,8 +3452,7 @@ impl DeviceFnV1_2 {
                         stringify!(get_device_memory_opaque_capture_address)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceMemoryOpaqueCaptureAddress\0");
+                let cname = c"vkGetDeviceMemoryOpaqueCaptureAddress";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_memory_opaque_capture_address
@@ -3517,7 +3475,7 @@ impl DeviceFnV1_2 {
                         stringify!(cmd_draw_indirect_count)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDrawIndirectCount\0");
+                let cname = c"vkCmdDrawIndirectCount";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw_indirect_count
@@ -3540,7 +3498,7 @@ impl DeviceFnV1_2 {
                         stringify!(cmd_draw_indexed_indirect_count)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdDrawIndexedIndirectCount\0");
+                let cname = c"vkCmdDrawIndexedIndirectCount";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_draw_indexed_indirect_count
@@ -3557,7 +3515,7 @@ impl DeviceFnV1_2 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(create_render_pass2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreateRenderPass2\0");
+                let cname = c"vkCreateRenderPass2";
                 let val = _f(cname);
                 if val.is_null() {
                     create_render_pass2
@@ -3576,7 +3534,7 @@ impl DeviceFnV1_2 {
                         stringify!(cmd_begin_render_pass2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBeginRenderPass2\0");
+                let cname = c"vkCmdBeginRenderPass2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_begin_render_pass2
@@ -3592,7 +3550,7 @@ impl DeviceFnV1_2 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_next_subpass2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdNextSubpass2\0");
+                let cname = c"vkCmdNextSubpass2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_next_subpass2
@@ -3607,7 +3565,7 @@ impl DeviceFnV1_2 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_end_render_pass2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdEndRenderPass2\0");
+                let cname = c"vkCmdEndRenderPass2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_end_render_pass2
@@ -3645,8 +3603,7 @@ impl InstanceFnV1_3 {
                         stringify!(get_physical_device_tool_properties)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetPhysicalDeviceToolProperties\0");
+                let cname = c"vkGetPhysicalDeviceToolProperties";
                 let val = _f(cname);
                 if val.is_null() {
                     get_physical_device_tool_properties
@@ -3720,7 +3677,7 @@ impl DeviceFnV1_3 {
                         stringify!(create_private_data_slot)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCreatePrivateDataSlot\0");
+                let cname = c"vkCreatePrivateDataSlot";
                 let val = _f(cname);
                 if val.is_null() {
                     create_private_data_slot
@@ -3739,7 +3696,7 @@ impl DeviceFnV1_3 {
                         stringify!(destroy_private_data_slot)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkDestroyPrivateDataSlot\0");
+                let cname = c"vkDestroyPrivateDataSlot";
                 let val = _f(cname);
                 if val.is_null() {
                     destroy_private_data_slot
@@ -3757,7 +3714,7 @@ impl DeviceFnV1_3 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(set_private_data)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkSetPrivateData\0");
+                let cname = c"vkSetPrivateData";
                 let val = _f(cname);
                 if val.is_null() {
                     set_private_data
@@ -3775,7 +3732,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(get_private_data)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetPrivateData\0");
+                let cname = c"vkGetPrivateData";
                 let val = _f(cname);
                 if val.is_null() {
                     get_private_data
@@ -3793,7 +3750,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_pipeline_barrier2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPipelineBarrier2\0");
+                let cname = c"vkCmdPipelineBarrier2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_pipeline_barrier2
@@ -3810,7 +3767,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_write_timestamp2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdWriteTimestamp2\0");
+                let cname = c"vkCmdWriteTimestamp2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_write_timestamp2
@@ -3827,7 +3784,7 @@ impl DeviceFnV1_3 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(queue_submit2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkQueueSubmit2\0");
+                let cname = c"vkQueueSubmit2";
                 let val = _f(cname);
                 if val.is_null() {
                     queue_submit2
@@ -3842,7 +3799,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_copy_buffer2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyBuffer2\0");
+                let cname = c"vkCmdCopyBuffer2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_buffer2
@@ -3857,7 +3814,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_copy_image2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyImage2\0");
+                let cname = c"vkCmdCopyImage2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_image2
@@ -3875,7 +3832,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_copy_buffer_to_image2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyBufferToImage2\0");
+                let cname = c"vkCmdCopyBufferToImage2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_buffer_to_image2
@@ -3893,7 +3850,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_copy_image_to_buffer2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdCopyImageToBuffer2\0");
+                let cname = c"vkCmdCopyImageToBuffer2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_copy_image_to_buffer2
@@ -3912,8 +3869,7 @@ impl DeviceFnV1_3 {
                         stringify!(get_device_buffer_memory_requirements)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceBufferMemoryRequirements\0");
+                let cname = c"vkGetDeviceBufferMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_buffer_memory_requirements
@@ -3932,8 +3888,7 @@ impl DeviceFnV1_3 {
                         stringify!(get_device_image_memory_requirements)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceImageMemoryRequirements\0");
+                let cname = c"vkGetDeviceImageMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_image_memory_requirements
@@ -3953,9 +3908,7 @@ impl DeviceFnV1_3 {
                         stringify!(get_device_image_sparse_memory_requirements)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkGetDeviceImageSparseMemoryRequirements\0",
-                );
+                let cname = c"vkGetDeviceImageSparseMemoryRequirements";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_image_sparse_memory_requirements
@@ -3971,7 +3924,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_event2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetEvent2\0");
+                let cname = c"vkCmdSetEvent2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_event2
@@ -3987,7 +3940,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_reset_event2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdResetEvent2\0");
+                let cname = c"vkCmdResetEvent2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_reset_event2
@@ -4004,7 +3957,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_wait_events2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdWaitEvents2\0");
+                let cname = c"vkCmdWaitEvents2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_wait_events2
@@ -4019,7 +3972,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_blit_image2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBlitImage2\0");
+                let cname = c"vkCmdBlitImage2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_blit_image2
@@ -4034,7 +3987,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_resolve_image2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdResolveImage2\0");
+                let cname = c"vkCmdResolveImage2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_resolve_image2
@@ -4049,7 +4002,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_begin_rendering)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBeginRendering\0");
+                let cname = c"vkCmdBeginRendering";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_begin_rendering
@@ -4061,7 +4014,7 @@ impl DeviceFnV1_3 {
                 unsafe extern "system" fn cmd_end_rendering(_command_buffer: CommandBuffer) {
                     panic!(concat!("Unable to load ", stringify!(cmd_end_rendering)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdEndRendering\0");
+                let cname = c"vkCmdEndRendering";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_end_rendering
@@ -4076,7 +4029,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_cull_mode)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetCullMode\0");
+                let cname = c"vkCmdSetCullMode";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_cull_mode
@@ -4091,7 +4044,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_front_face)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetFrontFace\0");
+                let cname = c"vkCmdSetFrontFace";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_front_face
@@ -4109,7 +4062,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_primitive_topology)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetPrimitiveTopology\0");
+                let cname = c"vkCmdSetPrimitiveTopology";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_primitive_topology
@@ -4128,7 +4081,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_viewport_with_count)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetViewportWithCount\0");
+                let cname = c"vkCmdSetViewportWithCount";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_viewport_with_count
@@ -4147,7 +4100,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_scissor_with_count)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetScissorWithCount\0");
+                let cname = c"vkCmdSetScissorWithCount";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_scissor_with_count
@@ -4170,7 +4123,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_bind_vertex_buffers2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindVertexBuffers2\0");
+                let cname = c"vkCmdBindVertexBuffers2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_vertex_buffers2
@@ -4188,7 +4141,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_depth_test_enable)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthTestEnable\0");
+                let cname = c"vkCmdSetDepthTestEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_test_enable
@@ -4206,7 +4159,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_depth_write_enable)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthWriteEnable\0");
+                let cname = c"vkCmdSetDepthWriteEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_write_enable
@@ -4224,7 +4177,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_depth_compare_op)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthCompareOp\0");
+                let cname = c"vkCmdSetDepthCompareOp";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_compare_op
@@ -4242,7 +4195,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_depth_bounds_test_enable)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthBoundsTestEnable\0");
+                let cname = c"vkCmdSetDepthBoundsTestEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_bounds_test_enable
@@ -4260,7 +4213,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_stencil_test_enable)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetStencilTestEnable\0");
+                let cname = c"vkCmdSetStencilTestEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_stencil_test_enable
@@ -4279,7 +4232,7 @@ impl DeviceFnV1_3 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_stencil_op)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetStencilOp\0");
+                let cname = c"vkCmdSetStencilOp";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_stencil_op
@@ -4297,8 +4250,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_rasterizer_discard_enable)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCmdSetRasterizerDiscardEnable\0");
+                let cname = c"vkCmdSetRasterizerDiscardEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_rasterizer_discard_enable
@@ -4316,7 +4268,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_depth_bias_enable)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetDepthBiasEnable\0");
+                let cname = c"vkCmdSetDepthBiasEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_depth_bias_enable
@@ -4334,8 +4286,7 @@ impl DeviceFnV1_3 {
                         stringify!(cmd_set_primitive_restart_enable)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCmdSetPrimitiveRestartEnable\0");
+                let cname = c"vkCmdSetPrimitiveRestartEnable";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_primitive_restart_enable
@@ -4394,7 +4345,7 @@ impl DeviceFnV1_4 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(map_memory2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkMapMemory2\0");
+                let cname = c"vkMapMemory2";
                 let val = _f(cname);
                 if val.is_null() {
                     map_memory2
@@ -4409,7 +4360,7 @@ impl DeviceFnV1_4 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(unmap_memory2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkUnmapMemory2\0");
+                let cname = c"vkUnmapMemory2";
                 let val = _f(cname);
                 if val.is_null() {
                     unmap_memory2
@@ -4428,8 +4379,7 @@ impl DeviceFnV1_4 {
                         stringify!(get_device_image_subresource_layout)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkGetDeviceImageSubresourceLayout\0");
+                let cname = c"vkGetDeviceImageSubresourceLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     get_device_image_subresource_layout
@@ -4449,7 +4399,7 @@ impl DeviceFnV1_4 {
                         stringify!(get_image_subresource_layout2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetImageSubresourceLayout2\0");
+                let cname = c"vkGetImageSubresourceLayout2";
                 let val = _f(cname);
                 if val.is_null() {
                     get_image_subresource_layout2
@@ -4464,7 +4414,7 @@ impl DeviceFnV1_4 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(copy_memory_to_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCopyMemoryToImage\0");
+                let cname = c"vkCopyMemoryToImage";
                 let val = _f(cname);
                 if val.is_null() {
                     copy_memory_to_image
@@ -4479,7 +4429,7 @@ impl DeviceFnV1_4 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(copy_image_to_memory)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCopyImageToMemory\0");
+                let cname = c"vkCopyImageToMemory";
                 let val = _f(cname);
                 if val.is_null() {
                     copy_image_to_memory
@@ -4494,7 +4444,7 @@ impl DeviceFnV1_4 {
                 ) -> Result {
                     panic!(concat!("Unable to load ", stringify!(copy_image_to_image)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCopyImageToImage\0");
+                let cname = c"vkCopyImageToImage";
                 let val = _f(cname);
                 if val.is_null() {
                     copy_image_to_image
@@ -4513,7 +4463,7 @@ impl DeviceFnV1_4 {
                         stringify!(transition_image_layout)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkTransitionImageLayout\0");
+                let cname = c"vkTransitionImageLayout";
                 let val = _f(cname);
                 if val.is_null() {
                     transition_image_layout
@@ -4535,7 +4485,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_push_descriptor_set)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPushDescriptorSet\0");
+                let cname = c"vkCmdPushDescriptorSet";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_descriptor_set
@@ -4556,8 +4506,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_push_descriptor_set_with_template)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCmdPushDescriptorSetWithTemplate\0");
+                let cname = c"vkCmdPushDescriptorSetWithTemplate";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_descriptor_set_with_template
@@ -4575,7 +4524,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_bind_descriptor_sets2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindDescriptorSets2\0");
+                let cname = c"vkCmdBindDescriptorSets2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_descriptor_sets2
@@ -4590,7 +4539,7 @@ impl DeviceFnV1_4 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_push_constants2)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPushConstants2\0");
+                let cname = c"vkCmdPushConstants2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_constants2
@@ -4608,7 +4557,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_push_descriptor_set2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdPushDescriptorSet2\0");
+                let cname = c"vkCmdPushDescriptorSet2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_descriptor_set2
@@ -4626,8 +4575,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_push_descriptor_set_with_template2)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCmdPushDescriptorSetWithTemplate2\0");
+                let cname = c"vkCmdPushDescriptorSetWithTemplate2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_push_descriptor_set_with_template2
@@ -4643,7 +4591,7 @@ impl DeviceFnV1_4 {
                 ) {
                     panic!(concat!("Unable to load ", stringify!(cmd_set_line_stipple)))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdSetLineStipple\0");
+                let cname = c"vkCmdSetLineStipple";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_line_stipple
@@ -4664,7 +4612,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_bind_index_buffer2)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkCmdBindIndexBuffer2\0");
+                let cname = c"vkCmdBindIndexBuffer2";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_bind_index_buffer2
@@ -4683,7 +4631,7 @@ impl DeviceFnV1_4 {
                         stringify!(get_rendering_area_granularity)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(b"vkGetRenderingAreaGranularity\0");
+                let cname = c"vkGetRenderingAreaGranularity";
                 let val = _f(cname);
                 if val.is_null() {
                     get_rendering_area_granularity
@@ -4701,8 +4649,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_set_rendering_attachment_locations)
                     ))
                 }
-                let cname =
-                    CStr::from_bytes_with_nul_unchecked(b"vkCmdSetRenderingAttachmentLocations\0");
+                let cname = c"vkCmdSetRenderingAttachmentLocations";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_rendering_attachment_locations
@@ -4720,9 +4667,7 @@ impl DeviceFnV1_4 {
                         stringify!(cmd_set_rendering_input_attachment_indices)
                     ))
                 }
-                let cname = CStr::from_bytes_with_nul_unchecked(
-                    b"vkCmdSetRenderingInputAttachmentIndices\0",
-                );
+                let cname = c"vkCmdSetRenderingInputAttachmentIndices";
                 let val = _f(cname);
                 if val.is_null() {
                     cmd_set_rendering_input_attachment_indices
