@@ -212,8 +212,22 @@ impl Code for Struct {
             }
         };
 
-        let derive_default = (!custom_default).then_some(quote! {, Default});
-        let default = custom_default.then_some(default);
+        // A structure with an `sType` member that the registry doesn't assign a
+        // `VK_STRUCTURE_TYPE_*` value to (only `VkBaseInStructure` and `VkBaseOutStructure`) has
+        // no valid `s_type`: `Default` would initialize it to the unrelated
+        // `vk::StructureType::APPLICATION_INFO` (0).
+        let has_unassigned_s_type = self.structure_type.is_none()
+            && self.members.iter().any(|member| {
+                matches!(
+                    member,
+                    Member::Regular(RegularMember { decl, .. })
+                        if decl.name.original() == "sType"
+                            && matches!(decl.ty, Ty::ApiType(ty) if ty == TypeName::VK_STRUCTURE_TYPE)
+                )
+            });
+        let derive_default =
+            (!custom_default && !has_unassigned_s_type).then_some(quote! {, Default});
+        let default = (custom_default && !has_unassigned_s_type).then_some(default);
         let derive_debug =
             (!custom_debug).then_some(quote! { #[cfg_attr(feature = "debug", derive(Debug))] });
         let debug = custom_debug.then_some(debug);

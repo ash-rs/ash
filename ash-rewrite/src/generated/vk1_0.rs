@@ -5226,7 +5226,7 @@ pub(crate) mod items {
     use crate::internal_prelude::*;
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBaseOutStructure.html) · Struct
     pub struct BaseOutStructure<'a> {
         pub s_type: vk::StructureType,
@@ -5238,7 +5238,7 @@ pub(crate) mod items {
     impl<'a> BaseOutStructure<'a> {}
     #[repr(C)]
     #[cfg_attr(feature = "debug", derive(Debug))]
-    #[derive(Clone, Copy, Default)]
+    #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBaseInStructure.html) · Struct
     pub struct BaseInStructure<'a> {
         pub s_type: vk::StructureType,
