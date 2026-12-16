@@ -1,3 +1,34 @@
+//! Parser for the Vulkan registry, and the model that the code generator of `ash` is built on.
+//!
+//! [`Analysis::new`] reads `registry/vk.xml` and `registry/video.xml` from a copy of
+//! [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) and runs the pipeline that
+//! this crate consists of:
+//!
+//! 1. The [`xml`] module turns each file into a [`xml::Registry`]: one struct per kind of XML
+//!    element, with the C declarations inside them parsed by [`xml::cdecl`], the `depends`
+//!    expressions by [`xml::depends`] and the C expressions by [`xml::cexpr`]. Elements that
+//!    belong to another API (`api` without `vulkan`) and extensions that do not support Vulkan
+//!    (`supported` without `vulkan`) are skipped.
+//! 2. The [`item`] module resolves the declarations into items. [`item::Items::collect`] walks
+//!    the `<feature>` and `<extension>` elements, records which core versions and extensions
+//!    require each type, command, constant and macro ([`item::RequiredBy`]), and drops
+//!    everything that nothing requires.
+//! 3. [`lifetime_propagation::run`] determines which types need a lifetime parameter.
+//!
+//! The result is an [`AnalysisResult`], which the generator in `generator-rewrite/` queries. The
+//! model is `'static`: the registry text and the collections are leaked, and every name is a
+//! newtype around a `&'static str` from the [`name`] module.
+//!
+//! Registry input that the parsers do not understand makes them panic rather than skip or guess.
+//! `decl::Ty::from_c` for example panics on a type name that is neither a C type, a registry
+//! type, a function pointer type nor one of the platform types of [`platform_types`].
+//!
+//! With the `rust` feature (on by default), the [`rust`] module provides the [`rust::RustTokens`]
+//! trait, through which the generator maps names to identifiers.
+//!
+//! `generator-rewrite/README.md` documents the whole pipeline, including what to do when a
+//! Vulkan-Headers update makes something panic.
+
 pub mod decl;
 pub mod item;
 pub mod lifetime_propagation;
