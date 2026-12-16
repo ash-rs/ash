@@ -221,6 +221,7 @@ impl CodeMap {
                 pub use crate::Handle;
                 pub use crate::TaggedStructure;
                 pub use crate::Extends;
+                pub use crate::LayerSettingValue;
             },
         );
         vfs.write(

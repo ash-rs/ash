@@ -1,5 +1,6 @@
 pub(crate) use crate::{
-    read_into_uninitialized_vector, vk, Extends, Handle, TaggedStructure, VkResult,
+    read_into_uninitialized_vector, vk, Extends, Handle, LayerSettingValue, TaggedStructure,
+    VkResult,
 };
 pub(crate) use alloc::vec::Vec;
 pub(crate) use core::ffi::{self, CStr};

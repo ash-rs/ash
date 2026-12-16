@@ -103,3 +103,31 @@ impl VkPipelineMultisampleStateCreateInfo {
         self
     }
 }
+
+impl VkLayerSettingEXT {
+    /// Set [`Self::ty()`] to the type of `values` as well, see [`LayerSettingValue`].
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// # use ash::vk;
+    /// let actions = [
+    ///     c"VK_DBG_LAYER_ACTION_LOG_MSG".as_ptr(),
+    ///     c"VK_DBG_LAYER_ACTION_BREAK_MSG".as_ptr(),
+    /// ];
+    /// let setting = vk::LayerSettingEXT::default()
+    ///     .layer_name(c"VK_LAYER_KHRONOS_validation")
+    ///     .setting_name(c"debug_action")
+    ///     .ty(vk::LayerSettingTypeEXT::STRING)
+    ///     .values(&actions);
+    /// assert_eq!(setting.value_count, 2);
+    /// ```
+    // `valueCount` counts values of the type selected by `type`, not bytes, so take a slice of
+    // that type instead of the generic `&[u8]`: https://github.com/ash-rs/ash/issues/985
+    #[replace]
+    fn pValues<T: LayerSettingValue>(mut self, values: &'a [T]) -> Self {
+        self.value_count = values.len() as _;
+        self.p_values = values.as_ptr().cast();
+        self
+    }
+}

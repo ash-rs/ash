@@ -4,6 +4,7 @@ pub use crate::platform_types::*;
 pub use crate::Handle;
 pub use crate::TaggedStructure;
 pub use crate::Extends;
+pub use crate::LayerSettingValue;
 pub use super::vk1_0::items::*;
 pub use super::vk1_4::items::*;
 pub use super::khr::extended_flags::SPEC_VERSION as KHR_EXTENDED_FLAGS_SPEC_VERSION;

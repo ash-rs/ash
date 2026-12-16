@@ -101,7 +101,24 @@ pub(crate) mod items {
             self.ty = ty;
             self
         }
-        pub fn values(mut self, values: &'a [u8]) -> Self {
+        /// Set [`Self::ty()`] to the type of `values` as well, see [`LayerSettingValue`].
+        ///
+        /// # Example
+        ///
+        /// ```
+        /// # use ash::vk;
+        /// let actions = [
+        ///     c"VK_DBG_LAYER_ACTION_LOG_MSG".as_ptr(),
+        ///     c"VK_DBG_LAYER_ACTION_BREAK_MSG".as_ptr(),
+        /// ];
+        /// let setting = vk::LayerSettingEXT::default()
+        ///     .layer_name(c"VK_LAYER_KHRONOS_validation")
+        ///     .setting_name(c"debug_action")
+        ///     .ty(vk::LayerSettingTypeEXT::STRING)
+        ///     .values(&actions);
+        /// assert_eq!(setting.value_count, 2);
+        /// ```
+        pub fn values<T: LayerSettingValue>(mut self, values: &'a [T]) -> Self {
             self.value_count = values.len() as _;
             self.p_values = values.as_ptr().cast();
             self
