@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `VK_KHR_device_address_commands` device extension (#1034)
 - Added `VK_NV_partitioned_acceleration_structure` device extension (#1035)
 - Added `VK_KHR_fragment_shading_rate` device extension (#1063)
+- Added `const fn new()` to all Vulkan structures, which `Default::default()` now relays to, and marked most builder functions as `const fn` (#1058)
 
 ### Changed
 
@@ -53,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `build_range_infos` in `cmd_build_acceleration_structures()`.
 - `vk::LayerSettingEXT::values()` now takes a slice of any new `vk::LayerSettingValue` type instead of `&[u8]`, and sets `value_count` to the number of values instead of the length in bytes. (#1053)
 - Receive `wl_display` and `xcb_connection_t` as raw pointers rather than mutable borrows in their high-level extension wrappers (#1057)
+- Bumped MSRV from 1.69 to 1.75 (#1058)
 
 ### Removed
 
