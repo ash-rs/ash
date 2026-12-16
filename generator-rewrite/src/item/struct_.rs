@@ -519,6 +519,20 @@ fn regular_builder(
                 array_element_ty(element_ty)
             };
 
+            // Like on master (#841): a mutable slice of a type with a lifetime borrows its
+            // elements for an anonymous lifetime, so that the caller can use the slice again
+            // once this builder is gone, while it still cannot alias it.  Mutable raw pointers
+            // are invariant, hence the cast when the pointer is stored below.
+            let (slice_ty, ptr) = match (&slice_ty, mutability) {
+                (RustTy::Bind(Ty::ApiType(name)), Mutability::Mut)
+                    if octx.type_has_lifetime(*name) =>
+                {
+                    let element = slice_ty.tokens(&**octx, None);
+                    (RustTy::Tokens(element), quote! { #ptr.cast() })
+                }
+                _ => (slice_ty, ptr),
+            };
+
             let len_name = octx.variable_token(length_member);
             let slice = RustTy::ArrayRef(Box::new(slice_ty), mutability, None)
                 .tokens(&**octx, Some(lifetime));

@@ -17,7 +17,7 @@ error[E0502]: cannot borrow `layers` as immutable because it is also borrowed as
    |                                                                               ----------- mutable borrow occurs here
 ...
 14 |     dbg!(&layers);
-   |          ^^^^^^^
-   |          |
-   |          immutable borrow occurs here
-   |          mutable borrow later used here
+   |          ^^^^^^^ immutable borrow occurs here
+15 |
+16 |     dbg!(pdev_props); // Holds a borrow on api and layers
+   |          ---------- mutable borrow later used here

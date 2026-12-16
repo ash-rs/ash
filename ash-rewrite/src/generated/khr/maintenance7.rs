@@ -221,10 +221,10 @@ pub(crate) mod items {
         #[inline]
         pub fn layered_apis(
             mut self,
-            layered_apis: &'a mut [vk::PhysicalDeviceLayeredApiPropertiesKHR<'a>],
+            layered_apis: &'a mut [vk::PhysicalDeviceLayeredApiPropertiesKHR<'_>],
         ) -> Self {
             self.layered_api_count = layered_apis.len() as _;
-            self.p_layered_apis = layered_apis.as_mut_ptr();
+            self.p_layered_apis = layered_apis.as_mut_ptr().cast();
             self
         }
     }

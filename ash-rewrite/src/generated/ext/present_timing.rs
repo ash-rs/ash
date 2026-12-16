@@ -585,10 +585,10 @@ pub(crate) mod items {
         #[inline]
         pub fn presentation_timings(
             mut self,
-            presentation_timings: &'a mut [vk::PastPresentationTimingEXT<'a>],
+            presentation_timings: &'a mut [vk::PastPresentationTimingEXT<'_>],
         ) -> Self {
             self.presentation_timing_count = presentation_timings.len() as _;
-            self.p_presentation_timings = presentation_timings.as_mut_ptr();
+            self.p_presentation_timings = presentation_timings.as_mut_ptr().cast();
             self
         }
     }
