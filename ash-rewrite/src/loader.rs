@@ -263,7 +263,7 @@ impl crate::StaticFn {
                 if val.is_null() {
                     return Err(MissingEntryPoint);
                 } else {
-                    mem::transmute(val)
+                    mem::transmute::<*const ffi::c_void, vk::PFN_vkGetInstanceProcAddr>(val)
                 }
             },
         })
@@ -302,6 +302,18 @@ pub struct Instance {
 }
 
 impl Instance {
+    /// Load the Vulkan functions at [Instance](vk::Instance)-level through the
+    /// `vkGetInstanceProcAddr` function pointer in `static_fn`.
+    ///
+    /// # Safety
+    ///
+    /// `static_fn` must contain valid function pointers that comply with the semantics specified
+    /// by Vulkan 1.0, which must remain valid for at least the lifetime of the returned
+    /// [`Instance`].
+    ///
+    /// `instance` must be a valid instance handle, or [`vk::Instance::null()`] to load only the
+    /// global-level functions.  It must not be destroyed while the returned [`Instance`] is still
+    /// in use.
     pub unsafe fn load(static_fn: &crate::StaticFn, instance: vk::Instance) -> Self {
         Self::load_with(
             |name| mem::transmute((static_fn.get_instance_proc_addr)(instance, name.as_ptr())),
@@ -309,6 +321,22 @@ impl Instance {
         )
     }
 
+    /// Load the Vulkan functions at [Instance](vk::Instance)-level through the given function.
+    ///
+    /// `load_fn` is called with the `NUL`-terminated name of every Vulkan core function at this
+    /// level.  It may return a null pointer for functions that are unavailable; calling those
+    /// panics.
+    ///
+    /// # Safety
+    ///
+    /// `load_fn` must return either a null pointer or a pointer to a function that complies with
+    /// the semantics that Vulkan specifies for the named function when called with `instance`.
+    /// These function pointers must remain valid for at least the lifetime of the returned
+    /// [`Instance`].
+    ///
+    /// `instance` must be a valid instance handle, or [`vk::Instance::null()`] to load only the
+    /// global-level functions.  It must not be destroyed while the returned [`Instance`] is still
+    /// in use.
     pub unsafe fn load_with(
         mut load_fn: impl FnMut(&ffi::CStr) -> *const ffi::c_void,
         instance: vk::Instance,
@@ -356,6 +384,16 @@ pub struct Device {
 }
 
 impl Device {
+    /// Load the Vulkan functions at [Device](vk::Device)-level through the `vkGetDeviceProcAddr`
+    /// function pointer in `instance_fn`.
+    ///
+    /// # Safety
+    ///
+    /// `instance_fn` must contain valid function pointers that comply with the semantics specified
+    /// by Vulkan 1.0, which must remain valid for at least the lifetime of the returned [`Device`].
+    ///
+    /// `device` must be a valid device handle.  It must not be destroyed while the returned
+    /// [`Device`] is still in use.
     pub unsafe fn load(instance_fn: &crate::InstanceFnV1_0, device: vk::Device) -> Self {
         Self::load_with(
             |name| mem::transmute((instance_fn.get_device_proc_addr)(device, name.as_ptr())),
@@ -363,6 +401,21 @@ impl Device {
         )
     }
 
+    /// Load the Vulkan functions at [Device](vk::Device)-level through the given function.
+    ///
+    /// `load_fn` is called with the `NUL`-terminated name of every Vulkan core function at this
+    /// level.  It may return a null pointer for functions that are unavailable; calling those
+    /// panics.
+    ///
+    /// # Safety
+    ///
+    /// `load_fn` must return either a null pointer or a pointer to a function that complies with
+    /// the semantics that Vulkan specifies for the named function when called with `device`.
+    /// These function pointers must remain valid for at least the lifetime of the returned
+    /// [`Device`].
+    ///
+    /// `device` must be a valid device handle.  It must not be destroyed while the returned
+    /// [`Device`] is still in use.
     pub unsafe fn load_with(
         mut load_fn: impl FnMut(&ffi::CStr) -> *const ffi::c_void,
         device: vk::Device,
