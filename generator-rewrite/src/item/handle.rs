@@ -54,10 +54,9 @@ impl Code for Handle {
                     }
                 }
 
-                #[cfg(feature = "debug")]
-                impl fmtd::Debug for #name {
-                    fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-                        fmtd::Debug::fmt(&self.0, f)
+                impl fmt::Debug for #name {
+                    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+                        fmt::Debug::fmt(&self.0, f)
                     }
                 }
             }
@@ -93,9 +92,8 @@ impl Code for Handle {
                     }
                 }
 
-                #[cfg(feature = "debug")]
-                impl fmtd::Debug for #name {
-                    fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+                impl fmt::Debug for #name {
+                    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
                         write!(f, "0x{:x}", self.0)
                     }
                 }

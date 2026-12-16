@@ -340,10 +340,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for ExternalComputeQueueNV {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for ExternalComputeQueueNV {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateExternalComputeQueueNV.html) · Command type

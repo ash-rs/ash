@@ -23856,10 +23856,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Instance {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for Instance {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevice.html) · Dispatchable handle
@@ -23892,10 +23891,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for PhysicalDevice {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for PhysicalDevice {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDevice.html) · Dispatchable handle
@@ -23928,10 +23926,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Device {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for Device {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueue.html) · Dispatchable handle
@@ -23964,10 +23961,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Queue {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for Queue {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBuffer.html) · Dispatchable handle
@@ -24000,10 +23996,9 @@ pub(crate) mod items {
             fmt::Pointer::fmt(&self.0, f)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for CommandBuffer {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
-            fmtd::Debug::fmt(&self.0, f)
+    impl fmt::Debug for CommandBuffer {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            fmt::Debug::fmt(&self.0, f)
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceMemory.html) · Non-dispatchable handle
@@ -24029,9 +24024,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for DeviceMemory {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for DeviceMemory {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24058,9 +24052,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for CommandPool {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for CommandPool {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24087,9 +24080,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Buffer {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Buffer {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24116,9 +24108,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for BufferView {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for BufferView {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24145,9 +24136,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Image {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Image {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24174,9 +24164,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for ImageView {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for ImageView {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24203,9 +24192,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for ShaderModule {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for ShaderModule {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24232,9 +24220,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Pipeline {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Pipeline {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24261,9 +24248,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for PipelineLayout {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for PipelineLayout {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24290,9 +24276,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Sampler {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Sampler {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24319,9 +24304,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for DescriptorSet {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for DescriptorSet {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24348,9 +24332,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for DescriptorSetLayout {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for DescriptorSetLayout {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24377,9 +24360,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for DescriptorPool {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for DescriptorPool {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24406,9 +24388,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Fence {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Fence {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24435,9 +24416,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Semaphore {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Semaphore {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24464,9 +24444,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Event {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Event {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24493,9 +24472,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for QueryPool {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for QueryPool {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24522,9 +24500,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for Framebuffer {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for Framebuffer {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24551,9 +24528,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for RenderPass {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for RenderPass {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
@@ -24580,9 +24556,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for PipelineCache {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for PipelineCache {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }

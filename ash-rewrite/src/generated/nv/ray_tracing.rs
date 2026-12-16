@@ -1492,9 +1492,8 @@ pub(crate) mod items {
             write!(f, "0x{:x}", self.0)
         }
     }
-    #[cfg(feature = "debug")]
-    impl fmtd::Debug for AccelerationStructureNV {
-        fn fmt(&self, f: &mut fmtd::Formatter) -> fmtd::Result {
+    impl fmt::Debug for AccelerationStructureNV {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
             write!(f, "0x{:x}", self.0)
         }
     }
