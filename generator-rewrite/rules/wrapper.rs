@@ -11,6 +11,10 @@
 //! Replacing an alias will not work. Make sure not to use alias names.
 //! The generator will automatically handle aliases. Because the function-pointer table may differ,
 //! you should use `self.__table` to access the field.
+//!
+//! Doc comments are emitted as-is. Refer to the loader types with their full path
+//! (`crate::Entry`, `crate::Instance`, `crate::Device`): inside the generated modules an
+//! unqualified `Instance` or `Device` is the `vk::` handle of the same name, if anything.
 
 #[deprecated = "This function is unavailable and therefore panics on Vulkan 1.0, please use `try_enumerate_instance_version()` instead"]
 fn vkEnumerateInstanceVersion(&self) -> VkResult<u32> {
@@ -61,13 +65,14 @@ fn vkEnumerateInstanceVersion(&self) -> VkResult<Option<u32>> {
 
 /// # Safety
 ///
-/// The resulting [`Instance`] and any function-pointer objects (e.g. [`Device`][crate::Device]
-/// and extensions like [`crate::khr::swapchain::Device`]) loaded from it may not be used after
-/// this [`Entry`] object is dropped, unless it was crated using [`Entry::linked()`] or
-/// [`Entry::from_parts_1_1()`].
+/// The resulting [`Instance`][crate::Instance] and any function-pointer objects (e.g.
+/// [`Device`][crate::Device] and extensions like [`crate::khr::swapchain::Device`]) loaded from it
+/// may not be used after this [`Entry`][crate::Entry] object is dropped, unless it was created
+/// using [`Entry::linked()`][crate::Entry::linked()] or
+/// [`Entry::from_parts_1_1()`][crate::Entry::from_parts_1_1()].
 ///
-/// [`Instance`] does _not_ implement [drop][drop()] semantics and can only be destroyed via
-/// [`destroy_instance()`][Instance::destroy_instance()].
+/// [`Instance`][crate::Instance] does _not_ implement [drop][drop()] semantics and can only be
+/// destroyed via [`destroy_instance()`][crate::Instance::destroy_instance()].
 fn vkCreateInstance(
     &self,
     create_info: &vk::InstanceCreateInfo<'_>,
@@ -93,14 +98,16 @@ fn vkGetInstanceProcAddr(
 
 /// # Safety
 ///
-/// There is a [parent/child relation] between [`Instance`] and the resulting [`Device`].  The
-/// application must not [destroy][Instance::destroy_instance()] the parent [`Instance`] object
-/// before first [destroying][Device::destroy_device()] the returned [`Device`] child object.
-/// [`Device`] does _not_ implement [drop][drop()] semantics and can only be destroyed via
-/// [`destroy_device()`][Device::destroy_device()].
+/// There is a [parent/child relation] between [`Instance`][crate::Instance] and the resulting
+/// [`Device`][crate::Device].  The application must not
+/// [destroy][crate::Instance::destroy_instance()] the parent [`Instance`][crate::Instance]
+/// object before first [destroying][crate::Device::destroy_device()] the returned
+/// [`Device`][crate::Device] child object.  [`Device`][crate::Device] does _not_ implement
+/// [drop][drop()] semantics and can only be destroyed via
+/// [`destroy_device()`][crate::Device::destroy_device()].
 ///
-/// See the [`Entry::create_instance()`] documentation for more destruction ordering rules on
-/// [`Instance`].
+/// See the [`Entry::create_instance()`][crate::Entry::create_instance()] documentation for more
+/// destruction ordering rules on [`Instance`][crate::Instance].
 ///
 /// [parent/child relation]: https://docs.vulkan.org/spec/latest/chapters/fundamentals.html#fundamentals-objectmodel-lifetime
 fn vkCreateDevice(

@@ -1246,13 +1246,14 @@ impl crate::Entry {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateInstance.html) · Entry Function
     /// # Safety
     ///
-    /// The resulting [`Instance`] and any function-pointer objects (e.g. [`Device`][crate::Device]
-    /// and extensions like [`crate::khr::swapchain::Device`]) loaded from it may not be used after
-    /// this [`Entry`] object is dropped, unless it was crated using [`Entry::linked()`] or
-    /// [`Entry::from_parts_1_1()`].
+    /// The resulting [`Instance`][crate::Instance] and any function-pointer objects (e.g.
+    /// [`Device`][crate::Device] and extensions like [`crate::khr::swapchain::Device`]) loaded from it
+    /// may not be used after this [`Entry`][crate::Entry] object is dropped, unless it was created
+    /// using [`Entry::linked()`][crate::Entry::linked()] or
+    /// [`Entry::from_parts_1_1()`][crate::Entry::from_parts_1_1()].
     ///
-    /// [`Instance`] does _not_ implement [drop][drop()] semantics and can only be destroyed via
-    /// [`destroy_instance()`][Instance::destroy_instance()].
+    /// [`Instance`][crate::Instance] does _not_ implement [drop][drop()] semantics and can only be
+    /// destroyed via [`destroy_instance()`][crate::Instance::destroy_instance()].
     pub unsafe fn create_instance(
         &self,
         create_info: &vk::InstanceCreateInfo<'_>,
@@ -1642,14 +1643,16 @@ impl crate::Instance {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDevice.html) · Instance Function
     /// # Safety
     ///
-    /// There is a [parent/child relation] between [`Instance`] and the resulting [`Device`].  The
-    /// application must not [destroy][Instance::destroy_instance()] the parent [`Instance`] object
-    /// before first [destroying][Device::destroy_device()] the returned [`Device`] child object.
-    /// [`Device`] does _not_ implement [drop][drop()] semantics and can only be destroyed via
-    /// [`destroy_device()`][Device::destroy_device()].
+    /// There is a [parent/child relation] between [`Instance`][crate::Instance] and the resulting
+    /// [`Device`][crate::Device].  The application must not
+    /// [destroy][crate::Instance::destroy_instance()] the parent [`Instance`][crate::Instance]
+    /// object before first [destroying][crate::Device::destroy_device()] the returned
+    /// [`Device`][crate::Device] child object.  [`Device`][crate::Device] does _not_ implement
+    /// [drop][drop()] semantics and can only be destroyed via
+    /// [`destroy_device()`][crate::Device::destroy_device()].
     ///
-    /// See the [`Entry::create_instance()`] documentation for more destruction ordering rules on
-    /// [`Instance`].
+    /// See the [`Entry::create_instance()`][crate::Entry::create_instance()] documentation for more
+    /// destruction ordering rules on [`Instance`][crate::Instance].
     ///
     /// [parent/child relation]: https://docs.vulkan.org/spec/latest/chapters/fundamentals.html#fundamentals-objectmodel-lifetime
     pub unsafe fn create_device(
