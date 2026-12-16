@@ -258,8 +258,7 @@ impl crate::StaticFn {
     {
         Ok(Self {
             get_instance_proc_addr: unsafe {
-                let cname = ffi::CStr::from_bytes_with_nul_unchecked(b"vkGetInstanceProcAddr\0");
-                let val = _f(cname);
+                let val = _f(c"vkGetInstanceProcAddr");
                 if val.is_null() {
                     return Err(MissingEntryPoint);
                 } else {
