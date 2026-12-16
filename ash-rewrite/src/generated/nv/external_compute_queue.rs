@@ -165,6 +165,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalComputeQueueDeviceCreateInfoNV.html) · Struct
+    #[must_use]
     pub struct ExternalComputeQueueDeviceCreateInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -201,6 +202,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalComputeQueueCreateInfoNV.html) · Struct
+    #[must_use]
     pub struct ExternalComputeQueueCreateInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -232,6 +234,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalComputeQueueDataParamsNV.html) · Struct
+    #[must_use]
     pub struct ExternalComputeQueueDataParamsNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -263,6 +266,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalComputeQueuePropertiesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExternalComputeQueuePropertiesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

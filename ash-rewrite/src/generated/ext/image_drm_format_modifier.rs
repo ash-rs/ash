@@ -123,6 +123,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDrmFormatModifierPropertiesListEXT.html) · Struct
+    #[must_use]
     pub struct DrmFormatModifierPropertiesListEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -163,6 +164,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDrmFormatModifierPropertiesEXT.html) · Struct
+    #[must_use]
     pub struct DrmFormatModifierPropertiesEXT {
         pub drm_format_modifier: u64,
         pub drm_format_modifier_plane_count: u32,
@@ -194,6 +196,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceImageDrmFormatModifierInfoEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceImageDrmFormatModifierInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -243,6 +246,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageDrmFormatModifierListCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct ImageDrmFormatModifierListCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -279,6 +283,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageDrmFormatModifierExplicitCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct ImageDrmFormatModifierExplicitCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -325,6 +330,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageDrmFormatModifierPropertiesEXT.html) · Struct
+    #[must_use]
     pub struct ImageDrmFormatModifierPropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -356,6 +362,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDrmFormatModifierPropertiesList2EXT.html) · Struct
+    #[must_use]
     pub struct DrmFormatModifierPropertiesList2EXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -396,6 +403,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDrmFormatModifierProperties2EXT.html) · Struct
+    #[must_use]
     pub struct DrmFormatModifierProperties2EXT {
         pub drm_format_modifier: u64,
         pub drm_format_modifier_plane_count: u32,

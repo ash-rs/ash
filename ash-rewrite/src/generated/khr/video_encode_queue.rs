@@ -441,6 +441,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeSessionParametersGetInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeSessionParametersGetInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -475,6 +476,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeSessionParametersFeedbackInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeSessionParametersFeedbackInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -507,6 +509,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeUsageInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeUsageInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -560,6 +563,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -648,6 +652,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.html) · Struct
+    #[must_use]
     pub struct QueryPoolVideoEncodeFeedbackCreateInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -685,6 +690,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeQualityLevelInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeQualityLevelInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -720,6 +726,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -761,6 +768,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeQualityLevelPropertiesKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeQualityLevelPropertiesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -804,6 +812,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRateControlInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeRateControlInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -878,6 +887,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeRateControlLayerInfoKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeRateControlLayerInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -927,6 +937,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkVideoEncodeCapabilitiesKHR.html) · Struct
+    #[must_use]
     pub struct VideoEncodeCapabilitiesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

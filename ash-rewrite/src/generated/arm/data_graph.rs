@@ -657,6 +657,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDataGraphFeaturesARM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDataGraphFeaturesARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -729,6 +730,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -778,6 +780,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineConstantARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineConstantARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -815,6 +818,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineResourceInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineResourceInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -858,6 +862,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineCompilerControlCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineCompilerControlCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -899,6 +904,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -948,6 +954,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineShaderModuleCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineShaderModuleCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1012,6 +1019,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineSessionCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineSessionCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1052,6 +1060,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineSessionBindPointRequirementsInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineSessionBindPointRequirementsInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1084,6 +1093,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineSessionBindPointRequirementARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineSessionBindPointRequirementARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1134,6 +1144,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineSessionMemoryRequirementsInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineSessionMemoryRequirementsInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1181,6 +1192,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBindDataGraphPipelineSessionMemoryInfoARM.html) · Struct
+    #[must_use]
     pub struct BindDataGraphPipelineSessionMemoryInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1240,6 +1252,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1271,6 +1284,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelinePropertyQueryResultARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelinePropertyQueryResultARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1317,6 +1331,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineIdentifierCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineIdentifierCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1354,6 +1369,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineDispatchInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineDispatchInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1385,6 +1401,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDataGraphProcessingEngineARM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDataGraphProcessingEngineARM {
         pub ty: vk::PhysicalDeviceDataGraphProcessingEngineTypeARM,
         pub is_foreign: vk::Bool32,
@@ -1407,6 +1424,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDataGraphOperationSupportARM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDataGraphOperationSupportARM {
         pub operation_type: vk::PhysicalDeviceDataGraphOperationTypeARM,
         pub name: [ffi::c_char; vk::MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM
@@ -1460,6 +1478,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueueFamilyDataGraphPropertiesARM.html) · Struct
+    #[must_use]
     pub struct QueueFamilyDataGraphPropertiesARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1503,6 +1522,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1544,6 +1564,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueueFamilyDataGraphProcessingEnginePropertiesARM.html) · Struct
+    #[must_use]
     pub struct QueueFamilyDataGraphProcessingEnginePropertiesARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1588,6 +1609,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphProcessingEngineCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct DataGraphProcessingEngineCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

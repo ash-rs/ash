@@ -153,6 +153,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1ColorConfigFlags {
         /**- `mono_chrome` @ `0..1`
 - `color_range` @ `1..2`
@@ -218,6 +219,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1ColorConfig {
         pub flags: vk::AV1ColorConfigFlags,
         pub bit_depth: u8,
@@ -284,6 +286,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1TimingInfoFlags {
         ///- `equal_picture_interval` @ `0..1`
         pub bitfield0: u32,
@@ -312,6 +315,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1TimingInfo {
         pub flags: vk::AV1TimingInfoFlags,
         pub num_units_in_display_tick: u32,
@@ -347,6 +351,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1SequenceHeaderFlags {
         /**- `still_picture` @ `0..1`
 - `reduced_still_picture_header` @ `1..2`
@@ -594,6 +599,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1SequenceHeader<'a> {
         pub flags: vk::AV1SequenceHeaderFlags,
         pub seq_profile: vk::AV1Profile,
@@ -710,6 +716,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1LoopFilterFlags {
         /**- `loop_filter_delta_enabled` @ `0..1`
 - `loop_filter_delta_update` @ `1..2`*/
@@ -757,6 +764,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1LoopFilter {
         pub flags: vk::AV1LoopFilterFlags,
         pub loop_filter_level: [u8; vk::AV1_MAX_LOOP_FILTER_STRENGTHS as _],
@@ -823,6 +831,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1QuantizationFlags {
         /**- `using_qmatrix` @ `0..1`
 - `diff_uv_delta` @ `1..2`*/
@@ -861,6 +870,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1Quantization {
         pub flags: vk::AV1QuantizationFlags,
         pub base_q_idx: u8,
@@ -921,6 +931,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1Segmentation {
         pub feature_enabled: [u8; vk::AV1_MAX_SEGMENTS as _],
         pub feature_data: [[i16; vk::AV1_SEG_LVL_MAX as _]; vk::AV1_MAX_SEGMENTS as _],
@@ -954,6 +965,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1TileInfoFlags {
         ///- `uniform_tile_spacing_flag` @ `0..1`
         pub bitfield0: u32,
@@ -988,6 +1000,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1TileInfo<'a> {
         pub flags: vk::AV1TileInfoFlags,
         pub tile_cols: u8,
@@ -1062,6 +1075,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1CDEF {
         pub cdef_damping_minus_3: u8,
         pub cdef_bits: u8,
@@ -1126,6 +1140,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1LoopRestoration {
         pub frame_restoration_type: [vk::AV1FrameRestorationType; vk::AV1_MAX_NUM_PLANES
             as _],
@@ -1162,6 +1177,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1GlobalMotion {
         pub gm_type: [u8; vk::AV1_NUM_REF_FRAMES as _],
         pub gm_params: [[i32; vk::AV1_GLOBAL_MOTION_PARAMS
@@ -1194,6 +1210,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1FilmGrainFlags {
         /**- `chroma_scaling_from_luma` @ `0..1`
 - `overlap_flag` @ `1..2`
@@ -1258,6 +1275,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct AV1FilmGrain {
         pub flags: vk::AV1FilmGrainFlags,
         pub grain_scaling_minus_8: u8,

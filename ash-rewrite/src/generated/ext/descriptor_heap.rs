@@ -521,6 +521,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkTensorViewCreateInfoARM.html) · Struct
+    #[must_use]
     pub struct TensorViewCreateInfoARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -564,6 +565,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHostAddressRangeEXT.html) · Struct
+    #[must_use]
     pub struct HostAddressRangeEXT<'a> {
         pub address: *mut ffi::c_void,
         pub size: usize,
@@ -591,6 +593,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHostAddressRangeConstEXT.html) · Struct
+    #[must_use]
     pub struct HostAddressRangeConstEXT<'a> {
         pub address: *const ffi::c_void,
         pub size: usize,
@@ -618,6 +621,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkTexelBufferDescriptorInfoEXT.html) · Struct
+    #[must_use]
     pub struct TexelBufferDescriptorInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -658,6 +662,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageDescriptorInfoEXT.html) · Struct
+    #[must_use]
     pub struct ImageDescriptorInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -695,6 +700,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkResourceDescriptorInfoEXT.html) · Struct
+    #[must_use]
     pub struct ResourceDescriptorInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -732,6 +738,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBindHeapInfoEXT.html) · Struct
+    #[must_use]
     pub struct BindHeapInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -781,6 +788,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPushDataInfoEXT.html) · Struct
+    #[must_use]
     pub struct PushDataInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -818,6 +826,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceConstantOffsetEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceConstantOffsetEXT<'a> {
         pub heap_offset: u32,
         pub heap_array_stride: u32,
@@ -872,6 +881,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourcePushIndexEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourcePushIndexEXT<'a> {
         pub heap_offset: u32,
         pub push_offset: u32,
@@ -963,6 +973,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceIndirectIndexEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceIndirectIndexEXT<'a> {
         pub heap_offset: u32,
         pub push_offset: u32,
@@ -1066,6 +1077,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceIndirectIndexArrayEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceIndirectIndexArrayEXT<'a> {
         pub heap_offset: u32,
         pub push_offset: u32,
@@ -1154,6 +1166,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceHeapDataEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceHeapDataEXT {
         pub heap_offset: u32,
         pub push_offset: u32,
@@ -1174,6 +1187,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceShaderRecordIndexEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceShaderRecordIndexEXT<'a> {
         pub heap_offset: u32,
         pub shader_record_offset: u32,
@@ -1268,6 +1282,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceIndirectAddressEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorMappingSourceIndirectAddressEXT {
         pub push_offset: u32,
         pub address_offset: u32,
@@ -1288,6 +1303,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetAndBindingMappingEXT.html) · Struct
+    #[must_use]
     pub struct DescriptorSetAndBindingMappingEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1355,6 +1371,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderDescriptorSetAndBindingMappingInfoEXT.html) · Struct
+    #[must_use]
     pub struct ShaderDescriptorSetAndBindingMappingInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1397,6 +1414,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerCustomBorderColorIndexCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct SamplerCustomBorderColorIndexCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1431,6 +1449,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkOpaqueCaptureDataCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct OpaqueCaptureDataCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1466,6 +1485,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkIndirectCommandsLayoutPushDataTokenNV.html) · Struct
+    #[must_use]
     pub struct IndirectCommandsLayoutPushDataTokenNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1505,6 +1525,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubsampledImageFormatPropertiesEXT.html) · Struct
+    #[must_use]
     pub struct SubsampledImageFormatPropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1541,6 +1562,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorHeapFeaturesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorHeapFeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1585,6 +1607,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorHeapPropertiesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorHeapPropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1778,6 +1801,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferInheritanceDescriptorHeapInfoEXT.html) · Struct
+    #[must_use]
     pub struct CommandBufferInheritanceDescriptorHeapInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1824,6 +1848,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorHeapTensorPropertiesARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1880,6 +1905,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkResourceDescriptorDataEXT.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union ResourceDescriptorDataEXT<'a> {
         pub p_image: *const vk::ImageDescriptorInfoEXT<'a>,
         pub p_texel_buffer: *const vk::TexelBufferDescriptorInfoEXT<'a>,
@@ -1900,6 +1926,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorMappingSourceDataEXT.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union DescriptorMappingSourceDataEXT<'a> {
         pub constant_offset: vk::DescriptorMappingSourceConstantOffsetEXT<'a>,
         pub push_index: vk::DescriptorMappingSourcePushIndexEXT<'a>,

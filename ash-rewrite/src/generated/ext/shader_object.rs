@@ -1464,6 +1464,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderObjectFeaturesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderObjectFeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1499,6 +1500,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderObjectPropertiesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderObjectPropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1541,6 +1543,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct ShaderCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

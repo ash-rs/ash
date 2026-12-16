@@ -13,6 +13,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1ExtensionHeader {
         pub temporal_id: u8,
         pub spatial_id: u8,
@@ -33,6 +34,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1DecoderModelInfo {
         pub buffer_delay_length_minus_1: u8,
         pub buffer_removal_time_length_minus_1: u8,
@@ -79,6 +81,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1OperatingPointInfoFlags {
         /**- `decoder_model_present_for_this_op` @ `0..1`
 - `low_delay_mode_flag` @ `1..2`
@@ -140,6 +143,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1OperatingPointInfo {
         pub flags: vk::EncodeAV1OperatingPointInfoFlags,
         pub operating_point_idc: u16,
@@ -187,6 +191,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1PictureInfoFlags {
         /**- `error_resilient_mode` @ `0..1`
 - `disable_cdf_update` @ `1..2`
@@ -547,6 +552,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1PictureInfo<'a> {
         pub flags: vk::EncodeAV1PictureInfoFlags,
         pub frame_type: vk::AV1FrameType,
@@ -744,6 +750,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1ReferenceInfoFlags {
         /**- `disable_frame_end_update_cdf` @ `0..1`
 - `segmentation_enabled` @ `1..2`*/
@@ -788,6 +795,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeAV1ReferenceInfo<'a> {
         pub flags: vk::EncodeAV1ReferenceInfoFlags,
         pub ref_frame_id: u32,

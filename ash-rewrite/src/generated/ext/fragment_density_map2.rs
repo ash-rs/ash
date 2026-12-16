@@ -32,6 +32,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceFragmentDensityMap2FeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -71,6 +72,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceFragmentDensityMap2PropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

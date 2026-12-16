@@ -153,6 +153,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceTileShadingFeaturesQCOM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceTileShadingFeaturesQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -301,6 +302,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceTileShadingPropertiesQCOM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceTileShadingPropertiesQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -355,6 +357,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassTileShadingCreateInfoQCOM.html) · Struct
+    #[must_use]
     pub struct RenderPassTileShadingCreateInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -400,6 +403,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerTileBeginInfoQCOM.html) · Struct
+    #[must_use]
     pub struct PerTileBeginInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -424,6 +428,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerTileEndInfoQCOM.html) · Struct
+    #[must_use]
     pub struct PerTileEndInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -448,6 +453,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDispatchTileInfoQCOM.html) · Struct
+    #[must_use]
     pub struct DispatchTileInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

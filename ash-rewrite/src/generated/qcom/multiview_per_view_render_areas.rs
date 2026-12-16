@@ -22,6 +22,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -62,6 +63,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.html) · Struct
+    #[must_use]
     pub struct MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

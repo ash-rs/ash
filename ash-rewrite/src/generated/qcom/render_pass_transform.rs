@@ -30,6 +30,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassTransformBeginInfoQCOM.html) · Struct
+    #[must_use]
     pub struct RenderPassTransformBeginInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -63,6 +64,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCommandBufferInheritanceRenderPassTransformInfoQCOM.html) · Struct
+    #[must_use]
     pub struct CommandBufferInheritanceRenderPassTransformInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

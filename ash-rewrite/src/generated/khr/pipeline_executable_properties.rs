@@ -248,6 +248,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -287,6 +288,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineInfoKHR.html) · Struct
+    #[must_use]
     pub struct PipelineInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -317,6 +319,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineExecutablePropertiesKHR.html) · Struct
+    #[must_use]
     pub struct PipelineExecutablePropertiesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -392,6 +395,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineExecutableInfoKHR.html) · Struct
+    #[must_use]
     pub struct PipelineExecutableInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -428,6 +432,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineExecutableStatisticKHR.html) · Struct
+    #[must_use]
     pub struct PipelineExecutableStatisticKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -505,6 +510,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineExecutableInternalRepresentationKHR.html) · Struct
+    #[must_use]
     pub struct PipelineExecutableInternalRepresentationKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -584,6 +590,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineExecutableStatisticValueKHR.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union PipelineExecutableStatisticValueKHR {
         pub b32: vk::Bool32,
         pub i64: i64,

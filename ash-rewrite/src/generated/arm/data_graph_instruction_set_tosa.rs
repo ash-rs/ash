@@ -112,6 +112,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphTOSANameQualityARM.html) · Struct
+    #[must_use]
     pub struct DataGraphTOSANameQualityARM {
         pub name: [ffi::c_char; vk::MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM as _],
         pub quality_flags: vk::DataGraphTOSAQualityFlagsARM,
@@ -157,6 +158,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueueFamilyDataGraphTOSAPropertiesARM.html) · Struct
+    #[must_use]
     pub struct QueueFamilyDataGraphTOSAPropertiesARM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

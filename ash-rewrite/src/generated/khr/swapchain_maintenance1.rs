@@ -90,6 +90,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -126,6 +127,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainPresentFenceInfoKHR.html) · Struct
+    #[must_use]
     pub struct SwapchainPresentFenceInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -162,6 +164,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainPresentModesCreateInfoKHR.html) · Struct
+    #[must_use]
     pub struct SwapchainPresentModesCreateInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -198,6 +201,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainPresentModeInfoKHR.html) · Struct
+    #[must_use]
     pub struct SwapchainPresentModeInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -233,6 +237,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSwapchainPresentScalingCreateInfoKHR.html) · Struct
+    #[must_use]
     pub struct SwapchainPresentScalingCreateInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -287,6 +292,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkReleaseSwapchainImagesInfoKHR.html) · Struct
+    #[must_use]
     pub struct ReleaseSwapchainImagesInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

@@ -26,6 +26,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHdrSmpteSt209450GOOGLE.html) · Struct
+    #[must_use]
     pub struct HdrSmpteSt209450GOOGLE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -70,6 +71,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE.html) · Struct
+    #[must_use]
     pub struct SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -107,6 +109,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

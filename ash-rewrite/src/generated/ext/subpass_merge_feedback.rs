@@ -39,6 +39,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreationControlEXT.html) · Struct
+    #[must_use]
     pub struct RenderPassCreationControlEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -74,6 +75,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreationFeedbackInfoEXT.html) · Struct
+    #[must_use]
     pub struct RenderPassCreationFeedbackInfoEXT {
         pub post_merge_subpass_count: u32,
     }
@@ -92,6 +94,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreationFeedbackCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct RenderPassCreationFeedbackCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -127,6 +130,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassSubpassFeedbackInfoEXT.html) · Struct
+    #[must_use]
     pub struct RenderPassSubpassFeedbackInfoEXT {
         pub subpass_merge_status: vk::SubpassMergeStatusEXT,
         pub description: [ffi::c_char; vk::MAX_DESCRIPTION_SIZE as _],
@@ -182,6 +186,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassSubpassFeedbackCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct RenderPassSubpassFeedbackCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -218,6 +223,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

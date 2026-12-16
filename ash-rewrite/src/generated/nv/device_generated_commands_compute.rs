@@ -157,6 +157,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkComputePipelineIndirectBufferInfoNV.html) · Struct
+    #[must_use]
     pub struct ComputePipelineIndirectBufferInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -205,6 +206,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -264,6 +266,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineIndirectDeviceAddressInfoNV.html) · Struct
+    #[must_use]
     pub struct PipelineIndirectDeviceAddressInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -304,6 +307,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBindPipelineIndirectCommandNV.html) · Struct
+    #[must_use]
     pub struct BindPipelineIndirectCommandNV {
         pub pipeline_address: vk::DeviceAddress,
     }

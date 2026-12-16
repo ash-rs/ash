@@ -13,6 +13,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265WeightTableFlags {
         pub luma_weight_l0_flag: u16,
         pub chroma_weight_l0_flag: u16,
@@ -43,6 +44,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265WeightTable {
         pub flags: vk::EncodeH265WeightTableFlags,
         pub luma_log2_weight_denom: u8,
@@ -160,6 +162,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265LongTermRefPics {
         pub num_long_term_sps: u8,
         pub num_long_term_pics: u8,
@@ -232,6 +235,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265SliceSegmentHeaderFlags {
         /**- `first_slice_segment_in_pic_flag` @ `0..1`
 - `dependent_slice_segment_flag` @ `1..2`
@@ -418,6 +422,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265SliceSegmentHeader<'a> {
         pub flags: vk::EncodeH265SliceSegmentHeaderFlags,
         pub slice_type: vk::H265SliceType,
@@ -528,6 +533,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265ReferenceListsInfoFlags {
         /**- `ref_pic_list_modification_flag_l0` @ `0..1`
 - `ref_pic_list_modification_flag_l1` @ `1..2`*/
@@ -579,6 +585,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265ReferenceListsInfo {
         pub flags: vk::EncodeH265ReferenceListsInfoFlags,
         pub num_ref_idx_l0_active_minus1: u8,
@@ -654,6 +661,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265PictureInfoFlags {
         /**- `is_reference` @ `0..1`
 - `IrapPicFlag` @ `1..2`
@@ -790,6 +798,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265PictureInfo<'a> {
         pub flags: vk::EncodeH265PictureInfoFlags,
         pub pic_type: vk::H265PictureType,
@@ -894,6 +903,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265ReferenceInfoFlags {
         /**- `used_for_long_term_reference` @ `0..1`
 - `unused_for_reference` @ `1..2`*/
@@ -938,6 +948,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct EncodeH265ReferenceInfo {
         pub flags: vk::EncodeH265ReferenceInfoFlags,
         pub pic_type: vk::H265PictureType,

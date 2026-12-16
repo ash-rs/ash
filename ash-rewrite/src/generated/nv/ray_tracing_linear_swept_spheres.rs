@@ -61,6 +61,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureGeometryLinearSweptSpheresDataNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureGeometryLinearSweptSpheresDataNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -170,6 +171,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureGeometrySpheresDataNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureGeometrySpheresDataNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -261,6 +263,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

@@ -19,6 +19,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPushConstantBankInfoNV.html) · Struct
+    #[must_use]
     pub struct PushConstantBankInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -56,6 +57,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePushConstantBankFeaturesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDevicePushConstantBankFeaturesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -92,6 +94,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevicePushConstantBankPropertiesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDevicePushConstantBankPropertiesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

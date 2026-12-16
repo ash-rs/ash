@@ -300,6 +300,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayPropertiesKHR.html) · Struct
+    #[must_use]
     pub struct DisplayPropertiesKHR<'a> {
         pub display: vk::DisplayKHR,
         pub display_name: *const ffi::c_char,
@@ -370,6 +371,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayPlanePropertiesKHR.html) · Struct
+    #[must_use]
     pub struct DisplayPlanePropertiesKHR {
         pub current_display: vk::DisplayKHR,
         pub current_stack_index: u32,
@@ -390,6 +392,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayModeParametersKHR.html) · Struct
+    #[must_use]
     pub struct DisplayModeParametersKHR {
         pub visible_region: vk::Extent2D,
         pub refresh_rate: u32,
@@ -410,6 +413,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayModePropertiesKHR.html) · Struct
+    #[must_use]
     pub struct DisplayModePropertiesKHR {
         pub display_mode: vk::DisplayModeKHR,
         pub parameters: vk::DisplayModeParametersKHR,
@@ -430,6 +434,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayModeCreateInfoKHR.html) · Struct
+    #[must_use]
     pub struct DisplayModeCreateInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -467,6 +472,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplayPlaneCapabilitiesKHR.html) · Struct
+    #[must_use]
     pub struct DisplayPlaneCapabilitiesKHR {
         pub supported_alpha: vk::DisplayPlaneAlphaFlagsKHR,
         pub min_src_position: vk::Offset2D,
@@ -525,6 +531,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDisplaySurfaceCreateInfoKHR.html) · Struct
+    #[must_use]
     pub struct DisplaySurfaceCreateInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

@@ -249,6 +249,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImportMemoryBufferCollectionFUCHSIA.html) · Struct
+    #[must_use]
     pub struct ImportMemoryBufferCollectionFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -288,6 +289,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCollectionImageCreateInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferCollectionImageCreateInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -327,6 +329,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCollectionBufferCreateInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferCollectionBufferCreateInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -366,6 +369,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCollectionCreateInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferCollectionCreateInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -397,6 +401,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCollectionPropertiesFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferCollectionPropertiesFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -509,6 +514,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferConstraintsInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferConstraintsInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -560,6 +566,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSysmemColorSpaceFUCHSIA.html) · Struct
+    #[must_use]
     pub struct SysmemColorSpaceFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -591,6 +598,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageFormatConstraintsInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct ImageFormatConstraintsInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -658,6 +666,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageConstraintsInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct ImageConstraintsInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -712,6 +721,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferCollectionConstraintsInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct BufferCollectionConstraintsInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

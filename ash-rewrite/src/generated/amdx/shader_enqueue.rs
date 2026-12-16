@@ -326,6 +326,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderEnqueuePropertiesAMDX.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderEnqueuePropertiesAMDX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -417,6 +418,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderEnqueueFeaturesAMDX.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderEnqueueFeaturesAMDX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -458,6 +460,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExecutionGraphPipelineCreateInfoAMDX.html) · Struct
+    #[must_use]
     pub struct ExecutionGraphPipelineCreateInfoAMDX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -533,6 +536,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineShaderStageNodeCreateInfoAMDX.html) · Struct
+    #[must_use]
     pub struct PipelineShaderStageNodeCreateInfoAMDX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -575,6 +579,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExecutionGraphPipelineScratchSizeAMDX.html) · Struct
+    #[must_use]
     pub struct ExecutionGraphPipelineScratchSizeAMDX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -618,6 +623,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDispatchGraphInfoAMDX.html) · Struct
+    #[must_use]
     pub struct DispatchGraphInfoAMDX {
         pub node_index: u32,
         pub payload_count: u32,
@@ -648,6 +654,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDispatchGraphCountInfoAMDX.html) · Struct
+    #[must_use]
     pub struct DispatchGraphCountInfoAMDX {
         pub count: u32,
         pub infos: vk::DeviceOrHostAddressConstAMDX,
@@ -672,6 +679,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceOrHostAddressConstAMDX.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union DeviceOrHostAddressConstAMDX {
         pub device_address: vk::DeviceAddress,
         pub host_address: *const ffi::c_void,

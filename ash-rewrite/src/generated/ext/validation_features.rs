@@ -36,6 +36,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkValidationFeaturesEXT.html) · Struct
+    #[must_use]
     pub struct ValidationFeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

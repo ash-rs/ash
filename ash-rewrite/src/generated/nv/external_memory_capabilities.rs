@@ -136,6 +136,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalImageFormatPropertiesNV.html) · Struct
+    #[must_use]
     pub struct ExternalImageFormatPropertiesNV {
         pub image_format_properties: vk::ImageFormatProperties,
         pub external_memory_features: vk::ExternalMemoryFeatureFlagsNV,

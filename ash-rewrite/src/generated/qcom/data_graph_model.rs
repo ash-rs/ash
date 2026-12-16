@@ -38,6 +38,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCacheHeaderVersionDataGraphQCOM.html) · Struct
+    #[must_use]
     pub struct PipelineCacheHeaderVersionDataGraphQCOM {
         pub header_size: u32,
         pub header_version: vk::PipelineCacheHeaderVersion,
@@ -95,6 +96,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDataGraphPipelineBuiltinModelCreateInfoQCOM.html) · Struct
+    #[must_use]
     pub struct DataGraphPipelineBuiltinModelCreateInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -132,6 +134,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDataGraphModelFeaturesQCOM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDataGraphModelFeaturesQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

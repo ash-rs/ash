@@ -645,6 +645,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkConformanceVersion.html) · Struct
+    #[must_use]
     pub struct ConformanceVersion {
         pub major: u8,
         pub minor: u8,
@@ -674,6 +675,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDriverProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDriverProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -757,6 +759,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderSubgroupExtendedTypesFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -796,6 +799,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSamplerFilterMinmaxProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSamplerFilterMinmaxProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -844,6 +848,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerReductionModeCreateInfo.html) · Struct
+    #[must_use]
     pub struct SamplerReductionModeCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -880,6 +885,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageFormatListCreateInfo.html) · Struct
+    #[must_use]
     pub struct ImageFormatListCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -919,6 +925,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderFloat16Int8Features.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderFloat16Int8Features<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -960,6 +967,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFloatControlsProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceFloatControlsProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1152,6 +1160,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceHostQueryResetFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceHostQueryResetFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1187,6 +1196,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorIndexingFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorIndexingFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1416,6 +1426,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorIndexingProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorIndexingProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1657,6 +1668,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutBindingFlagsCreateInfo.html) · Struct
+    #[must_use]
     pub struct DescriptorSetLayoutBindingFlagsCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1697,6 +1709,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetVariableDescriptorCountAllocateInfo.html) · Struct
+    #[must_use]
     pub struct DescriptorSetVariableDescriptorCountAllocateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1734,6 +1747,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetVariableDescriptorCountLayoutSupport.html) · Struct
+    #[must_use]
     pub struct DescriptorSetVariableDescriptorCountLayoutSupport<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1771,6 +1785,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentDescription2.html) · Struct
+    #[must_use]
     pub struct AttachmentDescription2<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1853,6 +1868,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentReference2.html) · Struct
+    #[must_use]
     pub struct AttachmentReference2<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1896,6 +1912,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDescription2.html) · Struct
+    #[must_use]
     pub struct SubpassDescription2<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -1994,6 +2011,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDependency2.html) · Struct
+    #[must_use]
     pub struct SubpassDependency2<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2070,6 +2088,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassCreateInfo2.html) · Struct
+    #[must_use]
     pub struct RenderPassCreateInfo2<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2149,6 +2168,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassBeginInfo.html) · Struct
+    #[must_use]
     pub struct SubpassBeginInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2180,6 +2200,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassEndInfo.html) · Struct
+    #[must_use]
     pub struct SubpassEndInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2204,6 +2225,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceTimelineSemaphoreFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceTimelineSemaphoreFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2239,6 +2261,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceTimelineSemaphoreProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceTimelineSemaphoreProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2276,6 +2299,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreTypeCreateInfo.html) · Struct
+    #[must_use]
     pub struct SemaphoreTypeCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2317,6 +2341,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkTimelineSemaphoreSubmitInfo.html) · Struct
+    #[must_use]
     pub struct TimelineSemaphoreSubmitInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2368,6 +2393,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreWaitInfo.html) · Struct
+    #[must_use]
     pub struct SemaphoreWaitInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2415,6 +2441,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSemaphoreSignalInfo.html) · Struct
+    #[must_use]
     pub struct SemaphoreSignalInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2452,6 +2479,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDevice8BitStorageFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDevice8BitStorageFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2506,6 +2534,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVulkanMemoryModelFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVulkanMemoryModelFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2561,6 +2590,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceShaderAtomicInt64Features.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceShaderAtomicInt64Features<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2608,6 +2638,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDepthStencilResolveProperties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDepthStencilResolveProperties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2669,6 +2700,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassDescriptionDepthStencilResolve.html) · Struct
+    #[must_use]
     pub struct SubpassDescriptionDepthStencilResolve<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2723,6 +2755,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImageStencilUsageCreateInfo.html) · Struct
+    #[must_use]
     pub struct ImageStencilUsageCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2758,6 +2791,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceScalarBlockLayoutFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceScalarBlockLayoutFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2793,6 +2827,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceUniformBufferStandardLayoutFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceUniformBufferStandardLayoutFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2832,6 +2867,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceBufferDeviceAddressFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceBufferDeviceAddressFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2888,6 +2924,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferDeviceAddressInfo.html) · Struct
+    #[must_use]
     pub struct BufferDeviceAddressInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2919,6 +2956,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkBufferOpaqueCaptureAddressCreateInfo.html) · Struct
+    #[must_use]
     pub struct BufferOpaqueCaptureAddressCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -2952,6 +2990,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceImagelessFramebufferFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceImagelessFramebufferFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -2988,6 +3027,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebufferAttachmentsCreateInfo.html) · Struct
+    #[must_use]
     pub struct FramebufferAttachmentsCreateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -3027,6 +3067,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkFramebufferAttachmentImageInfo.html) · Struct
+    #[must_use]
     pub struct FramebufferAttachmentImageInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -3091,6 +3132,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRenderPassAttachmentBeginInfo.html) · Struct
+    #[must_use]
     pub struct RenderPassAttachmentBeginInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -3127,6 +3169,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSeparateDepthStencilLayoutsFeatures<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -3166,6 +3209,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentReferenceStencilLayout.html) · Struct
+    #[must_use]
     pub struct AttachmentReferenceStencilLayout<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -3199,6 +3243,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAttachmentDescriptionStencilLayout.html) · Struct
+    #[must_use]
     pub struct AttachmentDescriptionStencilLayout<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -3244,6 +3289,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryOpaqueCaptureAddressAllocateInfo.html) · Struct
+    #[must_use]
     pub struct MemoryOpaqueCaptureAddressAllocateInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -3277,6 +3323,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceMemoryOpaqueCaptureAddressInfo.html) · Struct
+    #[must_use]
     pub struct DeviceMemoryOpaqueCaptureAddressInfo<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -3308,6 +3355,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVulkan11Features.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVulkan11Features<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -3429,6 +3477,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVulkan11Properties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVulkan11Properties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -3568,6 +3617,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVulkan12Features.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVulkan12Features<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -4004,6 +4054,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceVulkan12Properties.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceVulkan12Properties<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

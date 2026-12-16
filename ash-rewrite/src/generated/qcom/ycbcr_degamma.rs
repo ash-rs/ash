@@ -20,6 +20,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceYcbcrDegammaFeaturesQCOM.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceYcbcrDegammaFeaturesQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -55,6 +56,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM.html) · Struct
+    #[must_use]
     pub struct SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

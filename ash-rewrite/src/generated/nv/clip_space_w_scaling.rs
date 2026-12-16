@@ -88,6 +88,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkViewportWScalingNV.html) · Struct
+    #[must_use]
     pub struct ViewportWScalingNV {
         pub xcoeff: ffi::c_float,
         pub ycoeff: ffi::c_float,
@@ -108,6 +109,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineViewportWScalingStateCreateInfoNV.html) · Struct
+    #[must_use]
     pub struct PipelineViewportWScalingStateCreateInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

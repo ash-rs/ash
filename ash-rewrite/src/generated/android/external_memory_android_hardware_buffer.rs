@@ -125,6 +125,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImportAndroidHardwareBufferInfoANDROID.html) · Struct
+    #[must_use]
     pub struct ImportAndroidHardwareBufferInfoANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -158,6 +159,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAndroidHardwareBufferUsageANDROID.html) · Struct
+    #[must_use]
     pub struct AndroidHardwareBufferUsageANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -194,6 +196,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAndroidHardwareBufferPropertiesANDROID.html) · Struct
+    #[must_use]
     pub struct AndroidHardwareBufferPropertiesANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -231,6 +234,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryGetAndroidHardwareBufferInfoANDROID.html) · Struct
+    #[must_use]
     pub struct MemoryGetAndroidHardwareBufferInfoANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -263,6 +267,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAndroidHardwareBufferFormatPropertiesANDROID.html) · Struct
+    #[must_use]
     pub struct AndroidHardwareBufferFormatPropertiesANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -357,6 +362,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalFormatANDROID.html) · Struct
+    #[must_use]
     pub struct ExternalFormatANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -397,6 +403,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAndroidHardwareBufferFormatProperties2ANDROID.html) · Struct
+    #[must_use]
     pub struct AndroidHardwareBufferFormatProperties2ANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

@@ -17,6 +17,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentRegionsKHR.html) · Struct
+    #[must_use]
     pub struct PresentRegionsKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -52,6 +53,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentRegionKHR.html) · Struct
+    #[must_use]
     pub struct PresentRegionKHR<'a> {
         pub rectangle_count: u32,
         pub p_rectangles: *const vk::RectLayerKHR,
@@ -79,6 +81,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkRectLayerKHR.html) · Struct
+    #[must_use]
     pub struct RectLayerKHR {
         pub offset: vk::Offset2D,
         pub extent: vk::Extent2D,

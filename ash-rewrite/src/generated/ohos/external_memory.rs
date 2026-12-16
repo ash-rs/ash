@@ -111,6 +111,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkNativeBufferUsageOHOS.html) · Struct
+    #[must_use]
     pub struct NativeBufferUsageOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -147,6 +148,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkNativeBufferPropertiesOHOS.html) · Struct
+    #[must_use]
     pub struct NativeBufferPropertiesOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -184,6 +186,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkNativeBufferFormatPropertiesOHOS.html) · Struct
+    #[must_use]
     pub struct NativeBufferFormatPropertiesOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -277,6 +280,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImportNativeBufferInfoOHOS.html) · Struct
+    #[must_use]
     pub struct ImportNativeBufferInfoOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -310,6 +314,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryGetNativeBufferInfoOHOS.html) · Struct
+    #[must_use]
     pub struct MemoryGetNativeBufferInfoOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -341,6 +346,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalFormatOHOS.html) · Struct
+    #[must_use]
     pub struct ExternalFormatOHOS<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

@@ -132,8 +132,11 @@ impl Code for Struct {
             #[repr(C)]
         };
 
+        // Builders take `self` by value, so accidentally dropping the result of a builder call
+        // leaves the caller's value unchanged without any warning otherwise.
         let code = quote! {
             #[doc = #doc]
+            #[must_use]
             pub struct #name {
                 #( #members, )*
                 #lifetime_marker
@@ -576,6 +579,7 @@ impl Code for Union {
             #[doc = #doc]
             #[repr(C)]
             #[derive(Clone, Copy)]
+            #[must_use]
             pub union #name {
                 #( pub #members ),*
             }

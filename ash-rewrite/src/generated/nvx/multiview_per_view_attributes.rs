@@ -34,6 +34,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceMultiviewPerViewAttributesPropertiesNVX.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -72,6 +73,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMultiviewPerViewAttributesInfoNVX.html) · Struct
+    #[must_use]
     pub struct MultiviewPerViewAttributesInfoNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

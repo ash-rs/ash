@@ -91,6 +91,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImportScreenBufferInfoQNX.html) · Struct
+    #[must_use]
     pub struct ImportScreenBufferInfoQNX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -124,6 +125,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkScreenBufferPropertiesQNX.html) · Struct
+    #[must_use]
     pub struct ScreenBufferPropertiesQNX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -161,6 +163,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkScreenBufferFormatPropertiesQNX.html) · Struct
+    #[must_use]
     pub struct ScreenBufferFormatPropertiesQNX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -260,6 +263,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkExternalFormatQNX.html) · Struct
+    #[must_use]
     pub struct ExternalFormatQNX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -294,6 +298,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

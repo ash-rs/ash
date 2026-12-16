@@ -90,6 +90,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderResourceUsageAMD.html) · Struct
+    #[must_use]
     pub struct ShaderResourceUsageAMD {
         pub num_used_vgprs: u32,
         pub num_used_sgprs: u32,
@@ -134,6 +135,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkShaderStatisticsInfoAMD.html) · Struct
+    #[must_use]
     pub struct ShaderStatisticsInfoAMD {
         pub shader_stage_mask: vk::ShaderStageFlags,
         pub resource_usage: vk::ShaderResourceUsageAMD,

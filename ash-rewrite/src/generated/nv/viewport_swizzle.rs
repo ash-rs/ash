@@ -28,6 +28,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkViewportSwizzleNV.html) · Struct
+    #[must_use]
     pub struct ViewportSwizzleNV {
         pub x: vk::ViewportCoordinateSwizzleNV,
         pub y: vk::ViewportCoordinateSwizzleNV,
@@ -58,6 +59,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineViewportSwizzleStateCreateInfoNV.html) · Struct
+    #[must_use]
     pub struct PipelineViewportSwizzleStateCreateInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

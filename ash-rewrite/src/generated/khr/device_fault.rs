@@ -162,6 +162,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceFaultAddressInfoKHR.html) · Struct
+    #[must_use]
     pub struct DeviceFaultAddressInfoKHR {
         pub address_type: vk::DeviceFaultAddressTypeKHR,
         pub reported_address: vk::DeviceAddress,
@@ -189,6 +190,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceFaultVendorInfoKHR.html) · Struct
+    #[must_use]
     pub struct DeviceFaultVendorInfoKHR {
         pub description: [ffi::c_char; vk::MAX_DESCRIPTION_SIZE as _],
         pub vendor_fault_code: u64,
@@ -240,6 +242,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceFaultInfoKHR.html) · Struct
+    #[must_use]
     pub struct DeviceFaultInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -330,6 +333,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceFaultDebugInfoKHR.html) · Struct
+    #[must_use]
     pub struct DeviceFaultDebugInfoKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -364,6 +368,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDeviceFaultVendorBinaryHeaderVersionOneKHR.html) · Struct
+    #[must_use]
     pub struct DeviceFaultVendorBinaryHeaderVersionOneKHR {
         pub header_size: u32,
         pub header_version: vk::DeviceFaultVendorBinaryHeaderVersionKHR,
@@ -452,6 +457,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFaultFeaturesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceFaultFeaturesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -515,6 +521,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceFaultPropertiesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceFaultPropertiesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

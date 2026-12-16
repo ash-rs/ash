@@ -120,6 +120,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -159,6 +160,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetBindingReferenceVALVE.html) · Struct
+    #[must_use]
     pub struct DescriptorSetBindingReferenceVALVE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -199,6 +201,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDescriptorSetLayoutHostMappingInfoVALVE.html) · Struct
+    #[must_use]
     pub struct DescriptorSetLayoutHostMappingInfoVALVE<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

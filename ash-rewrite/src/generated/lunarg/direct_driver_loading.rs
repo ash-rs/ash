@@ -23,6 +23,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDirectDriverLoadingInfoLUNARG.html) · Struct
+    #[must_use]
     pub struct DirectDriverLoadingInfoLUNARG<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -63,6 +64,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDirectDriverLoadingListLUNARG.html) · Struct
+    #[must_use]
     pub struct DirectDriverLoadingListLUNARG<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

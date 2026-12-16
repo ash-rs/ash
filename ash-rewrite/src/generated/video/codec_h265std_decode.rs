@@ -12,6 +12,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH265PictureInfoFlags {
         /**- `IrapPicFlag` @ `0..1`
 - `IdrPicFlag` @ `1..2`
@@ -77,6 +78,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH265PictureInfo {
         pub flags: vk::DecodeH265PictureInfoFlags,
         pub sps_video_parameter_set_id: u8,
@@ -176,6 +178,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH265ReferenceInfoFlags {
         /**- `used_for_long_term_reference` @ `0..1`
 - `unused_for_reference` @ `1..2`*/
@@ -220,6 +223,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH265ReferenceInfo {
         pub flags: vk::DecodeH265ReferenceInfoFlags,
         pub pic_order_cnt_val: i32,

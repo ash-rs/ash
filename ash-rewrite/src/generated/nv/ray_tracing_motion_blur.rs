@@ -59,6 +59,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingMotionBlurFeaturesNV.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceRayTracingMotionBlurFeaturesNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -105,6 +106,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureGeometryMotionTrianglesDataNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureGeometryMotionTrianglesDataNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -142,6 +144,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureMotionInfoNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureMotionInfoNV<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -184,6 +187,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSRTDataNV.html) · Struct
+    #[must_use]
     pub struct SRTDataNV {
         pub sx: ffi::c_float,
         pub a: ffi::c_float,
@@ -273,6 +277,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureSRTMotionInstanceNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureSRTMotionInstanceNV {
         pub transform_t0: vk::SRTDataNV,
         pub transform_t1: vk::SRTDataNV,
@@ -362,6 +367,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureMatrixMotionInstanceNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureMatrixMotionInstanceNV {
         pub transform_t0: vk::TransformMatrixKHR,
         pub transform_t1: vk::TransformMatrixKHR,
@@ -452,6 +458,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureMotionInstanceNV.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureMotionInstanceNV {
         pub ty: vk::AccelerationStructureMotionInstanceTypeNV,
         pub flags: vk::AccelerationStructureMotionInstanceFlagsNV,
@@ -482,6 +489,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureMotionInstanceDataNV.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union AccelerationStructureMotionInstanceDataNV {
         pub static_instance: vk::AccelerationStructureInstanceKHR,
         pub matrix_motion_instance: vk::AccelerationStructureMatrixMotionInstanceNV,

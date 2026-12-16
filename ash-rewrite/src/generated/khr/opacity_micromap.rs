@@ -112,6 +112,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureGeometryMicromapDataKHR.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureGeometryMicromapDataKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -180,6 +181,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMicromapUsageKHR.html) · Struct
+    #[must_use]
     pub struct MicromapUsageKHR {
         pub count: u32,
         pub subdivision_level: u32,
@@ -205,6 +207,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMicromapTriangleKHR.html) · Struct
+    #[must_use]
     pub struct MicromapTriangleKHR {
         pub data_offset: u32,
         pub subdivision_level: u16,
@@ -230,6 +233,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceOpacityMicromapFeaturesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceOpacityMicromapFeaturesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -266,6 +270,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceOpacityMicromapPropertiesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceOpacityMicromapPropertiesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -327,6 +332,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureTrianglesOpacityMicromapKHR.html) · Struct
+    #[must_use]
     pub struct AccelerationStructureTrianglesOpacityMicromapKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

@@ -12,6 +12,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeVP9PictureInfoFlags {
         /**- `error_resilient_mode` @ `0..1`
 - `intra_only` @ `1..2`
@@ -117,6 +118,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeVP9PictureInfo<'a> {
         pub flags: vk::DecodeVP9PictureInfoFlags,
         pub profile: vk::VP9Profile,

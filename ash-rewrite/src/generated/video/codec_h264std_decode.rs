@@ -18,6 +18,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH264PictureInfoFlags {
         /**- `field_pic_flag` @ `0..1`
 - `is_intra` @ `1..2`
@@ -99,6 +100,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH264PictureInfo {
         pub flags: vk::DecodeH264PictureInfoFlags,
         pub seq_parameter_set_id: u8,
@@ -165,6 +167,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH264ReferenceInfoFlags {
         /**- `top_field_flag` @ `0..1`
 - `bottom_field_flag` @ `1..2`
@@ -230,6 +233,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct DecodeH264ReferenceInfo {
         pub flags: vk::DecodeH264ReferenceInfoFlags,
         pub frame_num: u16,

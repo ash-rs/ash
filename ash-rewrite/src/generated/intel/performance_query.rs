@@ -282,6 +282,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceValueINTEL.html) · Struct
+    #[must_use]
     pub struct PerformanceValueINTEL {
         pub ty: vk::PerformanceValueTypeINTEL,
         pub data: vk::PerformanceValueDataINTEL,
@@ -302,6 +303,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkInitializePerformanceApiInfoINTEL.html) · Struct
+    #[must_use]
     pub struct InitializePerformanceApiInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -333,6 +335,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkQueryPoolPerformanceQueryCreateInfoINTEL.html) · Struct
+    #[must_use]
     pub struct QueryPoolPerformanceQueryCreateInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -370,6 +373,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceMarkerInfoINTEL.html) · Struct
+    #[must_use]
     pub struct PerformanceMarkerInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -401,6 +405,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceStreamMarkerInfoINTEL.html) · Struct
+    #[must_use]
     pub struct PerformanceStreamMarkerInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -432,6 +437,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceOverrideInfoINTEL.html) · Struct
+    #[must_use]
     pub struct PerformanceOverrideInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -475,6 +481,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceConfigurationAcquireInfoINTEL.html) · Struct
+    #[must_use]
     pub struct PerformanceConfigurationAcquireInfoINTEL<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -510,6 +517,7 @@ pub(crate) mod items {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPerformanceValueDataINTEL.html) · Union
     #[repr(C)]
     #[derive(Clone, Copy)]
+    #[must_use]
     pub union PerformanceValueDataINTEL {
         pub value32: u32,
         pub value64: u64,

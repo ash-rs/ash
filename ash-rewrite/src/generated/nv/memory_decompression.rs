@@ -116,6 +116,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkDecompressMemoryRegionNV.html) · Struct
+    #[must_use]
     pub struct DecompressMemoryRegionNV {
         pub src_address: vk::DeviceAddress,
         pub dst_address: vk::DeviceAddress,

@@ -126,6 +126,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkSubpassShadingPipelineCreateInfoHUAWEI.html) · Struct
+    #[must_use]
     pub struct SubpassShadingPipelineCreateInfoHUAWEI<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -165,6 +166,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSubpassShadingPropertiesHUAWEI.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSubpassShadingPropertiesHUAWEI<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -202,6 +204,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceSubpassShadingFeaturesHUAWEI.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceSubpassShadingFeaturesHUAWEI<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

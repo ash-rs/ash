@@ -35,6 +35,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalFormatResolveFeaturesANDROID.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExternalFormatResolveFeaturesANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -71,6 +72,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExternalFormatResolvePropertiesANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -127,6 +129,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkAndroidHardwareBufferFormatResolvePropertiesANDROID.html) · Struct
+    #[must_use]
     pub struct AndroidHardwareBufferFormatResolvePropertiesANDROID<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

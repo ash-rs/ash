@@ -211,6 +211,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCuModuleCreateInfoNVX.html) · Struct
+    #[must_use]
     pub struct CuModuleCreateInfoNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -245,6 +246,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCuModuleTexturingModeCreateInfoNVX.html) · Struct
+    #[must_use]
     pub struct CuModuleTexturingModeCreateInfoNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -278,6 +280,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCuFunctionCreateInfoNVX.html) · Struct
+    #[must_use]
     pub struct CuFunctionCreateInfoNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -318,6 +321,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkCuLaunchInfoNVX.html) · Struct
+    #[must_use]
     pub struct CuLaunchInfoNVX<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

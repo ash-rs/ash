@@ -128,6 +128,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkImportMemoryZirconHandleInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct ImportMemoryZirconHandleInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -170,6 +171,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryZirconHandlePropertiesFUCHSIA.html) · Struct
+    #[must_use]
     pub struct MemoryZirconHandlePropertiesFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -201,6 +203,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkMemoryGetZirconHandleInfoFUCHSIA.html) · Struct
+    #[must_use]
     pub struct MemoryGetZirconHandleInfoFUCHSIA<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

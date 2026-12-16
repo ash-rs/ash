@@ -875,6 +875,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExtendedDynamicState3FeaturesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1215,6 +1216,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceExtendedDynamicState3PropertiesEXT.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceExtendedDynamicState3PropertiesEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -1253,6 +1255,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkColorBlendEquationEXT.html) · Struct
+    #[must_use]
     pub struct ColorBlendEquationEXT {
         pub src_color_blend_factor: vk::BlendFactor,
         pub dst_color_blend_factor: vk::BlendFactor,
@@ -1305,6 +1308,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkColorBlendAdvancedEXT.html) · Struct
+    #[must_use]
     pub struct ColorBlendAdvancedEXT {
         pub advanced_blend_op: vk::BlendOp,
         pub src_premultiplied: vk::Bool32,

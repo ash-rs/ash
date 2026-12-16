@@ -28,6 +28,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkLayerSettingsCreateInfoEXT.html) · Struct
+    #[must_use]
     pub struct LayerSettingsCreateInfoEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -64,6 +65,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkLayerSettingEXT.html) · Struct
+    #[must_use]
     pub struct LayerSettingEXT<'a> {
         pub p_layer_name: *const ffi::c_char,
         pub p_setting_name: *const ffi::c_char,

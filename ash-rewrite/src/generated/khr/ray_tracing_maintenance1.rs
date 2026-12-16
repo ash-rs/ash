@@ -107,6 +107,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkTraceRaysIndirectCommand2KHR.html) · Struct
+    #[must_use]
     pub struct TraceRaysIndirectCommand2KHR {
         pub raygen_shader_record_address: vk::DeviceAddress,
         pub raygen_shader_record_size: vk::DeviceSize,
@@ -220,6 +221,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,

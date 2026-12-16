@@ -84,6 +84,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkXYColorEXT.html) · Struct
+    #[must_use]
     pub struct XYColorEXT {
         pub x: ffi::c_float,
         pub y: ffi::c_float,
@@ -104,6 +105,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkHdrMetadataEXT.html) · Struct
+    #[must_use]
     pub struct HdrMetadataEXT<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

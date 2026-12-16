@@ -69,6 +69,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9ColorConfigFlags {
         ///- `color_range` @ `0..1`
         pub bitfield0: u32,
@@ -97,6 +98,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9ColorConfig {
         pub flags: vk::VP9ColorConfigFlags,
         pub bit_depth: u8,
@@ -136,6 +138,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9LoopFilterFlags {
         /**- `loop_filter_delta_enabled` @ `0..1`
 - `loop_filter_delta_update` @ `1..2`*/
@@ -183,6 +186,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9LoopFilter {
         pub flags: vk::VP9LoopFilterFlags,
         pub loop_filter_level: u8,
@@ -246,6 +250,7 @@ pub(crate) mod items {
     #[repr(C)]
     #[derive(Clone, Copy, Default)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9SegmentationFlags {
         /**- `segmentation_update_map` @ `0..1`
 - `segmentation_temporal_update` @ `1..2`
@@ -321,6 +326,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///<s>Vulkan Manual Page</s> · Struct
+    #[must_use]
     pub struct VP9Segmentation {
         pub flags: vk::VP9SegmentationFlags,
         pub segmentation_tree_probs: [u8; vk::VP9_MAX_SEGMENTATION_TREE_PROBS as _],

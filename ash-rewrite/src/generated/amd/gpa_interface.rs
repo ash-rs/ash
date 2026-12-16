@@ -435,6 +435,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaPerfBlockPropertiesAMD.html) · Struct
+    #[must_use]
     pub struct GpaPerfBlockPropertiesAMD {
         pub block_type: vk::GpaPerfBlockAMD,
         pub flags: vk::GpaPerfBlockPropertiesFlagsAMD,
@@ -486,6 +487,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceGpaFeaturesAMD.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceGpaFeaturesAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -539,6 +541,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceGpaPropertiesAMD.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceGpaPropertiesAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -599,6 +602,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkPhysicalDeviceGpaProperties2AMD.html) · Struct
+    #[must_use]
     pub struct PhysicalDeviceGpaProperties2AMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -632,6 +636,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy, Default)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaPerfCounterAMD.html) · Struct
+    #[must_use]
     pub struct GpaPerfCounterAMD {
         pub block_type: vk::GpaPerfBlockAMD,
         pub block_instance: u32,
@@ -657,6 +662,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaSampleBeginInfoAMD.html) · Struct
+    #[must_use]
     pub struct GpaSampleBeginInfoAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -795,6 +801,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaDeviceClockModeInfoAMD.html) · Struct
+    #[must_use]
     pub struct GpaDeviceClockModeInfoAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,
@@ -844,6 +851,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaDeviceGetClockInfoAMD.html) · Struct
+    #[must_use]
     pub struct GpaDeviceGetClockInfoAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *mut ffi::c_void,
@@ -899,6 +907,7 @@ pub(crate) mod items {
     #[cfg_attr(feature = "debug", derive(Debug))]
     #[derive(Clone, Copy)]
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/VkGpaSessionCreateInfoAMD.html) · Struct
+    #[must_use]
     pub struct GpaSessionCreateInfoAMD<'a> {
         pub s_type: vk::StructureType,
         pub p_next: *const ffi::c_void,

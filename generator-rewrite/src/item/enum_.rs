@@ -99,8 +99,11 @@ impl Code for Enum {
         });
 
         let doc = crate::ref_page_doc_comment(self.name.original(), "Enum");
+        // Every fallible function returns `Result`; silently dropping it would hide the error.
+        let must_use = (self.name == TypeName::VK_RESULT).then_some(quote! { #[must_use] });
         octx.emit_tokens(quote! {
             #[doc = #doc]
+            #must_use
             #[repr(transparent)]
             #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
             pub struct #name(pub(crate) i32);
