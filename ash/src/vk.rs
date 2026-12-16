@@ -140,6 +140,26 @@ pub unsafe trait TaggedStructure<'a>: Sized {
 /// [1]: https://registry.khronos.org/vulkan/specs/latest/styleguide.html#extensions-interactions
 pub unsafe trait Extends<B> {}
 
+/// Implemented for the type of the values of each [`LayerSettingTypeEXT`], so that
+/// [`LayerSettingEXT::values()`] can take a slice of them:
+///
+/// - `BOOL32`: [`Bool32`]
+/// - `INT32` and `INT64`: [`i32`] and [`i64`]
+/// - `UINT32` and `UINT64`: [`u32`] and [`u64`]
+/// - `FLOAT32` and `FLOAT64`: [`f32`] and [`f64`]
+/// - `STRING`: `*const c_char`, each pointing to a `NUL`-terminated string
+///
+/// [`Bool32`] is an alias of [`u32`], so `BOOL32` and `UINT32` settings take the same type and
+/// [`LayerSettingEXT::values()`] cannot set `ty`: set it with [`LayerSettingEXT::ty()`].
+pub trait LayerSettingValue {}
+impl LayerSettingValue for u32 {}
+impl LayerSettingValue for i32 {}
+impl LayerSettingValue for i64 {}
+impl LayerSettingValue for u64 {}
+impl LayerSettingValue for f32 {}
+impl LayerSettingValue for f64 {}
+impl LayerSettingValue for *const core::ffi::c_char {}
+
 /// Holds 24 bits in the least significant bits of memory,
 /// and 8 bytes in the most significant bits of that memory,
 /// occupying a single [`u32`] in total. This is commonly used in
@@ -148,7 +168,7 @@ pub unsafe trait Extends<B> {}
 /// [`AccelerationStructureSRTMotionInstanceNV`] and
 /// [`AccelerationStructureMatrixMotionInstanceNV`].
 ///
-/// [acceleration structure instances]: https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VkAccelerationStructureInstanceKHR.html#_description
+/// [acceleration structure instances]: https://docs.vulkan.org/refpages/latest/refpages/source/VkAccelerationStructureInstanceKHR.html#_description
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 #[repr(transparent)]
 pub struct Packed24_8(u32);
@@ -166,6 +186,75 @@ impl Packed24_8 {
     /// Extracts the most significant 8 bits (single byte) of this integer
     pub fn high_8(&self) -> u8 {
         (self.0 >> 24) as u8
+    }
+}
+
+/// Holds 24 bits in the least significant bits and 3 bits in the most
+/// significant bits, occupying a single [`u32`] in total. The 5 middle bits
+/// are reserved and held at zero. Used by
+/// [`ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV`].
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[repr(transparent)]
+pub struct Packed24_5_3(u32);
+
+impl Packed24_5_3 {
+    pub fn new(low_24: u32, high_3: u8) -> Self {
+        Self((low_24 & 0x00ff_ffff) | ((u32::from(high_3) & 0x7) << 29))
+    }
+
+    /// Extracts the least-significant 24 bits (3 bytes) of this integer
+    pub fn low_24(&self) -> u32 {
+        self.0 & 0x00ff_ffff
+    }
+
+    /// Extracts the most-significant 3 bits of this integer
+    pub fn high_3(&self) -> u8 {
+        ((self.0 >> 29) & 0x7) as u8
+    }
+}
+
+/// Packs five fields of width 9, 9, 6, 4, and 4 (LSB to MSB) into a single
+/// [`u32`]. Used by
+/// [`ClusterAccelerationStructureBuildTriangleClusterInfoNV`] and
+/// [`ClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV`].
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[repr(transparent)]
+pub struct Packed9_9_6_4_4(u32);
+
+impl Packed9_9_6_4_4 {
+    pub fn new(low_9: u32, lower_mid_9: u32, mid_6: u32, upper_mid_4: u32, high_4: u32) -> Self {
+        Self(
+            (low_9 & 0x1ff)
+                | ((lower_mid_9 & 0x1ff) << 9)
+                | ((mid_6 & 0x3f) << 18)
+                | ((upper_mid_4 & 0xf) << 24)
+                | ((high_4 & 0xf) << 28),
+        )
+    }
+
+    /// Extracts bits 0..9 of this integer
+    pub fn low_9(&self) -> u32 {
+        self.0 & 0x1ff
+    }
+
+    /// Extracts bits 9..18 of this integer
+    pub fn lower_mid_9(&self) -> u32 {
+        (self.0 >> 9) & 0x1ff
+    }
+
+    /// Extracts bits 18..24 of this integer
+    pub fn mid_6(&self) -> u32 {
+        (self.0 >> 18) & 0x3f
+    }
+
+    /// Extracts bits 24..28 of this integer
+    pub fn upper_mid_4(&self) -> u32 {
+        (self.0 >> 24) & 0xf
+    }
+
+    /// Extracts bits 28..32 of this integer
+    pub fn high_4(&self) -> u32 {
+        (self.0 >> 28) & 0xf
     }
 }
 
