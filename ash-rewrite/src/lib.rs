@@ -1,6 +1,45 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(not(feature = "std"), no_std)]
 
+//! # Vulkan API
+//!
+//! <https://docs.vulkan.org/spec/latest/chapters/introduction.html>
+//!
+//! ## Examples
+//!
+//! ```no_run
+//! use ash::{vk, Entry};
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # // `linked` is not a default feature, so fall back to loading the library at runtime
+//! # #[cfg(feature = "linked")]
+//! let entry = Entry::linked();
+//! # #[cfg(not(feature = "linked"))]
+//! # let entry = unsafe { Entry::load()? };
+//! let app_info = vk::ApplicationInfo {
+//!     api_version: vk::make_api_version(0, 1, 0, 0),
+//!     ..Default::default()
+//! };
+//! let create_info = vk::InstanceCreateInfo {
+//!     p_application_info: &app_info,
+//!     ..Default::default()
+//! };
+//! let instance = unsafe { entry.create_instance(&create_info, None)? };
+//! # Ok(()) }
+//! ```
+//!
+//! ## Getting started
+//!
+//! Load the Vulkan library linked at compile time using [`Entry::linked()`], or load it at runtime
+//! using [`Entry::load()`], which uses `libloading`. If you want to perform entry point loading
+//! yourself, call [`Entry::from_static_fn()`].
+//!
+//! ## Crate features
+//!
+//! * **debug** (default): Whether Vulkan structs should implement `Debug`.
+//! * **loaded** (default): Support searching for the Vulkan loader manually at runtime.
+//! * **linked**: Link the Vulkan loader at compile time.
+//! * **std** (default): Whether ash depends on the standard library (otherwise `alloc` is required)
+
 extern crate alloc;
 
 #[allow(
