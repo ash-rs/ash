@@ -10,12 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added `push()` method to all root structs to insert a single extension-struct in the pointer chain. (#909)
-- Update Vulkan-Headers to 1.3.296 (#910)
+- Update Vulkan-Headers to 1.4.352 (#910, #951, #1040)
 - Added `VK_KHR_get_display_properties2` instance extension (#932)
+- Added `VK_EXT_display_surface_counter` instance extension (#933)
+- Added `VK_EXT_display_control` display extension (#934)
 - Added `VK_EXT_metal_objects` device extension (#942)
 - Added `VK_AMD_anti_lag` device extension (#943)
+- Added `VK_EXT_device_generated_commands` device extension (#946)
+- Added `VK_EXT_depth_clamp_control` device extension (#947)
 - Added `VK_KHR_video_queue`, `VK_KHR_video_encode_queue`, and `VK_KHR_video_decode_queue` device extensions (#965)
+- Added helper wrappers for Vulkan core 1.4 `Device` functions (#1000)
+- Added `VK_NV_cooperative_vector` device extension (#1007)
+- Added `VK_OHOS_surface` instance extension (#1016)
 - Added (typically vendor-suffixed) aliases for global constants (#1018)
+- Added `VK_KHR_present_wait2` device extension (#1026)
+- Added `VK_EXT_descriptor_heap` device extension (#1027)
+- Added `VK_NV_cluster_acceleration_structure` device extension (#1033)
+- Added `VK_KHR_device_address_commands` device extension (#1034)
+- Added `VK_NV_partitioned_acceleration_structure` device extension (#1035)
+- Added `VK_KHR_fragment_shading_rate` device extension (#1063)
 
 ### Changed
 
@@ -34,11 +47,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moved `push()` and `extend()` methods from individual Vulkan structs (builders) into the `TaggedStructure` trait. (#994)
   This trait must be imported in scope (`use ash::vk::TaggedStructure as _;`) to use the `push()` and `extend()` methods.
 - Renamed all extension `::new()` constructors to `::load()`, signifying they're only loading function pointers. (#1021)
+- Replace `specs/1.3-extensions` registry links with new `refpages/latest` documentation links
+- `extensions::khr::acceleration_structure` now takes `Option`al references in the following arguments (#1041):
+  - `max_primitive_counts` in `get_acceleration_structure_build_sizes_khr()`;
+  - `build_range_infos` in `cmd_build_acceleration_structures()`.
+- `vk::LayerSettingEXT::values()` now takes a slice of any new `vk::LayerSettingValue` type instead of `&[u8]`, and sets `value_count` to the number of values instead of the length in bytes. (#1053)
+- Receive `wl_display` and `xcb_connection_t` as raw pointers rather than mutable borrows in their high-level extension wrappers (#1057)
 
 ### Removed
 
 - Removed unused lifetime from `vk::AllocationCallbacks` structure (#968)
 - Removed `ash::prelude` and `ash::vk::prelude` in favour of capturing all contents directly in their parent module. (#972)
+- Removed `Default` from `vk::BaseInStructure` and `vk::BaseOutStructure`, which would initialize `s_type` to the unrelated `vk::StructureType::APPLICATION_INFO` (#1051)
 
 ## [0.38.0] - 2024-04-01
 
