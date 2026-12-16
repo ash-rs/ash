@@ -1083,15 +1083,15 @@ fn generate_function_pointers<'a>(
             let parameters_unused = &self.0.parameters_unused;
             let returns = &self.0.returns;
 
-            let byte_function_name =
-                Literal::byte_string(format!("{}\0", self.0.function_name_c).as_bytes());
+            let c_function_name =
+                Literal::c_string(&std::ffi::CString::new(self.0.function_name_c).unwrap());
 
             quote!(
                 #function_name_rust: unsafe {
                     unsafe extern "system" fn #function_name_rust (#parameters_unused) #returns {
                         panic!(concat!("Unable to load ", stringify!(#function_name_rust)))
                     }
-                    let cname = CStr::from_bytes_with_nul_unchecked(#byte_function_name);
+                    let cname = #c_function_name;
                     let val = _f(cname);
                     if val.is_null() {
                         #function_name_rust
@@ -1289,7 +1289,8 @@ pub fn generate_extension_commands<'a>(
     has_lifetimes: &HashSet<Ident>,
 ) -> ExtensionCommands<'a> {
     let full_extension_name = &extension.name;
-    let byte_name_ident = Literal::byte_string(format!("{full_extension_name}\0").as_bytes());
+    let c_name_ident =
+        Literal::c_string(&std::ffi::CString::new(full_extension_name.as_str()).unwrap());
 
     let extension_name = full_extension_name.strip_prefix("VK_").unwrap();
     let (vendor, extension_ident) = extension_name.split_once('_').unwrap();
@@ -1464,9 +1465,7 @@ pub fn generate_extension_commands<'a>(
         vendor,
         raw: quote! {
                 #provisional
-                pub const #name_ident: &CStr = unsafe {
-                    CStr::from_bytes_with_nul_unchecked(#byte_name_ident)
-                };
+                pub const #name_ident: &CStr = #c_name_ident;
                 #provisional
                 #spec_version
                 #raw_instance_fp
@@ -1850,8 +1849,7 @@ fn generate_result(ident: Ident, enum_: &vk_parse::Enums) -> TokenStream {
     });
 
     quote! {
-        #[cfg(feature = "std")]
-        impl std::error::Error for #ident {}
+        impl core::error::Error for #ident {}
         impl fmt::Display for #ident {
             fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
                 let name = match *self {
@@ -3830,6 +3828,7 @@ pub fn write_source_code<P: AsRef<Path>>(vk_headers_dir: &Path, src_dir: P) {
 
     fn write_formatted(text: &[u8], out: File) -> std::process::Child {
         let mut child = std::process::Command::new("rustfmt")
+            .args(["--edition", "2021"])
             .stdin(std::process::Stdio::piped())
             .stdout(out)
             .spawn()

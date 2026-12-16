@@ -310,8 +310,7 @@ pub struct CStrTooLargeForStaticArray {
     pub static_array_size: usize,
     pub c_str_size: usize,
 }
-#[cfg(feature = "std")]
-impl std::error::Error for CStrTooLargeForStaticArray {}
+impl core::error::Error for CStrTooLargeForStaticArray {}
 impl core::fmt::Display for CStrTooLargeForStaticArray {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         write!(
