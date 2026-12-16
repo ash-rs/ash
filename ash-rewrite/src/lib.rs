@@ -55,6 +55,7 @@ extern crate alloc;
 mod generated;
 mod internal_prelude;
 mod loader;
+pub mod util;
 
 use alloc::vec::Vec;
 use core::{mem, ptr};
