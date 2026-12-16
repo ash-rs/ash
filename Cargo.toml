@@ -6,7 +6,7 @@ members = [
     #"ash-examples",
     "ash-rewrite",
     "ash-rewrite-examples",
-    #"ash-window",
+    "ash-window",
     #"generator",
     "generator-rewrite",
 ]
