@@ -1,3 +1,26 @@
+//! The code generator of `ash`.
+//!
+//! [`generate`] takes the analysis of the Vulkan registry (`analysis::Analysis`), the sources
+//! of the hand-written overrides in `rules/builder.rs` and `rules/wrapper.rs`, and the output
+//! directory, and writes the generated modules of the `ash` crate into it. In four steps:
+//!
+//! 1. Parse the rules and build the [`Context`]: the analysis result plus the rules, and the
+//!    mapping from registry names to Rust names (its implementation of the `RustTokens` trait
+//!    of `analysis`).
+//! 2. `item::generate_code` emits the definitions: structs and their builders, enums, flags,
+//!    handles, aliases, constants and function pointer types, one module in `item/` per kind of
+//!    item.
+//! 3. [`loader::generate_code`] emits the function pointer tables, the loaders of the extensions
+//!    and the wrapper methods.
+//! 4. `output::CodeMap::write` assembles the files from the tokens that were collected per
+//!    module, formats them with `prettyplease` and syncs them to disk, removing files that are no
+//!    longer generated.
+//!
+//! The crate also contains the binary that runs this for the repository; see `main.rs`. The
+//! `README.md` of this directory documents the generator for whoever updates Vulkan-Headers and
+//! for reviewers: the update workflow, the layout of the generated code, the naming rules and the
+//! rules files.
+
 mod item;
 pub mod loader;
 mod output;
