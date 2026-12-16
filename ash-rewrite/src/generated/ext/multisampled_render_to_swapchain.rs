@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainFlagsSurfaceCapabilitiesEXT<'a> {
+        #[inline]
         pub fn swapchain_supported_flags(
             mut self,
             swapchain_supported_flags: vk::SwapchainCreateFlagsKHR,
@@ -95,6 +96,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT<'a> {
+        #[inline]
         pub fn multisampled_render_to_swapchain(
             mut self,
             multisampled_render_to_swapchain: bool,

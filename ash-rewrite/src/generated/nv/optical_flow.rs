@@ -219,6 +219,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceOpticalFlowImageFormatsNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_optical_flow_image_formats_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -237,6 +238,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceOpticalFlowImageFormatsNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_optical_flow_image_formats(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -350,6 +352,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateOpticalFlowSessionNV.html) · Device Function
+    #[inline]
     pub unsafe fn create_optical_flow_session(
         &self,
         create_info: &vk::OpticalFlowSessionCreateInfoNV<'_>,
@@ -370,6 +373,7 @@ impl Device {
             .assume_init_on_success(session)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyOpticalFlowSessionNV.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_optical_flow_session(
         &self,
         session: vk::OpticalFlowSessionNV,
@@ -387,6 +391,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindOpticalFlowSessionImageNV.html) · Device Function
+    #[inline]
     pub unsafe fn bind_optical_flow_session_image(
         &self,
         session: vk::OpticalFlowSessionNV,
@@ -406,6 +411,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdOpticalFlowExecuteNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_optical_flow_execute(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -448,6 +454,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpticalFlowFeaturesNV<'a> {
+        #[inline]
         pub fn optical_flow(mut self, optical_flow: bool) -> Self {
             self.optical_flow = optical_flow.into();
             self
@@ -502,6 +509,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpticalFlowPropertiesNV<'a> {
+        #[inline]
         pub fn supported_output_grid_sizes(
             mut self,
             supported_output_grid_sizes: vk::OpticalFlowGridSizeFlagsNV,
@@ -509,6 +517,7 @@ pub(crate) mod items {
             self.supported_output_grid_sizes = supported_output_grid_sizes;
             self
         }
+        #[inline]
         pub fn supported_hint_grid_sizes(
             mut self,
             supported_hint_grid_sizes: vk::OpticalFlowGridSizeFlagsNV,
@@ -516,14 +525,17 @@ pub(crate) mod items {
             self.supported_hint_grid_sizes = supported_hint_grid_sizes;
             self
         }
+        #[inline]
         pub fn hint_supported(mut self, hint_supported: bool) -> Self {
             self.hint_supported = hint_supported.into();
             self
         }
+        #[inline]
         pub fn cost_supported(mut self, cost_supported: bool) -> Self {
             self.cost_supported = cost_supported.into();
             self
         }
+        #[inline]
         pub fn bidirectional_flow_supported(
             mut self,
             bidirectional_flow_supported: bool,
@@ -531,26 +543,32 @@ pub(crate) mod items {
             self.bidirectional_flow_supported = bidirectional_flow_supported.into();
             self
         }
+        #[inline]
         pub fn global_flow_supported(mut self, global_flow_supported: bool) -> Self {
             self.global_flow_supported = global_flow_supported.into();
             self
         }
+        #[inline]
         pub fn min_width(mut self, min_width: u32) -> Self {
             self.min_width = min_width;
             self
         }
+        #[inline]
         pub fn min_height(mut self, min_height: u32) -> Self {
             self.min_height = min_height;
             self
         }
+        #[inline]
         pub fn max_width(mut self, max_width: u32) -> Self {
             self.max_width = max_width;
             self
         }
+        #[inline]
         pub fn max_height(mut self, max_height: u32) -> Self {
             self.max_height = max_height;
             self
         }
+        #[inline]
         pub fn max_num_regions_of_interest(
             mut self,
             max_num_regions_of_interest: u32,
@@ -590,6 +608,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpticalFlowImageFormatInfoNV<'a> {
+        #[inline]
         pub fn usage(mut self, usage: vk::OpticalFlowUsageFlagsNV) -> Self {
             self.usage = usage;
             self
@@ -622,6 +641,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpticalFlowImageFormatPropertiesNV<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
@@ -670,26 +690,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpticalFlowSessionCreateInfoNV<'a> {
+        #[inline]
         pub fn width(mut self, width: u32) -> Self {
             self.width = width;
             self
         }
+        #[inline]
         pub fn height(mut self, height: u32) -> Self {
             self.height = height;
             self
         }
+        #[inline]
         pub fn image_format(mut self, image_format: vk::Format) -> Self {
             self.image_format = image_format;
             self
         }
+        #[inline]
         pub fn flow_vector_format(mut self, flow_vector_format: vk::Format) -> Self {
             self.flow_vector_format = flow_vector_format;
             self
         }
+        #[inline]
         pub fn cost_format(mut self, cost_format: vk::Format) -> Self {
             self.cost_format = cost_format;
             self
         }
+        #[inline]
         pub fn output_grid_size(
             mut self,
             output_grid_size: vk::OpticalFlowGridSizeFlagsNV,
@@ -697,6 +723,7 @@ pub(crate) mod items {
             self.output_grid_size = output_grid_size;
             self
         }
+        #[inline]
         pub fn hint_grid_size(
             mut self,
             hint_grid_size: vk::OpticalFlowGridSizeFlagsNV,
@@ -704,6 +731,7 @@ pub(crate) mod items {
             self.hint_grid_size = hint_grid_size;
             self
         }
+        #[inline]
         pub fn performance_level(
             mut self,
             performance_level: vk::OpticalFlowPerformanceLevelNV,
@@ -711,6 +739,7 @@ pub(crate) mod items {
             self.performance_level = performance_level;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::OpticalFlowSessionCreateFlagsNV) -> Self {
             self.flags = flags;
             self
@@ -750,14 +779,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpticalFlowSessionCreatePrivateDataInfoNV<'a> {
+        #[inline]
         pub fn id(mut self, id: u32) -> Self {
             self.id = id;
             self
         }
+        #[inline]
         pub fn size(mut self, size: u32) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn private_data(mut self, private_data: *const ffi::c_void) -> Self {
             self.p_private_data = private_data;
             self
@@ -794,10 +826,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpticalFlowExecuteInfoNV<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::OpticalFlowExecuteFlagsNV) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::Rect2D]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();

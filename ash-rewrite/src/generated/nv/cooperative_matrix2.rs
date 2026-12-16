@@ -75,6 +75,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_flexible_dimensions_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -91,6 +92,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_flexible_dimensions_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -155,6 +157,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrix2FeaturesNV<'a> {
+        #[inline]
         pub fn cooperative_matrix_workgroup_scope(
             mut self,
             cooperative_matrix_workgroup_scope: bool,
@@ -163,6 +166,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_flexible_dimensions(
             mut self,
             cooperative_matrix_flexible_dimensions: bool,
@@ -171,6 +175,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_reductions(
             mut self,
             cooperative_matrix_reductions: bool,
@@ -178,6 +183,7 @@ pub(crate) mod items {
             self.cooperative_matrix_reductions = cooperative_matrix_reductions.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_conversions(
             mut self,
             cooperative_matrix_conversions: bool,
@@ -185,6 +191,7 @@ pub(crate) mod items {
             self.cooperative_matrix_conversions = cooperative_matrix_conversions.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_per_element_operations(
             mut self,
             cooperative_matrix_per_element_operations: bool,
@@ -193,6 +200,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_tensor_addressing(
             mut self,
             cooperative_matrix_tensor_addressing: bool,
@@ -201,6 +209,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_block_loads(
             mut self,
             cooperative_matrix_block_loads: bool,
@@ -243,6 +252,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrix2PropertiesNV<'a> {
+        #[inline]
         pub fn cooperative_matrix_workgroup_scope_max_workgroup_size(
             mut self,
             cooperative_matrix_workgroup_scope_max_workgroup_size: u32,
@@ -250,6 +260,7 @@ pub(crate) mod items {
             self.cooperative_matrix_workgroup_scope_max_workgroup_size = cooperative_matrix_workgroup_scope_max_workgroup_size;
             self
         }
+        #[inline]
         pub fn cooperative_matrix_flexible_dimensions_max_dimension(
             mut self,
             cooperative_matrix_flexible_dimensions_max_dimension: u32,
@@ -257,6 +268,7 @@ pub(crate) mod items {
             self.cooperative_matrix_flexible_dimensions_max_dimension = cooperative_matrix_flexible_dimensions_max_dimension;
             self
         }
+        #[inline]
         pub fn cooperative_matrix_workgroup_scope_reserved_shared_memory(
             mut self,
             cooperative_matrix_workgroup_scope_reserved_shared_memory: u32,
@@ -311,42 +323,52 @@ pub(crate) mod items {
         }
     }
     impl<'a> CooperativeMatrixFlexibleDimensionsPropertiesNV<'a> {
+        #[inline]
         pub fn m_granularity(mut self, m_granularity: u32) -> Self {
             self.m_granularity = m_granularity;
             self
         }
+        #[inline]
         pub fn n_granularity(mut self, n_granularity: u32) -> Self {
             self.n_granularity = n_granularity;
             self
         }
+        #[inline]
         pub fn k_granularity(mut self, k_granularity: u32) -> Self {
             self.k_granularity = k_granularity;
             self
         }
+        #[inline]
         pub fn a_type(mut self, a_type: vk::ComponentTypeKHR) -> Self {
             self.a_type = a_type;
             self
         }
+        #[inline]
         pub fn b_type(mut self, b_type: vk::ComponentTypeKHR) -> Self {
             self.b_type = b_type;
             self
         }
+        #[inline]
         pub fn c_type(mut self, c_type: vk::ComponentTypeKHR) -> Self {
             self.c_type = c_type;
             self
         }
+        #[inline]
         pub fn result_type(mut self, result_type: vk::ComponentTypeKHR) -> Self {
             self.result_type = result_type;
             self
         }
+        #[inline]
         pub fn saturating_accumulation(mut self, saturating_accumulation: bool) -> Self {
             self.saturating_accumulation = saturating_accumulation.into();
             self
         }
+        #[inline]
         pub fn scope(mut self, scope: vk::ScopeKHR) -> Self {
             self.scope = scope;
             self
         }
+        #[inline]
         pub fn workgroup_invocations(mut self, workgroup_invocations: u32) -> Self {
             self.workgroup_invocations = workgroup_invocations;
             self

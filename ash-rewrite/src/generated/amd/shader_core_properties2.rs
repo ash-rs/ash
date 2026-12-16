@@ -44,6 +44,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderCoreProperties2AMD<'a> {
+        #[inline]
         pub fn shader_core_features(
             mut self,
             shader_core_features: vk::ShaderCorePropertiesFlagsAMD,
@@ -51,6 +52,7 @@ pub(crate) mod items {
             self.shader_core_features = shader_core_features;
             self
         }
+        #[inline]
         pub fn active_compute_unit_count(
             mut self,
             active_compute_unit_count: u32,

@@ -79,6 +79,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateXcbSurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_xcb_surface(
         &self,
         create_info: &vk::XcbSurfaceCreateInfoKHR<'_>,
@@ -99,6 +100,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceXcbPresentationSupportKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_xcb_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -149,14 +151,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> XcbSurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::XcbSurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn connection(mut self, connection: *mut vk::xcb_connection_t) -> Self {
             self.connection = connection;
             self
         }
+        #[inline]
         pub fn window(mut self, window: vk::xcb_window_t) -> Self {
             self.window = window;
             self

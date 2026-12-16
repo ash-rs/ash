@@ -82,6 +82,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixProperties2EXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -100,6 +101,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixProperties2EXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -155,18 +157,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixInfo2EXT<'a> {
+        #[inline]
         pub fn scope(mut self, scope: vk::ScopeKHR) -> Self {
             self.scope = scope;
             self
         }
+        #[inline]
         pub fn invocations(mut self, invocations: u32) -> Self {
             self.invocations = invocations;
             self
         }
+        #[inline]
         pub fn subgroup_size(mut self, subgroup_size: u32) -> Self {
             self.subgroup_size = subgroup_size;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::CooperativeMatrixFlagsEXT) -> Self {
             self.flags = flags;
             self
@@ -211,30 +217,37 @@ pub(crate) mod items {
         }
     }
     impl<'a> CooperativeMatrixProperties2EXT<'a> {
+        #[inline]
         pub fn m_granularity(mut self, m_granularity: u32) -> Self {
             self.m_granularity = m_granularity;
             self
         }
+        #[inline]
         pub fn n_granularity(mut self, n_granularity: u32) -> Self {
             self.n_granularity = n_granularity;
             self
         }
+        #[inline]
         pub fn k_granularity(mut self, k_granularity: u32) -> Self {
             self.k_granularity = k_granularity;
             self
         }
+        #[inline]
         pub fn a_type(mut self, a_type: vk::ComponentTypeKHR) -> Self {
             self.a_type = a_type;
             self
         }
+        #[inline]
         pub fn b_type(mut self, b_type: vk::ComponentTypeKHR) -> Self {
             self.b_type = b_type;
             self
         }
+        #[inline]
         pub fn c_type(mut self, c_type: vk::ComponentTypeKHR) -> Self {
             self.c_type = c_type;
             self
         }
+        #[inline]
         pub fn result_type(mut self, result_type: vk::ComponentTypeKHR) -> Self {
             self.result_type = result_type;
             self
@@ -280,6 +293,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT<'a> {
+        #[inline]
         pub fn cooperative_matrix_properties2(
             mut self,
             cooperative_matrix_properties2: bool,
@@ -287,6 +301,7 @@ pub(crate) mod items {
             self.cooperative_matrix_properties2 = cooperative_matrix_properties2.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_reductions(
             mut self,
             cooperative_matrix_reductions: bool,
@@ -294,6 +309,7 @@ pub(crate) mod items {
             self.cooperative_matrix_reductions = cooperative_matrix_reductions.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_conversions(
             mut self,
             cooperative_matrix_conversions: bool,
@@ -301,6 +317,7 @@ pub(crate) mod items {
             self.cooperative_matrix_conversions = cooperative_matrix_conversions.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_per_element_operations(
             mut self,
             cooperative_matrix_per_element_operations: bool,
@@ -309,6 +326,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_get_coordinate(
             mut self,
             cooperative_matrix_get_coordinate: bool,

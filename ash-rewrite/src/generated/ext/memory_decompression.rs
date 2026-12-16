@@ -131,6 +131,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDecompressMemoryEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_decompress_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -139,6 +140,7 @@ impl Device {
         (self.fp.cmd_decompress_memory)(command_buffer, decompress_memory_info_ext)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDecompressMemoryIndirectCountEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_decompress_memory_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -194,6 +196,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMemoryDecompressionFeaturesEXT<'a> {
+        #[inline]
         pub fn memory_decompression(mut self, memory_decompression: bool) -> Self {
             self.memory_decompression = memory_decompression.into();
             self
@@ -231,6 +234,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMemoryDecompressionPropertiesEXT<'a> {
+        #[inline]
         pub fn decompression_methods(
             mut self,
             decompression_methods: vk::MemoryDecompressionMethodFlagsEXT,
@@ -238,6 +242,7 @@ pub(crate) mod items {
             self.decompression_methods = decompression_methods;
             self
         }
+        #[inline]
         pub fn max_decompression_indirect_count(
             mut self,
             max_decompression_indirect_count: u64,
@@ -260,18 +265,22 @@ pub(crate) mod items {
     unsafe impl Send for DecompressMemoryRegionEXT {}
     unsafe impl Sync for DecompressMemoryRegionEXT {}
     impl DecompressMemoryRegionEXT {
+        #[inline]
         pub fn src_address(mut self, src_address: vk::DeviceAddress) -> Self {
             self.src_address = src_address;
             self
         }
+        #[inline]
         pub fn dst_address(mut self, dst_address: vk::DeviceAddress) -> Self {
             self.dst_address = dst_address;
             self
         }
+        #[inline]
         pub fn compressed_size(mut self, compressed_size: vk::DeviceSize) -> Self {
             self.compressed_size = compressed_size;
             self
         }
+        #[inline]
         pub fn decompressed_size(mut self, decompressed_size: vk::DeviceSize) -> Self {
             self.decompressed_size = decompressed_size;
             self
@@ -308,6 +317,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DecompressMemoryInfoEXT<'a> {
+        #[inline]
         pub fn decompression_method(
             mut self,
             decompression_method: vk::MemoryDecompressionMethodFlagsEXT,
@@ -315,6 +325,7 @@ pub(crate) mod items {
             self.decompression_method = decompression_method;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::DecompressMemoryRegionEXT]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();

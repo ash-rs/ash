@@ -87,6 +87,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCheckpointNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_checkpoint(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -95,6 +96,7 @@ impl Device {
         (self.fp.cmd_set_checkpoint)(command_buffer, checkpoint_marker)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetQueueCheckpointDataNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_queue_checkpoint_data_len(&self, queue: vk::Queue) -> usize {
         let mut checkpoint_data_count = MaybeUninit::uninit();
         (self
@@ -107,6 +109,7 @@ impl Device {
         checkpoint_data_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetQueueCheckpointDataNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_queue_checkpoint_data(
         &self,
         queue: vk::Queue,
@@ -123,6 +126,7 @@ impl Device {
         assert_eq!(checkpoint_data_count as usize, checkpoint_data.len());
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetQueueCheckpointData2NV.html) · Device Function
+    #[inline]
     pub unsafe fn get_queue_checkpoint_data2_len(&self, queue: vk::Queue) -> usize {
         let mut checkpoint_data_count = MaybeUninit::uninit();
         (self
@@ -135,6 +139,7 @@ impl Device {
         checkpoint_data_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetQueueCheckpointData2NV.html) · Device Function
+    #[inline]
     pub unsafe fn get_queue_checkpoint_data2(
         &self,
         queue: vk::Queue,
@@ -182,6 +187,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyCheckpointPropertiesNV<'a> {
+        #[inline]
         pub fn checkpoint_execution_stage_mask(
             mut self,
             checkpoint_execution_stage_mask: vk::PipelineStageFlags,
@@ -219,10 +225,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> CheckpointDataNV<'a> {
+        #[inline]
         pub fn stage(mut self, stage: vk::PipelineStageFlagBits) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn checkpoint_marker(mut self, checkpoint_marker: *mut ffi::c_void) -> Self {
             self.p_checkpoint_marker = checkpoint_marker;
             self
@@ -257,6 +265,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyCheckpointProperties2NV<'a> {
+        #[inline]
         pub fn checkpoint_execution_stage_mask(
             mut self,
             checkpoint_execution_stage_mask: vk::PipelineStageFlags2,
@@ -294,10 +303,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> CheckpointData2NV<'a> {
+        #[inline]
         pub fn stage(mut self, stage: vk::PipelineStageFlags2) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn checkpoint_marker(mut self, checkpoint_marker: *mut ffi::c_void) -> Self {
             self.p_checkpoint_marker = checkpoint_marker;
             self

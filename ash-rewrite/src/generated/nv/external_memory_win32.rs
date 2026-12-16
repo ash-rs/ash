@@ -63,6 +63,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryWin32HandleNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_win32_handle(
         &self,
         memory: vk::DeviceMemory,
@@ -113,6 +114,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryWin32HandleInfoNV<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagsNV,
@@ -120,6 +122,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: vk::HANDLE) -> Self {
             self.handle = handle;
             self
@@ -156,10 +159,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportMemoryWin32HandleInfoNV<'a> {
+        #[inline]
         pub fn attributes(mut self, attributes: *const vk::SECURITY_ATTRIBUTES) -> Self {
             self.p_attributes = attributes;
             self
         }
+        #[inline]
         pub fn dw_access(mut self, dw_access: vk::DWORD) -> Self {
             self.dw_access = dw_access;
             self

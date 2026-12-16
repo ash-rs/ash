@@ -51,6 +51,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRenderPassStripedFeaturesARM<'a> {
+        #[inline]
         pub fn render_pass_striped(mut self, render_pass_striped: bool) -> Self {
             self.render_pass_striped = render_pass_striped.into();
             self
@@ -88,6 +89,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRenderPassStripedPropertiesARM<'a> {
+        #[inline]
         pub fn render_pass_stripe_granularity(
             mut self,
             render_pass_stripe_granularity: vk::Extent2D,
@@ -95,6 +97,7 @@ pub(crate) mod items {
             self.render_pass_stripe_granularity = render_pass_stripe_granularity;
             self
         }
+        #[inline]
         pub fn max_render_pass_stripes(mut self, max_render_pass_stripes: u32) -> Self {
             self.max_render_pass_stripes = max_render_pass_stripes;
             self
@@ -127,6 +130,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassStripeInfoARM<'a> {
+        #[inline]
         pub fn stripe_area(mut self, stripe_area: vk::Rect2D) -> Self {
             self.stripe_area = stripe_area;
             self
@@ -164,6 +168,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassStripeBeginInfoARM<'a> {
+        #[inline]
         pub fn stripe_infos(
             mut self,
             stripe_infos: &'a [vk::RenderPassStripeInfoARM<'a>],
@@ -204,6 +209,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassStripeSubmitInfoARM<'a> {
+        #[inline]
         pub fn stripe_semaphore_infos(
             mut self,
             stripe_semaphore_infos: &'a [vk::SemaphoreSubmitInfo<'a>],

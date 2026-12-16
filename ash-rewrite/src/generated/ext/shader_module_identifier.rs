@@ -86,6 +86,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetShaderModuleIdentifierEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_shader_module_identifier(
         &self,
         shader_module: vk::ShaderModule,
@@ -94,6 +95,7 @@ impl Device {
         (self.fp.get_shader_module_identifier)(self.handle, shader_module, identifier)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetShaderModuleCreateInfoIdentifierEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_shader_module_create_info_identifier(
         &self,
         create_info: &vk::ShaderModuleCreateInfo<'_>,
@@ -142,6 +144,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderModuleIdentifierFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_module_identifier(
             mut self,
             shader_module_identifier: bool,
@@ -180,6 +183,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderModuleIdentifierPropertiesEXT<'a> {
+        #[inline]
         pub fn shader_module_identifier_algorithm_uuid(
             mut self,
             shader_module_identifier_algorithm_uuid: [u8; vk::UUID_SIZE as _],
@@ -220,6 +224,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineShaderStageModuleIdentifierCreateInfoEXT<'a> {
+        #[inline]
         pub fn identifier(mut self, identifier: &'a [u8]) -> Self {
             self.identifier_size = identifier.len() as _;
             self.p_identifier = identifier.as_ptr();
@@ -255,11 +260,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShaderModuleIdentifierEXT<'a> {
+        #[inline]
         pub fn identifier(mut self, identifier: &[u8]) -> Self {
             self.identifier_size = identifier.len() as _;
             self.identifier[..identifier.len()].copy_from_slice(identifier);
             self
         }
+        #[inline]
         pub fn identifier_as_slice(&self) -> &[u8] {
             &self.identifier[..self.identifier_size as _]
         }

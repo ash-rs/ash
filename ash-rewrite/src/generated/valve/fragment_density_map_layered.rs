@@ -81,6 +81,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapLayeredPropertiesVALVE<'a> {
+        #[inline]
         pub fn max_fragment_density_map_layers(
             mut self,
             max_fragment_density_map_layers: u32,
@@ -121,6 +122,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE<'a> {
+        #[inline]
         pub fn fragment_density_map_layered(
             mut self,
             fragment_density_map_layered: bool,
@@ -159,6 +161,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineFragmentDensityMapLayeredCreateInfoVALVE<'a> {
+        #[inline]
         pub fn max_fragment_density_map_layers(
             mut self,
             max_fragment_density_map_layers: u32,

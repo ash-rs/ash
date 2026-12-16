@@ -104,6 +104,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceExternalImageFormatPropertiesNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_external_image_format_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -146,6 +147,7 @@ pub(crate) mod items {
     unsafe impl Send for ExternalImageFormatPropertiesNV {}
     unsafe impl Sync for ExternalImageFormatPropertiesNV {}
     impl ExternalImageFormatPropertiesNV {
+        #[inline]
         pub fn image_format_properties(
             mut self,
             image_format_properties: vk::ImageFormatProperties,
@@ -153,6 +155,7 @@ pub(crate) mod items {
             self.image_format_properties = image_format_properties;
             self
         }
+        #[inline]
         pub fn external_memory_features(
             mut self,
             external_memory_features: vk::ExternalMemoryFeatureFlagsNV,
@@ -160,6 +163,7 @@ pub(crate) mod items {
             self.external_memory_features = external_memory_features;
             self
         }
+        #[inline]
         pub fn export_from_imported_handle_types(
             mut self,
             export_from_imported_handle_types: vk::ExternalMemoryHandleTypeFlagsNV,
@@ -167,6 +171,7 @@ pub(crate) mod items {
             self.export_from_imported_handle_types = export_from_imported_handle_types;
             self
         }
+        #[inline]
         pub fn compatible_handle_types(
             mut self,
             compatible_handle_types: vk::ExternalMemoryHandleTypeFlagsNV,

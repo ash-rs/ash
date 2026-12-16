@@ -57,10 +57,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImage2DViewOf3DFeaturesEXT<'a> {
+        #[inline]
         pub fn image2_d_view_of3_d(mut self, image2_d_view_of3_d: bool) -> Self {
             self.image2_d_view_of3_d = image2_d_view_of3_d.into();
             self
         }
+        #[inline]
         pub fn sampler2_d_view_of3_d(mut self, sampler2_d_view_of3_d: bool) -> Self {
             self.sampler2_d_view_of3_d = sampler2_d_view_of3_d.into();
             self

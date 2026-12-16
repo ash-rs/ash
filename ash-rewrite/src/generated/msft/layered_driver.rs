@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLayeredDriverPropertiesMSFT<'a> {
+        #[inline]
         pub fn underlying_api(
             mut self,
             underlying_api: vk::LayeredDriverUnderlyingApiMSFT,

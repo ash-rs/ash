@@ -98,6 +98,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginCustomResolveEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_custom_resolve(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -172,6 +173,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCustomResolveFeaturesEXT<'a> {
+        #[inline]
         pub fn custom_resolve(mut self, custom_resolve: bool) -> Self {
             self.custom_resolve = custom_resolve.into();
             self
@@ -218,10 +220,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> CustomResolveCreateInfoEXT<'a> {
+        #[inline]
         pub fn custom_resolve(mut self, custom_resolve: bool) -> Self {
             self.custom_resolve = custom_resolve.into();
             self
         }
+        #[inline]
         pub fn color_attachment_formats(
             mut self,
             color_attachment_formats: &'a [vk::Format],
@@ -230,6 +234,7 @@ pub(crate) mod items {
             self.p_color_attachment_formats = color_attachment_formats.as_ptr();
             self
         }
+        #[inline]
         pub fn depth_attachment_format(
             mut self,
             depth_attachment_format: vk::Format,
@@ -237,6 +242,7 @@ pub(crate) mod items {
             self.depth_attachment_format = depth_attachment_format;
             self
         }
+        #[inline]
         pub fn stencil_attachment_format(
             mut self,
             stencil_attachment_format: vk::Format,

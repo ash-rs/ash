@@ -202,6 +202,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkInitializePerformanceApiINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn initialize_performance_api(
         &self,
         initialize_info: &vk::InitializePerformanceApiInfoINTEL<'_>,
@@ -209,10 +210,12 @@ impl Device {
         (self.fp.initialize_performance_api)(self.handle, initialize_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUninitializePerformanceApiINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn uninitialize_performance_api(&self) {
         (self.fp.uninitialize_performance_api)(self.handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPerformanceMarkerINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_performance_marker(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -221,6 +224,7 @@ impl Device {
         (self.fp.cmd_set_performance_marker)(command_buffer, marker_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPerformanceStreamMarkerINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_performance_stream_marker(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -229,6 +233,7 @@ impl Device {
         (self.fp.cmd_set_performance_stream_marker)(command_buffer, marker_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPerformanceOverrideINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_performance_override(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -237,6 +242,7 @@ impl Device {
         (self.fp.cmd_set_performance_override)(command_buffer, override_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquirePerformanceConfigurationINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_performance_configuration(
         &self,
         acquire_info: &vk::PerformanceConfigurationAcquireInfoINTEL<'_>,
@@ -252,6 +258,7 @@ impl Device {
             .assume_init_on_success(configuration)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleasePerformanceConfigurationINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn release_performance_configuration(
         &self,
         configuration: vk::PerformanceConfigurationINTEL,
@@ -259,6 +266,7 @@ impl Device {
         (self.fp.release_performance_configuration)(self.handle, configuration).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSetPerformanceConfigurationINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn queue_set_performance_configuration(
         &self,
         queue: vk::Queue,
@@ -267,6 +275,7 @@ impl Device {
         (self.fp.queue_set_performance_configuration)(queue, configuration).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPerformanceParameterINTEL.html) · Device Function
+    #[inline]
     pub unsafe fn get_performance_parameter(
         &self,
         parameter: vk::PerformanceParameterTypeINTEL,
@@ -290,10 +299,12 @@ pub(crate) mod items {
     unsafe impl Send for PerformanceValueINTEL {}
     unsafe impl Sync for PerformanceValueINTEL {}
     impl PerformanceValueINTEL {
+        #[inline]
         pub fn ty(mut self, ty: vk::PerformanceValueTypeINTEL) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::PerformanceValueDataINTEL) -> Self {
             self.data = data;
             self
@@ -326,6 +337,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> InitializePerformanceApiInfoINTEL<'a> {
+        #[inline]
         pub fn user_data(mut self, user_data: *mut ffi::c_void) -> Self {
             self.p_user_data = user_data;
             self
@@ -361,6 +373,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueryPoolPerformanceQueryCreateInfoINTEL<'a> {
+        #[inline]
         pub fn performance_counters_sampling(
             mut self,
             performance_counters_sampling: vk::QueryPoolSamplingModeINTEL,
@@ -396,6 +409,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceMarkerInfoINTEL<'a> {
+        #[inline]
         pub fn marker(mut self, marker: u64) -> Self {
             self.marker = marker;
             self
@@ -428,6 +442,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceStreamMarkerInfoINTEL<'a> {
+        #[inline]
         pub fn marker(mut self, marker: u32) -> Self {
             self.marker = marker;
             self
@@ -464,14 +479,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceOverrideInfoINTEL<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::PerformanceOverrideTypeINTEL) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn enable(mut self, enable: bool) -> Self {
             self.enable = enable.into();
             self
         }
+        #[inline]
         pub fn parameter(mut self, parameter: u64) -> Self {
             self.parameter = parameter;
             self
@@ -505,6 +523,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceConfigurationAcquireInfoINTEL<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::PerformanceConfigurationTypeINTEL) -> Self {
             self.ty = ty;
             self

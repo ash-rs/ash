@@ -51,6 +51,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceThrottleHintFeaturesSEC<'a> {
+        #[inline]
         pub fn throttle_hint(mut self, throttle_hint: bool) -> Self {
             self.throttle_hint = throttle_hint.into();
             self
@@ -84,6 +85,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ThrottleHintSubmitInfoSEC<'a> {
+        #[inline]
         pub fn throttle_hint(mut self, throttle_hint: vk::ThrottleHintTypeSEC) -> Self {
             self.throttle_hint = throttle_hint;
             self

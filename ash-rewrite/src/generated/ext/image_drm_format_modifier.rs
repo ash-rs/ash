@@ -106,6 +106,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageDrmFormatModifierPropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_drm_format_modifier_properties(
         &self,
         image: vk::Image,
@@ -150,6 +151,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DrmFormatModifierPropertiesListEXT<'a> {
+        #[inline]
         pub fn drm_format_modifier_properties(
             mut self,
             drm_format_modifier_properties: &'a mut [vk::DrmFormatModifierPropertiesEXT],
@@ -173,10 +175,12 @@ pub(crate) mod items {
     unsafe impl Send for DrmFormatModifierPropertiesEXT {}
     unsafe impl Sync for DrmFormatModifierPropertiesEXT {}
     impl DrmFormatModifierPropertiesEXT {
+        #[inline]
         pub fn drm_format_modifier(mut self, drm_format_modifier: u64) -> Self {
             self.drm_format_modifier = drm_format_modifier;
             self
         }
+        #[inline]
         pub fn drm_format_modifier_plane_count(
             mut self,
             drm_format_modifier_plane_count: u32,
@@ -184,6 +188,7 @@ pub(crate) mod items {
             self.drm_format_modifier_plane_count = drm_format_modifier_plane_count;
             self
         }
+        #[inline]
         pub fn drm_format_modifier_tiling_features(
             mut self,
             drm_format_modifier_tiling_features: vk::FormatFeatureFlags,
@@ -228,14 +233,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageDrmFormatModifierInfoEXT<'a> {
+        #[inline]
         pub fn drm_format_modifier(mut self, drm_format_modifier: u64) -> Self {
             self.drm_format_modifier = drm_format_modifier;
             self
         }
+        #[inline]
         pub fn sharing_mode(mut self, sharing_mode: vk::SharingMode) -> Self {
             self.sharing_mode = sharing_mode;
             self
         }
+        #[inline]
         pub fn queue_family_indices(mut self, queue_family_indices: &'a [u32]) -> Self {
             self.queue_family_index_count = queue_family_indices.len() as _;
             self.p_queue_family_indices = queue_family_indices.as_ptr();
@@ -273,6 +281,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageDrmFormatModifierListCreateInfoEXT<'a> {
+        #[inline]
         pub fn drm_format_modifiers(mut self, drm_format_modifiers: &'a [u64]) -> Self {
             self.drm_format_modifier_count = drm_format_modifiers.len() as _;
             self.p_drm_format_modifiers = drm_format_modifiers.as_ptr();
@@ -313,10 +322,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageDrmFormatModifierExplicitCreateInfoEXT<'a> {
+        #[inline]
         pub fn drm_format_modifier(mut self, drm_format_modifier: u64) -> Self {
             self.drm_format_modifier = drm_format_modifier;
             self
         }
+        #[inline]
         pub fn plane_layouts(
             mut self,
             plane_layouts: &'a [vk::SubresourceLayout],
@@ -353,6 +364,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageDrmFormatModifierPropertiesEXT<'a> {
+        #[inline]
         pub fn drm_format_modifier(mut self, drm_format_modifier: u64) -> Self {
             self.drm_format_modifier = drm_format_modifier;
             self
@@ -389,6 +401,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DrmFormatModifierPropertiesList2EXT<'a> {
+        #[inline]
         pub fn drm_format_modifier_properties(
             mut self,
             drm_format_modifier_properties: &'a mut [vk::DrmFormatModifierProperties2EXT],
@@ -412,10 +425,12 @@ pub(crate) mod items {
     unsafe impl Send for DrmFormatModifierProperties2EXT {}
     unsafe impl Sync for DrmFormatModifierProperties2EXT {}
     impl DrmFormatModifierProperties2EXT {
+        #[inline]
         pub fn drm_format_modifier(mut self, drm_format_modifier: u64) -> Self {
             self.drm_format_modifier = drm_format_modifier;
             self
         }
+        #[inline]
         pub fn drm_format_modifier_plane_count(
             mut self,
             drm_format_modifier_plane_count: u32,
@@ -423,6 +438,7 @@ pub(crate) mod items {
             self.drm_format_modifier_plane_count = drm_format_modifier_plane_count;
             self
         }
+        #[inline]
         pub fn drm_format_modifier_tiling_features(
             mut self,
             drm_format_modifier_tiling_features: vk::FormatFeatureFlags2,

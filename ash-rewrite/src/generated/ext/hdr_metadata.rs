@@ -62,6 +62,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetHdrMetadataEXT.html) · Device Function
+    #[inline]
     pub unsafe fn set_hdr_metadata(
         &self,
         swapchains: &[vk::SwapchainKHR],
@@ -92,10 +93,12 @@ pub(crate) mod items {
     unsafe impl Send for XYColorEXT {}
     unsafe impl Sync for XYColorEXT {}
     impl XYColorEXT {
+        #[inline]
         pub fn x(mut self, x: ffi::c_float) -> Self {
             self.x = x;
             self
         }
+        #[inline]
         pub fn y(mut self, y: ffi::c_float) -> Self {
             self.y = y;
             self
@@ -142,6 +145,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> HdrMetadataEXT<'a> {
+        #[inline]
         pub fn display_primary_red(
             mut self,
             display_primary_red: vk::XYColorEXT,
@@ -149,6 +153,7 @@ pub(crate) mod items {
             self.display_primary_red = display_primary_red;
             self
         }
+        #[inline]
         pub fn display_primary_green(
             mut self,
             display_primary_green: vk::XYColorEXT,
@@ -156,6 +161,7 @@ pub(crate) mod items {
             self.display_primary_green = display_primary_green;
             self
         }
+        #[inline]
         pub fn display_primary_blue(
             mut self,
             display_primary_blue: vk::XYColorEXT,
@@ -163,18 +169,22 @@ pub(crate) mod items {
             self.display_primary_blue = display_primary_blue;
             self
         }
+        #[inline]
         pub fn white_point(mut self, white_point: vk::XYColorEXT) -> Self {
             self.white_point = white_point;
             self
         }
+        #[inline]
         pub fn max_luminance(mut self, max_luminance: ffi::c_float) -> Self {
             self.max_luminance = max_luminance;
             self
         }
+        #[inline]
         pub fn min_luminance(mut self, min_luminance: ffi::c_float) -> Self {
             self.min_luminance = min_luminance;
             self
         }
+        #[inline]
         pub fn max_content_light_level(
             mut self,
             max_content_light_level: ffi::c_float,
@@ -182,6 +192,7 @@ pub(crate) mod items {
             self.max_content_light_level = max_content_light_level;
             self
         }
+        #[inline]
         pub fn max_frame_average_light_level(
             mut self,
             max_frame_average_light_level: ffi::c_float,

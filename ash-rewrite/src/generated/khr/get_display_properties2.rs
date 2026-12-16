@@ -116,6 +116,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -132,6 +133,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -150,6 +152,7 @@ impl Instance {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayPlaneProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_plane_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -166,6 +169,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayPlaneProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_plane_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -184,6 +188,7 @@ impl Instance {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayModeProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_mode_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -202,6 +207,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayModeProperties2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_mode_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -222,6 +228,7 @@ impl Instance {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayPlaneCapabilities2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_plane_capabilities2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -267,6 +274,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayProperties2KHR<'a> {
+        #[inline]
         pub fn display_properties(
             mut self,
             display_properties: vk::DisplayPropertiesKHR<'a>,
@@ -302,6 +310,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPlaneProperties2KHR<'a> {
+        #[inline]
         pub fn display_plane_properties(
             mut self,
             display_plane_properties: vk::DisplayPlanePropertiesKHR,
@@ -337,6 +346,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayModeProperties2KHR<'a> {
+        #[inline]
         pub fn display_mode_properties(
             mut self,
             display_mode_properties: vk::DisplayModePropertiesKHR,
@@ -374,10 +384,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPlaneInfo2KHR<'a> {
+        #[inline]
         pub fn mode(mut self, mode: vk::DisplayModeKHR) -> Self {
             self.mode = mode;
             self
         }
+        #[inline]
         pub fn plane_index(mut self, plane_index: u32) -> Self {
             self.plane_index = plane_index;
             self
@@ -410,6 +422,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPlaneCapabilities2KHR<'a> {
+        #[inline]
         pub fn capabilities(
             mut self,
             capabilities: vk::DisplayPlaneCapabilitiesKHR,

@@ -45,6 +45,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceYcbcrImageArraysFeaturesEXT<'a> {
+        #[inline]
         pub fn ycbcr_image_arrays(mut self, ycbcr_image_arrays: bool) -> Self {
             self.ycbcr_image_arrays = ycbcr_image_arrays.into();
             self

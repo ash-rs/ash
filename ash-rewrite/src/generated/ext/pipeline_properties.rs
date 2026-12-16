@@ -63,6 +63,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelinePropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_properties(
         &self,
         pipeline_info: &vk::PipelineInfoKHR<'_>,
@@ -107,6 +108,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelinePropertiesIdentifierEXT<'a> {
+        #[inline]
         pub fn pipeline_identifier(
             mut self,
             pipeline_identifier: [u8; vk::UUID_SIZE as _],
@@ -147,6 +149,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelinePropertiesFeaturesEXT<'a> {
+        #[inline]
         pub fn pipeline_properties_identifier(
             mut self,
             pipeline_properties_identifier: bool,

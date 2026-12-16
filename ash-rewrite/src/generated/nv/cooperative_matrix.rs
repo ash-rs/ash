@@ -90,6 +90,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixPropertiesNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -106,6 +107,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixPropertiesNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -160,10 +162,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixFeaturesNV<'a> {
+        #[inline]
         pub fn cooperative_matrix(mut self, cooperative_matrix: bool) -> Self {
             self.cooperative_matrix = cooperative_matrix.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_robust_buffer_access(
             mut self,
             cooperative_matrix_robust_buffer_access: bool,
@@ -203,6 +207,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixPropertiesNV<'a> {
+        #[inline]
         pub fn cooperative_matrix_supported_stages(
             mut self,
             cooperative_matrix_supported_stages: vk::ShaderStageFlags,
@@ -252,34 +257,42 @@ pub(crate) mod items {
         }
     }
     impl<'a> CooperativeMatrixPropertiesNV<'a> {
+        #[inline]
         pub fn m_size(mut self, m_size: u32) -> Self {
             self.m_size = m_size;
             self
         }
+        #[inline]
         pub fn n_size(mut self, n_size: u32) -> Self {
             self.n_size = n_size;
             self
         }
+        #[inline]
         pub fn k_size(mut self, k_size: u32) -> Self {
             self.k_size = k_size;
             self
         }
+        #[inline]
         pub fn a_type(mut self, a_type: vk::ComponentTypeNV) -> Self {
             self.a_type = a_type;
             self
         }
+        #[inline]
         pub fn b_type(mut self, b_type: vk::ComponentTypeNV) -> Self {
             self.b_type = b_type;
             self
         }
+        #[inline]
         pub fn c_type(mut self, c_type: vk::ComponentTypeNV) -> Self {
             self.c_type = c_type;
             self
         }
+        #[inline]
         pub fn d_type(mut self, d_type: vk::ComponentTypeNV) -> Self {
             self.d_type = d_type;
             self
         }
+        #[inline]
         pub fn scope(mut self, scope: vk::ScopeNV) -> Self {
             self.scope = scope;
             self

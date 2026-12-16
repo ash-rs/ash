@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM<'a> {
+        #[inline]
         pub fn multiview_per_view_render_areas(
             mut self,
             multiview_per_view_render_areas: bool,
@@ -93,6 +94,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM<'a> {
+        #[inline]
         pub fn per_view_render_areas(
             mut self,
             per_view_render_areas: &'a [vk::Rect2D],

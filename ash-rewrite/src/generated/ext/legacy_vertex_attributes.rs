@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLegacyVertexAttributesFeaturesEXT<'a> {
+        #[inline]
         pub fn legacy_vertex_attributes(
             mut self,
             legacy_vertex_attributes: bool,
@@ -88,6 +89,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLegacyVertexAttributesPropertiesEXT<'a> {
+        #[inline]
         pub fn native_unaligned_performance(
             mut self,
             native_unaligned_performance: bool,

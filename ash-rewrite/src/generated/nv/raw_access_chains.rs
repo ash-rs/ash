@@ -44,6 +44,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRawAccessChainsFeaturesNV<'a> {
+        #[inline]
         pub fn shader_raw_access_chains(
             mut self,
             shader_raw_access_chains: bool,

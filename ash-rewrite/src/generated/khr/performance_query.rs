@@ -143,6 +143,7 @@ impl Instance {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR.html) · Instance Function
     /// Retrieve the number of elements to pass to [`enumerate_physical_device_queue_family_performance_query_counters()`][Self::enumerate_physical_device_queue_family_performance_query_counters()]
+    #[inline]
     pub unsafe fn enumerate_physical_device_queue_family_performance_query_counters_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -164,6 +165,7 @@ impl Instance {
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR.html) · Instance Function
     /// Call [`enumerate_physical_device_queue_family_performance_query_counters_len()`][Self::enumerate_physical_device_queue_family_performance_query_counters_len()] to query the number of elements to pass to `out_counters` and `out_counter_descriptions`.
     /// Be sure to [`Default::default()`]-initialize these elements and optionally set their `p_next` pointer.
+    #[inline]
     pub unsafe fn enumerate_physical_device_queue_family_performance_query_counters(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -188,6 +190,7 @@ impl Instance {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_performance_query_passes(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -261,6 +264,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireProfilingLockKHR.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_profiling_lock(
         &self,
         info: &vk::AcquireProfilingLockInfoKHR<'_>,
@@ -268,6 +272,7 @@ impl Device {
         (self.fp.acquire_profiling_lock)(self.handle, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseProfilingLockKHR.html) · Device Function
+    #[inline]
     pub unsafe fn release_profiling_lock(&self) {
         (self.fp.release_profiling_lock)(self.handle)
     }
@@ -308,6 +313,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePerformanceQueryFeaturesKHR<'a> {
+        #[inline]
         pub fn performance_counter_query_pools(
             mut self,
             performance_counter_query_pools: bool,
@@ -316,6 +322,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn performance_counter_multiple_query_pools(
             mut self,
             performance_counter_multiple_query_pools: bool,
@@ -355,6 +362,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePerformanceQueryPropertiesKHR<'a> {
+        #[inline]
         pub fn allow_command_buffer_query_copies(
             mut self,
             allow_command_buffer_query_copies: bool,
@@ -397,18 +405,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceCounterKHR<'a> {
+        #[inline]
         pub fn unit(mut self, unit: vk::PerformanceCounterUnitKHR) -> Self {
             self.unit = unit;
             self
         }
+        #[inline]
         pub fn scope(mut self, scope: vk::PerformanceCounterScopeKHR) -> Self {
             self.scope = scope;
             self
         }
+        #[inline]
         pub fn storage(mut self, storage: vk::PerformanceCounterStorageKHR) -> Self {
             self.storage = storage;
             self
         }
+        #[inline]
         pub fn uuid(mut self, uuid: [u8; vk::UUID_SIZE as _]) -> Self {
             self.uuid = uuid;
             self
@@ -459,6 +471,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceCounterDescriptionKHR<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PerformanceCounterDescriptionFlagsKHR,
@@ -466,26 +479,31 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn category(
             mut self,
             category: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.category, category).map(|_| self)
         }
+        #[inline]
         pub fn category_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.category)
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -493,6 +511,7 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
@@ -532,10 +551,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueryPoolPerformanceCreateInfoKHR<'a> {
+        #[inline]
         pub fn queue_family_index(mut self, queue_family_index: u32) -> Self {
             self.queue_family_index = queue_family_index;
             self
         }
+        #[inline]
         pub fn counter_indices(mut self, counter_indices: &'a [u32]) -> Self {
             self.counter_index_count = counter_indices.len() as _;
             self.p_counter_indices = counter_indices.as_ptr();
@@ -571,10 +592,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AcquireProfilingLockInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::AcquireProfilingLockFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn timeout(mut self, timeout: u64) -> Self {
             self.timeout = timeout;
             self
@@ -609,6 +632,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceQuerySubmitInfoKHR<'a> {
+        #[inline]
         pub fn counter_pass_index(mut self, counter_pass_index: u32) -> Self {
             self.counter_pass_index = counter_pass_index;
             self

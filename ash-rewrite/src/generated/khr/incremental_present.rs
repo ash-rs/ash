@@ -43,6 +43,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentRegionsKHR<'a> {
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::PresentRegionKHR<'a>]) -> Self {
             self.swapchain_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -71,6 +72,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentRegionKHR<'a> {
+        #[inline]
         pub fn rectangles(mut self, rectangles: &'a [vk::RectLayerKHR]) -> Self {
             self.rectangle_count = rectangles.len() as _;
             self.p_rectangles = rectangles.as_ptr();
@@ -90,14 +92,17 @@ pub(crate) mod items {
     unsafe impl Send for RectLayerKHR {}
     unsafe impl Sync for RectLayerKHR {}
     impl RectLayerKHR {
+        #[inline]
         pub fn offset(mut self, offset: vk::Offset2D) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn extent(mut self, extent: vk::Extent2D) -> Self {
             self.extent = extent;
             self
         }
+        #[inline]
         pub fn layer(mut self, layer: u32) -> Self {
             self.layer = layer;
             self

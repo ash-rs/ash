@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PushConstantBankInfoNV<'a> {
+        #[inline]
         pub fn bank(mut self, bank: u32) -> Self {
             self.bank = bank;
             self
@@ -85,6 +86,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePushConstantBankFeaturesNV<'a> {
+        #[inline]
         pub fn push_constant_bank(mut self, push_constant_bank: bool) -> Self {
             self.push_constant_bank = push_constant_bank.into();
             self
@@ -126,6 +128,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePushConstantBankPropertiesNV<'a> {
+        #[inline]
         pub fn max_graphics_push_constant_banks(
             mut self,
             max_graphics_push_constant_banks: u32,
@@ -133,6 +136,7 @@ pub(crate) mod items {
             self.max_graphics_push_constant_banks = max_graphics_push_constant_banks;
             self
         }
+        #[inline]
         pub fn max_compute_push_constant_banks(
             mut self,
             max_compute_push_constant_banks: u32,
@@ -140,6 +144,7 @@ pub(crate) mod items {
             self.max_compute_push_constant_banks = max_compute_push_constant_banks;
             self
         }
+        #[inline]
         pub fn max_graphics_push_data_banks(
             mut self,
             max_graphics_push_data_banks: u32,
@@ -147,6 +152,7 @@ pub(crate) mod items {
             self.max_graphics_push_data_banks = max_graphics_push_data_banks;
             self
         }
+        #[inline]
         pub fn max_compute_push_data_banks(
             mut self,
             max_compute_push_data_banks: u32,

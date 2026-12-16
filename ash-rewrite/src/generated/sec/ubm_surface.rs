@@ -78,6 +78,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateUbmSurfaceSEC.html) · Instance Function
+    #[inline]
     pub unsafe fn create_ubm_surface(
         &self,
         create_info: &vk::UbmSurfaceCreateInfoSEC<'_>,
@@ -98,6 +99,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceUbmPresentationSupportSEC.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_ubm_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -146,14 +148,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> UbmSurfaceCreateInfoSEC<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::UbmSurfaceCreateFlagsSEC) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn device(mut self, device: *mut vk::ubm_device) -> Self {
             self.device = device;
             self
         }
+        #[inline]
         pub fn surface(mut self, surface: *mut vk::ubm_surface) -> Self {
             self.surface = surface;
             self

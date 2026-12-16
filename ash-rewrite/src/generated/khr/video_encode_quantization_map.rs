@@ -166,6 +166,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeQuantizationMapCapabilitiesKHR<'a> {
+        #[inline]
         pub fn max_quantization_map_extent(
             mut self,
             max_quantization_map_extent: vk::Extent2D,
@@ -206,10 +207,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeH264QuantizationMapCapabilitiesKHR<'a> {
+        #[inline]
         pub fn min_qp_delta(mut self, min_qp_delta: i32) -> Self {
             self.min_qp_delta = min_qp_delta;
             self
         }
+        #[inline]
         pub fn max_qp_delta(mut self, max_qp_delta: i32) -> Self {
             self.max_qp_delta = max_qp_delta;
             self
@@ -247,10 +250,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeH265QuantizationMapCapabilitiesKHR<'a> {
+        #[inline]
         pub fn min_qp_delta(mut self, min_qp_delta: i32) -> Self {
             self.min_qp_delta = min_qp_delta;
             self
         }
+        #[inline]
         pub fn max_qp_delta(mut self, max_qp_delta: i32) -> Self {
             self.max_qp_delta = max_qp_delta;
             self
@@ -288,10 +293,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1QuantizationMapCapabilitiesKHR<'a> {
+        #[inline]
         pub fn min_q_index_delta(mut self, min_q_index_delta: i32) -> Self {
             self.min_q_index_delta = min_q_index_delta;
             self
         }
+        #[inline]
         pub fn max_q_index_delta(mut self, max_q_index_delta: i32) -> Self {
             self.max_q_index_delta = max_q_index_delta;
             self
@@ -326,6 +333,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoFormatQuantizationMapPropertiesKHR<'a> {
+        #[inline]
         pub fn quantization_map_texel_size(
             mut self,
             quantization_map_texel_size: vk::Extent2D,
@@ -364,6 +372,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoFormatH265QuantizationMapPropertiesKHR<'a> {
+        #[inline]
         pub fn compatible_ctb_sizes(
             mut self,
             compatible_ctb_sizes: vk::VideoEncodeH265CtbSizeFlagsKHR,
@@ -402,6 +411,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoFormatAV1QuantizationMapPropertiesKHR<'a> {
+        #[inline]
         pub fn compatible_superblock_sizes(
             mut self,
             compatible_superblock_sizes: vk::VideoEncodeAV1SuperblockSizeFlagsKHR,
@@ -441,10 +451,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeQuantizationMapInfoKHR<'a> {
+        #[inline]
         pub fn quantization_map(mut self, quantization_map: vk::ImageView) -> Self {
             self.quantization_map = quantization_map;
             self
         }
+        #[inline]
         pub fn quantization_map_extent(
             mut self,
             quantization_map_extent: vk::Extent2D,
@@ -483,6 +495,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeQuantizationMapSessionParametersCreateInfoKHR<'a> {
+        #[inline]
         pub fn quantization_map_texel_size(
             mut self,
             quantization_map_texel_size: vk::Extent2D,
@@ -523,6 +536,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR<'a> {
+        #[inline]
         pub fn video_encode_quantization_map(
             mut self,
             video_encode_quantization_map: bool,

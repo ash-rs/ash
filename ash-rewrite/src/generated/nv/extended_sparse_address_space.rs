@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV<'a> {
+        #[inline]
         pub fn extended_sparse_address_space(
             mut self,
             extended_sparse_address_space: bool,
@@ -92,6 +93,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedSparseAddressSpacePropertiesNV<'a> {
+        #[inline]
         pub fn extended_sparse_address_space_size(
             mut self,
             extended_sparse_address_space_size: vk::DeviceSize,
@@ -99,6 +101,7 @@ pub(crate) mod items {
             self.extended_sparse_address_space_size = extended_sparse_address_space_size;
             self
         }
+        #[inline]
         pub fn extended_sparse_image_usage_flags(
             mut self,
             extended_sparse_image_usage_flags: vk::ImageUsageFlags,
@@ -106,6 +109,7 @@ pub(crate) mod items {
             self.extended_sparse_image_usage_flags = extended_sparse_image_usage_flags;
             self
         }
+        #[inline]
         pub fn extended_sparse_buffer_usage_flags(
             mut self,
             extended_sparse_buffer_usage_flags: vk::BufferUsageFlags,

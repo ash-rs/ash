@@ -81,6 +81,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_queue_family_performance_counters_by_region(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -158,6 +159,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePerformanceCountersByRegionFeaturesARM<'a> {
+        #[inline]
         pub fn performance_counters_by_region(
             mut self,
             performance_counters_by_region: bool,
@@ -204,6 +206,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePerformanceCountersByRegionPropertiesARM<'a> {
+        #[inline]
         pub fn max_per_region_performance_counters(
             mut self,
             max_per_region_performance_counters: u32,
@@ -211,6 +214,7 @@ pub(crate) mod items {
             self.max_per_region_performance_counters = max_per_region_performance_counters;
             self
         }
+        #[inline]
         pub fn performance_counter_region_size(
             mut self,
             performance_counter_region_size: vk::Extent2D,
@@ -218,14 +222,17 @@ pub(crate) mod items {
             self.performance_counter_region_size = performance_counter_region_size;
             self
         }
+        #[inline]
         pub fn row_stride_alignment(mut self, row_stride_alignment: u32) -> Self {
             self.row_stride_alignment = row_stride_alignment;
             self
         }
+        #[inline]
         pub fn region_alignment(mut self, region_alignment: u32) -> Self {
             self.region_alignment = region_alignment;
             self
         }
+        #[inline]
         pub fn identity_transform_order(
             mut self,
             identity_transform_order: bool,
@@ -261,6 +268,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceCounterARM<'a> {
+        #[inline]
         pub fn counter_id(mut self, counter_id: u32) -> Self {
             self.counter_id = counter_id;
             self
@@ -305,6 +313,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerformanceCounterDescriptionARM<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PerformanceCounterDescriptionFlagsARM,
@@ -312,12 +321,14 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
@@ -362,6 +373,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassPerformanceCountersByRegionBeginInfoARM<'a> {
+        #[inline]
         pub fn counter_addresses(
             mut self,
             counter_addresses: &'a [vk::DeviceAddress],
@@ -370,10 +382,12 @@ pub(crate) mod items {
             self.p_counter_addresses = counter_addresses.as_ptr();
             self
         }
+        #[inline]
         pub fn serialize_regions(mut self, serialize_regions: bool) -> Self {
             self.serialize_regions = serialize_regions.into();
             self
         }
+        #[inline]
         pub fn counter_indices(mut self, counter_indices: &'a mut [u32]) -> Self {
             self.counter_index_count = counter_indices.len() as _;
             self.p_counter_indices = counter_indices.as_mut_ptr();

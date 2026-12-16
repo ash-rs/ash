@@ -67,6 +67,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetComputeOccupancyPriorityNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_compute_occupancy_priority(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -106,10 +107,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ComputeOccupancyPriorityParametersNV<'a> {
+        #[inline]
         pub fn occupancy_priority(mut self, occupancy_priority: ffi::c_float) -> Self {
             self.occupancy_priority = occupancy_priority;
             self
         }
+        #[inline]
         pub fn occupancy_throttling(
             mut self,
             occupancy_throttling: ffi::c_float,
@@ -150,6 +153,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceComputeOccupancyPriorityFeaturesNV<'a> {
+        #[inline]
         pub fn compute_occupancy_priority(
             mut self,
             compute_occupancy_priority: bool,

@@ -72,6 +72,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMutableDescriptorTypeFeaturesEXT<'a> {
+        #[inline]
         pub fn mutable_descriptor_type(mut self, mutable_descriptor_type: bool) -> Self {
             self.mutable_descriptor_type = mutable_descriptor_type.into();
             self
@@ -99,6 +100,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MutableDescriptorTypeListEXT<'a> {
+        #[inline]
         pub fn descriptor_types(
             mut self,
             descriptor_types: &'a [vk::DescriptorType],
@@ -141,6 +143,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MutableDescriptorTypeCreateInfoEXT<'a> {
+        #[inline]
         pub fn mutable_descriptor_type_lists(
             mut self,
             mutable_descriptor_type_lists: &'a [vk::MutableDescriptorTypeListEXT<'a>],

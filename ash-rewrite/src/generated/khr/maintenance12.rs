@@ -44,6 +44,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance12PropertiesKHR<'a> {
+        #[inline]
         pub fn max_input_attachment_index(
             mut self,
             max_input_attachment_index: u32,
@@ -83,6 +84,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance12FeaturesKHR<'a> {
+        #[inline]
         pub fn maintenance12(mut self, maintenance12: bool) -> Self {
             self.maintenance12 = maintenance12.into();
             self

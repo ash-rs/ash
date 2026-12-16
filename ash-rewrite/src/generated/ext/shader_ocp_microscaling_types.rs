@@ -61,14 +61,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_float4(mut self, shader_float4: bool) -> Self {
             self.shader_float4 = shader_float4.into();
             self
         }
+        #[inline]
         pub fn shader_float6(mut self, shader_float6: bool) -> Self {
             self.shader_float6 = shader_float6.into();
             self
         }
+        #[inline]
         pub fn shader_float8_unsigned_e8m0(
             mut self,
             shader_float8_unsigned_e8m0: bool,
@@ -76,6 +79,7 @@ pub(crate) mod items {
             self.shader_float8_unsigned_e8m0 = shader_float8_unsigned_e8m0.into();
             self
         }
+        #[inline]
         pub fn shader_mx_int8(mut self, shader_mx_int8: bool) -> Self {
             self.shader_mx_int8 = shader_mx_int8.into();
             self

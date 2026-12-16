@@ -59,6 +59,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorExplicitTilingFormatPropertiesARM<'a> {
+        #[inline]
         pub fn brick16_tiling_tensor_features(
             mut self,
             brick16_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -66,6 +67,7 @@ pub(crate) mod items {
             self.brick16_tiling_tensor_features = brick16_tiling_tensor_features;
             self
         }
+        #[inline]
         pub fn brick8_tiling_tensor_features(
             mut self,
             brick8_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -73,6 +75,7 @@ pub(crate) mod items {
             self.brick8_tiling_tensor_features = brick8_tiling_tensor_features;
             self
         }
+        #[inline]
         pub fn brick4_tiling_tensor_features(
             mut self,
             brick4_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -80,6 +83,7 @@ pub(crate) mod items {
             self.brick4_tiling_tensor_features = brick4_tiling_tensor_features;
             self
         }
+        #[inline]
         pub fn block_u_tiling_tensor_features(
             mut self,
             block_u_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -87,6 +91,7 @@ pub(crate) mod items {
             self.block_u_tiling_tensor_features = block_u_tiling_tensor_features;
             self
         }
+        #[inline]
         pub fn block_u64k_tiling_tensor_features(
             mut self,
             block_u64k_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -124,6 +129,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorRollingBackingCreateInfoARM<'a> {
+        #[inline]
         pub fn wraps(
             mut self,
             wraps: [u32; vk::MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM as _],

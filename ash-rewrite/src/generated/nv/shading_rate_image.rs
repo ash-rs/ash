@@ -159,6 +159,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindShadingRateImageNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_shading_rate_image(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -168,6 +169,7 @@ impl Device {
         (self.fp.cmd_bind_shading_rate_image)(command_buffer, image_view, image_layout)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportShadingRatePaletteNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_shading_rate_palette(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -184,6 +186,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoarseSampleOrderNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coarse_sample_order(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -224,6 +227,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShadingRatePaletteNV<'a> {
+        #[inline]
         pub fn shading_rate_palette_entries(
             mut self,
             shading_rate_palette_entries: &'a [vk::ShadingRatePaletteEntryNV],
@@ -268,6 +272,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportShadingRateImageStateCreateInfoNV<'a> {
+        #[inline]
         pub fn shading_rate_image_enable(
             mut self,
             shading_rate_image_enable: bool,
@@ -275,6 +280,7 @@ pub(crate) mod items {
             self.shading_rate_image_enable = shading_rate_image_enable.into();
             self
         }
+        #[inline]
         pub fn shading_rate_palettes(
             mut self,
             shading_rate_palettes: &'a [vk::ShadingRatePaletteNV<'a>],
@@ -318,10 +324,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShadingRateImageFeaturesNV<'a> {
+        #[inline]
         pub fn shading_rate_image(mut self, shading_rate_image: bool) -> Self {
             self.shading_rate_image = shading_rate_image.into();
             self
         }
+        #[inline]
         pub fn shading_rate_coarse_sample_order(
             mut self,
             shading_rate_coarse_sample_order: bool,
@@ -365,6 +373,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShadingRateImagePropertiesNV<'a> {
+        #[inline]
         pub fn shading_rate_texel_size(
             mut self,
             shading_rate_texel_size: vk::Extent2D,
@@ -372,6 +381,7 @@ pub(crate) mod items {
             self.shading_rate_texel_size = shading_rate_texel_size;
             self
         }
+        #[inline]
         pub fn shading_rate_palette_size(
             mut self,
             shading_rate_palette_size: u32,
@@ -379,6 +389,7 @@ pub(crate) mod items {
             self.shading_rate_palette_size = shading_rate_palette_size;
             self
         }
+        #[inline]
         pub fn shading_rate_max_coarse_samples(
             mut self,
             shading_rate_max_coarse_samples: u32,
@@ -400,14 +411,17 @@ pub(crate) mod items {
     unsafe impl Send for CoarseSampleLocationNV {}
     unsafe impl Sync for CoarseSampleLocationNV {}
     impl CoarseSampleLocationNV {
+        #[inline]
         pub fn pixel_x(mut self, pixel_x: u32) -> Self {
             self.pixel_x = pixel_x;
             self
         }
+        #[inline]
         pub fn pixel_y(mut self, pixel_y: u32) -> Self {
             self.pixel_y = pixel_y;
             self
         }
+        #[inline]
         pub fn sample(mut self, sample: u32) -> Self {
             self.sample = sample;
             self
@@ -439,6 +453,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CoarseSampleOrderCustomNV<'a> {
+        #[inline]
         pub fn shading_rate(
             mut self,
             shading_rate: vk::ShadingRatePaletteEntryNV,
@@ -446,10 +461,12 @@ pub(crate) mod items {
             self.shading_rate = shading_rate;
             self
         }
+        #[inline]
         pub fn sample_count(mut self, sample_count: u32) -> Self {
             self.sample_count = sample_count;
             self
         }
+        #[inline]
         pub fn sample_locations(
             mut self,
             sample_locations: &'a [vk::CoarseSampleLocationNV],
@@ -493,6 +510,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportCoarseSampleOrderStateCreateInfoNV<'a> {
+        #[inline]
         pub fn sample_order_type(
             mut self,
             sample_order_type: vk::CoarseSampleOrderTypeNV,
@@ -500,6 +518,7 @@ pub(crate) mod items {
             self.sample_order_type = sample_order_type;
             self
         }
+        #[inline]
         pub fn custom_sample_orders(
             mut self,
             custom_sample_orders: &'a [vk::CoarseSampleOrderCustomNV<'a>],

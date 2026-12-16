@@ -297,6 +297,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_video_encode_quality_level_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -381,6 +382,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetEncodedVideoSessionParametersKHR.html) · Device Function
     /// Retrieve the length of the byte slice to pass to [`get_encoded_video_session_parameters()`][Self::get_encoded_video_session_parameters()].
+    #[inline]
     pub unsafe fn get_encoded_video_session_parameters_len(
         &self,
         session_parameters_info: &vk::VideoEncodeSessionParametersGetInfoKHR<'_>,
@@ -403,6 +405,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetEncodedVideoSessionParametersKHR.html) · Device Function
     /// Call [`get_encoded_video_session_parameters_len()`][Self::get_encoded_video_session_parameters_len()] to query the length of the byte slice to pass to `out`.
+    #[inline]
     pub unsafe fn get_encoded_video_session_parameters(
         &self,
         session_parameters_info: &vk::VideoEncodeSessionParametersGetInfoKHR<'_>,
@@ -427,6 +430,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEncodeVideoKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_encode_video(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -464,6 +468,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeSessionParametersGetInfoKHR<'a> {
+        #[inline]
         pub fn video_session_parameters(
             mut self,
             video_session_parameters: vk::VideoSessionParametersKHR,
@@ -500,6 +505,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeSessionParametersFeedbackInfoKHR<'a> {
+        #[inline]
         pub fn has_overrides(mut self, has_overrides: bool) -> Self {
             self.has_overrides = has_overrides.into();
             self
@@ -540,6 +546,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeUsageInfoKHR<'a> {
+        #[inline]
         pub fn video_usage_hints(
             mut self,
             video_usage_hints: vk::VideoEncodeUsageFlagsKHR,
@@ -547,6 +554,7 @@ pub(crate) mod items {
             self.video_usage_hints = video_usage_hints;
             self
         }
+        #[inline]
         pub fn video_content_hints(
             mut self,
             video_content_hints: vk::VideoEncodeContentFlagsKHR,
@@ -554,6 +562,7 @@ pub(crate) mod items {
             self.video_content_hints = video_content_hints;
             self
         }
+        #[inline]
         pub fn tuning_mode(mut self, tuning_mode: vk::VideoEncodeTuningModeKHR) -> Self {
             self.tuning_mode = tuning_mode;
             self
@@ -602,22 +611,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEncodeFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn dst_buffer(mut self, dst_buffer: vk::Buffer) -> Self {
             self.dst_buffer = dst_buffer;
             self
         }
+        #[inline]
         pub fn dst_buffer_offset(mut self, dst_buffer_offset: vk::DeviceSize) -> Self {
             self.dst_buffer_offset = dst_buffer_offset;
             self
         }
+        #[inline]
         pub fn dst_buffer_range(mut self, dst_buffer_range: vk::DeviceSize) -> Self {
             self.dst_buffer_range = dst_buffer_range;
             self
         }
+        #[inline]
         pub fn src_picture_resource(
             mut self,
             src_picture_resource: vk::VideoPictureResourceInfoKHR<'a>,
@@ -625,6 +639,7 @@ pub(crate) mod items {
             self.src_picture_resource = src_picture_resource;
             self
         }
+        #[inline]
         pub fn setup_reference_slot(
             mut self,
             setup_reference_slot: &'a vk::VideoReferenceSlotInfoKHR<'a>,
@@ -632,6 +647,7 @@ pub(crate) mod items {
             self.p_setup_reference_slot = setup_reference_slot;
             self
         }
+        #[inline]
         pub fn reference_slots(
             mut self,
             reference_slots: &'a [vk::VideoReferenceSlotInfoKHR<'a>],
@@ -640,6 +656,7 @@ pub(crate) mod items {
             self.p_reference_slots = reference_slots.as_ptr();
             self
         }
+        #[inline]
         pub fn preceding_externally_encoded_bytes(
             mut self,
             preceding_externally_encoded_bytes: u32,
@@ -678,6 +695,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueryPoolVideoEncodeFeedbackCreateInfoKHR<'a> {
+        #[inline]
         pub fn encode_feedback_flags(
             mut self,
             encode_feedback_flags: vk::VideoEncodeFeedbackFlagsKHR,
@@ -717,6 +735,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeQualityLevelInfoKHR<'a> {
+        #[inline]
         pub fn quality_level(mut self, quality_level: u32) -> Self {
             self.quality_level = quality_level;
             self
@@ -752,6 +771,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeQualityLevelInfoKHR<'a> {
+        #[inline]
         pub fn video_profile(
             mut self,
             video_profile: &'a vk::VideoProfileInfoKHR<'a>,
@@ -759,6 +779,7 @@ pub(crate) mod items {
             self.p_video_profile = video_profile;
             self
         }
+        #[inline]
         pub fn quality_level(mut self, quality_level: u32) -> Self {
             self.quality_level = quality_level;
             self
@@ -793,6 +814,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeQualityLevelPropertiesKHR<'a> {
+        #[inline]
         pub fn preferred_rate_control_mode(
             mut self,
             preferred_rate_control_mode: vk::VideoEncodeRateControlModeFlagBitsKHR,
@@ -800,6 +822,7 @@ pub(crate) mod items {
             self.preferred_rate_control_mode = preferred_rate_control_mode;
             self
         }
+        #[inline]
         pub fn preferred_rate_control_layer_count(
             mut self,
             preferred_rate_control_layer_count: u32,
@@ -849,10 +872,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeRateControlInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEncodeRateControlFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn rate_control_mode(
             mut self,
             rate_control_mode: vk::VideoEncodeRateControlModeFlagBitsKHR,
@@ -860,6 +885,7 @@ pub(crate) mod items {
             self.rate_control_mode = rate_control_mode;
             self
         }
+        #[inline]
         pub fn layers(
             mut self,
             layers: &'a [vk::VideoEncodeRateControlLayerInfoKHR<'a>],
@@ -868,6 +894,7 @@ pub(crate) mod items {
             self.p_layers = layers.as_ptr();
             self
         }
+        #[inline]
         pub fn virtual_buffer_size_in_ms(
             mut self,
             virtual_buffer_size_in_ms: u32,
@@ -875,6 +902,7 @@ pub(crate) mod items {
             self.virtual_buffer_size_in_ms = virtual_buffer_size_in_ms;
             self
         }
+        #[inline]
         pub fn initial_virtual_buffer_size_in_ms(
             mut self,
             initial_virtual_buffer_size_in_ms: u32,
@@ -916,18 +944,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeRateControlLayerInfoKHR<'a> {
+        #[inline]
         pub fn average_bitrate(mut self, average_bitrate: u64) -> Self {
             self.average_bitrate = average_bitrate;
             self
         }
+        #[inline]
         pub fn max_bitrate(mut self, max_bitrate: u64) -> Self {
             self.max_bitrate = max_bitrate;
             self
         }
+        #[inline]
         pub fn frame_rate_numerator(mut self, frame_rate_numerator: u32) -> Self {
             self.frame_rate_numerator = frame_rate_numerator;
             self
         }
+        #[inline]
         pub fn frame_rate_denominator(mut self, frame_rate_denominator: u32) -> Self {
             self.frame_rate_denominator = frame_rate_denominator;
             self
@@ -974,10 +1006,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeCapabilitiesKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEncodeCapabilityFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn rate_control_modes(
             mut self,
             rate_control_modes: vk::VideoEncodeRateControlModeFlagsKHR,
@@ -985,18 +1019,22 @@ pub(crate) mod items {
             self.rate_control_modes = rate_control_modes;
             self
         }
+        #[inline]
         pub fn max_rate_control_layers(mut self, max_rate_control_layers: u32) -> Self {
             self.max_rate_control_layers = max_rate_control_layers;
             self
         }
+        #[inline]
         pub fn max_bitrate(mut self, max_bitrate: u64) -> Self {
             self.max_bitrate = max_bitrate;
             self
         }
+        #[inline]
         pub fn max_quality_levels(mut self, max_quality_levels: u32) -> Self {
             self.max_quality_levels = max_quality_levels;
             self
         }
+        #[inline]
         pub fn encode_input_picture_granularity(
             mut self,
             encode_input_picture_granularity: vk::Extent2D,
@@ -1004,6 +1042,7 @@ pub(crate) mod items {
             self.encode_input_picture_granularity = encode_input_picture_granularity;
             self
         }
+        #[inline]
         pub fn supported_encode_feedback_flags(
             mut self,
             supported_encode_feedback_flags: vk::VideoEncodeFeedbackFlagsKHR,

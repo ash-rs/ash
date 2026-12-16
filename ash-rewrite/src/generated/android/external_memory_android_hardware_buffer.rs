@@ -99,6 +99,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAndroidHardwareBufferPropertiesANDROID.html) · Device Function
+    #[inline]
     pub unsafe fn get_android_hardware_buffer_properties(
         &self,
         buffer: *const vk::AHardwareBuffer,
@@ -108,6 +109,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryAndroidHardwareBufferANDROID.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_android_hardware_buffer(
         &self,
         info: &vk::MemoryGetAndroidHardwareBufferInfoANDROID<'_>,
@@ -150,6 +152,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportAndroidHardwareBufferInfoANDROID<'a> {
+        #[inline]
         pub fn buffer(mut self, buffer: *mut vk::AHardwareBuffer) -> Self {
             self.buffer = buffer;
             self
@@ -184,6 +187,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidHardwareBufferUsageANDROID<'a> {
+        #[inline]
         pub fn android_hardware_buffer_usage(
             mut self,
             android_hardware_buffer_usage: u64,
@@ -221,10 +225,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidHardwareBufferPropertiesANDROID<'a> {
+        #[inline]
         pub fn allocation_size(mut self, allocation_size: vk::DeviceSize) -> Self {
             self.allocation_size = allocation_size;
             self
         }
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
@@ -258,6 +264,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryGetAndroidHardwareBufferInfoANDROID<'a> {
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
@@ -307,14 +314,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidHardwareBufferFormatPropertiesANDROID<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn external_format(mut self, external_format: u64) -> Self {
             self.external_format = external_format;
             self
         }
+        #[inline]
         pub fn format_features(
             mut self,
             format_features: vk::FormatFeatureFlags,
@@ -322,6 +332,7 @@ pub(crate) mod items {
             self.format_features = format_features;
             self
         }
+        #[inline]
         pub fn sampler_ycbcr_conversion_components(
             mut self,
             sampler_ycbcr_conversion_components: vk::ComponentMapping,
@@ -329,6 +340,7 @@ pub(crate) mod items {
             self.sampler_ycbcr_conversion_components = sampler_ycbcr_conversion_components;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_model(
             mut self,
             suggested_ycbcr_model: vk::SamplerYcbcrModelConversion,
@@ -336,6 +348,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_range(
             mut self,
             suggested_ycbcr_range: vk::SamplerYcbcrRange,
@@ -343,6 +356,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_range = suggested_ycbcr_range;
             self
         }
+        #[inline]
         pub fn suggested_x_chroma_offset(
             mut self,
             suggested_x_chroma_offset: vk::ChromaLocation,
@@ -350,6 +364,7 @@ pub(crate) mod items {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
+        #[inline]
         pub fn suggested_y_chroma_offset(
             mut self,
             suggested_y_chroma_offset: vk::ChromaLocation,
@@ -394,6 +409,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalFormatANDROID<'a> {
+        #[inline]
         pub fn external_format(mut self, external_format: u64) -> Self {
             self.external_format = external_format;
             self
@@ -443,14 +459,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidHardwareBufferFormatProperties2ANDROID<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn external_format(mut self, external_format: u64) -> Self {
             self.external_format = external_format;
             self
         }
+        #[inline]
         pub fn format_features(
             mut self,
             format_features: vk::FormatFeatureFlags2,
@@ -458,6 +477,7 @@ pub(crate) mod items {
             self.format_features = format_features;
             self
         }
+        #[inline]
         pub fn sampler_ycbcr_conversion_components(
             mut self,
             sampler_ycbcr_conversion_components: vk::ComponentMapping,
@@ -465,6 +485,7 @@ pub(crate) mod items {
             self.sampler_ycbcr_conversion_components = sampler_ycbcr_conversion_components;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_model(
             mut self,
             suggested_ycbcr_model: vk::SamplerYcbcrModelConversion,
@@ -472,6 +493,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_range(
             mut self,
             suggested_ycbcr_range: vk::SamplerYcbcrRange,
@@ -479,6 +501,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_range = suggested_ycbcr_range;
             self
         }
+        #[inline]
         pub fn suggested_x_chroma_offset(
             mut self,
             suggested_x_chroma_offset: vk::ChromaLocation,
@@ -486,6 +509,7 @@ pub(crate) mod items {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
+        #[inline]
         pub fn suggested_y_chroma_offset(
             mut self,
             suggested_y_chroma_offset: vk::ChromaLocation,

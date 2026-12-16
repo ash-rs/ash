@@ -109,6 +109,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateValidationCacheEXT.html) · Device Function
+    #[inline]
     pub unsafe fn create_validation_cache(
         &self,
         create_info: &vk::ValidationCacheCreateInfoEXT<'_>,
@@ -129,6 +130,7 @@ impl Device {
             .assume_init_on_success(validation_cache)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyValidationCacheEXT.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_validation_cache(
         &self,
         validation_cache: vk::ValidationCacheEXT,
@@ -146,6 +148,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetValidationCacheDataEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_validation_cache_data(
         &self,
         validation_cache: vk::ValidationCacheEXT,
@@ -160,6 +163,7 @@ impl Device {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkMergeValidationCachesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn merge_validation_caches(
         &self,
         dst_cache: vk::ValidationCacheEXT,
@@ -209,10 +213,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ValidationCacheCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ValidationCacheCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn initial_data(mut self, initial_data: &'a [u8]) -> Self {
             self.initial_data_size = initial_data.len() as _;
             self.p_initial_data = initial_data.as_ptr().cast();
@@ -251,6 +257,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShaderModuleValidationCacheCreateInfoEXT<'a> {
+        #[inline]
         pub fn validation_cache(
             mut self,
             validation_cache: vk::ValidationCacheEXT,

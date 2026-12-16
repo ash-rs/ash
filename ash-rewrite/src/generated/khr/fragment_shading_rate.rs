@@ -154,6 +154,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetFragmentShadingRateKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_fragment_shading_rate(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -219,6 +220,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFragmentShadingRatesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_fragment_shading_rates_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -235,6 +237,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFragmentShadingRatesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_fragment_shading_rates(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -286,6 +289,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FragmentShadingRateAttachmentInfoKHR<'a> {
+        #[inline]
         pub fn fragment_shading_rate_attachment(
             mut self,
             fragment_shading_rate_attachment: &'a vk::AttachmentReference2<'a>,
@@ -293,6 +297,7 @@ pub(crate) mod items {
             self.p_fragment_shading_rate_attachment = fragment_shading_rate_attachment;
             self
         }
+        #[inline]
         pub fn shading_rate_attachment_texel_size(
             mut self,
             shading_rate_attachment_texel_size: vk::Extent2D,
@@ -333,10 +338,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineFragmentShadingRateStateCreateInfoKHR<'a> {
+        #[inline]
         pub fn fragment_size(mut self, fragment_size: vk::Extent2D) -> Self {
             self.fragment_size = fragment_size;
             self
         }
+        #[inline]
         pub fn combiner_ops(
             mut self,
             combiner_ops: [vk::FragmentShadingRateCombinerOpKHR; 2 as _],
@@ -381,6 +388,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentShadingRateFeaturesKHR<'a> {
+        #[inline]
         pub fn pipeline_fragment_shading_rate(
             mut self,
             pipeline_fragment_shading_rate: bool,
@@ -388,6 +396,7 @@ pub(crate) mod items {
             self.pipeline_fragment_shading_rate = pipeline_fragment_shading_rate.into();
             self
         }
+        #[inline]
         pub fn primitive_fragment_shading_rate(
             mut self,
             primitive_fragment_shading_rate: bool,
@@ -396,6 +405,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn attachment_fragment_shading_rate(
             mut self,
             attachment_fragment_shading_rate: bool,
@@ -467,6 +477,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentShadingRatePropertiesKHR<'a> {
+        #[inline]
         pub fn min_fragment_shading_rate_attachment_texel_size(
             mut self,
             min_fragment_shading_rate_attachment_texel_size: vk::Extent2D,
@@ -474,6 +485,7 @@ pub(crate) mod items {
             self.min_fragment_shading_rate_attachment_texel_size = min_fragment_shading_rate_attachment_texel_size;
             self
         }
+        #[inline]
         pub fn max_fragment_shading_rate_attachment_texel_size(
             mut self,
             max_fragment_shading_rate_attachment_texel_size: vk::Extent2D,
@@ -481,6 +493,7 @@ pub(crate) mod items {
             self.max_fragment_shading_rate_attachment_texel_size = max_fragment_shading_rate_attachment_texel_size;
             self
         }
+        #[inline]
         pub fn max_fragment_shading_rate_attachment_texel_size_aspect_ratio(
             mut self,
             max_fragment_shading_rate_attachment_texel_size_aspect_ratio: u32,
@@ -488,6 +501,7 @@ pub(crate) mod items {
             self.max_fragment_shading_rate_attachment_texel_size_aspect_ratio = max_fragment_shading_rate_attachment_texel_size_aspect_ratio;
             self
         }
+        #[inline]
         pub fn primitive_fragment_shading_rate_with_multiple_viewports(
             mut self,
             primitive_fragment_shading_rate_with_multiple_viewports: bool,
@@ -496,6 +510,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn layered_shading_rate_attachments(
             mut self,
             layered_shading_rate_attachments: bool,
@@ -504,6 +519,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_non_trivial_combiner_ops(
             mut self,
             fragment_shading_rate_non_trivial_combiner_ops: bool,
@@ -512,10 +528,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn max_fragment_size(mut self, max_fragment_size: vk::Extent2D) -> Self {
             self.max_fragment_size = max_fragment_size;
             self
         }
+        #[inline]
         pub fn max_fragment_size_aspect_ratio(
             mut self,
             max_fragment_size_aspect_ratio: u32,
@@ -523,6 +541,7 @@ pub(crate) mod items {
             self.max_fragment_size_aspect_ratio = max_fragment_size_aspect_ratio;
             self
         }
+        #[inline]
         pub fn max_fragment_shading_rate_coverage_samples(
             mut self,
             max_fragment_shading_rate_coverage_samples: u32,
@@ -530,6 +549,7 @@ pub(crate) mod items {
             self.max_fragment_shading_rate_coverage_samples = max_fragment_shading_rate_coverage_samples;
             self
         }
+        #[inline]
         pub fn max_fragment_shading_rate_rasterization_samples(
             mut self,
             max_fragment_shading_rate_rasterization_samples: vk::SampleCountFlagBits,
@@ -537,6 +557,7 @@ pub(crate) mod items {
             self.max_fragment_shading_rate_rasterization_samples = max_fragment_shading_rate_rasterization_samples;
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_shader_depth_stencil_writes(
             mut self,
             fragment_shading_rate_with_shader_depth_stencil_writes: bool,
@@ -545,6 +566,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_sample_mask(
             mut self,
             fragment_shading_rate_with_sample_mask: bool,
@@ -553,6 +575,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_shader_sample_mask(
             mut self,
             fragment_shading_rate_with_shader_sample_mask: bool,
@@ -561,6 +584,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_conservative_rasterization(
             mut self,
             fragment_shading_rate_with_conservative_rasterization: bool,
@@ -569,6 +593,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_fragment_shader_interlock(
             mut self,
             fragment_shading_rate_with_fragment_shader_interlock: bool,
@@ -577,6 +602,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_with_custom_sample_locations(
             mut self,
             fragment_shading_rate_with_custom_sample_locations: bool,
@@ -585,6 +611,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn fragment_shading_rate_strict_multiply_combiner(
             mut self,
             fragment_shading_rate_strict_multiply_combiner: bool,
@@ -623,10 +650,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentShadingRateKHR<'a> {
+        #[inline]
         pub fn sample_counts(mut self, sample_counts: vk::SampleCountFlags) -> Self {
             self.sample_counts = sample_counts;
             self
         }
+        #[inline]
         pub fn fragment_size(mut self, fragment_size: vk::Extent2D) -> Self {
             self.fragment_size = fragment_size;
             self
@@ -666,14 +695,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderingFragmentShadingRateAttachmentInfoKHR<'a> {
+        #[inline]
         pub fn image_view(mut self, image_view: vk::ImageView) -> Self {
             self.image_view = image_view;
             self
         }
+        #[inline]
         pub fn image_layout(mut self, image_layout: vk::ImageLayout) -> Self {
             self.image_layout = image_layout;
             self
         }
+        #[inline]
         pub fn shading_rate_attachment_texel_size(
             mut self,
             shading_rate_attachment_texel_size: vk::Extent2D,

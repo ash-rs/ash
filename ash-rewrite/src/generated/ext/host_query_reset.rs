@@ -62,6 +62,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkResetQueryPool.html) · Device Function
+    #[inline]
     pub unsafe fn reset_query_pool(
         &self,
         query_pool: vk::QueryPool,

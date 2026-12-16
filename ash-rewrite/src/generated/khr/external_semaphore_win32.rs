@@ -79,6 +79,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreWin32HandleKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_semaphore_win32_handle(
         &self,
         get_win32_handle_info: &vk::SemaphoreGetWin32HandleInfoKHR<'_>,
@@ -94,6 +95,7 @@ impl Device {
             .assume_init_on_success(handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkImportSemaphoreWin32HandleKHR.html) · Device Function
+    #[inline]
     pub unsafe fn import_semaphore_win32_handle(
         &self,
         import_semaphore_win32_handle_info: &vk::ImportSemaphoreWin32HandleInfoKHR<'_>,
@@ -144,14 +146,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportSemaphoreWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::SemaphoreImportFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,
@@ -159,10 +164,12 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: vk::HANDLE) -> Self {
             self.handle = handle;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -201,14 +208,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportSemaphoreWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn attributes(mut self, attributes: *const vk::SECURITY_ATTRIBUTES) -> Self {
             self.p_attributes = attributes;
             self
         }
+        #[inline]
         pub fn dw_access(mut self, dw_access: vk::DWORD) -> Self {
             self.dw_access = dw_access;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -248,6 +258,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> D3D12FenceSubmitInfoKHR<'a> {
+        #[inline]
         pub fn wait_semaphore_values(
             mut self,
             wait_semaphore_values: &'a [u64],
@@ -256,6 +267,7 @@ pub(crate) mod items {
             self.p_wait_semaphore_values = wait_semaphore_values.as_ptr();
             self
         }
+        #[inline]
         pub fn signal_semaphore_values(
             mut self,
             signal_semaphore_values: &'a [u64],
@@ -294,10 +306,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SemaphoreGetWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,

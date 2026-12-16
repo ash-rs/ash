@@ -100,6 +100,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageViewHandleNVX.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_view_handle(
         &self,
         info: &vk::ImageViewHandleInfoNVX<'_>,
@@ -107,6 +108,7 @@ impl Device {
         (self.fp.get_image_view_handle)(self.handle, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageViewHandle64NVX.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_view_handle64(
         &self,
         info: &vk::ImageViewHandleInfoNVX<'_>,
@@ -114,6 +116,7 @@ impl Device {
         (self.fp.get_image_view_handle64)(self.handle, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageViewAddressNVX.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_view_address(
         &self,
         image_view: vk::ImageView,
@@ -122,6 +125,7 @@ impl Device {
         (self.fp.get_image_view_address)(self.handle, image_view, properties).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceCombinedImageSamplerIndexNVX.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_combined_image_sampler_index(
         &self,
         image_view_index: u64,
@@ -169,14 +173,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewHandleInfoNVX<'a> {
+        #[inline]
         pub fn image_view(mut self, image_view: vk::ImageView) -> Self {
             self.image_view = image_view;
             self
         }
+        #[inline]
         pub fn descriptor_type(mut self, descriptor_type: vk::DescriptorType) -> Self {
             self.descriptor_type = descriptor_type;
             self
         }
+        #[inline]
         pub fn sampler(mut self, sampler: vk::Sampler) -> Self {
             self.sampler = sampler;
             self
@@ -211,10 +218,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewAddressPropertiesNVX<'a> {
+        #[inline]
         pub fn device_address(mut self, device_address: vk::DeviceAddress) -> Self {
             self.device_address = device_address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self

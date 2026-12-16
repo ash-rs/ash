@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM<'a> {
+        #[inline]
         pub fn cooperative_matrix_conversion(
             mut self,
             cooperative_matrix_conversion: bool,

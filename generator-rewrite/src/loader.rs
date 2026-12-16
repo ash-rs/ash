@@ -169,6 +169,7 @@ pub fn generate_code(ctx: &Context, codemap: &mut CodeMap) {
                         #[doc = #manual_page]
                         #deprecated
                         #attributes
+                        #[inline]
                         pub #safety fn #name #generics(#inputs) #output { #content }
                     }
                 },

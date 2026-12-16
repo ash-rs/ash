@@ -513,6 +513,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetTessellationDomainOriginEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_tessellation_domain_origin(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -521,6 +522,7 @@ impl Device {
         (self.fp.cmd_set_tessellation_domain_origin)(command_buffer, domain_origin)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClampEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clamp_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -529,6 +531,7 @@ impl Device {
         (self.fp.cmd_set_depth_clamp_enable)(command_buffer, depth_clamp_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPolygonModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_polygon_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -537,6 +540,7 @@ impl Device {
         (self.fp.cmd_set_polygon_mode)(command_buffer, polygon_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizationSamplesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterization_samples(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -545,6 +549,7 @@ impl Device {
         (self.fp.cmd_set_rasterization_samples)(command_buffer, rasterization_samples)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetSampleMaskEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_sample_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -554,6 +559,7 @@ impl Device {
         (self.fp.cmd_set_sample_mask)(command_buffer, samples, sample_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetAlphaToCoverageEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_alpha_to_coverage_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -567,6 +573,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetAlphaToOneEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_alpha_to_one_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -575,6 +582,7 @@ impl Device {
         (self.fp.cmd_set_alpha_to_one_enable)(command_buffer, alpha_to_one_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLogicOpEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_logic_op_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -583,6 +591,7 @@ impl Device {
         (self.fp.cmd_set_logic_op_enable)(command_buffer, logic_op_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -599,6 +608,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendEquationEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_equation(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -615,6 +625,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorWriteMaskEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_write_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -631,6 +642,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizationStreamEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterization_stream(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -639,6 +651,7 @@ impl Device {
         (self.fp.cmd_set_rasterization_stream)(command_buffer, rasterization_stream)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetConservativeRasterizationModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_conservative_rasterization_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -652,6 +665,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetExtraPrimitiveOverestimationSizeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_extra_primitive_overestimation_size(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -665,6 +679,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClipEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clip_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -673,6 +688,7 @@ impl Device {
         (self.fp.cmd_set_depth_clip_enable)(command_buffer, depth_clip_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetSampleLocationsEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_sample_locations_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -686,6 +702,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendAdvancedEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_advanced(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -702,6 +719,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetProvokingVertexModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_provoking_vertex_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -710,6 +728,7 @@ impl Device {
         (self.fp.cmd_set_provoking_vertex_mode)(command_buffer, provoking_vertex_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLineRasterizationModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_line_rasterization_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -720,6 +739,7 @@ impl Device {
             .cmd_set_line_rasterization_mode)(command_buffer, line_rasterization_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLineStippleEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_line_stipple_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -728,6 +748,7 @@ impl Device {
         (self.fp.cmd_set_line_stipple_enable)(command_buffer, stippled_line_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClipNegativeOneToOneEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clip_negative_one_to_one(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -741,6 +762,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportWScalingEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_w_scaling_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -754,6 +776,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportSwizzleNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_swizzle(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -770,6 +793,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageToColorEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_to_color_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -783,6 +807,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageToColorLocationNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_to_color_location(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -796,6 +821,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationModeNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -806,6 +832,7 @@ impl Device {
             .cmd_set_coverage_modulation_mode)(command_buffer, coverage_modulation_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationTableEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_table_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -819,6 +846,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationTableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_table(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -833,6 +861,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetShadingRateImageEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_shading_rate_image_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -846,6 +875,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageReductionModeNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_reduction_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -856,6 +886,7 @@ impl Device {
             .cmd_set_coverage_reduction_mode)(command_buffer, coverage_reduction_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRepresentativeFragmentTestEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_representative_fragment_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -963,6 +994,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedDynamicState3FeaturesEXT<'a> {
+        #[inline]
         pub fn extended_dynamic_state3_tessellation_domain_origin(
             mut self,
             extended_dynamic_state3_tessellation_domain_origin: bool,
@@ -971,6 +1003,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_depth_clamp_enable(
             mut self,
             extended_dynamic_state3_depth_clamp_enable: bool,
@@ -979,6 +1012,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_polygon_mode(
             mut self,
             extended_dynamic_state3_polygon_mode: bool,
@@ -987,6 +1021,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_rasterization_samples(
             mut self,
             extended_dynamic_state3_rasterization_samples: bool,
@@ -995,6 +1030,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_sample_mask(
             mut self,
             extended_dynamic_state3_sample_mask: bool,
@@ -1003,6 +1039,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_alpha_to_coverage_enable(
             mut self,
             extended_dynamic_state3_alpha_to_coverage_enable: bool,
@@ -1011,6 +1048,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_alpha_to_one_enable(
             mut self,
             extended_dynamic_state3_alpha_to_one_enable: bool,
@@ -1019,6 +1057,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_logic_op_enable(
             mut self,
             extended_dynamic_state3_logic_op_enable: bool,
@@ -1027,6 +1066,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_color_blend_enable(
             mut self,
             extended_dynamic_state3_color_blend_enable: bool,
@@ -1035,6 +1075,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_color_blend_equation(
             mut self,
             extended_dynamic_state3_color_blend_equation: bool,
@@ -1043,6 +1084,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_color_write_mask(
             mut self,
             extended_dynamic_state3_color_write_mask: bool,
@@ -1051,6 +1093,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_rasterization_stream(
             mut self,
             extended_dynamic_state3_rasterization_stream: bool,
@@ -1059,6 +1102,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_conservative_rasterization_mode(
             mut self,
             extended_dynamic_state3_conservative_rasterization_mode: bool,
@@ -1067,6 +1111,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_extra_primitive_overestimation_size(
             mut self,
             extended_dynamic_state3_extra_primitive_overestimation_size: bool,
@@ -1075,6 +1120,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_depth_clip_enable(
             mut self,
             extended_dynamic_state3_depth_clip_enable: bool,
@@ -1083,6 +1129,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_sample_locations_enable(
             mut self,
             extended_dynamic_state3_sample_locations_enable: bool,
@@ -1091,6 +1138,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_color_blend_advanced(
             mut self,
             extended_dynamic_state3_color_blend_advanced: bool,
@@ -1099,6 +1147,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_provoking_vertex_mode(
             mut self,
             extended_dynamic_state3_provoking_vertex_mode: bool,
@@ -1107,6 +1156,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_line_rasterization_mode(
             mut self,
             extended_dynamic_state3_line_rasterization_mode: bool,
@@ -1115,6 +1165,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_line_stipple_enable(
             mut self,
             extended_dynamic_state3_line_stipple_enable: bool,
@@ -1123,6 +1174,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_depth_clip_negative_one_to_one(
             mut self,
             extended_dynamic_state3_depth_clip_negative_one_to_one: bool,
@@ -1131,6 +1183,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_viewport_w_scaling_enable(
             mut self,
             extended_dynamic_state3_viewport_w_scaling_enable: bool,
@@ -1139,6 +1192,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_viewport_swizzle(
             mut self,
             extended_dynamic_state3_viewport_swizzle: bool,
@@ -1147,6 +1201,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_to_color_enable(
             mut self,
             extended_dynamic_state3_coverage_to_color_enable: bool,
@@ -1155,6 +1210,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_to_color_location(
             mut self,
             extended_dynamic_state3_coverage_to_color_location: bool,
@@ -1163,6 +1219,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_modulation_mode(
             mut self,
             extended_dynamic_state3_coverage_modulation_mode: bool,
@@ -1171,6 +1228,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_modulation_table_enable(
             mut self,
             extended_dynamic_state3_coverage_modulation_table_enable: bool,
@@ -1179,6 +1237,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_modulation_table(
             mut self,
             extended_dynamic_state3_coverage_modulation_table: bool,
@@ -1187,6 +1246,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_coverage_reduction_mode(
             mut self,
             extended_dynamic_state3_coverage_reduction_mode: bool,
@@ -1195,6 +1255,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_representative_fragment_test_enable(
             mut self,
             extended_dynamic_state3_representative_fragment_test_enable: bool,
@@ -1203,6 +1264,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state3_shading_rate_image_enable(
             mut self,
             extended_dynamic_state3_shading_rate_image_enable: bool,
@@ -1242,6 +1304,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedDynamicState3PropertiesEXT<'a> {
+        #[inline]
         pub fn dynamic_primitive_topology_unrestricted(
             mut self,
             dynamic_primitive_topology_unrestricted: bool,
@@ -1267,6 +1330,7 @@ pub(crate) mod items {
     unsafe impl Send for ColorBlendEquationEXT {}
     unsafe impl Sync for ColorBlendEquationEXT {}
     impl ColorBlendEquationEXT {
+        #[inline]
         pub fn src_color_blend_factor(
             mut self,
             src_color_blend_factor: vk::BlendFactor,
@@ -1274,6 +1338,7 @@ pub(crate) mod items {
             self.src_color_blend_factor = src_color_blend_factor;
             self
         }
+        #[inline]
         pub fn dst_color_blend_factor(
             mut self,
             dst_color_blend_factor: vk::BlendFactor,
@@ -1281,10 +1346,12 @@ pub(crate) mod items {
             self.dst_color_blend_factor = dst_color_blend_factor;
             self
         }
+        #[inline]
         pub fn color_blend_op(mut self, color_blend_op: vk::BlendOp) -> Self {
             self.color_blend_op = color_blend_op;
             self
         }
+        #[inline]
         pub fn src_alpha_blend_factor(
             mut self,
             src_alpha_blend_factor: vk::BlendFactor,
@@ -1292,6 +1359,7 @@ pub(crate) mod items {
             self.src_alpha_blend_factor = src_alpha_blend_factor;
             self
         }
+        #[inline]
         pub fn dst_alpha_blend_factor(
             mut self,
             dst_alpha_blend_factor: vk::BlendFactor,
@@ -1299,6 +1367,7 @@ pub(crate) mod items {
             self.dst_alpha_blend_factor = dst_alpha_blend_factor;
             self
         }
+        #[inline]
         pub fn alpha_blend_op(mut self, alpha_blend_op: vk::BlendOp) -> Self {
             self.alpha_blend_op = alpha_blend_op;
             self
@@ -1319,22 +1388,27 @@ pub(crate) mod items {
     unsafe impl Send for ColorBlendAdvancedEXT {}
     unsafe impl Sync for ColorBlendAdvancedEXT {}
     impl ColorBlendAdvancedEXT {
+        #[inline]
         pub fn advanced_blend_op(mut self, advanced_blend_op: vk::BlendOp) -> Self {
             self.advanced_blend_op = advanced_blend_op;
             self
         }
+        #[inline]
         pub fn src_premultiplied(mut self, src_premultiplied: bool) -> Self {
             self.src_premultiplied = src_premultiplied.into();
             self
         }
+        #[inline]
         pub fn dst_premultiplied(mut self, dst_premultiplied: bool) -> Self {
             self.dst_premultiplied = dst_premultiplied.into();
             self
         }
+        #[inline]
         pub fn blend_overlap(mut self, blend_overlap: vk::BlendOverlapEXT) -> Self {
             self.blend_overlap = blend_overlap;
             self
         }
+        #[inline]
         pub fn clamp_results(mut self, clamp_results: bool) -> Self {
             self.clamp_results = clamp_results.into();
             self

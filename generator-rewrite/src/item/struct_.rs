@@ -344,6 +344,7 @@ impl Code for Struct {
                         let generics = generic_params.map(|params| quote! { <#params> });
                         quote! {
                            #attributes
+                           #[inline]
                            pub #safety fn #name #generics(#inputs) #output { #content }
                         }
                     },

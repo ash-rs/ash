@@ -77,6 +77,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseSwapchainImagesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn release_swapchain_images(
         &self,
         release_info: &vk::ReleaseSwapchainImagesInfoKHR<'_>,
@@ -118,6 +119,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSwapchainMaintenance1FeaturesKHR<'a> {
+        #[inline]
         pub fn swapchain_maintenance1(mut self, swapchain_maintenance1: bool) -> Self {
             self.swapchain_maintenance1 = swapchain_maintenance1.into();
             self
@@ -154,6 +156,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainPresentFenceInfoKHR<'a> {
+        #[inline]
         pub fn fences(mut self, fences: &'a [vk::Fence]) -> Self {
             self.swapchain_count = fences.len() as _;
             self.p_fences = fences.as_ptr();
@@ -191,6 +194,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainPresentModesCreateInfoKHR<'a> {
+        #[inline]
         pub fn present_modes(mut self, present_modes: &'a [vk::PresentModeKHR]) -> Self {
             self.present_mode_count = present_modes.len() as _;
             self.p_present_modes = present_modes.as_ptr();
@@ -227,6 +231,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainPresentModeInfoKHR<'a> {
+        #[inline]
         pub fn present_modes(mut self, present_modes: &'a [vk::PresentModeKHR]) -> Self {
             self.swapchain_count = present_modes.len() as _;
             self.p_present_modes = present_modes.as_ptr();
@@ -266,6 +271,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainPresentScalingCreateInfoKHR<'a> {
+        #[inline]
         pub fn scaling_behavior(
             mut self,
             scaling_behavior: vk::PresentScalingFlagsKHR,
@@ -273,6 +279,7 @@ pub(crate) mod items {
             self.scaling_behavior = scaling_behavior;
             self
         }
+        #[inline]
         pub fn present_gravity_x(
             mut self,
             present_gravity_x: vk::PresentGravityFlagsKHR,
@@ -280,6 +287,7 @@ pub(crate) mod items {
             self.present_gravity_x = present_gravity_x;
             self
         }
+        #[inline]
         pub fn present_gravity_y(
             mut self,
             present_gravity_y: vk::PresentGravityFlagsKHR,
@@ -319,10 +327,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ReleaseSwapchainImagesInfoKHR<'a> {
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
         }
+        #[inline]
         pub fn image_indices(mut self, image_indices: &'a [u32]) -> Self {
             self.image_index_count = image_indices.len() as _;
             self.p_image_indices = image_indices.as_ptr();

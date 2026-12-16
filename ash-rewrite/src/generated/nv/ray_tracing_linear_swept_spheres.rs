@@ -107,10 +107,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryLinearSweptSpheresDataNV<'a> {
+        #[inline]
         pub fn vertex_format(mut self, vertex_format: vk::Format) -> Self {
             self.vertex_format = vertex_format;
             self
         }
+        #[inline]
         pub fn vertex_data(
             mut self,
             vertex_data: vk::DeviceOrHostAddressConstKHR,
@@ -118,14 +120,17 @@ pub(crate) mod items {
             self.vertex_data = vertex_data;
             self
         }
+        #[inline]
         pub fn vertex_stride(mut self, vertex_stride: vk::DeviceSize) -> Self {
             self.vertex_stride = vertex_stride;
             self
         }
+        #[inline]
         pub fn radius_format(mut self, radius_format: vk::Format) -> Self {
             self.radius_format = radius_format;
             self
         }
+        #[inline]
         pub fn radius_data(
             mut self,
             radius_data: vk::DeviceOrHostAddressConstKHR,
@@ -133,14 +138,17 @@ pub(crate) mod items {
             self.radius_data = radius_data;
             self
         }
+        #[inline]
         pub fn radius_stride(mut self, radius_stride: vk::DeviceSize) -> Self {
             self.radius_stride = radius_stride;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_data(
             mut self,
             index_data: vk::DeviceOrHostAddressConstKHR,
@@ -148,10 +156,12 @@ pub(crate) mod items {
             self.index_data = index_data;
             self
         }
+        #[inline]
         pub fn index_stride(mut self, index_stride: vk::DeviceSize) -> Self {
             self.index_stride = index_stride;
             self
         }
+        #[inline]
         pub fn indexing_mode(
             mut self,
             indexing_mode: vk::RayTracingLssIndexingModeNV,
@@ -159,6 +169,7 @@ pub(crate) mod items {
             self.indexing_mode = indexing_mode;
             self
         }
+        #[inline]
         pub fn end_caps_mode(
             mut self,
             end_caps_mode: vk::RayTracingLssPrimitiveEndCapsModeNV,
@@ -213,10 +224,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometrySpheresDataNV<'a> {
+        #[inline]
         pub fn vertex_format(mut self, vertex_format: vk::Format) -> Self {
             self.vertex_format = vertex_format;
             self
         }
+        #[inline]
         pub fn vertex_data(
             mut self,
             vertex_data: vk::DeviceOrHostAddressConstKHR,
@@ -224,14 +237,17 @@ pub(crate) mod items {
             self.vertex_data = vertex_data;
             self
         }
+        #[inline]
         pub fn vertex_stride(mut self, vertex_stride: vk::DeviceSize) -> Self {
             self.vertex_stride = vertex_stride;
             self
         }
+        #[inline]
         pub fn radius_format(mut self, radius_format: vk::Format) -> Self {
             self.radius_format = radius_format;
             self
         }
+        #[inline]
         pub fn radius_data(
             mut self,
             radius_data: vk::DeviceOrHostAddressConstKHR,
@@ -239,14 +255,17 @@ pub(crate) mod items {
             self.radius_data = radius_data;
             self
         }
+        #[inline]
         pub fn radius_stride(mut self, radius_stride: vk::DeviceSize) -> Self {
             self.radius_stride = radius_stride;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_data(
             mut self,
             index_data: vk::DeviceOrHostAddressConstKHR,
@@ -254,6 +273,7 @@ pub(crate) mod items {
             self.index_data = index_data;
             self
         }
+        #[inline]
         pub fn index_stride(mut self, index_stride: vk::DeviceSize) -> Self {
             self.index_stride = index_stride;
             self
@@ -293,10 +313,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV<'a> {
+        #[inline]
         pub fn spheres(mut self, spheres: bool) -> Self {
             self.spheres = spheres.into();
             self
         }
+        #[inline]
         pub fn linear_swept_spheres(mut self, linear_swept_spheres: bool) -> Self {
             self.linear_swept_spheres = linear_swept_spheres.into();
             self

@@ -302,6 +302,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateTensorARM.html) · Device Function
+    #[inline]
     pub unsafe fn create_tensor(
         &self,
         create_info: &vk::TensorCreateInfoARM<'_>,
@@ -322,6 +323,7 @@ impl Device {
             .assume_init_on_success(tensor)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyTensorARM.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_tensor(
         &self,
         tensor: vk::TensorARM,
@@ -339,6 +341,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateTensorViewARM.html) · Device Function
+    #[inline]
     pub unsafe fn create_tensor_view(
         &self,
         create_info: &vk::TensorViewCreateInfoARM<'_>,
@@ -359,6 +362,7 @@ impl Device {
             .assume_init_on_success(view)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyTensorViewARM.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_tensor_view(
         &self,
         tensor_view: vk::TensorViewARM,
@@ -376,6 +380,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetTensorMemoryRequirementsARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_tensor_memory_requirements(
         &self,
         info: &vk::TensorMemoryRequirementsInfoARM<'_>,
@@ -384,6 +389,7 @@ impl Device {
         (self.fp.get_tensor_memory_requirements)(self.handle, info, memory_requirements)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindTensorMemoryARM.html) · Device Function
+    #[inline]
     pub unsafe fn bind_tensor_memory(
         &self,
         bind_infos: &[vk::BindTensorMemoryInfoARM<'_>],
@@ -394,6 +400,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceTensorMemoryRequirementsARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_tensor_memory_requirements(
         &self,
         info: &vk::DeviceTensorMemoryRequirementsARM<'_>,
@@ -408,6 +415,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyTensorARM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_tensor(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -416,6 +424,7 @@ impl Device {
         (self.fp.cmd_copy_tensor)(command_buffer, copy_tensor_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetTensorOpaqueCaptureDescriptorDataARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_tensor_opaque_capture_descriptor_data(
         &self,
         info: &vk::TensorCaptureDescriptorDataInfoARM<'_>,
@@ -425,6 +434,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetTensorViewOpaqueCaptureDescriptorDataARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_tensor_view_opaque_capture_descriptor_data(
         &self,
         info: &vk::TensorViewCaptureDescriptorDataInfoARM<'_>,
@@ -490,6 +500,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceExternalTensorPropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_external_tensor_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -548,24 +559,29 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorDescriptionARM<'a> {
+        #[inline]
         pub fn tiling(mut self, tiling: vk::TensorTilingARM) -> Self {
             self.tiling = tiling;
             self
         }
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn dimensions(mut self, dimensions: &'a [i64]) -> Self {
             self.dimension_count = dimensions.len() as _;
             self.p_dimensions = dimensions.as_ptr();
             self
         }
+        #[inline]
         pub fn strides(mut self, strides: &'a [i64]) -> Self {
             self.dimension_count = strides.len() as _;
             self.p_strides = strides.as_ptr();
             self
         }
+        #[inline]
         pub fn usage(mut self, usage: vk::TensorUsageFlagsARM) -> Self {
             self.usage = usage;
             self
@@ -606,10 +622,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorCreateInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::TensorCreateFlagsARM) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &'a vk::TensorDescriptionARM<'a>,
@@ -617,10 +635,12 @@ pub(crate) mod items {
             self.p_description = description;
             self
         }
+        #[inline]
         pub fn sharing_mode(mut self, sharing_mode: vk::SharingMode) -> Self {
             self.sharing_mode = sharing_mode;
             self
         }
+        #[inline]
         pub fn queue_family_indices(mut self, queue_family_indices: &'a [u32]) -> Self {
             self.queue_family_index_count = queue_family_indices.len() as _;
             self.p_queue_family_indices = queue_family_indices.as_ptr();
@@ -654,6 +674,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorMemoryRequirementsInfoARM<'a> {
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
@@ -690,14 +711,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindTensorMemoryInfoARM<'a> {
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
@@ -734,6 +758,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> WriteDescriptorSetTensorARM<'a> {
+        #[inline]
         pub fn tensor_views(mut self, tensor_views: &'a [vk::TensorViewARM]) -> Self {
             self.tensor_view_count = tensor_views.len() as _;
             self.p_tensor_views = tensor_views.as_ptr();
@@ -771,6 +796,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorFormatPropertiesARM<'a> {
+        #[inline]
         pub fn optimal_tiling_tensor_features(
             mut self,
             optimal_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -778,6 +804,7 @@ pub(crate) mod items {
             self.optimal_tiling_tensor_features = optimal_tiling_tensor_features;
             self
         }
+        #[inline]
         pub fn linear_tiling_tensor_features(
             mut self,
             linear_tiling_tensor_features: vk::FormatFeatureFlags2,
@@ -839,6 +866,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTensorPropertiesARM<'a> {
+        #[inline]
         pub fn max_tensor_dimension_count(
             mut self,
             max_tensor_dimension_count: u32,
@@ -846,10 +874,12 @@ pub(crate) mod items {
             self.max_tensor_dimension_count = max_tensor_dimension_count;
             self
         }
+        #[inline]
         pub fn max_tensor_elements(mut self, max_tensor_elements: u64) -> Self {
             self.max_tensor_elements = max_tensor_elements;
             self
         }
+        #[inline]
         pub fn max_per_dimension_tensor_elements(
             mut self,
             max_per_dimension_tensor_elements: u64,
@@ -857,14 +887,17 @@ pub(crate) mod items {
             self.max_per_dimension_tensor_elements = max_per_dimension_tensor_elements;
             self
         }
+        #[inline]
         pub fn max_tensor_stride(mut self, max_tensor_stride: i64) -> Self {
             self.max_tensor_stride = max_tensor_stride;
             self
         }
+        #[inline]
         pub fn max_tensor_size(mut self, max_tensor_size: u64) -> Self {
             self.max_tensor_size = max_tensor_size;
             self
         }
+        #[inline]
         pub fn max_tensor_shader_access_array_length(
             mut self,
             max_tensor_shader_access_array_length: u32,
@@ -872,6 +905,7 @@ pub(crate) mod items {
             self.max_tensor_shader_access_array_length = max_tensor_shader_access_array_length;
             self
         }
+        #[inline]
         pub fn max_tensor_shader_access_size(
             mut self,
             max_tensor_shader_access_size: u32,
@@ -879,6 +913,7 @@ pub(crate) mod items {
             self.max_tensor_shader_access_size = max_tensor_shader_access_size;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_storage_tensors(
             mut self,
             max_descriptor_set_storage_tensors: u32,
@@ -886,6 +921,7 @@ pub(crate) mod items {
             self.max_descriptor_set_storage_tensors = max_descriptor_set_storage_tensors;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_set_storage_tensors(
             mut self,
             max_per_stage_descriptor_set_storage_tensors: u32,
@@ -893,6 +929,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_set_storage_tensors = max_per_stage_descriptor_set_storage_tensors;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_storage_tensors(
             mut self,
             max_descriptor_set_update_after_bind_storage_tensors: u32,
@@ -900,6 +937,7 @@ pub(crate) mod items {
             self.max_descriptor_set_update_after_bind_storage_tensors = max_descriptor_set_update_after_bind_storage_tensors;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_update_after_bind_storage_tensors(
             mut self,
             max_per_stage_descriptor_update_after_bind_storage_tensors: u32,
@@ -907,6 +945,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_update_after_bind_storage_tensors = max_per_stage_descriptor_update_after_bind_storage_tensors;
             self
         }
+        #[inline]
         pub fn shader_storage_tensor_array_non_uniform_indexing_native(
             mut self,
             shader_storage_tensor_array_non_uniform_indexing_native: bool,
@@ -915,6 +954,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_tensor_supported_stages(
             mut self,
             shader_tensor_supported_stages: vk::ShaderStageFlags,
@@ -963,6 +1003,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorMemoryBarrierARM<'a> {
+        #[inline]
         pub fn src_stage_mask(
             mut self,
             src_stage_mask: vk::PipelineStageFlags2,
@@ -970,10 +1011,12 @@ pub(crate) mod items {
             self.src_stage_mask = src_stage_mask;
             self
         }
+        #[inline]
         pub fn src_access_mask(mut self, src_access_mask: vk::AccessFlags2) -> Self {
             self.src_access_mask = src_access_mask;
             self
         }
+        #[inline]
         pub fn dst_stage_mask(
             mut self,
             dst_stage_mask: vk::PipelineStageFlags2,
@@ -981,18 +1024,22 @@ pub(crate) mod items {
             self.dst_stage_mask = dst_stage_mask;
             self
         }
+        #[inline]
         pub fn dst_access_mask(mut self, dst_access_mask: vk::AccessFlags2) -> Self {
             self.dst_access_mask = dst_access_mask;
             self
         }
+        #[inline]
         pub fn src_queue_family_index(mut self, src_queue_family_index: u32) -> Self {
             self.src_queue_family_index = src_queue_family_index;
             self
         }
+        #[inline]
         pub fn dst_queue_family_index(mut self, dst_queue_family_index: u32) -> Self {
             self.dst_queue_family_index = dst_queue_family_index;
             self
         }
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
@@ -1028,6 +1075,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorDependencyInfoARM<'a> {
+        #[inline]
         pub fn tensor_memory_barriers(
             mut self,
             tensor_memory_barriers: &'a [vk::TensorMemoryBarrierARM<'a>],
@@ -1078,14 +1126,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTensorFeaturesARM<'a> {
+        #[inline]
         pub fn tensor_non_packed(mut self, tensor_non_packed: bool) -> Self {
             self.tensor_non_packed = tensor_non_packed.into();
             self
         }
+        #[inline]
         pub fn shader_tensor_access(mut self, shader_tensor_access: bool) -> Self {
             self.shader_tensor_access = shader_tensor_access.into();
             self
         }
+        #[inline]
         pub fn shader_storage_tensor_array_dynamic_indexing(
             mut self,
             shader_storage_tensor_array_dynamic_indexing: bool,
@@ -1094,6 +1145,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_storage_tensor_array_non_uniform_indexing(
             mut self,
             shader_storage_tensor_array_non_uniform_indexing: bool,
@@ -1102,6 +1154,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn descriptor_binding_storage_tensor_update_after_bind(
             mut self,
             descriptor_binding_storage_tensor_update_after_bind: bool,
@@ -1110,6 +1163,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn tensors(mut self, tensors: bool) -> Self {
             self.tensors = tensors.into();
             self
@@ -1142,6 +1196,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceTensorMemoryRequirementsARM<'a> {
+        #[inline]
         pub fn create_info(
             mut self,
             create_info: &'a vk::TensorCreateInfoARM<'a>,
@@ -1183,14 +1238,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyTensorInfoARM<'a> {
+        #[inline]
         pub fn src_tensor(mut self, src_tensor: vk::TensorARM) -> Self {
             self.src_tensor = src_tensor;
             self
         }
+        #[inline]
         pub fn dst_tensor(mut self, dst_tensor: vk::TensorARM) -> Self {
             self.dst_tensor = dst_tensor;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::TensorCopyARM<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -1230,16 +1288,19 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorCopyARM<'a> {
+        #[inline]
         pub fn src_offset(mut self, src_offset: &'a [u64]) -> Self {
             self.dimension_count = src_offset.len() as _;
             self.p_src_offset = src_offset.as_ptr();
             self
         }
+        #[inline]
         pub fn dst_offset(mut self, dst_offset: &'a [u64]) -> Self {
             self.dimension_count = dst_offset.len() as _;
             self.p_dst_offset = dst_offset.as_ptr();
             self
         }
+        #[inline]
         pub fn extent(mut self, extent: &'a [u64]) -> Self {
             self.dimension_count = extent.len() as _;
             self.p_extent = extent.as_ptr();
@@ -1275,6 +1336,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryDedicatedAllocateInfoTensorARM<'a> {
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
@@ -1314,6 +1376,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorBufferTensorPropertiesARM<'a> {
+        #[inline]
         pub fn tensor_capture_replay_descriptor_data_size(
             mut self,
             tensor_capture_replay_descriptor_data_size: usize,
@@ -1321,6 +1384,7 @@ pub(crate) mod items {
             self.tensor_capture_replay_descriptor_data_size = tensor_capture_replay_descriptor_data_size;
             self
         }
+        #[inline]
         pub fn tensor_view_capture_replay_descriptor_data_size(
             mut self,
             tensor_view_capture_replay_descriptor_data_size: usize,
@@ -1328,6 +1392,7 @@ pub(crate) mod items {
             self.tensor_view_capture_replay_descriptor_data_size = tensor_view_capture_replay_descriptor_data_size;
             self
         }
+        #[inline]
         pub fn tensor_descriptor_size(mut self, tensor_descriptor_size: usize) -> Self {
             self.tensor_descriptor_size = tensor_descriptor_size;
             self
@@ -1365,6 +1430,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorBufferTensorFeaturesARM<'a> {
+        #[inline]
         pub fn descriptor_buffer_tensor_descriptors(
             mut self,
             descriptor_buffer_tensor_descriptors: bool,
@@ -1401,6 +1467,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorCaptureDescriptorDataInfoARM<'a> {
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
@@ -1433,6 +1500,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorViewCaptureDescriptorDataInfoARM<'a> {
+        #[inline]
         pub fn tensor_view(mut self, tensor_view: vk::TensorViewARM) -> Self {
             self.tensor_view = tensor_view;
             self
@@ -1467,6 +1535,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorGetTensorInfoARM<'a> {
+        #[inline]
         pub fn tensor_view(mut self, tensor_view: vk::TensorViewARM) -> Self {
             self.tensor_view = tensor_view;
             self
@@ -1505,6 +1574,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FrameBoundaryTensorsARM<'a> {
+        #[inline]
         pub fn tensors(mut self, tensors: &'a [vk::TensorARM]) -> Self {
             self.tensor_count = tensors.len() as _;
             self.p_tensors = tensors.as_ptr();
@@ -1542,10 +1612,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalTensorInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::TensorCreateFlagsARM) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &'a vk::TensorDescriptionARM<'a>,
@@ -1553,6 +1625,7 @@ pub(crate) mod items {
             self.p_description = description;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -1588,6 +1661,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalTensorPropertiesARM<'a> {
+        #[inline]
         pub fn external_memory_properties(
             mut self,
             external_memory_properties: vk::ExternalMemoryProperties,
@@ -1625,6 +1699,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalMemoryTensorCreateInfoARM<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlags,

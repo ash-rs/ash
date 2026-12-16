@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRasterizationStateRasterizationOrderAMD<'a> {
+        #[inline]
         pub fn rasterization_order(
             mut self,
             rasterization_order: vk::RasterizationOrderAMD,

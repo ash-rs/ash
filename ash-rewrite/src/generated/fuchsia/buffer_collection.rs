@@ -167,6 +167,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateBufferCollectionFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn create_buffer_collection(
         &self,
         create_info: &vk::BufferCollectionCreateInfoFUCHSIA<'_>,
@@ -187,6 +188,7 @@ impl Device {
             .assume_init_on_success(collection)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetBufferCollectionBufferConstraintsFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn set_buffer_collection_buffer_constraints(
         &self,
         collection: vk::BufferCollectionFUCHSIA,
@@ -202,6 +204,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetBufferCollectionImageConstraintsFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn set_buffer_collection_image_constraints(
         &self,
         collection: vk::BufferCollectionFUCHSIA,
@@ -217,6 +220,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyBufferCollectionFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_buffer_collection(
         &self,
         collection: vk::BufferCollectionFUCHSIA,
@@ -234,6 +238,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferCollectionPropertiesFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn get_buffer_collection_properties(
         &self,
         collection: vk::BufferCollectionFUCHSIA,
@@ -276,10 +281,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryBufferCollectionFUCHSIA<'a> {
+        #[inline]
         pub fn collection(mut self, collection: vk::BufferCollectionFUCHSIA) -> Self {
             self.collection = collection;
             self
         }
+        #[inline]
         pub fn index(mut self, index: u32) -> Self {
             self.index = index;
             self
@@ -316,10 +323,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCollectionImageCreateInfoFUCHSIA<'a> {
+        #[inline]
         pub fn collection(mut self, collection: vk::BufferCollectionFUCHSIA) -> Self {
             self.collection = collection;
             self
         }
+        #[inline]
         pub fn index(mut self, index: u32) -> Self {
             self.index = index;
             self
@@ -356,10 +365,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCollectionBufferCreateInfoFUCHSIA<'a> {
+        #[inline]
         pub fn collection(mut self, collection: vk::BufferCollectionFUCHSIA) -> Self {
             self.collection = collection;
             self
         }
+        #[inline]
         pub fn index(mut self, index: u32) -> Self {
             self.index = index;
             self
@@ -392,6 +403,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCollectionCreateInfoFUCHSIA<'a> {
+        #[inline]
         pub fn collection_token(mut self, collection_token: vk::zx_handle_t) -> Self {
             self.collection_token = collection_token;
             self
@@ -444,22 +456,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCollectionPropertiesFUCHSIA<'a> {
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
         }
+        #[inline]
         pub fn buffer_count(mut self, buffer_count: u32) -> Self {
             self.buffer_count = buffer_count;
             self
         }
+        #[inline]
         pub fn create_info_index(mut self, create_info_index: u32) -> Self {
             self.create_info_index = create_info_index;
             self
         }
+        #[inline]
         pub fn sysmem_pixel_format(mut self, sysmem_pixel_format: u64) -> Self {
             self.sysmem_pixel_format = sysmem_pixel_format;
             self
         }
+        #[inline]
         pub fn format_features(
             mut self,
             format_features: vk::FormatFeatureFlags,
@@ -467,6 +484,7 @@ pub(crate) mod items {
             self.format_features = format_features;
             self
         }
+        #[inline]
         pub fn sysmem_color_space_index(
             mut self,
             sysmem_color_space_index: vk::SysmemColorSpaceFUCHSIA<'a>,
@@ -474,6 +492,7 @@ pub(crate) mod items {
             self.sysmem_color_space_index = sysmem_color_space_index;
             self
         }
+        #[inline]
         pub fn sampler_ycbcr_conversion_components(
             mut self,
             sampler_ycbcr_conversion_components: vk::ComponentMapping,
@@ -481,6 +500,7 @@ pub(crate) mod items {
             self.sampler_ycbcr_conversion_components = sampler_ycbcr_conversion_components;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_model(
             mut self,
             suggested_ycbcr_model: vk::SamplerYcbcrModelConversion,
@@ -488,6 +508,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_model = suggested_ycbcr_model;
             self
         }
+        #[inline]
         pub fn suggested_ycbcr_range(
             mut self,
             suggested_ycbcr_range: vk::SamplerYcbcrRange,
@@ -495,6 +516,7 @@ pub(crate) mod items {
             self.suggested_ycbcr_range = suggested_ycbcr_range;
             self
         }
+        #[inline]
         pub fn suggested_x_chroma_offset(
             mut self,
             suggested_x_chroma_offset: vk::ChromaLocation,
@@ -502,6 +524,7 @@ pub(crate) mod items {
             self.suggested_x_chroma_offset = suggested_x_chroma_offset;
             self
         }
+        #[inline]
         pub fn suggested_y_chroma_offset(
             mut self,
             suggested_y_chroma_offset: vk::ChromaLocation,
@@ -543,10 +566,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferConstraintsInfoFUCHSIA<'a> {
+        #[inline]
         pub fn create_info(mut self, create_info: vk::BufferCreateInfo<'a>) -> Self {
             self.create_info = create_info;
             self
         }
+        #[inline]
         pub fn required_format_features(
             mut self,
             required_format_features: vk::FormatFeatureFlags,
@@ -554,6 +579,7 @@ pub(crate) mod items {
             self.required_format_features = required_format_features;
             self
         }
+        #[inline]
         pub fn buffer_collection_constraints(
             mut self,
             buffer_collection_constraints: vk::BufferCollectionConstraintsInfoFUCHSIA<'a>,
@@ -589,6 +615,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SysmemColorSpaceFUCHSIA<'a> {
+        #[inline]
         pub fn color_space(mut self, color_space: u32) -> Self {
             self.color_space = color_space;
             self
@@ -631,6 +658,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageFormatConstraintsInfoFUCHSIA<'a> {
+        #[inline]
         pub fn image_create_info(
             mut self,
             image_create_info: vk::ImageCreateInfo<'a>,
@@ -638,6 +666,7 @@ pub(crate) mod items {
             self.image_create_info = image_create_info;
             self
         }
+        #[inline]
         pub fn required_format_features(
             mut self,
             required_format_features: vk::FormatFeatureFlags,
@@ -645,14 +674,17 @@ pub(crate) mod items {
             self.required_format_features = required_format_features;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::ImageFormatConstraintsFlagsFUCHSIA) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn sysmem_pixel_format(mut self, sysmem_pixel_format: u64) -> Self {
             self.sysmem_pixel_format = sysmem_pixel_format;
             self
         }
+        #[inline]
         pub fn color_spaces(
             mut self,
             color_spaces: &'a [vk::SysmemColorSpaceFUCHSIA<'a>],
@@ -697,6 +729,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageConstraintsInfoFUCHSIA<'a> {
+        #[inline]
         pub fn format_constraints(
             mut self,
             format_constraints: &'a [vk::ImageFormatConstraintsInfoFUCHSIA<'a>],
@@ -705,6 +738,7 @@ pub(crate) mod items {
             self.p_format_constraints = format_constraints.as_ptr();
             self
         }
+        #[inline]
         pub fn buffer_collection_constraints(
             mut self,
             buffer_collection_constraints: vk::BufferCollectionConstraintsInfoFUCHSIA<'a>,
@@ -712,6 +746,7 @@ pub(crate) mod items {
             self.buffer_collection_constraints = buffer_collection_constraints;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::ImageConstraintsInfoFlagsFUCHSIA) -> Self {
             self.flags = flags;
             self
@@ -752,14 +787,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCollectionConstraintsInfoFUCHSIA<'a> {
+        #[inline]
         pub fn min_buffer_count(mut self, min_buffer_count: u32) -> Self {
             self.min_buffer_count = min_buffer_count;
             self
         }
+        #[inline]
         pub fn max_buffer_count(mut self, max_buffer_count: u32) -> Self {
             self.max_buffer_count = max_buffer_count;
             self
         }
+        #[inline]
         pub fn min_buffer_count_for_camping(
             mut self,
             min_buffer_count_for_camping: u32,
@@ -767,6 +805,7 @@ pub(crate) mod items {
             self.min_buffer_count_for_camping = min_buffer_count_for_camping;
             self
         }
+        #[inline]
         pub fn min_buffer_count_for_dedicated_slack(
             mut self,
             min_buffer_count_for_dedicated_slack: u32,
@@ -774,6 +813,7 @@ pub(crate) mod items {
             self.min_buffer_count_for_dedicated_slack = min_buffer_count_for_dedicated_slack;
             self
         }
+        #[inline]
         pub fn min_buffer_count_for_shared_slack(
             mut self,
             min_buffer_count_for_shared_slack: u32,

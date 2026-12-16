@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineCoverageToColorStateCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineCoverageToColorStateCreateFlagsNV,
@@ -54,6 +55,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn coverage_to_color_enable(
             mut self,
             coverage_to_color_enable: bool,
@@ -61,6 +63,7 @@ pub(crate) mod items {
             self.coverage_to_color_enable = coverage_to_color_enable.into();
             self
         }
+        #[inline]
         pub fn coverage_to_color_location(
             mut self,
             coverage_to_color_location: u32,

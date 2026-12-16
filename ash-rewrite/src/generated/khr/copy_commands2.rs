@@ -126,6 +126,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBuffer2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -134,6 +135,7 @@ impl Device {
         (self.fp.cmd_copy_buffer2)(command_buffer, copy_buffer_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -142,6 +144,7 @@ impl Device {
         (self.fp.cmd_copy_image2)(command_buffer, copy_image_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBlitImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_blit_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -151,6 +154,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBufferToImage2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_buffer_to_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -160,6 +164,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImageToBuffer2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_image_to_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -168,6 +173,7 @@ impl Device {
         (self.fp.cmd_copy_image_to_buffer2)(command_buffer, copy_image_to_buffer_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResolveImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_resolve_image2(
         &self,
         command_buffer: vk::CommandBuffer,

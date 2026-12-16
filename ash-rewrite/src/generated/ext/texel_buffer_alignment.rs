@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTexelBufferAlignmentFeaturesEXT<'a> {
+        #[inline]
         pub fn texel_buffer_alignment(mut self, texel_buffer_alignment: bool) -> Self {
             self.texel_buffer_alignment = texel_buffer_alignment.into();
             self

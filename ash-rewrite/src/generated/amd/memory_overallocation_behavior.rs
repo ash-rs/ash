@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceMemoryOverallocationCreateInfoAMD<'a> {
+        #[inline]
         pub fn overallocation_behavior(
             mut self,
             overallocation_behavior: vk::MemoryOverallocationBehaviorAMD,

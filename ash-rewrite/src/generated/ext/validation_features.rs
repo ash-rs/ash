@@ -77,6 +77,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ValidationFeaturesEXT<'a> {
+        #[inline]
         pub fn enabled_validation_features(
             mut self,
             enabled_validation_features: &'a [vk::ValidationFeatureEnableEXT],
@@ -86,6 +87,7 @@ pub(crate) mod items {
             self.p_enabled_validation_features = enabled_validation_features.as_ptr();
             self
         }
+        #[inline]
         pub fn disabled_validation_features(
             mut self,
             disabled_validation_features: &'a [vk::ValidationFeatureDisableEXT],

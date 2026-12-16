@@ -69,6 +69,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainStatusKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_swapchain_status(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -107,6 +108,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SharedPresentSurfaceCapabilitiesKHR<'a> {
+        #[inline]
         pub fn shared_present_supported_usage_flags(
             mut self,
             shared_present_supported_usage_flags: vk::ImageUsageFlags,

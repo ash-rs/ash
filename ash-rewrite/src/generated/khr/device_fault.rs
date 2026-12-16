@@ -116,6 +116,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceFaultReportsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_fault_reports_len(&self, timeout: u64) -> VkResult<usize> {
         let mut fault_counts = MaybeUninit::uninit();
         (self
@@ -130,6 +131,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceFaultReportsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_fault_reports(
         &self,
         timeout: u64,
@@ -149,6 +151,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceFaultDebugInfoKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_fault_debug_info(
         &self,
         debug_info: &mut vk::DeviceFaultDebugInfoKHR<'_>,
@@ -171,6 +174,7 @@ pub(crate) mod items {
     unsafe impl Send for DeviceFaultAddressInfoKHR {}
     unsafe impl Sync for DeviceFaultAddressInfoKHR {}
     impl DeviceFaultAddressInfoKHR {
+        #[inline]
         pub fn address_type(
             mut self,
             address_type: vk::DeviceFaultAddressTypeKHR,
@@ -178,10 +182,12 @@ pub(crate) mod items {
             self.address_type = address_type;
             self
         }
+        #[inline]
         pub fn reported_address(mut self, reported_address: vk::DeviceAddress) -> Self {
             self.reported_address = reported_address;
             self
         }
+        #[inline]
         pub fn address_precision(mut self, address_precision: vk::DeviceSize) -> Self {
             self.address_precision = address_precision;
             self
@@ -218,6 +224,7 @@ pub(crate) mod items {
         }
     }
     impl DeviceFaultVendorInfoKHR {
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -225,15 +232,18 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn vendor_fault_code(mut self, vendor_fault_code: u64) -> Self {
             self.vendor_fault_code = vendor_fault_code;
             self
         }
+        #[inline]
         pub fn vendor_fault_data(mut self, vendor_fault_data: u64) -> Self {
             self.vendor_fault_data = vendor_fault_data;
             self
@@ -290,14 +300,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceFaultInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DeviceFaultFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn group_id(mut self, group_id: u64) -> Self {
             self.group_id = group_id;
             self
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -305,11 +318,13 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn fault_address_info(
             mut self,
             fault_address_info: vk::DeviceFaultAddressInfoKHR,
@@ -317,6 +332,7 @@ pub(crate) mod items {
             self.fault_address_info = fault_address_info;
             self
         }
+        #[inline]
         pub fn instruction_address_info(
             mut self,
             instruction_address_info: vk::DeviceFaultAddressInfoKHR,
@@ -324,6 +340,7 @@ pub(crate) mod items {
             self.instruction_address_info = instruction_address_info;
             self
         }
+        #[inline]
         pub fn vendor_info(mut self, vendor_info: vk::DeviceFaultVendorInfoKHR) -> Self {
             self.vendor_info = vendor_info;
             self
@@ -358,6 +375,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceFaultDebugInfoKHR<'a> {
+        #[inline]
         pub fn vendor_binary_data(mut self, vendor_binary_data: &'a mut [u8]) -> Self {
             self.vendor_binary_size = vendor_binary_data.len() as _;
             self.p_vendor_binary_data = vendor_binary_data.as_mut_ptr().cast();
@@ -402,10 +420,12 @@ pub(crate) mod items {
         }
     }
     impl DeviceFaultVendorBinaryHeaderVersionOneKHR {
+        #[inline]
         pub fn header_size(mut self, header_size: u32) -> Self {
             self.header_size = header_size;
             self
         }
+        #[inline]
         pub fn header_version(
             mut self,
             header_version: vk::DeviceFaultVendorBinaryHeaderVersionKHR,
@@ -413,18 +433,22 @@ pub(crate) mod items {
             self.header_version = header_version;
             self
         }
+        #[inline]
         pub fn vendor_id(mut self, vendor_id: u32) -> Self {
             self.vendor_id = vendor_id;
             self
         }
+        #[inline]
         pub fn device_id(mut self, device_id: u32) -> Self {
             self.device_id = device_id;
             self
         }
+        #[inline]
         pub fn driver_version(mut self, driver_version: u32) -> Self {
             self.driver_version = driver_version;
             self
         }
+        #[inline]
         pub fn pipeline_cache_uuid(
             mut self,
             pipeline_cache_uuid: [u8; vk::UUID_SIZE as _],
@@ -432,22 +456,27 @@ pub(crate) mod items {
             self.pipeline_cache_uuid = pipeline_cache_uuid;
             self
         }
+        #[inline]
         pub fn application_name_offset(mut self, application_name_offset: u32) -> Self {
             self.application_name_offset = application_name_offset;
             self
         }
+        #[inline]
         pub fn application_version(mut self, application_version: u32) -> Self {
             self.application_version = application_version;
             self
         }
+        #[inline]
         pub fn engine_name_offset(mut self, engine_name_offset: u32) -> Self {
             self.engine_name_offset = engine_name_offset;
             self
         }
+        #[inline]
         pub fn engine_version(mut self, engine_version: u32) -> Self {
             self.engine_version = engine_version;
             self
         }
+        #[inline]
         pub fn api_version(mut self, api_version: u32) -> Self {
             self.api_version = api_version;
             self
@@ -490,10 +519,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFaultFeaturesKHR<'a> {
+        #[inline]
         pub fn device_fault(mut self, device_fault: bool) -> Self {
             self.device_fault = device_fault.into();
             self
         }
+        #[inline]
         pub fn device_fault_vendor_binary(
             mut self,
             device_fault_vendor_binary: bool,
@@ -501,6 +532,7 @@ pub(crate) mod items {
             self.device_fault_vendor_binary = device_fault_vendor_binary.into();
             self
         }
+        #[inline]
         pub fn device_fault_report_masked(
             mut self,
             device_fault_report_masked: bool,
@@ -508,6 +540,7 @@ pub(crate) mod items {
             self.device_fault_report_masked = device_fault_report_masked.into();
             self
         }
+        #[inline]
         pub fn device_fault_device_lost_on_masked(
             mut self,
             device_fault_device_lost_on_masked: bool,
@@ -546,6 +579,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFaultPropertiesKHR<'a> {
+        #[inline]
         pub fn max_device_fault_count(mut self, max_device_fault_count: u32) -> Self {
             self.max_device_fault_count = max_device_fault_count;
             self

@@ -74,6 +74,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLineStipple.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_line_stipple(
         &self,
         command_buffer: vk::CommandBuffer,

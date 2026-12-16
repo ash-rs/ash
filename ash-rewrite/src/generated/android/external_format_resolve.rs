@@ -63,6 +63,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalFormatResolveFeaturesANDROID<'a> {
+        #[inline]
         pub fn external_format_resolve(mut self, external_format_resolve: bool) -> Self {
             self.external_format_resolve = external_format_resolve.into();
             self
@@ -102,6 +103,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalFormatResolvePropertiesANDROID<'a> {
+        #[inline]
         pub fn null_color_attachment_with_external_format_resolve(
             mut self,
             null_color_attachment_with_external_format_resolve: bool,
@@ -110,6 +112,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn external_format_resolve_chroma_offset_x(
             mut self,
             external_format_resolve_chroma_offset_x: vk::ChromaLocation,
@@ -117,6 +120,7 @@ pub(crate) mod items {
             self.external_format_resolve_chroma_offset_x = external_format_resolve_chroma_offset_x;
             self
         }
+        #[inline]
         pub fn external_format_resolve_chroma_offset_y(
             mut self,
             external_format_resolve_chroma_offset_y: vk::ChromaLocation,
@@ -155,6 +159,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidHardwareBufferFormatResolvePropertiesANDROID<'a> {
+        #[inline]
         pub fn color_attachment_format(
             mut self,
             color_attachment_format: vk::Format,

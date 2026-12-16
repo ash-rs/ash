@@ -49,6 +49,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceElapsedTimerQueryFeaturesQCOM<'a> {
+        #[inline]
         pub fn elapsed_timer_query(mut self, elapsed_timer_query: bool) -> Self {
             self.elapsed_timer_query = elapsed_timer_query.into();
             self

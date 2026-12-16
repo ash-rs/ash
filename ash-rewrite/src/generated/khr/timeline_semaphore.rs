@@ -102,6 +102,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreCounterValue.html) · Device Function
+    #[inline]
     pub unsafe fn get_semaphore_counter_value(
         &self,
         semaphore: vk::Semaphore,
@@ -111,6 +112,7 @@ impl Device {
             .assume_init_on_success(value)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitSemaphores.html) · Device Function
+    #[inline]
     pub unsafe fn wait_semaphores(
         &self,
         wait_info: &vk::SemaphoreWaitInfo<'_>,
@@ -119,6 +121,7 @@ impl Device {
         (self.fp.wait_semaphores)(self.handle, wait_info, timeout).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSignalSemaphore.html) · Device Function
+    #[inline]
     pub unsafe fn signal_semaphore(
         &self,
         signal_info: &vk::SemaphoreSignalInfo<'_>,

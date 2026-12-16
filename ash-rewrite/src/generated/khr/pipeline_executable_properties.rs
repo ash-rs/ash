@@ -130,6 +130,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutablePropertiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_properties_len(
         &self,
         pipeline_info: &vk::PipelineInfoKHR<'_>,
@@ -147,6 +148,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutablePropertiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_properties(
         &self,
         pipeline_info: &vk::PipelineInfoKHR<'_>,
@@ -166,6 +168,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutableStatisticsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_statistics_len(
         &self,
         executable_info: &vk::PipelineExecutableInfoKHR<'_>,
@@ -183,6 +186,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutableStatisticsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_statistics(
         &self,
         executable_info: &vk::PipelineExecutableInfoKHR<'_>,
@@ -202,6 +206,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutableInternalRepresentationsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_internal_representations_len(
         &self,
         executable_info: &vk::PipelineExecutableInfoKHR<'_>,
@@ -219,6 +224,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineExecutableInternalRepresentationsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_executable_internal_representations(
         &self,
         executable_info: &vk::PipelineExecutableInfoKHR<'_>,
@@ -276,6 +282,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelineExecutablePropertiesFeaturesKHR<'a> {
+        #[inline]
         pub fn pipeline_executable_info(
             mut self,
             pipeline_executable_info: bool,
@@ -311,6 +318,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineInfoKHR<'a> {
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
@@ -361,19 +369,23 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineExecutablePropertiesKHR<'a> {
+        #[inline]
         pub fn stages(mut self, stages: vk::ShaderStageFlags) -> Self {
             self.stages = stages;
             self
         }
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -381,11 +393,13 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn subgroup_size(mut self, subgroup_size: u32) -> Self {
             self.subgroup_size = subgroup_size;
             self
@@ -420,10 +434,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineExecutableInfoKHR<'a> {
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
         }
+        #[inline]
         pub fn executable_index(mut self, executable_index: u32) -> Self {
             self.executable_index = executable_index;
             self
@@ -474,15 +490,18 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineExecutableStatisticKHR<'a> {
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -490,11 +509,13 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn format(
             mut self,
             format: vk::PipelineExecutableStatisticFormatKHR,
@@ -502,6 +523,7 @@ pub(crate) mod items {
             self.format = format;
             self
         }
+        #[inline]
         pub fn value(mut self, value: vk::PipelineExecutableStatisticValueKHR) -> Self {
             self.value = value;
             self
@@ -556,15 +578,18 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineExecutableInternalRepresentationKHR<'a> {
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -572,15 +597,18 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn is_text(mut self, is_text: bool) -> Self {
             self.is_text = is_text.into();
             self
         }
+        #[inline]
         pub fn data(mut self, data: &'a mut [u8]) -> Self {
             self.data_size = data.len() as _;
             self.p_data = data.as_mut_ptr().cast();

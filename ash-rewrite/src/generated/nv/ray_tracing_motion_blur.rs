@@ -89,10 +89,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingMotionBlurFeaturesNV<'a> {
+        #[inline]
         pub fn ray_tracing_motion_blur(mut self, ray_tracing_motion_blur: bool) -> Self {
             self.ray_tracing_motion_blur = ray_tracing_motion_blur.into();
             self
         }
+        #[inline]
         pub fn ray_tracing_motion_blur_pipeline_trace_rays_indirect(
             mut self,
             ray_tracing_motion_blur_pipeline_trace_rays_indirect: bool,
@@ -132,6 +134,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryMotionTrianglesDataNV<'a> {
+        #[inline]
         pub fn vertex_data(
             mut self,
             vertex_data: vk::DeviceOrHostAddressConstKHR,
@@ -171,10 +174,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureMotionInfoNV<'a> {
+        #[inline]
         pub fn max_instances(mut self, max_instances: u32) -> Self {
             self.max_instances = max_instances;
             self
         }
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::AccelerationStructureMotionInfoFlagsNV,
@@ -209,66 +214,82 @@ pub(crate) mod items {
     unsafe impl Send for SRTDataNV {}
     unsafe impl Sync for SRTDataNV {}
     impl SRTDataNV {
+        #[inline]
         pub fn sx(mut self, sx: ffi::c_float) -> Self {
             self.sx = sx;
             self
         }
+        #[inline]
         pub fn a(mut self, a: ffi::c_float) -> Self {
             self.a = a;
             self
         }
+        #[inline]
         pub fn b(mut self, b: ffi::c_float) -> Self {
             self.b = b;
             self
         }
+        #[inline]
         pub fn pvx(mut self, pvx: ffi::c_float) -> Self {
             self.pvx = pvx;
             self
         }
+        #[inline]
         pub fn sy(mut self, sy: ffi::c_float) -> Self {
             self.sy = sy;
             self
         }
+        #[inline]
         pub fn c(mut self, c: ffi::c_float) -> Self {
             self.c = c;
             self
         }
+        #[inline]
         pub fn pvy(mut self, pvy: ffi::c_float) -> Self {
             self.pvy = pvy;
             self
         }
+        #[inline]
         pub fn sz(mut self, sz: ffi::c_float) -> Self {
             self.sz = sz;
             self
         }
+        #[inline]
         pub fn pvz(mut self, pvz: ffi::c_float) -> Self {
             self.pvz = pvz;
             self
         }
+        #[inline]
         pub fn qx(mut self, qx: ffi::c_float) -> Self {
             self.qx = qx;
             self
         }
+        #[inline]
         pub fn qy(mut self, qy: ffi::c_float) -> Self {
             self.qy = qy;
             self
         }
+        #[inline]
         pub fn qz(mut self, qz: ffi::c_float) -> Self {
             self.qz = qz;
             self
         }
+        #[inline]
         pub fn qw(mut self, qw: ffi::c_float) -> Self {
             self.qw = qw;
             self
         }
+        #[inline]
         pub fn tx(mut self, tx: ffi::c_float) -> Self {
             self.tx = tx;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: ffi::c_float) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn tz(mut self, tz: ffi::c_float) -> Self {
             self.tz = tz;
             self
@@ -312,10 +333,12 @@ pub(crate) mod items {
         }
     }
     impl AccelerationStructureSRTMotionInstanceNV {
+        #[inline]
         pub fn transform_t0(mut self, transform_t0: vk::SRTDataNV) -> Self {
             self.transform_t0 = transform_t0;
             self
         }
+        #[inline]
         pub fn transform_t1(mut self, transform_t1: vk::SRTDataNV) -> Self {
             self.transform_t1 = transform_t1;
             self
@@ -356,6 +379,7 @@ pub(crate) mod items {
         pub fn get_flags(&self) -> u32 {
             (self.bitfield1 & 0xFF000000) >> 24u32
         }
+        #[inline]
         pub fn acceleration_structure_reference(
             mut self,
             acceleration_structure_reference: u64,
@@ -402,10 +426,12 @@ pub(crate) mod items {
         }
     }
     impl AccelerationStructureMatrixMotionInstanceNV {
+        #[inline]
         pub fn transform_t0(mut self, transform_t0: vk::TransformMatrixKHR) -> Self {
             self.transform_t0 = transform_t0;
             self
         }
+        #[inline]
         pub fn transform_t1(mut self, transform_t1: vk::TransformMatrixKHR) -> Self {
             self.transform_t1 = transform_t1;
             self
@@ -446,6 +472,7 @@ pub(crate) mod items {
         pub fn get_flags(&self) -> u32 {
             (self.bitfield1 & 0xFF000000) >> 24u32
         }
+        #[inline]
         pub fn acceleration_structure_reference(
             mut self,
             acceleration_structure_reference: u64,
@@ -467,10 +494,12 @@ pub(crate) mod items {
     unsafe impl Send for AccelerationStructureMotionInstanceNV {}
     unsafe impl Sync for AccelerationStructureMotionInstanceNV {}
     impl AccelerationStructureMotionInstanceNV {
+        #[inline]
         pub fn ty(mut self, ty: vk::AccelerationStructureMotionInstanceTypeNV) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::AccelerationStructureMotionInstanceFlagsNV,
@@ -478,6 +507,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn data(
             mut self,
             data: vk::AccelerationStructureMotionInstanceDataNV,

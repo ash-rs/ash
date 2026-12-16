@@ -80,6 +80,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateScreenSurfaceQNX.html) · Instance Function
+    #[inline]
     pub unsafe fn create_screen_surface(
         &self,
         create_info: &vk::ScreenSurfaceCreateInfoQNX<'_>,
@@ -100,6 +101,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceScreenPresentationSupportQNX.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_screen_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -148,14 +150,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ScreenSurfaceCreateInfoQNX<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ScreenSurfaceCreateFlagsQNX) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn context(mut self, context: *mut vk::_screen_context) -> Self {
             self.context = context;
             self
         }
+        #[inline]
         pub fn window(mut self, window: *mut vk::_screen_window) -> Self {
             self.window = window;
             self

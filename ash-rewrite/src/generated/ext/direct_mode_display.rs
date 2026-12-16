@@ -56,6 +56,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseDisplayEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn release_display(
         &self,
         physical_device: vk::PhysicalDevice,

@@ -59,6 +59,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineCoverageModulationStateCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineCoverageModulationStateCreateFlagsNV,
@@ -66,6 +67,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn coverage_modulation_mode(
             mut self,
             coverage_modulation_mode: vk::CoverageModulationModeNV,
@@ -73,6 +75,7 @@ pub(crate) mod items {
             self.coverage_modulation_mode = coverage_modulation_mode;
             self
         }
+        #[inline]
         pub fn coverage_modulation_table_enable(
             mut self,
             coverage_modulation_table_enable: bool,
@@ -81,6 +84,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn coverage_modulation_table(
             mut self,
             coverage_modulation_table: &'a [ffi::c_float],

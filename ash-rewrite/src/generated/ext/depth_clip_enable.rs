@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDepthClipEnableFeaturesEXT<'a> {
+        #[inline]
         pub fn depth_clip_enable(mut self, depth_clip_enable: bool) -> Self {
             self.depth_clip_enable = depth_clip_enable.into();
             self
@@ -85,6 +86,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRasterizationDepthClipStateCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineRasterizationDepthClipStateCreateFlagsEXT,
@@ -92,6 +94,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn depth_clip_enable(mut self, depth_clip_enable: bool) -> Self {
             self.depth_clip_enable = depth_clip_enable.into();
             self

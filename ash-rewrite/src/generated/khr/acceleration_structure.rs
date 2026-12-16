@@ -525,6 +525,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyAccelerationStructureKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_acceleration_structure(
         &self,
         acceleration_structure: vk::AccelerationStructureKHR,
@@ -542,6 +543,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyAccelerationStructureKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_acceleration_structure(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -551,6 +553,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_acceleration_structure(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -560,6 +563,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyAccelerationStructureToMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_acceleration_structure_to_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -569,6 +573,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyAccelerationStructureToMemoryKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_acceleration_structure_to_memory(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -584,6 +589,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryToAccelerationStructureKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_to_acceleration_structure(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -593,6 +599,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToAccelerationStructureKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_memory_to_acceleration_structure(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -608,6 +615,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteAccelerationStructuresPropertiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_acceleration_structures_properties(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -629,6 +637,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteAccelerationStructuresPropertiesKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn write_acceleration_structures_properties(
         &self,
         acceleration_structures: &[vk::AccelerationStructureKHR],
@@ -651,6 +660,7 @@ impl Device {
             .set_vec_len_on_success(data, data_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceAccelerationStructureCompatibilityKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_acceleration_structure_compatibility(
         &self,
         version_info: &vk::AccelerationStructureVersionInfoKHR<'_>,
@@ -667,6 +677,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAccelerationStructureKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn create_acceleration_structure(
         &self,
         create_info: &vk::AccelerationStructureCreateInfoKHR<'_>,
@@ -687,6 +698,7 @@ impl Device {
             .assume_init_on_success(acceleration_structure)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildAccelerationStructuresKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_acceleration_structures(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -716,6 +728,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildAccelerationStructuresIndirectKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_acceleration_structures_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -748,6 +761,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildAccelerationStructuresKHR.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn build_acceleration_structures(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -775,6 +789,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureDeviceAddressKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_acceleration_structure_device_address(
         &self,
         info: &vk::AccelerationStructureDeviceAddressInfoKHR<'_>,
@@ -782,6 +797,7 @@ impl Device {
         (self.fp.get_acceleration_structure_device_address)(self.handle, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureBuildSizesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_acceleration_structure_build_sizes(
         &self,
         build_type: vk::AccelerationStructureBuildTypeKHR,
@@ -840,6 +856,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> WriteDescriptorSetAccelerationStructureKHR<'a> {
+        #[inline]
         pub fn acceleration_structures(
             mut self,
             acceleration_structures: &'a [vk::AccelerationStructureKHR],
@@ -889,10 +906,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceAccelerationStructureFeaturesKHR<'a> {
+        #[inline]
         pub fn acceleration_structure(mut self, acceleration_structure: bool) -> Self {
             self.acceleration_structure = acceleration_structure.into();
             self
         }
+        #[inline]
         pub fn acceleration_structure_capture_replay(
             mut self,
             acceleration_structure_capture_replay: bool,
@@ -901,6 +920,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn acceleration_structure_indirect_build(
             mut self,
             acceleration_structure_indirect_build: bool,
@@ -909,6 +929,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn acceleration_structure_host_commands(
             mut self,
             acceleration_structure_host_commands: bool,
@@ -917,6 +938,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn descriptor_binding_acceleration_structure_update_after_bind(
             mut self,
             descriptor_binding_acceleration_structure_update_after_bind: bool,
@@ -970,18 +992,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceAccelerationStructurePropertiesKHR<'a> {
+        #[inline]
         pub fn max_geometry_count(mut self, max_geometry_count: u64) -> Self {
             self.max_geometry_count = max_geometry_count;
             self
         }
+        #[inline]
         pub fn max_instance_count(mut self, max_instance_count: u64) -> Self {
             self.max_instance_count = max_instance_count;
             self
         }
+        #[inline]
         pub fn max_primitive_count(mut self, max_primitive_count: u64) -> Self {
             self.max_primitive_count = max_primitive_count;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_acceleration_structures(
             mut self,
             max_per_stage_descriptor_acceleration_structures: u32,
@@ -989,6 +1015,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_acceleration_structures = max_per_stage_descriptor_acceleration_structures;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_update_after_bind_acceleration_structures(
             mut self,
             max_per_stage_descriptor_update_after_bind_acceleration_structures: u32,
@@ -996,6 +1023,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_update_after_bind_acceleration_structures = max_per_stage_descriptor_update_after_bind_acceleration_structures;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_acceleration_structures(
             mut self,
             max_descriptor_set_acceleration_structures: u32,
@@ -1003,6 +1031,7 @@ pub(crate) mod items {
             self.max_descriptor_set_acceleration_structures = max_descriptor_set_acceleration_structures;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_acceleration_structures(
             mut self,
             max_descriptor_set_update_after_bind_acceleration_structures: u32,
@@ -1010,6 +1039,7 @@ pub(crate) mod items {
             self.max_descriptor_set_update_after_bind_acceleration_structures = max_descriptor_set_update_after_bind_acceleration_structures;
             self
         }
+        #[inline]
         pub fn min_acceleration_structure_scratch_offset_alignment(
             mut self,
             min_acceleration_structure_scratch_offset_alignment: u32,
@@ -1058,10 +1088,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryTrianglesDataKHR<'a> {
+        #[inline]
         pub fn vertex_format(mut self, vertex_format: vk::Format) -> Self {
             self.vertex_format = vertex_format;
             self
         }
+        #[inline]
         pub fn vertex_data(
             mut self,
             vertex_data: vk::DeviceOrHostAddressConstKHR,
@@ -1069,18 +1101,22 @@ pub(crate) mod items {
             self.vertex_data = vertex_data;
             self
         }
+        #[inline]
         pub fn vertex_stride(mut self, vertex_stride: vk::DeviceSize) -> Self {
             self.vertex_stride = vertex_stride;
             self
         }
+        #[inline]
         pub fn max_vertex(mut self, max_vertex: u32) -> Self {
             self.max_vertex = max_vertex;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_data(
             mut self,
             index_data: vk::DeviceOrHostAddressConstKHR,
@@ -1088,6 +1124,7 @@ pub(crate) mod items {
             self.index_data = index_data;
             self
         }
+        #[inline]
         pub fn transform_data(
             mut self,
             transform_data: vk::DeviceOrHostAddressConstKHR,
@@ -1126,10 +1163,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryAabbsDataKHR<'a> {
+        #[inline]
         pub fn data(mut self, data: vk::DeviceOrHostAddressConstKHR) -> Self {
             self.data = data;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: vk::DeviceSize) -> Self {
             self.stride = stride;
             self
@@ -1165,10 +1204,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryInstancesDataKHR<'a> {
+        #[inline]
         pub fn array_of_pointers(mut self, array_of_pointers: bool) -> Self {
             self.array_of_pointers = array_of_pointers.into();
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::DeviceOrHostAddressConstKHR) -> Self {
             self.data = data;
             self
@@ -1205,10 +1246,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryKHR<'a> {
+        #[inline]
         pub fn geometry_type(mut self, geometry_type: vk::GeometryTypeKHR) -> Self {
             self.geometry_type = geometry_type;
             self
         }
+        #[inline]
         pub fn geometry(
             mut self,
             geometry: vk::AccelerationStructureGeometryDataKHR<'a>,
@@ -1216,6 +1259,7 @@ pub(crate) mod items {
             self.geometry = geometry;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::GeometryFlagsKHR) -> Self {
             self.flags = flags;
             self
@@ -1265,18 +1309,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureBuildGeometryInfoKHR<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::AccelerationStructureTypeKHR) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::BuildAccelerationStructureFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::BuildAccelerationStructureModeKHR) -> Self {
             self.mode = mode;
             self
         }
+        #[inline]
         pub fn src_acceleration_structure(
             mut self,
             src_acceleration_structure: vk::AccelerationStructureKHR,
@@ -1284,6 +1332,7 @@ pub(crate) mod items {
             self.src_acceleration_structure = src_acceleration_structure;
             self
         }
+        #[inline]
         pub fn dst_acceleration_structure(
             mut self,
             dst_acceleration_structure: vk::AccelerationStructureKHR,
@@ -1291,6 +1340,7 @@ pub(crate) mod items {
             self.dst_acceleration_structure = dst_acceleration_structure;
             self
         }
+        #[inline]
         pub fn geometries(
             mut self,
             geometries: &'a [vk::AccelerationStructureGeometryKHR<'a>],
@@ -1299,6 +1349,7 @@ pub(crate) mod items {
             self.p_geometries = geometries.as_ptr();
             self
         }
+        #[inline]
         pub fn geometries_ptrs(
             mut self,
             geometries_ptrs: &'a [&'a vk::AccelerationStructureGeometryKHR<'a>],
@@ -1307,6 +1358,7 @@ pub(crate) mod items {
             self.pp_geometries = geometries_ptrs.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn scratch_data(mut self, scratch_data: vk::DeviceOrHostAddressKHR) -> Self {
             self.scratch_data = scratch_data;
             self
@@ -1326,18 +1378,22 @@ pub(crate) mod items {
     unsafe impl Send for AccelerationStructureBuildRangeInfoKHR {}
     unsafe impl Sync for AccelerationStructureBuildRangeInfoKHR {}
     impl AccelerationStructureBuildRangeInfoKHR {
+        #[inline]
         pub fn primitive_count(mut self, primitive_count: u32) -> Self {
             self.primitive_count = primitive_count;
             self
         }
+        #[inline]
         pub fn primitive_offset(mut self, primitive_offset: u32) -> Self {
             self.primitive_offset = primitive_offset;
             self
         }
+        #[inline]
         pub fn first_vertex(mut self, first_vertex: u32) -> Self {
             self.first_vertex = first_vertex;
             self
         }
+        #[inline]
         pub fn transform_offset(mut self, transform_offset: u32) -> Self {
             self.transform_offset = transform_offset;
             self
@@ -1380,6 +1436,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureCreateInfoKHR<'a> {
+        #[inline]
         pub fn create_flags(
             mut self,
             create_flags: vk::AccelerationStructureCreateFlagsKHR,
@@ -1387,22 +1444,27 @@ pub(crate) mod items {
             self.create_flags = create_flags;
             self
         }
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::AccelerationStructureTypeKHR) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn device_address(mut self, device_address: vk::DeviceAddress) -> Self {
             self.device_address = device_address;
             self
@@ -1424,26 +1486,32 @@ pub(crate) mod items {
     unsafe impl Send for AabbPositionsKHR {}
     unsafe impl Sync for AabbPositionsKHR {}
     impl AabbPositionsKHR {
+        #[inline]
         pub fn min_x(mut self, min_x: ffi::c_float) -> Self {
             self.min_x = min_x;
             self
         }
+        #[inline]
         pub fn min_y(mut self, min_y: ffi::c_float) -> Self {
             self.min_y = min_y;
             self
         }
+        #[inline]
         pub fn min_z(mut self, min_z: ffi::c_float) -> Self {
             self.min_z = min_z;
             self
         }
+        #[inline]
         pub fn max_x(mut self, max_x: ffi::c_float) -> Self {
             self.max_x = max_x;
             self
         }
+        #[inline]
         pub fn max_y(mut self, max_y: ffi::c_float) -> Self {
             self.max_y = max_y;
             self
         }
+        #[inline]
         pub fn max_z(mut self, max_z: ffi::c_float) -> Self {
             self.max_z = max_z;
             self
@@ -1467,6 +1535,7 @@ pub(crate) mod items {
         }
     }
     impl TransformMatrixKHR {
+        #[inline]
         pub fn matrix(mut self, matrix: [[ffi::c_float; 4 as _]; 3 as _]) -> Self {
             self.matrix = matrix;
             self
@@ -1508,6 +1577,7 @@ pub(crate) mod items {
         }
     }
     impl AccelerationStructureInstanceKHR {
+        #[inline]
         pub fn transform(mut self, transform: vk::TransformMatrixKHR) -> Self {
             self.transform = transform;
             self
@@ -1548,6 +1618,7 @@ pub(crate) mod items {
         pub fn get_flags(&self) -> u32 {
             (self.bitfield1 & 0xFF000000) >> 24u32
         }
+        #[inline]
         pub fn acceleration_structure_reference(
             mut self,
             acceleration_structure_reference: u64,
@@ -1584,6 +1655,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureDeviceAddressInfoKHR<'a> {
+        #[inline]
         pub fn acceleration_structure(
             mut self,
             acceleration_structure: vk::AccelerationStructureKHR,
@@ -1619,6 +1691,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureVersionInfoKHR<'a> {
+        #[inline]
         pub fn version_data(
             mut self,
             version_data: &'a [u8; 2 * vk::UUID_SIZE as usize],
@@ -1658,14 +1731,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyAccelerationStructureInfoKHR<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::AccelerationStructureKHR) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::AccelerationStructureKHR) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyAccelerationStructureModeKHR) -> Self {
             self.mode = mode;
             self
@@ -1703,14 +1779,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyAccelerationStructureToMemoryInfoKHR<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::AccelerationStructureKHR) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::DeviceOrHostAddressKHR) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyAccelerationStructureModeKHR) -> Self {
             self.mode = mode;
             self
@@ -1748,14 +1827,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMemoryToAccelerationStructureInfoKHR<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::DeviceOrHostAddressConstKHR) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::AccelerationStructureKHR) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyAccelerationStructureModeKHR) -> Self {
             self.mode = mode;
             self
@@ -1792,6 +1874,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureBuildSizesInfoKHR<'a> {
+        #[inline]
         pub fn acceleration_structure_size(
             mut self,
             acceleration_structure_size: vk::DeviceSize,
@@ -1799,6 +1882,7 @@ pub(crate) mod items {
             self.acceleration_structure_size = acceleration_structure_size;
             self
         }
+        #[inline]
         pub fn update_scratch_size(
             mut self,
             update_scratch_size: vk::DeviceSize,
@@ -1806,6 +1890,7 @@ pub(crate) mod items {
             self.update_scratch_size = update_scratch_size;
             self
         }
+        #[inline]
         pub fn build_scratch_size(mut self, build_scratch_size: vk::DeviceSize) -> Self {
             self.build_scratch_size = build_scratch_size;
             self

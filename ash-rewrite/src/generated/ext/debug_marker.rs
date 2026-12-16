@@ -103,6 +103,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDebugMarkerSetObjectNameEXT.html) · Device Function
+    #[inline]
     pub unsafe fn debug_marker_set_object_name(
         &self,
         name_info: &vk::DebugMarkerObjectNameInfoEXT<'_>,
@@ -110,6 +111,7 @@ impl Device {
         (self.fp.debug_marker_set_object_name)(self.handle, name_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDebugMarkerSetObjectTagEXT.html) · Device Function
+    #[inline]
     pub unsafe fn debug_marker_set_object_tag(
         &self,
         tag_info: &vk::DebugMarkerObjectTagInfoEXT<'_>,
@@ -117,6 +119,7 @@ impl Device {
         (self.fp.debug_marker_set_object_tag)(self.handle, tag_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDebugMarkerBeginEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_debug_marker_begin(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -125,10 +128,12 @@ impl Device {
         (self.fp.cmd_debug_marker_begin)(command_buffer, marker_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDebugMarkerEndEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_debug_marker_end(&self, command_buffer: vk::CommandBuffer) {
         (self.fp.cmd_debug_marker_end)(command_buffer)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDebugMarkerInsertEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_debug_marker_insert(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -170,18 +175,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugMarkerObjectNameInfoEXT<'a> {
+        #[inline]
         pub fn object_type(mut self, object_type: vk::DebugReportObjectTypeEXT) -> Self {
             self.object_type = object_type;
             self
         }
+        #[inline]
         pub fn object(mut self, object: u64) -> Self {
             self.object = object;
             self
         }
+        #[inline]
         pub fn object_name(mut self, object_name: &'a CStr) -> Self {
             self.p_object_name = object_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn object_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_object_name.is_null() {
                 None
@@ -225,18 +234,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugMarkerObjectTagInfoEXT<'a> {
+        #[inline]
         pub fn object_type(mut self, object_type: vk::DebugReportObjectTypeEXT) -> Self {
             self.object_type = object_type;
             self
         }
+        #[inline]
         pub fn object(mut self, object: u64) -> Self {
             self.object = object;
             self
         }
+        #[inline]
         pub fn tag_name(mut self, tag_name: u64) -> Self {
             self.tag_name = tag_name;
             self
         }
+        #[inline]
         pub fn tag(mut self, tag: &'a [u8]) -> Self {
             self.tag_size = tag.len() as _;
             self.p_tag = tag.as_ptr().cast();
@@ -272,10 +285,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugMarkerMarkerInfoEXT<'a> {
+        #[inline]
         pub fn marker_name(mut self, marker_name: &'a CStr) -> Self {
             self.p_marker_name = marker_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn marker_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_marker_name.is_null() {
                 None
@@ -283,6 +298,7 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_marker_name))
             }
         }
+        #[inline]
         pub fn color(mut self, color: [ffi::c_float; 4 as _]) -> Self {
             self.color = color;
             self

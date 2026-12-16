@@ -204,6 +204,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSwapchainKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_swapchain(
         &self,
         create_info: &vk::SwapchainCreateInfoKHR<'_>,
@@ -224,6 +225,7 @@ impl Device {
             .assume_init_on_success(swapchain)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySwapchainKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_swapchain(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -241,6 +243,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainImagesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_swapchain_images(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -255,6 +258,7 @@ impl Device {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImageKHR.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_next_image(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -280,6 +284,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueuePresentKHR.html) · Device Function
+    #[inline]
     pub unsafe fn queue_present(
         &self,
         queue: vk::Queue,
@@ -293,6 +298,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPresentCapabilitiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_present_capabilities(
         &self,
         device_group_present_capabilities: &mut vk::DeviceGroupPresentCapabilitiesKHR<'_>,
@@ -306,6 +312,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupSurfacePresentModesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_surface_present_modes(
         &self,
         surface: vk::SurfaceKHR,
@@ -321,6 +328,7 @@ impl Device {
             .assume_init_on_success(modes)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImage2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_next_image2(
         &self,
         acquire_info: &vk::AcquireNextImageInfoKHR<'_>,
@@ -387,6 +395,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDevicePresentRectanglesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_present_rectangles(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -461,22 +470,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::SwapchainCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn surface(mut self, surface: vk::SurfaceKHR) -> Self {
             self.surface = surface;
             self
         }
+        #[inline]
         pub fn min_image_count(mut self, min_image_count: u32) -> Self {
             self.min_image_count = min_image_count;
             self
         }
+        #[inline]
         pub fn image_format(mut self, image_format: vk::Format) -> Self {
             self.image_format = image_format;
             self
         }
+        #[inline]
         pub fn image_color_space(
             mut self,
             image_color_space: vk::ColorSpaceKHR,
@@ -484,18 +498,22 @@ pub(crate) mod items {
             self.image_color_space = image_color_space;
             self
         }
+        #[inline]
         pub fn image_extent(mut self, image_extent: vk::Extent2D) -> Self {
             self.image_extent = image_extent;
             self
         }
+        #[inline]
         pub fn image_array_layers(mut self, image_array_layers: u32) -> Self {
             self.image_array_layers = image_array_layers;
             self
         }
+        #[inline]
         pub fn image_usage(mut self, image_usage: vk::ImageUsageFlags) -> Self {
             self.image_usage = image_usage;
             self
         }
+        #[inline]
         pub fn image_sharing_mode(
             mut self,
             image_sharing_mode: vk::SharingMode,
@@ -503,11 +521,13 @@ pub(crate) mod items {
             self.image_sharing_mode = image_sharing_mode;
             self
         }
+        #[inline]
         pub fn queue_family_indices(mut self, queue_family_indices: &'a [u32]) -> Self {
             self.queue_family_index_count = queue_family_indices.len() as _;
             self.p_queue_family_indices = queue_family_indices.as_ptr();
             self
         }
+        #[inline]
         pub fn pre_transform(
             mut self,
             pre_transform: vk::SurfaceTransformFlagBitsKHR,
@@ -515,6 +535,7 @@ pub(crate) mod items {
             self.pre_transform = pre_transform;
             self
         }
+        #[inline]
         pub fn composite_alpha(
             mut self,
             composite_alpha: vk::CompositeAlphaFlagBitsKHR,
@@ -522,14 +543,17 @@ pub(crate) mod items {
             self.composite_alpha = composite_alpha;
             self
         }
+        #[inline]
         pub fn present_mode(mut self, present_mode: vk::PresentModeKHR) -> Self {
             self.present_mode = present_mode;
             self
         }
+        #[inline]
         pub fn clipped(mut self, clipped: bool) -> Self {
             self.clipped = clipped.into();
             self
         }
+        #[inline]
         pub fn old_swapchain(mut self, old_swapchain: vk::SwapchainKHR) -> Self {
             self.old_swapchain = old_swapchain;
             self
@@ -572,21 +596,25 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentInfoKHR<'a> {
+        #[inline]
         pub fn wait_semaphores(mut self, wait_semaphores: &'a [vk::Semaphore]) -> Self {
             self.wait_semaphore_count = wait_semaphores.len() as _;
             self.p_wait_semaphores = wait_semaphores.as_ptr();
             self
         }
+        #[inline]
         pub fn swapchains(mut self, swapchains: &'a [vk::SwapchainKHR]) -> Self {
             self.swapchain_count = swapchains.len() as _;
             self.p_swapchains = swapchains.as_ptr();
             self
         }
+        #[inline]
         pub fn image_indices(mut self, image_indices: &'a [u32]) -> Self {
             self.swapchain_count = image_indices.len() as _;
             self.p_image_indices = image_indices.as_ptr();
             self
         }
+        #[inline]
         pub fn results(mut self, results: &'a mut [vk::Result]) -> Self {
             self.swapchain_count = results.len() as _;
             self.p_results = results.as_mut_ptr();
@@ -622,6 +650,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupPresentCapabilitiesKHR<'a> {
+        #[inline]
         pub fn present_mask(
             mut self,
             present_mask: [u32; vk::MAX_DEVICE_GROUP_SIZE as _],
@@ -629,6 +658,7 @@ pub(crate) mod items {
             self.present_mask = present_mask;
             self
         }
+        #[inline]
         pub fn modes(mut self, modes: vk::DeviceGroupPresentModeFlagsKHR) -> Self {
             self.modes = modes;
             self
@@ -663,6 +693,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageSwapchainCreateInfoKHR<'a> {
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
@@ -699,10 +730,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindImageMemorySwapchainInfoKHR<'a> {
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
         }
+        #[inline]
         pub fn image_index(mut self, image_index: u32) -> Self {
             self.image_index = image_index;
             self
@@ -743,22 +776,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> AcquireNextImageInfoKHR<'a> {
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
         }
+        #[inline]
         pub fn timeout(mut self, timeout: u64) -> Self {
             self.timeout = timeout;
             self
         }
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn fence(mut self, fence: vk::Fence) -> Self {
             self.fence = fence;
             self
         }
+        #[inline]
         pub fn device_mask(mut self, device_mask: u32) -> Self {
             self.device_mask = device_mask;
             self
@@ -796,11 +834,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupPresentInfoKHR<'a> {
+        #[inline]
         pub fn device_masks(mut self, device_masks: &'a [u32]) -> Self {
             self.swapchain_count = device_masks.len() as _;
             self.p_device_masks = device_masks.as_ptr();
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::DeviceGroupPresentModeFlagBitsKHR) -> Self {
             self.mode = mode;
             self
@@ -835,6 +875,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupSwapchainCreateInfoKHR<'a> {
+        #[inline]
         pub fn modes(mut self, modes: vk::DeviceGroupPresentModeFlagsKHR) -> Self {
             self.modes = modes;
             self

@@ -115,6 +115,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdUpdatePipelineIndirectBufferNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_update_pipeline_indirect_buffer(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -130,6 +131,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineIndirectMemoryRequirementsNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_indirect_memory_requirements(
         &self,
         create_info: &vk::ComputePipelineCreateInfo<'_>,
@@ -144,6 +146,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineIndirectDeviceAddressNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_indirect_device_address(
         &self,
         info: &vk::PipelineIndirectDeviceAddressInfoNV<'_>,
@@ -186,14 +189,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ComputePipelineIndirectBufferInfoNV<'a> {
+        #[inline]
         pub fn device_address(mut self, device_address: vk::DeviceAddress) -> Self {
             self.device_address = device_address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn pipeline_device_address_capture_replay(
             mut self,
             pipeline_device_address_capture_replay: vk::DeviceAddress,
@@ -238,6 +244,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV<'a> {
+        #[inline]
         pub fn device_generated_compute(
             mut self,
             device_generated_compute: bool,
@@ -245,6 +252,7 @@ pub(crate) mod items {
             self.device_generated_compute = device_generated_compute.into();
             self
         }
+        #[inline]
         pub fn device_generated_compute_pipelines(
             mut self,
             device_generated_compute_pipelines: bool,
@@ -253,6 +261,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn device_generated_compute_capture_replay(
             mut self,
             device_generated_compute_capture_replay: bool,
@@ -291,6 +300,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineIndirectDeviceAddressInfoNV<'a> {
+        #[inline]
         pub fn pipeline_bind_point(
             mut self,
             pipeline_bind_point: vk::PipelineBindPoint,
@@ -298,6 +308,7 @@ pub(crate) mod items {
             self.pipeline_bind_point = pipeline_bind_point;
             self
         }
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
@@ -314,6 +325,7 @@ pub(crate) mod items {
     unsafe impl Send for BindPipelineIndirectCommandNV {}
     unsafe impl Sync for BindPipelineIndirectCommandNV {}
     impl BindPipelineIndirectCommandNV {
+        #[inline]
         pub fn pipeline_address(mut self, pipeline_address: vk::DeviceAddress) -> Self {
             self.pipeline_address = pipeline_address;
             self

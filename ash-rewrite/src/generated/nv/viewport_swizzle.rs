@@ -38,18 +38,22 @@ pub(crate) mod items {
     unsafe impl Send for ViewportSwizzleNV {}
     unsafe impl Sync for ViewportSwizzleNV {}
     impl ViewportSwizzleNV {
+        #[inline]
         pub fn x(mut self, x: vk::ViewportCoordinateSwizzleNV) -> Self {
             self.x = x;
             self
         }
+        #[inline]
         pub fn y(mut self, y: vk::ViewportCoordinateSwizzleNV) -> Self {
             self.y = y;
             self
         }
+        #[inline]
         pub fn z(mut self, z: vk::ViewportCoordinateSwizzleNV) -> Self {
             self.z = z;
             self
         }
+        #[inline]
         pub fn w(mut self, w: vk::ViewportCoordinateSwizzleNV) -> Self {
             self.w = w;
             self
@@ -89,6 +93,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportSwizzleStateCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineViewportSwizzleStateCreateFlagsNV,
@@ -96,6 +101,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn viewport_swizzles(
             mut self,
             viewport_swizzles: &'a [vk::ViewportSwizzleNV],

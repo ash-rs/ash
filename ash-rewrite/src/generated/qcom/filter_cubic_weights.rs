@@ -53,6 +53,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCubicWeightsFeaturesQCOM<'a> {
+        #[inline]
         pub fn selectable_cubic_weights(
             mut self,
             selectable_cubic_weights: bool,
@@ -90,6 +91,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerCubicWeightsCreateInfoQCOM<'a> {
+        #[inline]
         pub fn cubic_weights(
             mut self,
             cubic_weights: vk::CubicFilterWeightsQCOM,
@@ -127,6 +129,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BlitImageCubicWeightsInfoQCOM<'a> {
+        #[inline]
         pub fn cubic_weights(
             mut self,
             cubic_weights: vk::CubicFilterWeightsQCOM,

@@ -73,6 +73,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilities2EXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_surface_capabilities2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -138,30 +139,37 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceCapabilities2EXT<'a> {
+        #[inline]
         pub fn min_image_count(mut self, min_image_count: u32) -> Self {
             self.min_image_count = min_image_count;
             self
         }
+        #[inline]
         pub fn max_image_count(mut self, max_image_count: u32) -> Self {
             self.max_image_count = max_image_count;
             self
         }
+        #[inline]
         pub fn current_extent(mut self, current_extent: vk::Extent2D) -> Self {
             self.current_extent = current_extent;
             self
         }
+        #[inline]
         pub fn min_image_extent(mut self, min_image_extent: vk::Extent2D) -> Self {
             self.min_image_extent = min_image_extent;
             self
         }
+        #[inline]
         pub fn max_image_extent(mut self, max_image_extent: vk::Extent2D) -> Self {
             self.max_image_extent = max_image_extent;
             self
         }
+        #[inline]
         pub fn max_image_array_layers(mut self, max_image_array_layers: u32) -> Self {
             self.max_image_array_layers = max_image_array_layers;
             self
         }
+        #[inline]
         pub fn supported_transforms(
             mut self,
             supported_transforms: vk::SurfaceTransformFlagsKHR,
@@ -169,6 +177,7 @@ pub(crate) mod items {
             self.supported_transforms = supported_transforms;
             self
         }
+        #[inline]
         pub fn current_transform(
             mut self,
             current_transform: vk::SurfaceTransformFlagBitsKHR,
@@ -176,6 +185,7 @@ pub(crate) mod items {
             self.current_transform = current_transform;
             self
         }
+        #[inline]
         pub fn supported_composite_alpha(
             mut self,
             supported_composite_alpha: vk::CompositeAlphaFlagsKHR,
@@ -183,6 +193,7 @@ pub(crate) mod items {
             self.supported_composite_alpha = supported_composite_alpha;
             self
         }
+        #[inline]
         pub fn supported_usage_flags(
             mut self,
             supported_usage_flags: vk::ImageUsageFlags,
@@ -190,6 +201,7 @@ pub(crate) mod items {
             self.supported_usage_flags = supported_usage_flags;
             self
         }
+        #[inline]
         pub fn supported_surface_counters(
             mut self,
             supported_surface_counters: vk::SurfaceCounterFlagsEXT,

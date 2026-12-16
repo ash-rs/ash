@@ -70,6 +70,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireXlibDisplayEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn acquire_xlib_display(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -79,6 +80,7 @@ impl Instance {
         (self.fp.acquire_xlib_display)(physical_device, dpy, display).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRandROutputDisplayEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_rand_r_output_display(
         &self,
         physical_device: vk::PhysicalDevice,

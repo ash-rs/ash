@@ -54,6 +54,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageProcessing2FeaturesQCOM<'a> {
+        #[inline]
         pub fn texture_block_match2(mut self, texture_block_match2: bool) -> Self {
             self.texture_block_match2 = texture_block_match2.into();
             self
@@ -89,6 +90,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageProcessing2PropertiesQCOM<'a> {
+        #[inline]
         pub fn max_block_match_window(
             mut self,
             max_block_match_window: vk::Extent2D,
@@ -128,10 +130,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerBlockMatchWindowCreateInfoQCOM<'a> {
+        #[inline]
         pub fn window_extent(mut self, window_extent: vk::Extent2D) -> Self {
             self.window_extent = window_extent;
             self
         }
+        #[inline]
         pub fn window_compare_mode(
             mut self,
             window_compare_mode: vk::BlockMatchWindowCompareModeQCOM,

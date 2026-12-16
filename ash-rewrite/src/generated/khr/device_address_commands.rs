@@ -394,6 +394,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -410,6 +411,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryToImageKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_to_image(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -426,6 +428,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImageToMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_image_to_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -442,6 +445,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdUpdateMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_update_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -460,6 +464,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdFillMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_fill_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -470,6 +475,7 @@ impl Device {
         (self.fp.cmd_fill_memory)(command_buffer, dst_range, dst_flags, data)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyQueryPoolResultsToMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_query_pool_results_to_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -493,6 +499,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginConditionalRendering2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_conditional_rendering2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -506,6 +513,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindTransformFeedbackBuffers2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_transform_feedback_buffers2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -522,6 +530,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginTransformFeedback2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_transform_feedback2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -538,6 +547,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndTransformFeedback2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_transform_feedback2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -554,6 +564,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectByteCount2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_indirect_byte_count2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -575,6 +586,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteMarkerToMemoryAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_marker_to_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -583,6 +595,7 @@ impl Device {
         (self.fp.cmd_write_marker_to_memory)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindIndexBuffer3KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_index_buffer3(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -591,6 +604,7 @@ impl Device {
         (self.fp.cmd_bind_index_buffer3)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindVertexBuffers3KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_vertex_buffers3(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -607,6 +621,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirect2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_indirect2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -615,6 +630,7 @@ impl Device {
         (self.fp.cmd_draw_indirect2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirect2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_indexed_indirect2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -623,6 +639,7 @@ impl Device {
         (self.fp.cmd_draw_indexed_indirect2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectCount2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_indirect_count2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -631,6 +648,7 @@ impl Device {
         (self.fp.cmd_draw_indirect_count2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndexedIndirectCount2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_indexed_indirect_count2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -639,6 +657,7 @@ impl Device {
         (self.fp.cmd_draw_indexed_indirect_count2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawMeshTasksIndirect2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_mesh_tasks_indirect2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -647,6 +666,7 @@ impl Device {
         (self.fp.cmd_draw_mesh_tasks_indirect2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawMeshTasksIndirectCount2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_mesh_tasks_indirect_count2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -655,6 +675,7 @@ impl Device {
         (self.fp.cmd_draw_mesh_tasks_indirect_count2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchIndirect2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_indirect2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -663,6 +684,7 @@ impl Device {
         (self.fp.cmd_dispatch_indirect2)(command_buffer, info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAccelerationStructure2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_acceleration_structure2(
         &self,
         create_info: &vk::AccelerationStructureCreateInfo2KHR<'_>,
@@ -698,14 +720,17 @@ pub(crate) mod items {
     unsafe impl Send for StridedDeviceAddressRangeKHR {}
     unsafe impl Sync for StridedDeviceAddressRangeKHR {}
     impl StridedDeviceAddressRangeKHR {
+        #[inline]
         pub fn address(mut self, address: vk::DeviceAddress) -> Self {
             self.address = address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: vk::DeviceSize) -> Self {
             self.stride = stride;
             self
@@ -723,10 +748,12 @@ pub(crate) mod items {
     unsafe impl Send for DeviceAddressRangeKHR {}
     unsafe impl Sync for DeviceAddressRangeKHR {}
     impl DeviceAddressRangeKHR {
+        #[inline]
         pub fn address(mut self, address: vk::DeviceAddress) -> Self {
             self.address = address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
@@ -765,18 +792,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceMemoryCopyKHR<'a> {
+        #[inline]
         pub fn src_range(mut self, src_range: vk::DeviceAddressRangeKHR) -> Self {
             self.src_range = src_range;
             self
         }
+        #[inline]
         pub fn src_flags(mut self, src_flags: vk::AddressCommandFlagsKHR) -> Self {
             self.src_flags = src_flags;
             self
         }
+        #[inline]
         pub fn dst_range(mut self, dst_range: vk::DeviceAddressRangeKHR) -> Self {
             self.dst_range = dst_range;
             self
         }
+        #[inline]
         pub fn dst_flags(mut self, dst_flags: vk::AddressCommandFlagsKHR) -> Self {
             self.dst_flags = dst_flags;
             self
@@ -811,6 +842,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyDeviceMemoryInfoKHR<'a> {
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::DeviceMemoryCopyKHR<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -858,6 +890,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceMemoryImageCopyKHR<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -865,6 +898,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -872,14 +906,17 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn address_row_length(mut self, address_row_length: u32) -> Self {
             self.address_row_length = address_row_length;
             self
         }
+        #[inline]
         pub fn address_image_height(mut self, address_image_height: u32) -> Self {
             self.address_image_height = address_image_height;
             self
         }
+        #[inline]
         pub fn image_subresource(
             mut self,
             image_subresource: vk::ImageSubresourceLayers,
@@ -887,14 +924,17 @@ pub(crate) mod items {
             self.image_subresource = image_subresource;
             self
         }
+        #[inline]
         pub fn image_layout(mut self, image_layout: vk::ImageLayout) -> Self {
             self.image_layout = image_layout;
             self
         }
+        #[inline]
         pub fn image_offset(mut self, image_offset: vk::Offset3D) -> Self {
             self.image_offset = image_offset;
             self
         }
+        #[inline]
         pub fn image_extent(mut self, image_extent: vk::Extent3D) -> Self {
             self.image_extent = image_extent;
             self
@@ -931,10 +971,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyDeviceMemoryImageInfoKHR<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
         }
+        #[inline]
         pub fn regions(
             mut self,
             regions: &'a [vk::DeviceMemoryImageCopyKHR<'a>],
@@ -974,6 +1016,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryRangeBarriersInfoKHR<'a> {
+        #[inline]
         pub fn memory_range_barriers(
             mut self,
             memory_range_barriers: &'a [vk::MemoryRangeBarrierKHR<'a>],
@@ -1024,6 +1067,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryRangeBarrierKHR<'a> {
+        #[inline]
         pub fn src_stage_mask(
             mut self,
             src_stage_mask: vk::PipelineStageFlags2,
@@ -1031,10 +1075,12 @@ pub(crate) mod items {
             self.src_stage_mask = src_stage_mask;
             self
         }
+        #[inline]
         pub fn src_access_mask(mut self, src_access_mask: vk::AccessFlags2) -> Self {
             self.src_access_mask = src_access_mask;
             self
         }
+        #[inline]
         pub fn dst_stage_mask(
             mut self,
             dst_stage_mask: vk::PipelineStageFlags2,
@@ -1042,18 +1088,22 @@ pub(crate) mod items {
             self.dst_stage_mask = dst_stage_mask;
             self
         }
+        #[inline]
         pub fn dst_access_mask(mut self, dst_access_mask: vk::AccessFlags2) -> Self {
             self.dst_access_mask = dst_access_mask;
             self
         }
+        #[inline]
         pub fn src_queue_family_index(mut self, src_queue_family_index: u32) -> Self {
             self.src_queue_family_index = src_queue_family_index;
             self
         }
+        #[inline]
         pub fn dst_queue_family_index(mut self, dst_queue_family_index: u32) -> Self {
             self.dst_queue_family_index = dst_queue_family_index;
             self
         }
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1061,6 +1111,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1101,6 +1152,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDeviceAddressCommandsFeaturesKHR<'a> {
+        #[inline]
         pub fn device_address_commands(mut self, device_address_commands: bool) -> Self {
             self.device_address_commands = device_address_commands.into();
             self
@@ -1137,6 +1189,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ConditionalRenderingBeginInfo2EXT<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1144,6 +1197,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1151,6 +1205,7 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::ConditionalRenderingFlagsEXT) -> Self {
             self.flags = flags;
             self
@@ -1189,6 +1244,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureCreateInfo2KHR<'a> {
+        #[inline]
         pub fn create_flags(
             mut self,
             create_flags: vk::AccelerationStructureCreateFlagsKHR,
@@ -1196,6 +1252,7 @@ pub(crate) mod items {
             self.create_flags = create_flags;
             self
         }
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1203,6 +1260,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1210,6 +1268,7 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::AccelerationStructureTypeKHR) -> Self {
             self.ty = ty;
             self
@@ -1246,6 +1305,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindIndexBuffer3InfoKHR<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1253,6 +1313,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1260,6 +1321,7 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
@@ -1296,10 +1358,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindVertexBuffer3InfoKHR<'a> {
+        #[inline]
         pub fn set_stride(mut self, set_stride: bool) -> Self {
             self.set_stride = set_stride.into();
             self
         }
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::StridedDeviceAddressRangeKHR,
@@ -1307,6 +1371,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1346,6 +1411,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DrawIndirect2InfoKHR<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::StridedDeviceAddressRangeKHR,
@@ -1353,6 +1419,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1360,6 +1427,7 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn draw_count(mut self, draw_count: u32) -> Self {
             self.draw_count = draw_count;
             self
@@ -1400,6 +1468,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DrawIndirectCount2InfoKHR<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::StridedDeviceAddressRangeKHR,
@@ -1407,6 +1476,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1414,6 +1484,7 @@ pub(crate) mod items {
             self.address_flags = address_flags;
             self
         }
+        #[inline]
         pub fn count_address_range(
             mut self,
             count_address_range: vk::DeviceAddressRangeKHR,
@@ -1421,6 +1492,7 @@ pub(crate) mod items {
             self.count_address_range = count_address_range;
             self
         }
+        #[inline]
         pub fn count_address_flags(
             mut self,
             count_address_flags: vk::AddressCommandFlagsKHR,
@@ -1428,6 +1500,7 @@ pub(crate) mod items {
             self.count_address_flags = count_address_flags;
             self
         }
+        #[inline]
         pub fn max_draw_count(mut self, max_draw_count: u32) -> Self {
             self.max_draw_count = max_draw_count;
             self
@@ -1462,6 +1535,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DispatchIndirect2InfoKHR<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1469,6 +1543,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1506,6 +1581,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindTransformFeedbackBuffer2InfoEXT<'a> {
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeKHR,
@@ -1513,6 +1589,7 @@ pub(crate) mod items {
             self.address_range = address_range;
             self
         }
+        #[inline]
         pub fn address_flags(
             mut self,
             address_flags: vk::AddressCommandFlagsKHR,
@@ -1554,18 +1631,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryMarkerInfoAMD<'a> {
+        #[inline]
         pub fn stage(mut self, stage: vk::PipelineStageFlags2KHR) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn dst_range(mut self, dst_range: vk::DeviceAddressRangeKHR) -> Self {
             self.dst_range = dst_range;
             self
         }
+        #[inline]
         pub fn dst_flags(mut self, dst_flags: vk::AddressCommandFlagsKHR) -> Self {
             self.dst_flags = dst_flags;
             self
         }
+        #[inline]
         pub fn marker(mut self, marker: u32) -> Self {
             self.marker = marker;
             self

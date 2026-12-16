@@ -84,6 +84,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfacePresentModeKHR<'a> {
+        #[inline]
         pub fn present_mode(mut self, present_mode: vk::PresentModeKHR) -> Self {
             self.present_mode = present_mode;
             self
@@ -126,6 +127,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfacePresentScalingCapabilitiesKHR<'a> {
+        #[inline]
         pub fn supported_present_scaling(
             mut self,
             supported_present_scaling: vk::PresentScalingFlagsKHR,
@@ -133,6 +135,7 @@ pub(crate) mod items {
             self.supported_present_scaling = supported_present_scaling;
             self
         }
+        #[inline]
         pub fn supported_present_gravity_x(
             mut self,
             supported_present_gravity_x: vk::PresentGravityFlagsKHR,
@@ -140,6 +143,7 @@ pub(crate) mod items {
             self.supported_present_gravity_x = supported_present_gravity_x;
             self
         }
+        #[inline]
         pub fn supported_present_gravity_y(
             mut self,
             supported_present_gravity_y: vk::PresentGravityFlagsKHR,
@@ -147,6 +151,7 @@ pub(crate) mod items {
             self.supported_present_gravity_y = supported_present_gravity_y;
             self
         }
+        #[inline]
         pub fn min_scaled_image_extent(
             mut self,
             min_scaled_image_extent: vk::Extent2D,
@@ -154,6 +159,7 @@ pub(crate) mod items {
             self.min_scaled_image_extent = min_scaled_image_extent;
             self
         }
+        #[inline]
         pub fn max_scaled_image_extent(
             mut self,
             max_scaled_image_extent: vk::Extent2D,
@@ -193,6 +199,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfacePresentModeCompatibilityKHR<'a> {
+        #[inline]
         pub fn present_modes(
             mut self,
             present_modes: &'a mut [vk::PresentModeKHR],

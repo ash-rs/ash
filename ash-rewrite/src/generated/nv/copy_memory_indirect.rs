@@ -83,6 +83,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryIndirectNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -100,6 +101,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryToImageIndirectNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_to_image_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -156,6 +158,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCopyMemoryIndirectFeaturesNV<'a> {
+        #[inline]
         pub fn indirect_copy(mut self, indirect_copy: bool) -> Self {
             self.indirect_copy = indirect_copy.into();
             self

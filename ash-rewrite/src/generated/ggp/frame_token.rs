@@ -41,6 +41,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentFrameTokenGGP<'a> {
+        #[inline]
         pub fn frame_token(mut self, frame_token: vk::GgpFrameToken) -> Self {
             self.frame_token = frame_token;
             self

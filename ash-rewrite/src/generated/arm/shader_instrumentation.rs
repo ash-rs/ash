@@ -80,6 +80,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_shader_instrumentation_metrics_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -96,6 +97,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_shader_instrumentation_metrics(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -247,6 +249,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateShaderInstrumentationARM.html) · Device Function
+    #[inline]
     pub unsafe fn create_shader_instrumentation(
         &self,
         create_info: &vk::ShaderInstrumentationCreateInfoARM<'_>,
@@ -267,6 +270,7 @@ impl Device {
             .assume_init_on_success(instrumentation)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyShaderInstrumentationARM.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_shader_instrumentation(
         &self,
         instrumentation: vk::ShaderInstrumentationARM,
@@ -284,6 +288,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginShaderInstrumentationARM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_shader_instrumentation(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -292,6 +297,7 @@ impl Device {
         (self.fp.cmd_begin_shader_instrumentation)(command_buffer, instrumentation)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndShaderInstrumentationARM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_shader_instrumentation(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -299,6 +305,7 @@ impl Device {
         (self.fp.cmd_end_shader_instrumentation)(command_buffer)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetShaderInstrumentationValuesARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_shader_instrumentation_values(
         &self,
         instrumentation: vk::ShaderInstrumentationARM,
@@ -318,6 +325,7 @@ impl Device {
             .assume_init_on_success(metric_block_count)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkClearShaderInstrumentationMetricsARM.html) · Device Function
+    #[inline]
     pub unsafe fn clear_shader_instrumentation_metrics(
         &self,
         instrumentation: vk::ShaderInstrumentationARM,
@@ -359,6 +367,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderInstrumentationFeaturesARM<'a> {
+        #[inline]
         pub fn shader_instrumentation(mut self, shader_instrumentation: bool) -> Self {
             self.shader_instrumentation = shader_instrumentation.into();
             self
@@ -396,10 +405,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderInstrumentationPropertiesARM<'a> {
+        #[inline]
         pub fn num_metrics(mut self, num_metrics: u32) -> Self {
             self.num_metrics = num_metrics;
             self
         }
+        #[inline]
         pub fn per_basic_block_granularity(
             mut self,
             per_basic_block_granularity: bool,
@@ -473,15 +484,18 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShaderInstrumentationMetricDescriptionARM<'a> {
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -489,6 +503,7 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
@@ -509,18 +524,22 @@ pub(crate) mod items {
     unsafe impl Send for ShaderInstrumentationMetricDataHeaderARM {}
     unsafe impl Sync for ShaderInstrumentationMetricDataHeaderARM {}
     impl ShaderInstrumentationMetricDataHeaderARM {
+        #[inline]
         pub fn result_index(mut self, result_index: u32) -> Self {
             self.result_index = result_index;
             self
         }
+        #[inline]
         pub fn result_sub_index(mut self, result_sub_index: u32) -> Self {
             self.result_sub_index = result_sub_index;
             self
         }
+        #[inline]
         pub fn stages(mut self, stages: vk::ShaderStageFlags) -> Self {
             self.stages = stages;
             self
         }
+        #[inline]
         pub fn basic_block_index(mut self, basic_block_index: u32) -> Self {
             self.basic_block_index = basic_block_index;
             self

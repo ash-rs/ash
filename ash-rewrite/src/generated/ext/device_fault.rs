@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceFaultInfoEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_fault_info(
         &self,
         fault_counts: &mut vk::DeviceFaultCountsEXT,
@@ -126,10 +127,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFaultFeaturesEXT<'a> {
+        #[inline]
         pub fn device_fault(mut self, device_fault: bool) -> Self {
             self.device_fault = device_fault.into();
             self
         }
+        #[inline]
         pub fn device_fault_vendor_binary(
             mut self,
             device_fault_vendor_binary: bool,
@@ -169,14 +172,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceFaultCountsEXT<'a> {
+        #[inline]
         pub fn address_info_count(mut self, address_info_count: u32) -> Self {
             self.address_info_count = address_info_count;
             self
         }
+        #[inline]
         pub fn vendor_info_count(mut self, vendor_info_count: u32) -> Self {
             self.vendor_info_count = vendor_info_count;
             self
         }
+        #[inline]
         pub fn vendor_binary_size(mut self, vendor_binary_size: vk::DeviceSize) -> Self {
             self.vendor_binary_size = vendor_binary_size;
             self
@@ -227,6 +233,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceFaultInfoEXT<'a> {
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -234,11 +241,13 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn address_infos(
             mut self,
             address_infos: &'a mut vk::DeviceFaultAddressInfoKHR,
@@ -246,6 +255,7 @@ pub(crate) mod items {
             self.p_address_infos = address_infos;
             self
         }
+        #[inline]
         pub fn vendor_infos(
             mut self,
             vendor_infos: &'a mut vk::DeviceFaultVendorInfoKHR,
@@ -253,6 +263,7 @@ pub(crate) mod items {
             self.p_vendor_infos = vendor_infos;
             self
         }
+        #[inline]
         pub fn vendor_binary_data(
             mut self,
             vendor_binary_data: *mut ffi::c_void,

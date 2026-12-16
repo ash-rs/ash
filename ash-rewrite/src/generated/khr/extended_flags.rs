@@ -198,6 +198,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageCreateFlags2CreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ImageCreateFlags2KHR) -> Self {
             self.flags = flags;
             self
@@ -246,6 +247,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageUsageFlags2CreateInfoKHR<'a> {
+        #[inline]
         pub fn usage(mut self, usage: vk::ImageUsageFlags2KHR) -> Self {
             self.usage = usage;
             self
@@ -280,6 +282,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SharedPresentSurfaceCapabilities2KHR<'a> {
+        #[inline]
         pub fn shared_present_supported_usage_flags(
             mut self,
             shared_present_supported_usage_flags: vk::ImageUsageFlags2KHR,
@@ -317,6 +320,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewUsage2CreateInfoKHR<'a> {
+        #[inline]
         pub fn usage(mut self, usage: vk::ImageUsageFlags2KHR) -> Self {
             self.usage = usage;
             self
@@ -353,6 +357,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageStencilUsage2CreateInfoKHR<'a> {
+        #[inline]
         pub fn stencil_usage(mut self, stencil_usage: vk::ImageUsageFlags2KHR) -> Self {
             self.stencil_usage = stencil_usage;
             self
@@ -389,6 +394,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedFlagsFeaturesKHR<'a> {
+        #[inline]
         pub fn extended_flags(mut self, extended_flags: bool) -> Self {
             self.extended_flags = extended_flags.into();
             self
@@ -426,6 +432,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FormatProperties4KHR<'a> {
+        #[inline]
         pub fn linear_tiling_features(
             mut self,
             linear_tiling_features: vk::FormatFeatureFlags4KHR,
@@ -433,6 +440,7 @@ pub(crate) mod items {
             self.linear_tiling_features = linear_tiling_features;
             self
         }
+        #[inline]
         pub fn optimal_tiling_features(
             mut self,
             optimal_tiling_features: vk::FormatFeatureFlags4KHR,
@@ -440,6 +448,7 @@ pub(crate) mod items {
             self.optimal_tiling_features = optimal_tiling_features;
             self
         }
+        #[inline]
         pub fn buffer_features(
             mut self,
             buffer_features: vk::FormatFeatureFlags4KHR,

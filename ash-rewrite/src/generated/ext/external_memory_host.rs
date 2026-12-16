@@ -84,6 +84,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryHostPointerPropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_host_pointer_properties(
         &self,
         handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -134,6 +135,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryHostPointerInfoEXT<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -141,6 +143,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn host_pointer(mut self, host_pointer: *mut ffi::c_void) -> Self {
             self.p_host_pointer = host_pointer;
             self
@@ -173,6 +176,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryHostPointerPropertiesEXT<'a> {
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
@@ -208,6 +212,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalMemoryHostPropertiesEXT<'a> {
+        #[inline]
         pub fn min_imported_host_pointer_alignment(
             mut self,
             min_imported_host_pointer_alignment: vk::DeviceSize,

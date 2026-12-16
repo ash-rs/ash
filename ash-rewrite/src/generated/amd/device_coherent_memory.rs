@@ -58,6 +58,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCoherentMemoryFeaturesAMD<'a> {
+        #[inline]
         pub fn device_coherent_memory(mut self, device_coherent_memory: bool) -> Self {
             self.device_coherent_memory = device_coherent_memory.into();
             self

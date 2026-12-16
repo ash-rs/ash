@@ -70,6 +70,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetAttachmentFeedbackLoopEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_attachment_feedback_loop_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -115,6 +116,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT<'a> {
+        #[inline]
         pub fn attachment_feedback_loop_dynamic_state(
             mut self,
             attachment_feedback_loop_dynamic_state: bool,

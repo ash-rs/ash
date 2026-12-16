@@ -85,6 +85,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutHostMappingInfoVALVE.html) · Device Function
+    #[inline]
     pub unsafe fn get_descriptor_set_layout_host_mapping_info(
         &self,
         binding_reference: &vk::DescriptorSetBindingReferenceVALVE<'_>,
@@ -99,6 +100,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetHostMappingVALVE.html) · Device Function
+    #[inline]
     pub unsafe fn get_descriptor_set_host_mapping(
         &self,
         descriptor_set: vk::DescriptorSet,
@@ -148,6 +150,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE<'a> {
+        #[inline]
         pub fn descriptor_set_host_mapping(
             mut self,
             descriptor_set_host_mapping: bool,
@@ -185,6 +188,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorSetBindingReferenceVALVE<'a> {
+        #[inline]
         pub fn descriptor_set_layout(
             mut self,
             descriptor_set_layout: vk::DescriptorSetLayout,
@@ -192,6 +196,7 @@ pub(crate) mod items {
             self.descriptor_set_layout = descriptor_set_layout;
             self
         }
+        #[inline]
         pub fn binding(mut self, binding: u32) -> Self {
             self.binding = binding;
             self
@@ -226,10 +231,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorSetLayoutHostMappingInfoVALVE<'a> {
+        #[inline]
         pub fn descriptor_offset(mut self, descriptor_offset: usize) -> Self {
             self.descriptor_offset = descriptor_offset;
             self
         }
+        #[inline]
         pub fn descriptor_size(mut self, descriptor_size: u32) -> Self {
             self.descriptor_size = descriptor_size;
             self

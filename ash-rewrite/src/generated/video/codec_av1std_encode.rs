@@ -21,10 +21,12 @@ pub(crate) mod items {
     unsafe impl Send for EncodeAV1ExtensionHeader {}
     unsafe impl Sync for EncodeAV1ExtensionHeader {}
     impl EncodeAV1ExtensionHeader {
+        #[inline]
         pub fn temporal_id(mut self, temporal_id: u8) -> Self {
             self.temporal_id = temporal_id;
             self
         }
+        #[inline]
         pub fn spatial_id(mut self, spatial_id: u8) -> Self {
             self.spatial_id = spatial_id;
             self
@@ -45,6 +47,7 @@ pub(crate) mod items {
     unsafe impl Send for EncodeAV1DecoderModelInfo {}
     unsafe impl Sync for EncodeAV1DecoderModelInfo {}
     impl EncodeAV1DecoderModelInfo {
+        #[inline]
         pub fn buffer_delay_length_minus_1(
             mut self,
             buffer_delay_length_minus_1: u8,
@@ -52,6 +55,7 @@ pub(crate) mod items {
             self.buffer_delay_length_minus_1 = buffer_delay_length_minus_1;
             self
         }
+        #[inline]
         pub fn buffer_removal_time_length_minus_1(
             mut self,
             buffer_removal_time_length_minus_1: u8,
@@ -59,6 +63,7 @@ pub(crate) mod items {
             self.buffer_removal_time_length_minus_1 = buffer_removal_time_length_minus_1;
             self
         }
+        #[inline]
         pub fn frame_presentation_time_length_minus_1(
             mut self,
             frame_presentation_time_length_minus_1: u8,
@@ -66,10 +71,12 @@ pub(crate) mod items {
             self.frame_presentation_time_length_minus_1 = frame_presentation_time_length_minus_1;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn num_units_in_decoding_tick(
             mut self,
             num_units_in_decoding_tick: u32,
@@ -156,30 +163,37 @@ pub(crate) mod items {
     unsafe impl Send for EncodeAV1OperatingPointInfo {}
     unsafe impl Sync for EncodeAV1OperatingPointInfo {}
     impl EncodeAV1OperatingPointInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeAV1OperatingPointInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn operating_point_idc(mut self, operating_point_idc: u16) -> Self {
             self.operating_point_idc = operating_point_idc;
             self
         }
+        #[inline]
         pub fn seq_level_idx(mut self, seq_level_idx: u8) -> Self {
             self.seq_level_idx = seq_level_idx;
             self
         }
+        #[inline]
         pub fn seq_tier(mut self, seq_tier: u8) -> Self {
             self.seq_tier = seq_tier;
             self
         }
+        #[inline]
         pub fn decoder_buffer_delay(mut self, decoder_buffer_delay: u32) -> Self {
             self.decoder_buffer_delay = decoder_buffer_delay;
             self
         }
+        #[inline]
         pub fn encoder_buffer_delay(mut self, encoder_buffer_delay: u32) -> Self {
             self.encoder_buffer_delay = encoder_buffer_delay;
             self
         }
+        #[inline]
         pub fn initial_display_delay_minus_1(
             mut self,
             initial_display_delay_minus_1: u8,
@@ -620,46 +634,57 @@ pub(crate) mod items {
         }
     }
     impl<'a> EncodeAV1PictureInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeAV1PictureInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn frame_type(mut self, frame_type: vk::AV1FrameType) -> Self {
             self.frame_type = frame_type;
             self
         }
+        #[inline]
         pub fn frame_presentation_time(mut self, frame_presentation_time: u32) -> Self {
             self.frame_presentation_time = frame_presentation_time;
             self
         }
+        #[inline]
         pub fn current_frame_id(mut self, current_frame_id: u32) -> Self {
             self.current_frame_id = current_frame_id;
             self
         }
+        #[inline]
         pub fn order_hint(mut self, order_hint: u8) -> Self {
             self.order_hint = order_hint;
             self
         }
+        #[inline]
         pub fn primary_ref_frame(mut self, primary_ref_frame: u8) -> Self {
             self.primary_ref_frame = primary_ref_frame;
             self
         }
+        #[inline]
         pub fn refresh_frame_flags(mut self, refresh_frame_flags: u8) -> Self {
             self.refresh_frame_flags = refresh_frame_flags;
             self
         }
+        #[inline]
         pub fn coded_denom(mut self, coded_denom: u8) -> Self {
             self.coded_denom = coded_denom;
             self
         }
+        #[inline]
         pub fn render_width_minus_1(mut self, render_width_minus_1: u16) -> Self {
             self.render_width_minus_1 = render_width_minus_1;
             self
         }
+        #[inline]
         pub fn render_height_minus_1(mut self, render_height_minus_1: u16) -> Self {
             self.render_height_minus_1 = render_height_minus_1;
             self
         }
+        #[inline]
         pub fn interpolation_filter(
             mut self,
             interpolation_filter: vk::AV1InterpolationFilter,
@@ -667,18 +692,22 @@ pub(crate) mod items {
             self.interpolation_filter = interpolation_filter;
             self
         }
+        #[inline]
         pub fn tx_mode(mut self, tx_mode: vk::AV1TxMode) -> Self {
             self.tx_mode = tx_mode;
             self
         }
+        #[inline]
         pub fn delta_q_res(mut self, delta_q_res: u8) -> Self {
             self.delta_q_res = delta_q_res;
             self
         }
+        #[inline]
         pub fn delta_lf_res(mut self, delta_lf_res: u8) -> Self {
             self.delta_lf_res = delta_lf_res;
             self
         }
+        #[inline]
         pub fn ref_order_hint(
             mut self,
             ref_order_hint: [u8; vk::AV1_NUM_REF_FRAMES as _],
@@ -686,6 +715,7 @@ pub(crate) mod items {
             self.ref_order_hint = ref_order_hint;
             self
         }
+        #[inline]
         pub fn ref_frame_idx(
             mut self,
             ref_frame_idx: [i8; vk::AV1_REFS_PER_FRAME as _],
@@ -693,10 +723,12 @@ pub(crate) mod items {
             self.ref_frame_idx = ref_frame_idx;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u8; 3 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn delta_frame_id_minus_1(
             mut self,
             delta_frame_id_minus_1: [u32; vk::AV1_REFS_PER_FRAME as _],
@@ -704,26 +736,32 @@ pub(crate) mod items {
             self.delta_frame_id_minus_1 = delta_frame_id_minus_1;
             self
         }
+        #[inline]
         pub fn tile_info(mut self, tile_info: &'a vk::AV1TileInfo<'a>) -> Self {
             self.p_tile_info = tile_info;
             self
         }
+        #[inline]
         pub fn quantization(mut self, quantization: &'a vk::AV1Quantization) -> Self {
             self.p_quantization = quantization;
             self
         }
+        #[inline]
         pub fn segmentation(mut self, segmentation: &'a vk::AV1Segmentation) -> Self {
             self.p_segmentation = segmentation;
             self
         }
+        #[inline]
         pub fn loop_filter(mut self, loop_filter: &'a vk::AV1LoopFilter) -> Self {
             self.p_loop_filter = loop_filter;
             self
         }
+        #[inline]
         pub fn cdef(mut self, cdef: &'a vk::AV1CDEF) -> Self {
             self.p_cdef = cdef;
             self
         }
+        #[inline]
         pub fn loop_restoration(
             mut self,
             loop_restoration: &'a vk::AV1LoopRestoration,
@@ -731,10 +769,12 @@ pub(crate) mod items {
             self.p_loop_restoration = loop_restoration;
             self
         }
+        #[inline]
         pub fn global_motion(mut self, global_motion: &'a vk::AV1GlobalMotion) -> Self {
             self.p_global_motion = global_motion;
             self
         }
+        #[inline]
         pub fn extension_header(
             mut self,
             extension_header: &'a vk::EncodeAV1ExtensionHeader,
@@ -742,6 +782,7 @@ pub(crate) mod items {
             self.p_extension_header = extension_header;
             self
         }
+        #[inline]
         pub fn buffer_removal_times(mut self, buffer_removal_times: &'a u32) -> Self {
             self.p_buffer_removal_times = buffer_removal_times;
             self
@@ -821,26 +862,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> EncodeAV1ReferenceInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeAV1ReferenceInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn ref_frame_id(mut self, ref_frame_id: u32) -> Self {
             self.ref_frame_id = ref_frame_id;
             self
         }
+        #[inline]
         pub fn frame_type(mut self, frame_type: vk::AV1FrameType) -> Self {
             self.frame_type = frame_type;
             self
         }
+        #[inline]
         pub fn order_hint(mut self, order_hint: u8) -> Self {
             self.order_hint = order_hint;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u8; 3 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn extension_header(
             mut self,
             extension_header: &'a vk::EncodeAV1ExtensionHeader,

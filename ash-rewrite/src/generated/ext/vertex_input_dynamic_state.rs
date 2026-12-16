@@ -71,6 +71,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetVertexInputEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_vertex_input(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -122,6 +123,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVertexInputDynamicStateFeaturesEXT<'a> {
+        #[inline]
         pub fn vertex_input_dynamic_state(
             mut self,
             vertex_input_dynamic_state: bool,
@@ -163,18 +165,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VertexInputBindingDescription2EXT<'a> {
+        #[inline]
         pub fn binding(mut self, binding: u32) -> Self {
             self.binding = binding;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: u32) -> Self {
             self.stride = stride;
             self
         }
+        #[inline]
         pub fn input_rate(mut self, input_rate: vk::VertexInputRate) -> Self {
             self.input_rate = input_rate;
             self
         }
+        #[inline]
         pub fn divisor(mut self, divisor: u32) -> Self {
             self.divisor = divisor;
             self
@@ -213,18 +219,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VertexInputAttributeDescription2EXT<'a> {
+        #[inline]
         pub fn location(mut self, location: u32) -> Self {
             self.location = location;
             self
         }
+        #[inline]
         pub fn binding(mut self, binding: u32) -> Self {
             self.binding = binding;
             self
         }
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: u32) -> Self {
             self.offset = offset;
             self

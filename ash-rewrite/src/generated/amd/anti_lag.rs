@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAntiLagUpdateAMD.html) · Device Function
+    #[inline]
     pub unsafe fn anti_lag_update(&self, data: &vk::AntiLagDataAMD<'_>) {
         (self.fp.anti_lag_update)(self.handle, data)
     }
@@ -110,6 +111,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceAntiLagFeaturesAMD<'a> {
+        #[inline]
         pub fn anti_lag(mut self, anti_lag: bool) -> Self {
             self.anti_lag = anti_lag.into();
             self
@@ -146,14 +148,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> AntiLagDataAMD<'a> {
+        #[inline]
         pub fn mode(mut self, mode: vk::AntiLagModeAMD) -> Self {
             self.mode = mode;
             self
         }
+        #[inline]
         pub fn max_fps(mut self, max_fps: u32) -> Self {
             self.max_fps = max_fps;
             self
         }
+        #[inline]
         pub fn presentation_info(
             mut self,
             presentation_info: &'a vk::AntiLagPresentationInfoAMD<'a>,
@@ -191,10 +196,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AntiLagPresentationInfoAMD<'a> {
+        #[inline]
         pub fn stage(mut self, stage: vk::AntiLagStageAMD) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn frame_index(mut self, frame_index: u64) -> Self {
             self.frame_index = frame_index;
             self

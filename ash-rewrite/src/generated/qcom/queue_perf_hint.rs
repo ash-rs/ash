@@ -69,6 +69,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSetPerfHintQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn queue_set_perf_hint(
         &self,
         queue: vk::Queue,
@@ -108,10 +109,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PerfHintInfoQCOM<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::PerfHintTypeQCOM) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn scale(mut self, scale: u32) -> Self {
             self.scale = scale;
             self
@@ -148,6 +151,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceQueuePerfHintFeaturesQCOM<'a> {
+        #[inline]
         pub fn queue_perf_hint(mut self, queue_perf_hint: bool) -> Self {
             self.queue_perf_hint = queue_perf_hint.into();
             self
@@ -183,6 +187,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceQueuePerfHintPropertiesQCOM<'a> {
+        #[inline]
         pub fn supported_queues(mut self, supported_queues: vk::QueueFlags) -> Self {
             self.supported_queues = supported_queues;
             self

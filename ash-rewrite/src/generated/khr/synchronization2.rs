@@ -451,6 +451,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetEvent2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_event2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -460,6 +461,7 @@ impl Device {
         (self.fp.cmd_set_event2)(command_buffer, event, dependency_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResetEvent2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_reset_event2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -469,6 +471,7 @@ impl Device {
         (self.fp.cmd_reset_event2)(command_buffer, event, stage_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWaitEvents2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_wait_events2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -486,6 +489,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPipelineBarrier2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_pipeline_barrier2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -494,6 +498,7 @@ impl Device {
         (self.fp.cmd_pipeline_barrier2)(command_buffer, dependency_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSubmit2.html) · Device Function
+    #[inline]
     pub unsafe fn queue_submit2(
         &self,
         queue: vk::Queue,
@@ -504,6 +509,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteTimestamp2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_timestamp2(
         &self,
         command_buffer: vk::CommandBuffer,

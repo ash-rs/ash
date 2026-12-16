@@ -364,6 +364,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRenderingAreaGranularity.html) · Device Function
+    #[inline]
     pub unsafe fn get_rendering_area_granularity(
         &self,
         rendering_area_info: &vk::RenderingAreaInfo<'_>,
@@ -380,6 +381,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindIndexBuffer2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_bind_index_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -393,6 +395,7 @@ impl Device {
             .cmd_bind_index_buffer2)(command_buffer, buffer, offset, size, index_type)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSubresourceLayout2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_subresource_layout2(
         &self,
         image: vk::Image,
@@ -402,6 +405,7 @@ impl Device {
         (self.fp.get_image_subresource_layout2)(self.handle, image, subresource, layout)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceImageSubresourceLayout.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_image_subresource_layout(
         &self,
         info: &vk::DeviceImageSubresourceInfo<'_>,

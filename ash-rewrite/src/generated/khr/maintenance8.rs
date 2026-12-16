@@ -73,6 +73,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance8FeaturesKHR<'a> {
+        #[inline]
         pub fn maintenance8(mut self, maintenance8: bool) -> Self {
             self.maintenance8 = maintenance8.into();
             self
@@ -117,6 +118,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryBarrierAccessFlags3KHR<'a> {
+        #[inline]
         pub fn src_access_mask3(
             mut self,
             src_access_mask3: vk::AccessFlags3KHR,
@@ -124,6 +126,7 @@ pub(crate) mod items {
             self.src_access_mask3 = src_access_mask3;
             self
         }
+        #[inline]
         pub fn dst_access_mask3(
             mut self,
             dst_access_mask3: vk::AccessFlags3KHR,

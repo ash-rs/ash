@@ -82,6 +82,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDispatchParametersARM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_dispatch_parameters(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -124,6 +125,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceQueueShaderCoreControlCreateInfoARM<'a> {
+        #[inline]
         pub fn shader_core_count(mut self, shader_core_count: u32) -> Self {
             self.shader_core_count = shader_core_count;
             self
@@ -161,6 +163,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSchedulingControlsFeaturesARM<'a> {
+        #[inline]
         pub fn scheduling_controls(mut self, scheduling_controls: bool) -> Self {
             self.scheduling_controls = scheduling_controls.into();
             self
@@ -196,6 +199,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSchedulingControlsPropertiesARM<'a> {
+        #[inline]
         pub fn scheduling_controls_flags(
             mut self,
             scheduling_controls_flags: vk::PhysicalDeviceSchedulingControlsFlagsARM,
@@ -241,6 +245,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM<'a> {
+        #[inline]
         pub fn scheduling_controls_max_warps_count(
             mut self,
             scheduling_controls_max_warps_count: u32,
@@ -248,6 +253,7 @@ pub(crate) mod items {
             self.scheduling_controls_max_warps_count = scheduling_controls_max_warps_count;
             self
         }
+        #[inline]
         pub fn scheduling_controls_max_queued_batches_count(
             mut self,
             scheduling_controls_max_queued_batches_count: u32,
@@ -255,6 +261,7 @@ pub(crate) mod items {
             self.scheduling_controls_max_queued_batches_count = scheduling_controls_max_queued_batches_count;
             self
         }
+        #[inline]
         pub fn scheduling_controls_max_work_group_batch_size(
             mut self,
             scheduling_controls_max_work_group_batch_size: u32,
@@ -294,10 +301,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DispatchParametersARM<'a> {
+        #[inline]
         pub fn work_group_batch_size(mut self, work_group_batch_size: u32) -> Self {
             self.work_group_batch_size = work_group_batch_size;
             self
         }
+        #[inline]
         pub fn max_queued_work_group_batches(
             mut self,
             max_queued_work_group_batches: u32,
@@ -305,6 +314,7 @@ pub(crate) mod items {
             self.max_queued_work_group_batches = max_queued_work_group_batches;
             self
         }
+        #[inline]
         pub fn max_warps_per_shader_core(
             mut self,
             max_warps_per_shader_core: u32,

@@ -83,6 +83,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetFramebufferTilePropertiesQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn get_framebuffer_tile_properties_len(
         &self,
         framebuffer: vk::Framebuffer,
@@ -100,6 +101,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetFramebufferTilePropertiesQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn get_framebuffer_tile_properties(
         &self,
         framebuffer: vk::Framebuffer,
@@ -119,6 +121,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDynamicRenderingTilePropertiesQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn get_dynamic_rendering_tile_properties(
         &self,
         rendering_info: &vk::RenderingInfo<'_>,
@@ -168,6 +171,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTilePropertiesFeaturesQCOM<'a> {
+        #[inline]
         pub fn tile_properties(mut self, tile_properties: bool) -> Self {
             self.tile_properties = tile_properties.into();
             self
@@ -204,14 +208,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> TilePropertiesQCOM<'a> {
+        #[inline]
         pub fn tile_size(mut self, tile_size: vk::Extent3D) -> Self {
             self.tile_size = tile_size;
             self
         }
+        #[inline]
         pub fn apron_size(mut self, apron_size: vk::Extent2D) -> Self {
             self.apron_size = apron_size;
             self
         }
+        #[inline]
         pub fn origin(mut self, origin: vk::Offset2D) -> Self {
             self.origin = origin;
             self

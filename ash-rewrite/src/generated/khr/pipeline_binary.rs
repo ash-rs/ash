@@ -144,6 +144,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePipelineBinariesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_pipeline_binaries(
         &self,
         create_info: &vk::PipelineBinaryCreateInfoKHR<'_>,
@@ -164,6 +165,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPipelineBinaryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_pipeline_binary(
         &self,
         pipeline_binary: vk::PipelineBinaryKHR,
@@ -181,6 +183,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineKeyKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_key(
         &self,
         pipeline_create_info: Option<&vk::PipelineCreateInfoKHR<'_>>,
@@ -199,6 +202,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineBinaryDataKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_pipeline_binary_data(
         &self,
         info: &vk::PipelineBinaryDataInfoKHR,
@@ -217,6 +221,7 @@ impl Device {
         })
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseCapturedPipelineDataKHR.html) · Device Function
+    #[inline]
     pub unsafe fn release_captured_pipeline_data(
         &self,
         info: &vk::ReleaseCapturedPipelineDataInfoKHR<'_>,
@@ -268,6 +273,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryCreateInfoKHR<'a> {
+        #[inline]
         pub fn keys_and_data_info(
             mut self,
             keys_and_data_info: &'a vk::PipelineBinaryKeysAndDataKHR<'a>,
@@ -275,10 +281,12 @@ pub(crate) mod items {
             self.p_keys_and_data_info = keys_and_data_info;
             self
         }
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
         }
+        #[inline]
         pub fn pipeline_create_info(
             mut self,
             pipeline_create_info: &'a vk::PipelineCreateInfoKHR<'a>,
@@ -316,6 +324,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryHandlesInfoKHR<'a> {
+        #[inline]
         pub fn pipeline_binaries(
             mut self,
             pipeline_binaries: &'a mut [vk::PipelineBinaryKHR],
@@ -347,6 +356,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryDataKHR<'a> {
+        #[inline]
         pub fn data(mut self, data: &'a mut [u8]) -> Self {
             self.data_size = data.len() as _;
             self.p_data = data.as_mut_ptr().cast();
@@ -377,6 +387,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryKeysAndDataKHR<'a> {
+        #[inline]
         pub fn pipeline_binary_keys(
             mut self,
             pipeline_binary_keys: &'a [vk::PipelineBinaryKeyKHR<'a>],
@@ -385,6 +396,7 @@ pub(crate) mod items {
             self.p_pipeline_binary_keys = pipeline_binary_keys.as_ptr();
             self
         }
+        #[inline]
         pub fn pipeline_binary_data(
             mut self,
             pipeline_binary_data: &'a [vk::PipelineBinaryDataKHR<'a>],
@@ -423,11 +435,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryKeyKHR<'a> {
+        #[inline]
         pub fn key(mut self, key: &[u8]) -> Self {
             self.key_size = key.len() as _;
             self.key[..key.len()].copy_from_slice(key);
             self
         }
+        #[inline]
         pub fn key_as_slice(&self) -> &[u8] {
             &self.key[..self.key_size as _]
         }
@@ -467,6 +481,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryInfoKHR<'a> {
+        #[inline]
         pub fn pipeline_binaries(
             mut self,
             pipeline_binaries: &'a [vk::PipelineBinaryKHR],
@@ -503,6 +518,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ReleaseCapturedPipelineDataInfoKHR<'a> {
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
@@ -535,6 +551,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineBinaryDataInfoKHR<'a> {
+        #[inline]
         pub fn pipeline_binary(
             mut self,
             pipeline_binary: vk::PipelineBinaryKHR,
@@ -599,6 +616,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelineBinaryFeaturesKHR<'a> {
+        #[inline]
         pub fn pipeline_binaries(mut self, pipeline_binaries: bool) -> Self {
             self.pipeline_binaries = pipeline_binaries.into();
             self
@@ -634,6 +652,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DevicePipelineBinaryInternalCacheControlKHR<'a> {
+        #[inline]
         pub fn disable_internal_cache(mut self, disable_internal_cache: bool) -> Self {
             self.disable_internal_cache = disable_internal_cache.into();
             self
@@ -677,6 +696,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelineBinaryPropertiesKHR<'a> {
+        #[inline]
         pub fn pipeline_binary_internal_cache(
             mut self,
             pipeline_binary_internal_cache: bool,
@@ -684,6 +704,7 @@ pub(crate) mod items {
             self.pipeline_binary_internal_cache = pipeline_binary_internal_cache.into();
             self
         }
+        #[inline]
         pub fn pipeline_binary_internal_cache_control(
             mut self,
             pipeline_binary_internal_cache_control: bool,
@@ -692,6 +713,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn pipeline_binary_prefers_internal_cache(
             mut self,
             pipeline_binary_prefers_internal_cache: bool,
@@ -700,6 +722,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn pipeline_binary_precompiled_internal_cache(
             mut self,
             pipeline_binary_precompiled_internal_cache: bool,
@@ -708,6 +731,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn pipeline_binary_compressed_data(
             mut self,
             pipeline_binary_compressed_data: bool,

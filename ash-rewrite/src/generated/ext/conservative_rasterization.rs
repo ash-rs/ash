@@ -70,6 +70,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceConservativeRasterizationPropertiesEXT<'a> {
+        #[inline]
         pub fn primitive_overestimation_size(
             mut self,
             primitive_overestimation_size: ffi::c_float,
@@ -77,6 +78,7 @@ pub(crate) mod items {
             self.primitive_overestimation_size = primitive_overestimation_size;
             self
         }
+        #[inline]
         pub fn max_extra_primitive_overestimation_size(
             mut self,
             max_extra_primitive_overestimation_size: ffi::c_float,
@@ -84,6 +86,7 @@ pub(crate) mod items {
             self.max_extra_primitive_overestimation_size = max_extra_primitive_overestimation_size;
             self
         }
+        #[inline]
         pub fn extra_primitive_overestimation_size_granularity(
             mut self,
             extra_primitive_overestimation_size_granularity: ffi::c_float,
@@ -91,6 +94,7 @@ pub(crate) mod items {
             self.extra_primitive_overestimation_size_granularity = extra_primitive_overestimation_size_granularity;
             self
         }
+        #[inline]
         pub fn primitive_underestimation(
             mut self,
             primitive_underestimation: bool,
@@ -98,6 +102,7 @@ pub(crate) mod items {
             self.primitive_underestimation = primitive_underestimation.into();
             self
         }
+        #[inline]
         pub fn conservative_point_and_line_rasterization(
             mut self,
             conservative_point_and_line_rasterization: bool,
@@ -106,6 +111,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn degenerate_triangles_rasterized(
             mut self,
             degenerate_triangles_rasterized: bool,
@@ -114,6 +120,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn degenerate_lines_rasterized(
             mut self,
             degenerate_lines_rasterized: bool,
@@ -121,6 +128,7 @@ pub(crate) mod items {
             self.degenerate_lines_rasterized = degenerate_lines_rasterized.into();
             self
         }
+        #[inline]
         pub fn fully_covered_fragment_shader_input_variable(
             mut self,
             fully_covered_fragment_shader_input_variable: bool,
@@ -129,6 +137,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn conservative_rasterization_post_depth_coverage(
             mut self,
             conservative_rasterization_post_depth_coverage: bool,
@@ -172,6 +181,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRasterizationConservativeStateCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineRasterizationConservativeStateCreateFlagsEXT,
@@ -179,6 +189,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn conservative_rasterization_mode(
             mut self,
             conservative_rasterization_mode: vk::ConservativeRasterizationModeEXT,
@@ -186,6 +197,7 @@ pub(crate) mod items {
             self.conservative_rasterization_mode = conservative_rasterization_mode;
             self
         }
+        #[inline]
         pub fn extra_primitive_overestimation_size(
             mut self,
             extra_primitive_overestimation_size: ffi::c_float,

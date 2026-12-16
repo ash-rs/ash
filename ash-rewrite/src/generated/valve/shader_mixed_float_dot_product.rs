@@ -53,6 +53,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE<'a> {
+        #[inline]
         pub fn shader_mixed_float_dot_product_float16_acc_float32(
             mut self,
             shader_mixed_float_dot_product_float16_acc_float32: bool,
@@ -61,6 +62,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_mixed_float_dot_product_float16_acc_float16(
             mut self,
             shader_mixed_float_dot_product_float16_acc_float16: bool,
@@ -69,6 +71,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_mixed_float_dot_product_b_float16_acc(
             mut self,
             shader_mixed_float_dot_product_b_float16_acc: bool,
@@ -77,6 +80,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_mixed_float_dot_product_float8_acc_float32(
             mut self,
             shader_mixed_float_dot_product_float8_acc_float32: bool,

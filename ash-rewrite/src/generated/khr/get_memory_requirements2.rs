@@ -102,6 +102,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_buffer_memory_requirements2(
         &self,
         info: &vk::BufferMemoryRequirementsInfo2<'_>,
@@ -110,6 +111,7 @@ impl Device {
         (self.fp.get_buffer_memory_requirements2)(self.handle, info, memory_requirements)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_memory_requirements2(
         &self,
         info: &vk::ImageMemoryRequirementsInfo2<'_>,
@@ -118,6 +120,7 @@ impl Device {
         (self.fp.get_image_memory_requirements2)(self.handle, info, memory_requirements)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSparseMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_sparse_memory_requirements2_len(
         &self,
         info: &vk::ImageSparseMemoryRequirementsInfo2<'_>,
@@ -134,6 +137,7 @@ impl Device {
         sparse_memory_requirement_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSparseMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_sparse_memory_requirements2(
         &self,
         info: &vk::ImageSparseMemoryRequirementsInfo2<'_>,

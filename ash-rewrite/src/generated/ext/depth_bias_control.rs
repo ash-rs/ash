@@ -68,6 +68,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBias2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bias2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -109,6 +110,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DepthBiasInfoEXT<'a> {
+        #[inline]
         pub fn depth_bias_constant_factor(
             mut self,
             depth_bias_constant_factor: ffi::c_float,
@@ -116,10 +118,12 @@ pub(crate) mod items {
             self.depth_bias_constant_factor = depth_bias_constant_factor;
             self
         }
+        #[inline]
         pub fn depth_bias_clamp(mut self, depth_bias_clamp: ffi::c_float) -> Self {
             self.depth_bias_clamp = depth_bias_clamp;
             self
         }
+        #[inline]
         pub fn depth_bias_slope_factor(
             mut self,
             depth_bias_slope_factor: ffi::c_float,
@@ -161,6 +165,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DepthBiasRepresentationInfoEXT<'a> {
+        #[inline]
         pub fn depth_bias_representation(
             mut self,
             depth_bias_representation: vk::DepthBiasRepresentationEXT,
@@ -168,6 +173,7 @@ pub(crate) mod items {
             self.depth_bias_representation = depth_bias_representation;
             self
         }
+        #[inline]
         pub fn depth_bias_exact(mut self, depth_bias_exact: bool) -> Self {
             self.depth_bias_exact = depth_bias_exact.into();
             self
@@ -211,10 +217,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDepthBiasControlFeaturesEXT<'a> {
+        #[inline]
         pub fn depth_bias_control(mut self, depth_bias_control: bool) -> Self {
             self.depth_bias_control = depth_bias_control.into();
             self
         }
+        #[inline]
         pub fn least_representable_value_force_unorm_representation(
             mut self,
             least_representable_value_force_unorm_representation: bool,
@@ -223,10 +231,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn float_representation(mut self, float_representation: bool) -> Self {
             self.float_representation = float_representation.into();
             self
         }
+        #[inline]
         pub fn depth_bias_exact(mut self, depth_bias_exact: bool) -> Self {
             self.depth_bias_exact = depth_bias_exact.into();
             self

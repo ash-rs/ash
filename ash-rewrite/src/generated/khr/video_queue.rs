@@ -200,6 +200,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceVideoCapabilitiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_video_capabilities(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -216,6 +217,7 @@ impl Instance {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceVideoFormatPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_video_format_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -234,6 +236,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceVideoFormatPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_video_format_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -429,6 +432,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateVideoSessionKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_video_session(
         &self,
         create_info: &vk::VideoSessionCreateInfoKHR<'_>,
@@ -449,6 +453,7 @@ impl Device {
             .assume_init_on_success(video_session)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyVideoSessionKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_video_session(
         &self,
         video_session: vk::VideoSessionKHR,
@@ -466,6 +471,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateVideoSessionParametersKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_video_session_parameters(
         &self,
         create_info: &vk::VideoSessionParametersCreateInfoKHR<'_>,
@@ -486,6 +492,7 @@ impl Device {
             .assume_init_on_success(video_session_parameters)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUpdateVideoSessionParametersKHR.html) · Device Function
+    #[inline]
     pub unsafe fn update_video_session_parameters(
         &self,
         video_session_parameters: vk::VideoSessionParametersKHR,
@@ -501,6 +508,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyVideoSessionParametersKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_video_session_parameters(
         &self,
         video_session_parameters: vk::VideoSessionParametersKHR,
@@ -518,6 +526,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetVideoSessionMemoryRequirementsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_video_session_memory_requirements_len(
         &self,
         video_session: vk::VideoSessionKHR,
@@ -535,6 +544,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetVideoSessionMemoryRequirementsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_video_session_memory_requirements(
         &self,
         video_session: vk::VideoSessionKHR,
@@ -554,6 +564,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindVideoSessionMemoryKHR.html) · Device Function
+    #[inline]
     pub unsafe fn bind_video_session_memory(
         &self,
         video_session: vk::VideoSessionKHR,
@@ -570,6 +581,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginVideoCodingKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_video_coding(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -578,6 +590,7 @@ impl Device {
         (self.fp.cmd_begin_video_coding)(command_buffer, begin_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdControlVideoCodingKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_control_video_coding(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -586,6 +599,7 @@ impl Device {
         (self.fp.cmd_control_video_coding)(command_buffer, coding_control_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndVideoCodingKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_video_coding(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -625,6 +639,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyVideoPropertiesKHR<'a> {
+        #[inline]
         pub fn video_codec_operations(
             mut self,
             video_codec_operations: vk::VideoCodecOperationFlagsKHR,
@@ -663,6 +678,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyQueryResultStatusPropertiesKHR<'a> {
+        #[inline]
         pub fn query_result_status_support(
             mut self,
             query_result_status_support: bool,
@@ -706,6 +722,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoProfileListInfoKHR<'a> {
+        #[inline]
         pub fn profiles(mut self, profiles: &'a [vk::VideoProfileInfoKHR<'a>]) -> Self {
             self.profile_count = profiles.len() as _;
             self.p_profiles = profiles.as_ptr();
@@ -739,6 +756,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoFormatInfoKHR<'a> {
+        #[inline]
         pub fn image_usage(mut self, image_usage: vk::ImageUsageFlags) -> Self {
             self.image_usage = image_usage;
             self
@@ -781,10 +799,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoFormatPropertiesKHR<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn component_mapping(
             mut self,
             component_mapping: vk::ComponentMapping,
@@ -792,6 +812,7 @@ pub(crate) mod items {
             self.component_mapping = component_mapping;
             self
         }
+        #[inline]
         pub fn image_create_flags(
             mut self,
             image_create_flags: vk::ImageCreateFlags,
@@ -799,14 +820,17 @@ pub(crate) mod items {
             self.image_create_flags = image_create_flags;
             self
         }
+        #[inline]
         pub fn image_type(mut self, image_type: vk::ImageType) -> Self {
             self.image_type = image_type;
             self
         }
+        #[inline]
         pub fn image_tiling(mut self, image_tiling: vk::ImageTiling) -> Self {
             self.image_tiling = image_tiling;
             self
         }
+        #[inline]
         pub fn image_usage_flags(
             mut self,
             image_usage_flags: vk::ImageUsageFlags,
@@ -849,6 +873,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoProfileInfoKHR<'a> {
+        #[inline]
         pub fn video_codec_operation(
             mut self,
             video_codec_operation: vk::VideoCodecOperationFlagBitsKHR,
@@ -856,6 +881,7 @@ pub(crate) mod items {
             self.video_codec_operation = video_codec_operation;
             self
         }
+        #[inline]
         pub fn chroma_subsampling(
             mut self,
             chroma_subsampling: vk::VideoChromaSubsamplingFlagsKHR,
@@ -863,6 +889,7 @@ pub(crate) mod items {
             self.chroma_subsampling = chroma_subsampling;
             self
         }
+        #[inline]
         pub fn luma_bit_depth(
             mut self,
             luma_bit_depth: vk::VideoComponentBitDepthFlagsKHR,
@@ -870,6 +897,7 @@ pub(crate) mod items {
             self.luma_bit_depth = luma_bit_depth;
             self
         }
+        #[inline]
         pub fn chroma_bit_depth(
             mut self,
             chroma_bit_depth: vk::VideoComponentBitDepthFlagsKHR,
@@ -921,10 +949,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoCapabilitiesKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoCapabilityFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn min_bitstream_buffer_offset_alignment(
             mut self,
             min_bitstream_buffer_offset_alignment: vk::DeviceSize,
@@ -932,6 +962,7 @@ pub(crate) mod items {
             self.min_bitstream_buffer_offset_alignment = min_bitstream_buffer_offset_alignment;
             self
         }
+        #[inline]
         pub fn min_bitstream_buffer_size_alignment(
             mut self,
             min_bitstream_buffer_size_alignment: vk::DeviceSize,
@@ -939,6 +970,7 @@ pub(crate) mod items {
             self.min_bitstream_buffer_size_alignment = min_bitstream_buffer_size_alignment;
             self
         }
+        #[inline]
         pub fn picture_access_granularity(
             mut self,
             picture_access_granularity: vk::Extent2D,
@@ -946,18 +978,22 @@ pub(crate) mod items {
             self.picture_access_granularity = picture_access_granularity;
             self
         }
+        #[inline]
         pub fn min_coded_extent(mut self, min_coded_extent: vk::Extent2D) -> Self {
             self.min_coded_extent = min_coded_extent;
             self
         }
+        #[inline]
         pub fn max_coded_extent(mut self, max_coded_extent: vk::Extent2D) -> Self {
             self.max_coded_extent = max_coded_extent;
             self
         }
+        #[inline]
         pub fn max_dpb_slots(mut self, max_dpb_slots: u32) -> Self {
             self.max_dpb_slots = max_dpb_slots;
             self
         }
+        #[inline]
         pub fn max_active_reference_pictures(
             mut self,
             max_active_reference_pictures: u32,
@@ -965,6 +1001,7 @@ pub(crate) mod items {
             self.max_active_reference_pictures = max_active_reference_pictures;
             self
         }
+        #[inline]
         pub fn std_header_version(
             mut self,
             std_header_version: vk::ExtensionProperties,
@@ -1002,10 +1039,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoSessionMemoryRequirementsKHR<'a> {
+        #[inline]
         pub fn memory_bind_index(mut self, memory_bind_index: u32) -> Self {
             self.memory_bind_index = memory_bind_index;
             self
         }
+        #[inline]
         pub fn memory_requirements(
             mut self,
             memory_requirements: vk::MemoryRequirements,
@@ -1047,18 +1086,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindVideoSessionMemoryInfoKHR<'a> {
+        #[inline]
         pub fn memory_bind_index(mut self, memory_bind_index: u32) -> Self {
             self.memory_bind_index = memory_bind_index;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
         }
+        #[inline]
         pub fn memory_size(mut self, memory_size: vk::DeviceSize) -> Self {
             self.memory_size = memory_size;
             self
@@ -1097,18 +1140,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoPictureResourceInfoKHR<'a> {
+        #[inline]
         pub fn coded_offset(mut self, coded_offset: vk::Offset2D) -> Self {
             self.coded_offset = coded_offset;
             self
         }
+        #[inline]
         pub fn coded_extent(mut self, coded_extent: vk::Extent2D) -> Self {
             self.coded_extent = coded_extent;
             self
         }
+        #[inline]
         pub fn base_array_layer(mut self, base_array_layer: u32) -> Self {
             self.base_array_layer = base_array_layer;
             self
         }
+        #[inline]
         pub fn image_view_binding(mut self, image_view_binding: vk::ImageView) -> Self {
             self.image_view_binding = image_view_binding;
             self
@@ -1143,10 +1190,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoReferenceSlotInfoKHR<'a> {
+        #[inline]
         pub fn slot_index(mut self, slot_index: i32) -> Self {
             self.slot_index = slot_index;
             self
         }
+        #[inline]
         pub fn picture_resource(
             mut self,
             picture_resource: &'a vk::VideoPictureResourceInfoKHR<'a>,
@@ -1198,14 +1247,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoSessionCreateInfoKHR<'a> {
+        #[inline]
         pub fn queue_family_index(mut self, queue_family_index: u32) -> Self {
             self.queue_family_index = queue_family_index;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoSessionCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn video_profile(
             mut self,
             video_profile: &'a vk::VideoProfileInfoKHR<'a>,
@@ -1213,14 +1265,17 @@ pub(crate) mod items {
             self.p_video_profile = video_profile;
             self
         }
+        #[inline]
         pub fn picture_format(mut self, picture_format: vk::Format) -> Self {
             self.picture_format = picture_format;
             self
         }
+        #[inline]
         pub fn max_coded_extent(mut self, max_coded_extent: vk::Extent2D) -> Self {
             self.max_coded_extent = max_coded_extent;
             self
         }
+        #[inline]
         pub fn reference_picture_format(
             mut self,
             reference_picture_format: vk::Format,
@@ -1228,10 +1283,12 @@ pub(crate) mod items {
             self.reference_picture_format = reference_picture_format;
             self
         }
+        #[inline]
         pub fn max_dpb_slots(mut self, max_dpb_slots: u32) -> Self {
             self.max_dpb_slots = max_dpb_slots;
             self
         }
+        #[inline]
         pub fn max_active_reference_pictures(
             mut self,
             max_active_reference_pictures: u32,
@@ -1239,6 +1296,7 @@ pub(crate) mod items {
             self.max_active_reference_pictures = max_active_reference_pictures;
             self
         }
+        #[inline]
         pub fn std_header_version(
             mut self,
             std_header_version: &'a vk::ExtensionProperties,
@@ -1278,10 +1336,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoSessionParametersCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoSessionParametersCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn video_session_parameters_template(
             mut self,
             video_session_parameters_template: vk::VideoSessionParametersKHR,
@@ -1289,6 +1349,7 @@ pub(crate) mod items {
             self.video_session_parameters_template = video_session_parameters_template;
             self
         }
+        #[inline]
         pub fn video_session(mut self, video_session: vk::VideoSessionKHR) -> Self {
             self.video_session = video_session;
             self
@@ -1321,6 +1382,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoSessionParametersUpdateInfoKHR<'a> {
+        #[inline]
         pub fn update_sequence_count(mut self, update_sequence_count: u32) -> Self {
             self.update_sequence_count = update_sequence_count;
             self
@@ -1361,14 +1423,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoBeginCodingInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoBeginCodingFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn video_session(mut self, video_session: vk::VideoSessionKHR) -> Self {
             self.video_session = video_session;
             self
         }
+        #[inline]
         pub fn video_session_parameters(
             mut self,
             video_session_parameters: vk::VideoSessionParametersKHR,
@@ -1376,6 +1441,7 @@ pub(crate) mod items {
             self.video_session_parameters = video_session_parameters;
             self
         }
+        #[inline]
         pub fn reference_slots(
             mut self,
             reference_slots: &'a [vk::VideoReferenceSlotInfoKHR<'a>],
@@ -1412,6 +1478,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEndCodingInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEndCodingFlagsKHR) -> Self {
             self.flags = flags;
             self
@@ -1444,6 +1511,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoCodingControlInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoCodingControlFlagsKHR) -> Self {
             self.flags = flags;
             self

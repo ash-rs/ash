@@ -66,6 +66,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveRestartIndexEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_restart_index(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -110,6 +111,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePrimitiveRestartIndexFeaturesEXT<'a> {
+        #[inline]
         pub fn primitive_restart_index(mut self, primitive_restart_index: bool) -> Self {
             self.primitive_restart_index = primitive_restart_index.into();
             self

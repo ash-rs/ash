@@ -123,6 +123,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginConditionalRenderingEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_begin_conditional_rendering(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -136,6 +137,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndConditionalRenderingEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_conditional_rendering(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -176,14 +178,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ConditionalRenderingBeginInfoEXT<'a> {
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::ConditionalRenderingFlagsEXT) -> Self {
             self.flags = flags;
             self
@@ -219,6 +224,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CommandBufferInheritanceConditionalRenderingInfoEXT<'a> {
+        #[inline]
         pub fn conditional_rendering_enable(
             mut self,
             conditional_rendering_enable: bool,
@@ -261,10 +267,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceConditionalRenderingFeaturesEXT<'a> {
+        #[inline]
         pub fn conditional_rendering(mut self, conditional_rendering: bool) -> Self {
             self.conditional_rendering = conditional_rendering.into();
             self
         }
+        #[inline]
         pub fn inherited_conditional_rendering(
             mut self,
             inherited_conditional_rendering: bool,

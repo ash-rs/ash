@@ -66,6 +66,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassCreationControlEXT<'a> {
+        #[inline]
         pub fn disallow_merging(mut self, disallow_merging: bool) -> Self {
             self.disallow_merging = disallow_merging.into();
             self
@@ -82,6 +83,7 @@ pub(crate) mod items {
     unsafe impl Send for RenderPassCreationFeedbackInfoEXT {}
     unsafe impl Sync for RenderPassCreationFeedbackInfoEXT {}
     impl RenderPassCreationFeedbackInfoEXT {
+        #[inline]
         pub fn post_merge_subpass_count(
             mut self,
             post_merge_subpass_count: u32,
@@ -119,6 +121,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassCreationFeedbackCreateInfoEXT<'a> {
+        #[inline]
         pub fn render_pass_feedback(
             mut self,
             render_pass_feedback: &'a mut vk::RenderPassCreationFeedbackInfoEXT,
@@ -158,6 +161,7 @@ pub(crate) mod items {
         }
     }
     impl RenderPassSubpassFeedbackInfoEXT {
+        #[inline]
         pub fn subpass_merge_status(
             mut self,
             subpass_merge_status: vk::SubpassMergeStatusEXT,
@@ -165,6 +169,7 @@ pub(crate) mod items {
             self.subpass_merge_status = subpass_merge_status;
             self
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -172,11 +177,13 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn post_merge_index(mut self, post_merge_index: u32) -> Self {
             self.post_merge_index = post_merge_index;
             self
@@ -211,6 +218,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassSubpassFeedbackCreateInfoEXT<'a> {
+        #[inline]
         pub fn subpass_feedback(
             mut self,
             subpass_feedback: &'a mut vk::RenderPassSubpassFeedbackInfoEXT,
@@ -251,6 +259,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubpassMergeFeedbackFeaturesEXT<'a> {
+        #[inline]
         pub fn subpass_merge_feedback(mut self, subpass_merge_feedback: bool) -> Self {
             self.subpass_merge_feedback = subpass_merge_feedback.into();
             self

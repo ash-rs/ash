@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT<'a> {
+        #[inline]
         pub fn primitives_generated_query(
             mut self,
             primitives_generated_query: bool,
@@ -62,6 +63,7 @@ pub(crate) mod items {
             self.primitives_generated_query = primitives_generated_query.into();
             self
         }
+        #[inline]
         pub fn primitives_generated_query_with_rasterizer_discard(
             mut self,
             primitives_generated_query_with_rasterizer_discard: bool,
@@ -70,6 +72,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn primitives_generated_query_with_non_zero_streams(
             mut self,
             primitives_generated_query_with_non_zero_streams: bool,

@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRepresentativeFragmentTestFeaturesNV<'a> {
+        #[inline]
         pub fn representative_fragment_test(
             mut self,
             representative_fragment_test: bool,
@@ -88,6 +89,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRepresentativeFragmentTestStateCreateInfoNV<'a> {
+        #[inline]
         pub fn representative_fragment_test_enable(
             mut self,
             representative_fragment_test_enable: bool,

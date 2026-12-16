@@ -49,14 +49,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRobustness2FeaturesKHR<'a> {
+        #[inline]
         pub fn robust_buffer_access2(mut self, robust_buffer_access2: bool) -> Self {
             self.robust_buffer_access2 = robust_buffer_access2.into();
             self
         }
+        #[inline]
         pub fn robust_image_access2(mut self, robust_image_access2: bool) -> Self {
             self.robust_image_access2 = robust_image_access2.into();
             self
         }
+        #[inline]
         pub fn null_descriptor(mut self, null_descriptor: bool) -> Self {
             self.null_descriptor = null_descriptor.into();
             self
@@ -93,6 +96,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRobustness2PropertiesKHR<'a> {
+        #[inline]
         pub fn robust_storage_buffer_access_size_alignment(
             mut self,
             robust_storage_buffer_access_size_alignment: vk::DeviceSize,
@@ -100,6 +104,7 @@ pub(crate) mod items {
             self.robust_storage_buffer_access_size_alignment = robust_storage_buffer_access_size_alignment;
             self
         }
+        #[inline]
         pub fn robust_uniform_buffer_access_size_alignment(
             mut self,
             robust_uniform_buffer_access_size_alignment: vk::DeviceSize,

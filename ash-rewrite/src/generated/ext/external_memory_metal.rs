@@ -98,6 +98,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryMetalHandleEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_metal_handle(
         &self,
         get_metal_handle_info: &vk::MemoryGetMetalHandleInfoEXT<'_>,
@@ -113,6 +114,7 @@ impl Device {
             .assume_init_on_success(handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryMetalHandlePropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_metal_handle_properties(
         &self,
         handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -163,6 +165,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryMetalHandleInfoEXT<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -170,6 +173,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: *mut ffi::c_void) -> Self {
             self.handle = handle;
             self
@@ -202,6 +206,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryMetalHandlePropertiesEXT<'a> {
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
@@ -236,10 +241,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryGetMetalHandleInfoEXT<'a> {
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,

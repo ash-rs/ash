@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL<'a> {
+        #[inline]
         pub fn shader_integer_functions2(
             mut self,
             shader_integer_functions2: bool,

@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AttachmentSampleCountInfoAMD<'a> {
+        #[inline]
         pub fn color_attachment_samples(
             mut self,
             color_attachment_samples: &'a [vk::SampleCountFlagBits],
@@ -56,6 +57,7 @@ pub(crate) mod items {
             self.p_color_attachment_samples = color_attachment_samples.as_ptr();
             self
         }
+        #[inline]
         pub fn depth_stencil_attachment_samples(
             mut self,
             depth_stencil_attachment_samples: vk::SampleCountFlagBits,

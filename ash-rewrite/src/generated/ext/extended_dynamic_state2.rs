@@ -122,6 +122,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPatchControlPointsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_patch_control_points(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -130,6 +131,7 @@ impl Device {
         (self.fp.cmd_set_patch_control_points)(command_buffer, patch_control_points)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLogicOpEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_logic_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -138,6 +140,7 @@ impl Device {
         (self.fp.cmd_set_logic_op)(command_buffer, logic_op)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizerDiscardEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterizer_discard_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -151,6 +154,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBiasEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bias_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -159,6 +163,7 @@ impl Device {
         (self.fp.cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveRestartEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_restart_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -210,10 +215,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExtendedDynamicState2FeaturesEXT<'a> {
+        #[inline]
         pub fn extended_dynamic_state2(mut self, extended_dynamic_state2: bool) -> Self {
             self.extended_dynamic_state2 = extended_dynamic_state2.into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state2_logic_op(
             mut self,
             extended_dynamic_state2_logic_op: bool,
@@ -222,6 +229,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn extended_dynamic_state2_patch_control_points(
             mut self,
             extended_dynamic_state2_patch_control_points: bool,

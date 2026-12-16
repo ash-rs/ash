@@ -150,10 +150,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapFeaturesEXT<'a> {
+        #[inline]
         pub fn fragment_density_map(mut self, fragment_density_map: bool) -> Self {
             self.fragment_density_map = fragment_density_map.into();
             self
         }
+        #[inline]
         pub fn fragment_density_map_dynamic(
             mut self,
             fragment_density_map_dynamic: bool,
@@ -161,6 +163,7 @@ pub(crate) mod items {
             self.fragment_density_map_dynamic = fragment_density_map_dynamic.into();
             self
         }
+        #[inline]
         pub fn fragment_density_map_non_subsampled_images(
             mut self,
             fragment_density_map_non_subsampled_images: bool,
@@ -204,6 +207,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapPropertiesEXT<'a> {
+        #[inline]
         pub fn min_fragment_density_texel_size(
             mut self,
             min_fragment_density_texel_size: vk::Extent2D,
@@ -211,6 +215,7 @@ pub(crate) mod items {
             self.min_fragment_density_texel_size = min_fragment_density_texel_size;
             self
         }
+        #[inline]
         pub fn max_fragment_density_texel_size(
             mut self,
             max_fragment_density_texel_size: vk::Extent2D,
@@ -218,6 +223,7 @@ pub(crate) mod items {
             self.max_fragment_density_texel_size = max_fragment_density_texel_size;
             self
         }
+        #[inline]
         pub fn fragment_density_invocations(
             mut self,
             fragment_density_invocations: bool,
@@ -258,6 +264,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassFragmentDensityMapCreateInfoEXT<'a> {
+        #[inline]
         pub fn fragment_density_map_attachment(
             mut self,
             fragment_density_map_attachment: vk::AttachmentReference,
@@ -298,10 +305,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderingFragmentDensityMapAttachmentInfoEXT<'a> {
+        #[inline]
         pub fn image_view(mut self, image_view: vk::ImageView) -> Self {
             self.image_view = image_view;
             self
         }
+        #[inline]
         pub fn image_layout(mut self, image_layout: vk::ImageLayout) -> Self {
             self.image_layout = image_layout;
             self

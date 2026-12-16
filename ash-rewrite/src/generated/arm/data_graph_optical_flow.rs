@@ -242,6 +242,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_engine_operation_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -260,6 +261,7 @@ impl Instance {
             .assume_init_on_success(properties)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_optical_flow_image_formats_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -282,6 +284,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_optical_flow_image_formats(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -340,6 +343,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineResourceInfoImageLayoutARM<'a> {
+        #[inline]
         pub fn layout(mut self, layout: vk::ImageLayout) -> Self {
             self.layout = layout;
             self
@@ -377,14 +381,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSingleNodeConnectionARM<'a> {
+        #[inline]
         pub fn set(mut self, set: u32) -> Self {
             self.set = set;
             self
         }
+        #[inline]
         pub fn binding(mut self, binding: u32) -> Self {
             self.binding = binding;
             self
         }
+        #[inline]
         pub fn connection(
             mut self,
             connection: vk::DataGraphPipelineNodeConnectionTypeARM,
@@ -425,6 +432,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDataGraphOpticalFlowFeaturesARM<'a> {
+        #[inline]
         pub fn data_graph_optical_flow(mut self, data_graph_optical_flow: bool) -> Self {
             self.data_graph_optical_flow = data_graph_optical_flow.into();
             self
@@ -472,6 +480,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyDataGraphOpticalFlowPropertiesARM<'a> {
+        #[inline]
         pub fn supported_output_grid_sizes(
             mut self,
             supported_output_grid_sizes: vk::DataGraphOpticalFlowGridSizeFlagsARM,
@@ -479,6 +488,7 @@ pub(crate) mod items {
             self.supported_output_grid_sizes = supported_output_grid_sizes;
             self
         }
+        #[inline]
         pub fn supported_hint_grid_sizes(
             mut self,
             supported_hint_grid_sizes: vk::DataGraphOpticalFlowGridSizeFlagsARM,
@@ -486,26 +496,32 @@ pub(crate) mod items {
             self.supported_hint_grid_sizes = supported_hint_grid_sizes;
             self
         }
+        #[inline]
         pub fn hint_supported(mut self, hint_supported: bool) -> Self {
             self.hint_supported = hint_supported.into();
             self
         }
+        #[inline]
         pub fn cost_supported(mut self, cost_supported: bool) -> Self {
             self.cost_supported = cost_supported.into();
             self
         }
+        #[inline]
         pub fn min_width(mut self, min_width: u32) -> Self {
             self.min_width = min_width;
             self
         }
+        #[inline]
         pub fn min_height(mut self, min_height: u32) -> Self {
             self.min_height = min_height;
             self
         }
+        #[inline]
         pub fn max_width(mut self, max_width: u32) -> Self {
             self.max_width = max_width;
             self
         }
+        #[inline]
         pub fn max_height(mut self, max_height: u32) -> Self {
             self.max_height = max_height;
             self
@@ -542,6 +558,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphOpticalFlowImageFormatInfoARM<'a> {
+        #[inline]
         pub fn usage(
             mut self,
             usage: vk::DataGraphOpticalFlowImageUsageFlagsARM,
@@ -578,6 +595,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphOpticalFlowImageFormatPropertiesARM<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
@@ -617,10 +635,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSingleNodeCreateInfoARM<'a> {
+        #[inline]
         pub fn node_type(mut self, node_type: vk::DataGraphPipelineNodeTypeARM) -> Self {
             self.node_type = node_type;
             self
         }
+        #[inline]
         pub fn connections(
             mut self,
             connections: &'a [vk::DataGraphPipelineSingleNodeConnectionARM<'a>],
@@ -676,26 +696,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineOpticalFlowCreateInfoARM<'a> {
+        #[inline]
         pub fn width(mut self, width: u32) -> Self {
             self.width = width;
             self
         }
+        #[inline]
         pub fn height(mut self, height: u32) -> Self {
             self.height = height;
             self
         }
+        #[inline]
         pub fn image_format(mut self, image_format: vk::Format) -> Self {
             self.image_format = image_format;
             self
         }
+        #[inline]
         pub fn flow_vector_format(mut self, flow_vector_format: vk::Format) -> Self {
             self.flow_vector_format = flow_vector_format;
             self
         }
+        #[inline]
         pub fn cost_format(mut self, cost_format: vk::Format) -> Self {
             self.cost_format = cost_format;
             self
         }
+        #[inline]
         pub fn output_grid_size(
             mut self,
             output_grid_size: vk::DataGraphOpticalFlowGridSizeFlagsARM,
@@ -703,6 +729,7 @@ pub(crate) mod items {
             self.output_grid_size = output_grid_size;
             self
         }
+        #[inline]
         pub fn hint_grid_size(
             mut self,
             hint_grid_size: vk::DataGraphOpticalFlowGridSizeFlagsARM,
@@ -710,6 +737,7 @@ pub(crate) mod items {
             self.hint_grid_size = hint_grid_size;
             self
         }
+        #[inline]
         pub fn performance_level(
             mut self,
             performance_level: vk::DataGraphOpticalFlowPerformanceLevelARM,
@@ -717,6 +745,7 @@ pub(crate) mod items {
             self.performance_level = performance_level;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::DataGraphOpticalFlowCreateFlagsARM) -> Self {
             self.flags = flags;
             self
@@ -754,10 +783,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineOpticalFlowDispatchInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DataGraphOpticalFlowExecuteFlagsARM) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn mean_flow_l1_norm_hint(mut self, mean_flow_l1_norm_hint: u32) -> Self {
             self.mean_flow_l1_norm_hint = mean_flow_l1_norm_hint;
             self

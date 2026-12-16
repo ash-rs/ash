@@ -68,10 +68,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderCorePropertiesAMD<'a> {
+        #[inline]
         pub fn shader_engine_count(mut self, shader_engine_count: u32) -> Self {
             self.shader_engine_count = shader_engine_count;
             self
         }
+        #[inline]
         pub fn shader_arrays_per_engine_count(
             mut self,
             shader_arrays_per_engine_count: u32,
@@ -79,6 +81,7 @@ pub(crate) mod items {
             self.shader_arrays_per_engine_count = shader_arrays_per_engine_count;
             self
         }
+        #[inline]
         pub fn compute_units_per_shader_array(
             mut self,
             compute_units_per_shader_array: u32,
@@ -86,30 +89,37 @@ pub(crate) mod items {
             self.compute_units_per_shader_array = compute_units_per_shader_array;
             self
         }
+        #[inline]
         pub fn simd_per_compute_unit(mut self, simd_per_compute_unit: u32) -> Self {
             self.simd_per_compute_unit = simd_per_compute_unit;
             self
         }
+        #[inline]
         pub fn wavefronts_per_simd(mut self, wavefronts_per_simd: u32) -> Self {
             self.wavefronts_per_simd = wavefronts_per_simd;
             self
         }
+        #[inline]
         pub fn wavefront_size(mut self, wavefront_size: u32) -> Self {
             self.wavefront_size = wavefront_size;
             self
         }
+        #[inline]
         pub fn sgprs_per_simd(mut self, sgprs_per_simd: u32) -> Self {
             self.sgprs_per_simd = sgprs_per_simd;
             self
         }
+        #[inline]
         pub fn min_sgpr_allocation(mut self, min_sgpr_allocation: u32) -> Self {
             self.min_sgpr_allocation = min_sgpr_allocation;
             self
         }
+        #[inline]
         pub fn max_sgpr_allocation(mut self, max_sgpr_allocation: u32) -> Self {
             self.max_sgpr_allocation = max_sgpr_allocation;
             self
         }
+        #[inline]
         pub fn sgpr_allocation_granularity(
             mut self,
             sgpr_allocation_granularity: u32,
@@ -117,18 +127,22 @@ pub(crate) mod items {
             self.sgpr_allocation_granularity = sgpr_allocation_granularity;
             self
         }
+        #[inline]
         pub fn vgprs_per_simd(mut self, vgprs_per_simd: u32) -> Self {
             self.vgprs_per_simd = vgprs_per_simd;
             self
         }
+        #[inline]
         pub fn min_vgpr_allocation(mut self, min_vgpr_allocation: u32) -> Self {
             self.min_vgpr_allocation = min_vgpr_allocation;
             self
         }
+        #[inline]
         pub fn max_vgpr_allocation(mut self, max_vgpr_allocation: u32) -> Self {
             self.max_vgpr_allocation = max_vgpr_allocation;
             self
         }
+        #[inline]
         pub fn vgpr_allocation_granularity(
             mut self,
             vgpr_allocation_granularity: u32,

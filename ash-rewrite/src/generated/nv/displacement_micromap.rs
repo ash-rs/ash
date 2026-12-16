@@ -83,6 +83,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDisplacementMicromapFeaturesNV<'a> {
+        #[inline]
         pub fn displacement_micromap(mut self, displacement_micromap: bool) -> Self {
             self.displacement_micromap = displacement_micromap.into();
             self
@@ -118,6 +119,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDisplacementMicromapPropertiesNV<'a> {
+        #[inline]
         pub fn max_displacement_micromap_subdivision_level(
             mut self,
             max_displacement_micromap_subdivision_level: u32,
@@ -186,6 +188,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureTrianglesDisplacementMicromapNV<'a> {
+        #[inline]
         pub fn displacement_bias_and_scale_format(
             mut self,
             displacement_bias_and_scale_format: vk::Format,
@@ -193,6 +196,7 @@ pub(crate) mod items {
             self.displacement_bias_and_scale_format = displacement_bias_and_scale_format;
             self
         }
+        #[inline]
         pub fn displacement_vector_format(
             mut self,
             displacement_vector_format: vk::Format,
@@ -200,6 +204,7 @@ pub(crate) mod items {
             self.displacement_vector_format = displacement_vector_format;
             self
         }
+        #[inline]
         pub fn displacement_bias_and_scale_buffer(
             mut self,
             displacement_bias_and_scale_buffer: vk::DeviceOrHostAddressConstKHR,
@@ -207,6 +212,7 @@ pub(crate) mod items {
             self.displacement_bias_and_scale_buffer = displacement_bias_and_scale_buffer;
             self
         }
+        #[inline]
         pub fn displacement_bias_and_scale_stride(
             mut self,
             displacement_bias_and_scale_stride: vk::DeviceSize,
@@ -214,6 +220,7 @@ pub(crate) mod items {
             self.displacement_bias_and_scale_stride = displacement_bias_and_scale_stride;
             self
         }
+        #[inline]
         pub fn displacement_vector_buffer(
             mut self,
             displacement_vector_buffer: vk::DeviceOrHostAddressConstKHR,
@@ -221,6 +228,7 @@ pub(crate) mod items {
             self.displacement_vector_buffer = displacement_vector_buffer;
             self
         }
+        #[inline]
         pub fn displacement_vector_stride(
             mut self,
             displacement_vector_stride: vk::DeviceSize,
@@ -228,6 +236,7 @@ pub(crate) mod items {
             self.displacement_vector_stride = displacement_vector_stride;
             self
         }
+        #[inline]
         pub fn displaced_micromap_primitive_flags(
             mut self,
             displaced_micromap_primitive_flags: vk::DeviceOrHostAddressConstKHR,
@@ -235,6 +244,7 @@ pub(crate) mod items {
             self.displaced_micromap_primitive_flags = displaced_micromap_primitive_flags;
             self
         }
+        #[inline]
         pub fn displaced_micromap_primitive_flags_stride(
             mut self,
             displaced_micromap_primitive_flags_stride: vk::DeviceSize,
@@ -242,10 +252,12 @@ pub(crate) mod items {
             self.displaced_micromap_primitive_flags_stride = displaced_micromap_primitive_flags_stride;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_buffer(
             mut self,
             index_buffer: vk::DeviceOrHostAddressConstKHR,
@@ -253,19 +265,23 @@ pub(crate) mod items {
             self.index_buffer = index_buffer;
             self
         }
+        #[inline]
         pub fn index_stride(mut self, index_stride: vk::DeviceSize) -> Self {
             self.index_stride = index_stride;
             self
         }
+        #[inline]
         pub fn base_triangle(mut self, base_triangle: u32) -> Self {
             self.base_triangle = base_triangle;
             self
         }
+        #[inline]
         pub fn usage_counts(mut self, usage_counts: &'a [vk::MicromapUsageEXT]) -> Self {
             self.usage_counts_count = usage_counts.len() as _;
             self.p_usage_counts = usage_counts.as_ptr();
             self
         }
+        #[inline]
         pub fn usage_counts_ptrs(
             mut self,
             usage_counts_ptrs: &'a [&'a vk::MicromapUsageEXT],
@@ -274,6 +290,7 @@ pub(crate) mod items {
             self.pp_usage_counts = usage_counts_ptrs.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn micromap(mut self, micromap: vk::MicromapEXT) -> Self {
             self.micromap = micromap;
             self

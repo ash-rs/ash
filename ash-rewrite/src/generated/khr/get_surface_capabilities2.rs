@@ -84,6 +84,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceCapabilities2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_surface_capabilities2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -100,6 +101,7 @@ impl Instance {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormats2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_surface_formats2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -118,6 +120,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfaceFormats2KHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_surface_formats2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -167,6 +170,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSurfaceInfo2KHR<'a> {
+        #[inline]
         pub fn surface(mut self, surface: vk::SurfaceKHR) -> Self {
             self.surface = surface;
             self
@@ -199,6 +203,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceCapabilities2KHR<'a> {
+        #[inline]
         pub fn surface_capabilities(
             mut self,
             surface_capabilities: vk::SurfaceCapabilitiesKHR,
@@ -234,6 +239,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceFormat2KHR<'a> {
+        #[inline]
         pub fn surface_format(mut self, surface_format: vk::SurfaceFormatKHR) -> Self {
             self.surface_format = surface_format;
             self

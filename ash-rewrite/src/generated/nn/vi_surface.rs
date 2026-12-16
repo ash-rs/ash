@@ -62,6 +62,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateViSurfaceNN.html) · Instance Function
+    #[inline]
     pub unsafe fn create_vi_surface(
         &self,
         create_info: &vk::ViSurfaceCreateInfoNN<'_>,
@@ -113,10 +114,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ViSurfaceCreateInfoNN<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ViSurfaceCreateFlagsNN) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn window(mut self, window: *mut ffi::c_void) -> Self {
             self.window = window;
             self

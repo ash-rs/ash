@@ -59,10 +59,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageProcessing3FeaturesQCOM<'a> {
+        #[inline]
         pub fn image_gather_linear(mut self, image_gather_linear: bool) -> Self {
             self.image_gather_linear = image_gather_linear.into();
             self
         }
+        #[inline]
         pub fn image_gather_extended_modes(
             mut self,
             image_gather_extended_modes: bool,
@@ -70,6 +72,7 @@ pub(crate) mod items {
             self.image_gather_extended_modes = image_gather_extended_modes.into();
             self
         }
+        #[inline]
         pub fn block_match_extended_clamp_to_edge(
             mut self,
             block_match_extended_clamp_to_edge: bool,

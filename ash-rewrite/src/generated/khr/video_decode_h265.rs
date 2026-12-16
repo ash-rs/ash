@@ -61,6 +61,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265ProfileInfoKHR<'a> {
+        #[inline]
         pub fn std_profile_idc(mut self, std_profile_idc: vk::H265ProfileIdc) -> Self {
             self.std_profile_idc = std_profile_idc;
             self
@@ -95,6 +96,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265CapabilitiesKHR<'a> {
+        #[inline]
         pub fn max_level_idc(mut self, max_level_idc: vk::H265LevelIdc) -> Self {
             self.max_level_idc = max_level_idc;
             self
@@ -140,6 +142,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265SessionParametersAddInfoKHR<'a> {
+        #[inline]
         pub fn std_vp_ss(
             mut self,
             std_vp_ss: &'a [vk::H265VideoParameterSet<'a>],
@@ -148,6 +151,7 @@ pub(crate) mod items {
             self.p_std_vp_ss = std_vp_ss.as_ptr();
             self
         }
+        #[inline]
         pub fn std_sp_ss(
             mut self,
             std_sp_ss: &'a [vk::H265SequenceParameterSet<'a>],
@@ -156,6 +160,7 @@ pub(crate) mod items {
             self.p_std_sp_ss = std_sp_ss.as_ptr();
             self
         }
+        #[inline]
         pub fn std_pp_ss(
             mut self,
             std_pp_ss: &'a [vk::H265PictureParameterSet<'a>],
@@ -203,18 +208,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265SessionParametersCreateInfoKHR<'a> {
+        #[inline]
         pub fn max_std_vps_count(mut self, max_std_vps_count: u32) -> Self {
             self.max_std_vps_count = max_std_vps_count;
             self
         }
+        #[inline]
         pub fn max_std_sps_count(mut self, max_std_sps_count: u32) -> Self {
             self.max_std_sps_count = max_std_sps_count;
             self
         }
+        #[inline]
         pub fn max_std_pps_count(mut self, max_std_pps_count: u32) -> Self {
             self.max_std_pps_count = max_std_pps_count;
             self
         }
+        #[inline]
         pub fn parameters_add_info(
             mut self,
             parameters_add_info: &'a vk::VideoDecodeH265SessionParametersAddInfoKHR<'a>,
@@ -256,6 +265,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265PictureInfoKHR<'a> {
+        #[inline]
         pub fn std_picture_info(
             mut self,
             std_picture_info: &'a vk::DecodeH265PictureInfo,
@@ -263,6 +273,7 @@ pub(crate) mod items {
             self.p_std_picture_info = std_picture_info;
             self
         }
+        #[inline]
         pub fn slice_segment_offsets(
             mut self,
             slice_segment_offsets: &'a [u32],
@@ -301,6 +312,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeH265DpbSlotInfoKHR<'a> {
+        #[inline]
         pub fn std_reference_info(
             mut self,
             std_reference_info: &'a vk::DecodeH265ReferenceInfo,

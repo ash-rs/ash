@@ -180,6 +180,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSubresourceLayout2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_subresource_layout2(
         &self,
         image: vk::Image,
@@ -227,10 +228,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageCompressionControlEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ImageCompressionFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn fixed_rate_flags(
             mut self,
             fixed_rate_flags: &'a mut [vk::ImageCompressionFixedRateFlagsEXT],
@@ -272,6 +275,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageCompressionControlFeaturesEXT<'a> {
+        #[inline]
         pub fn image_compression_control(
             mut self,
             image_compression_control: bool,
@@ -315,6 +319,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageCompressionPropertiesEXT<'a> {
+        #[inline]
         pub fn image_compression_flags(
             mut self,
             image_compression_flags: vk::ImageCompressionFlagsEXT,
@@ -322,6 +327,7 @@ pub(crate) mod items {
             self.image_compression_flags = image_compression_flags;
             self
         }
+        #[inline]
         pub fn image_compression_fixed_rate_flags(
             mut self,
             image_compression_fixed_rate_flags: vk::ImageCompressionFixedRateFlagsEXT,

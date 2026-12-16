@@ -57,6 +57,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePrivateDataBaseHandleFeaturesNV<'a> {
+        #[inline]
         pub fn private_data_base_handle(
             mut self,
             private_data_base_handle: bool,

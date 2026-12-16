@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV<'a> {
+        #[inline]
         pub fn shader_float16_vector_atomics(
             mut self,
             shader_float16_vector_atomics: bool,

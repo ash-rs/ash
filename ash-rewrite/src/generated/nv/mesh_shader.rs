@@ -121,6 +121,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawMeshTasksNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_mesh_tasks(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -130,6 +131,7 @@ impl Device {
         (self.fp.cmd_draw_mesh_tasks)(command_buffer, task_count, first_task)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawMeshTasksIndirectNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_mesh_tasks_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -149,6 +151,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawMeshTasksIndirectCountNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_mesh_tasks_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -207,10 +210,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMeshShaderFeaturesNV<'a> {
+        #[inline]
         pub fn task_shader(mut self, task_shader: bool) -> Self {
             self.task_shader = task_shader.into();
             self
         }
+        #[inline]
         pub fn mesh_shader(mut self, mesh_shader: bool) -> Self {
             self.mesh_shader = mesh_shader.into();
             self
@@ -269,6 +274,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMeshShaderPropertiesNV<'a> {
+        #[inline]
         pub fn max_draw_mesh_tasks_count(
             mut self,
             max_draw_mesh_tasks_count: u32,
@@ -276,6 +282,7 @@ pub(crate) mod items {
             self.max_draw_mesh_tasks_count = max_draw_mesh_tasks_count;
             self
         }
+        #[inline]
         pub fn max_task_work_group_invocations(
             mut self,
             max_task_work_group_invocations: u32,
@@ -283,6 +290,7 @@ pub(crate) mod items {
             self.max_task_work_group_invocations = max_task_work_group_invocations;
             self
         }
+        #[inline]
         pub fn max_task_work_group_size(
             mut self,
             max_task_work_group_size: [u32; 3 as _],
@@ -290,6 +298,7 @@ pub(crate) mod items {
             self.max_task_work_group_size = max_task_work_group_size;
             self
         }
+        #[inline]
         pub fn max_task_total_memory_size(
             mut self,
             max_task_total_memory_size: u32,
@@ -297,10 +306,12 @@ pub(crate) mod items {
             self.max_task_total_memory_size = max_task_total_memory_size;
             self
         }
+        #[inline]
         pub fn max_task_output_count(mut self, max_task_output_count: u32) -> Self {
             self.max_task_output_count = max_task_output_count;
             self
         }
+        #[inline]
         pub fn max_mesh_work_group_invocations(
             mut self,
             max_mesh_work_group_invocations: u32,
@@ -308,6 +319,7 @@ pub(crate) mod items {
             self.max_mesh_work_group_invocations = max_mesh_work_group_invocations;
             self
         }
+        #[inline]
         pub fn max_mesh_work_group_size(
             mut self,
             max_mesh_work_group_size: [u32; 3 as _],
@@ -315,6 +327,7 @@ pub(crate) mod items {
             self.max_mesh_work_group_size = max_mesh_work_group_size;
             self
         }
+        #[inline]
         pub fn max_mesh_total_memory_size(
             mut self,
             max_mesh_total_memory_size: u32,
@@ -322,6 +335,7 @@ pub(crate) mod items {
             self.max_mesh_total_memory_size = max_mesh_total_memory_size;
             self
         }
+        #[inline]
         pub fn max_mesh_output_vertices(
             mut self,
             max_mesh_output_vertices: u32,
@@ -329,6 +343,7 @@ pub(crate) mod items {
             self.max_mesh_output_vertices = max_mesh_output_vertices;
             self
         }
+        #[inline]
         pub fn max_mesh_output_primitives(
             mut self,
             max_mesh_output_primitives: u32,
@@ -336,6 +351,7 @@ pub(crate) mod items {
             self.max_mesh_output_primitives = max_mesh_output_primitives;
             self
         }
+        #[inline]
         pub fn max_mesh_multiview_view_count(
             mut self,
             max_mesh_multiview_view_count: u32,
@@ -343,6 +359,7 @@ pub(crate) mod items {
             self.max_mesh_multiview_view_count = max_mesh_multiview_view_count;
             self
         }
+        #[inline]
         pub fn mesh_output_per_vertex_granularity(
             mut self,
             mesh_output_per_vertex_granularity: u32,
@@ -350,6 +367,7 @@ pub(crate) mod items {
             self.mesh_output_per_vertex_granularity = mesh_output_per_vertex_granularity;
             self
         }
+        #[inline]
         pub fn mesh_output_per_primitive_granularity(
             mut self,
             mesh_output_per_primitive_granularity: u32,
@@ -370,10 +388,12 @@ pub(crate) mod items {
     unsafe impl Send for DrawMeshTasksIndirectCommandNV {}
     unsafe impl Sync for DrawMeshTasksIndirectCommandNV {}
     impl DrawMeshTasksIndirectCommandNV {
+        #[inline]
         pub fn task_count(mut self, task_count: u32) -> Self {
             self.task_count = task_count;
             self
         }
+        #[inline]
         pub fn first_task(mut self, first_task: u32) -> Self {
             self.first_task = first_task;
             self

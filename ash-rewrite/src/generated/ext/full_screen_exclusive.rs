@@ -79,6 +79,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSurfacePresentModes2EXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_surface_present_modes2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -178,6 +179,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupSurfacePresentModes2EXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_surface_present_modes2(
         &self,
         surface_info: &vk::PhysicalDeviceSurfaceInfo2KHR<'_>,
@@ -193,6 +195,7 @@ impl Device {
             .assume_init_on_success(modes)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireFullScreenExclusiveModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_full_screen_exclusive_mode(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -200,6 +203,7 @@ impl Device {
         (self.fp.acquire_full_screen_exclusive_mode)(self.handle, swapchain).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseFullScreenExclusiveModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn release_full_screen_exclusive_mode(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -240,6 +244,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceFullScreenExclusiveInfoEXT<'a> {
+        #[inline]
         pub fn full_screen_exclusive(
             mut self,
             full_screen_exclusive: vk::FullScreenExclusiveEXT,
@@ -279,6 +284,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceFullScreenExclusiveWin32InfoEXT<'a> {
+        #[inline]
         pub fn hmonitor(mut self, hmonitor: vk::HMONITOR) -> Self {
             self.hmonitor = hmonitor;
             self
@@ -314,6 +320,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceCapabilitiesFullScreenExclusiveEXT<'a> {
+        #[inline]
         pub fn full_screen_exclusive_supported(
             mut self,
             full_screen_exclusive_supported: bool,

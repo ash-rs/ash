@@ -70,6 +70,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance7FeaturesKHR<'a> {
+        #[inline]
         pub fn maintenance7(mut self, maintenance7: bool) -> Self {
             self.maintenance7 = maintenance7.into();
             self
@@ -118,6 +119,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance7PropertiesKHR<'a> {
+        #[inline]
         pub fn robust_fragment_shading_rate_attachment_access(
             mut self,
             robust_fragment_shading_rate_attachment_access: bool,
@@ -126,6 +128,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn separate_depth_stencil_attachment_access(
             mut self,
             separate_depth_stencil_attachment_access: bool,
@@ -134,6 +137,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn max_descriptor_set_total_uniform_buffers_dynamic(
             mut self,
             max_descriptor_set_total_uniform_buffers_dynamic: u32,
@@ -141,6 +145,7 @@ pub(crate) mod items {
             self.max_descriptor_set_total_uniform_buffers_dynamic = max_descriptor_set_total_uniform_buffers_dynamic;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_total_storage_buffers_dynamic(
             mut self,
             max_descriptor_set_total_storage_buffers_dynamic: u32,
@@ -148,6 +153,7 @@ pub(crate) mod items {
             self.max_descriptor_set_total_storage_buffers_dynamic = max_descriptor_set_total_storage_buffers_dynamic;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_total_buffers_dynamic(
             mut self,
             max_descriptor_set_total_buffers_dynamic: u32,
@@ -155,6 +161,7 @@ pub(crate) mod items {
             self.max_descriptor_set_total_buffers_dynamic = max_descriptor_set_total_buffers_dynamic;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic(
             mut self,
             max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic: u32,
@@ -162,6 +169,7 @@ pub(crate) mod items {
             self.max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic = max_descriptor_set_update_after_bind_total_uniform_buffers_dynamic;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_total_storage_buffers_dynamic(
             mut self,
             max_descriptor_set_update_after_bind_total_storage_buffers_dynamic: u32,
@@ -169,6 +177,7 @@ pub(crate) mod items {
             self.max_descriptor_set_update_after_bind_total_storage_buffers_dynamic = max_descriptor_set_update_after_bind_total_storage_buffers_dynamic;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_total_buffers_dynamic(
             mut self,
             max_descriptor_set_update_after_bind_total_buffers_dynamic: u32,
@@ -209,6 +218,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLayeredApiPropertiesListKHR<'a> {
+        #[inline]
         pub fn layered_apis(
             mut self,
             layered_apis: &'a mut [vk::PhysicalDeviceLayeredApiPropertiesKHR<'a>],
@@ -263,14 +273,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLayeredApiPropertiesKHR<'a> {
+        #[inline]
         pub fn vendor_id(mut self, vendor_id: u32) -> Self {
             self.vendor_id = vendor_id;
             self
         }
+        #[inline]
         pub fn device_id(mut self, device_id: u32) -> Self {
             self.device_id = device_id;
             self
         }
+        #[inline]
         pub fn layered_api(
             mut self,
             layered_api: vk::PhysicalDeviceLayeredApiKHR,
@@ -278,6 +291,7 @@ pub(crate) mod items {
             self.layered_api = layered_api;
             self
         }
+        #[inline]
         pub fn device_name(
             mut self,
             device_name: &CStr,
@@ -285,6 +299,7 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.device_name, device_name)
                 .map(|_| self)
         }
+        #[inline]
         pub fn device_name_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
@@ -321,6 +336,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLayeredApiVulkanPropertiesKHR<'a> {
+        #[inline]
         pub fn properties(
             mut self,
             properties: vk::PhysicalDeviceProperties2<'a>,

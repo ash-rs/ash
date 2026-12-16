@@ -63,6 +63,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetDeviceMemoryPriorityEXT.html) · Device Function
+    #[inline]
     pub unsafe fn set_device_memory_priority(
         &self,
         memory: vk::DeviceMemory,
@@ -105,6 +106,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT<'a> {
+        #[inline]
         pub fn pageable_device_local_memory(
             mut self,
             pageable_device_local_memory: bool,

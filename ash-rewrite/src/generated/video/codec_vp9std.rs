@@ -110,26 +110,32 @@ pub(crate) mod items {
     unsafe impl Send for VP9ColorConfig {}
     unsafe impl Sync for VP9ColorConfig {}
     impl VP9ColorConfig {
+        #[inline]
         pub fn flags(mut self, flags: vk::VP9ColorConfigFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn bit_depth(mut self, bit_depth: u8) -> Self {
             self.bit_depth = bit_depth;
             self
         }
+        #[inline]
         pub fn subsampling_x(mut self, subsampling_x: u8) -> Self {
             self.subsampling_x = subsampling_x;
             self
         }
+        #[inline]
         pub fn subsampling_y(mut self, subsampling_y: u8) -> Self {
             self.subsampling_y = subsampling_y;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn color_space(mut self, color_space: vk::VP9ColorSpace) -> Self {
             self.color_space = color_space;
             self
@@ -212,22 +218,27 @@ pub(crate) mod items {
         }
     }
     impl VP9LoopFilter {
+        #[inline]
         pub fn flags(mut self, flags: vk::VP9LoopFilterFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn loop_filter_level(mut self, loop_filter_level: u8) -> Self {
             self.loop_filter_level = loop_filter_level;
             self
         }
+        #[inline]
         pub fn loop_filter_sharpness(mut self, loop_filter_sharpness: u8) -> Self {
             self.loop_filter_sharpness = loop_filter_sharpness;
             self
         }
+        #[inline]
         pub fn update_ref_delta(mut self, update_ref_delta: u8) -> Self {
             self.update_ref_delta = update_ref_delta;
             self
         }
+        #[inline]
         pub fn loop_filter_ref_deltas(
             mut self,
             loop_filter_ref_deltas: [i8; vk::VP9_MAX_REF_FRAMES as _],
@@ -235,10 +246,12 @@ pub(crate) mod items {
             self.loop_filter_ref_deltas = loop_filter_ref_deltas;
             self
         }
+        #[inline]
         pub fn update_mode_delta(mut self, update_mode_delta: u8) -> Self {
             self.update_mode_delta = update_mode_delta;
             self
         }
+        #[inline]
         pub fn loop_filter_mode_deltas(
             mut self,
             loop_filter_mode_deltas: [i8; vk::VP9_LOOP_FILTER_ADJUSTMENTS as _],
@@ -348,10 +361,12 @@ pub(crate) mod items {
         }
     }
     impl VP9Segmentation {
+        #[inline]
         pub fn flags(mut self, flags: vk::VP9SegmentationFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn segmentation_tree_probs(
             mut self,
             segmentation_tree_probs: [u8; vk::VP9_MAX_SEGMENTATION_TREE_PROBS as _],
@@ -359,6 +374,7 @@ pub(crate) mod items {
             self.segmentation_tree_probs = segmentation_tree_probs;
             self
         }
+        #[inline]
         pub fn segmentation_pred_prob(
             mut self,
             segmentation_pred_prob: [u8; vk::VP9_MAX_SEGMENTATION_PRED_PROB as _],
@@ -366,6 +382,7 @@ pub(crate) mod items {
             self.segmentation_pred_prob = segmentation_pred_prob;
             self
         }
+        #[inline]
         pub fn feature_enabled(
             mut self,
             feature_enabled: [u8; vk::VP9_MAX_SEGMENTS as _],
@@ -373,6 +390,7 @@ pub(crate) mod items {
             self.feature_enabled = feature_enabled;
             self
         }
+        #[inline]
         pub fn feature_data(
             mut self,
             feature_data: [[i16; vk::VP9_SEG_LVL_MAX as _]; vk::VP9_MAX_SEGMENTS as _],

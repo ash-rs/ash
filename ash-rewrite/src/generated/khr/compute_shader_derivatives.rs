@@ -52,6 +52,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceComputeShaderDerivativesFeaturesKHR<'a> {
+        #[inline]
         pub fn compute_derivative_group_quads(
             mut self,
             compute_derivative_group_quads: bool,
@@ -59,6 +60,7 @@ pub(crate) mod items {
             self.compute_derivative_group_quads = compute_derivative_group_quads.into();
             self
         }
+        #[inline]
         pub fn compute_derivative_group_linear(
             mut self,
             compute_derivative_group_linear: bool,
@@ -98,6 +100,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceComputeShaderDerivativesPropertiesKHR<'a> {
+        #[inline]
         pub fn mesh_and_task_shader_derivatives(
             mut self,
             mesh_and_task_shader_derivatives: bool,

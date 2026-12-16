@@ -67,6 +67,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderAtomicFloatFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_buffer_float32_atomics(
             mut self,
             shader_buffer_float32_atomics: bool,
@@ -74,6 +75,7 @@ pub(crate) mod items {
             self.shader_buffer_float32_atomics = shader_buffer_float32_atomics.into();
             self
         }
+        #[inline]
         pub fn shader_buffer_float32_atomic_add(
             mut self,
             shader_buffer_float32_atomic_add: bool,
@@ -82,6 +84,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_buffer_float64_atomics(
             mut self,
             shader_buffer_float64_atomics: bool,
@@ -89,6 +92,7 @@ pub(crate) mod items {
             self.shader_buffer_float64_atomics = shader_buffer_float64_atomics.into();
             self
         }
+        #[inline]
         pub fn shader_buffer_float64_atomic_add(
             mut self,
             shader_buffer_float64_atomic_add: bool,
@@ -97,6 +101,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_shared_float32_atomics(
             mut self,
             shader_shared_float32_atomics: bool,
@@ -104,6 +109,7 @@ pub(crate) mod items {
             self.shader_shared_float32_atomics = shader_shared_float32_atomics.into();
             self
         }
+        #[inline]
         pub fn shader_shared_float32_atomic_add(
             mut self,
             shader_shared_float32_atomic_add: bool,
@@ -112,6 +118,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_shared_float64_atomics(
             mut self,
             shader_shared_float64_atomics: bool,
@@ -119,6 +126,7 @@ pub(crate) mod items {
             self.shader_shared_float64_atomics = shader_shared_float64_atomics.into();
             self
         }
+        #[inline]
         pub fn shader_shared_float64_atomic_add(
             mut self,
             shader_shared_float64_atomic_add: bool,
@@ -127,6 +135,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_image_float32_atomics(
             mut self,
             shader_image_float32_atomics: bool,
@@ -134,6 +143,7 @@ pub(crate) mod items {
             self.shader_image_float32_atomics = shader_image_float32_atomics.into();
             self
         }
+        #[inline]
         pub fn shader_image_float32_atomic_add(
             mut self,
             shader_image_float32_atomic_add: bool,
@@ -142,6 +152,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sparse_image_float32_atomics(
             mut self,
             sparse_image_float32_atomics: bool,
@@ -149,6 +160,7 @@ pub(crate) mod items {
             self.sparse_image_float32_atomics = sparse_image_float32_atomics.into();
             self
         }
+        #[inline]
         pub fn sparse_image_float32_atomic_add(
             mut self,
             sparse_image_float32_atomic_add: bool,

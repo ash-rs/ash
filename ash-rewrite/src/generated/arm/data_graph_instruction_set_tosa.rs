@@ -89,6 +89,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_engine_operation_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -137,15 +138,18 @@ pub(crate) mod items {
         }
     }
     impl DataGraphTOSANameQualityARM {
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn quality_flags(
             mut self,
             quality_flags: vk::DataGraphTOSAQualityFlagsARM,
@@ -189,6 +193,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyDataGraphTOSAPropertiesARM<'a> {
+        #[inline]
         pub fn profiles(
             mut self,
             profiles: &'a [vk::DataGraphTOSANameQualityARM],
@@ -197,6 +202,7 @@ pub(crate) mod items {
             self.p_profiles = profiles.as_ptr();
             self
         }
+        #[inline]
         pub fn extensions(
             mut self,
             extensions: &'a [vk::DataGraphTOSANameQualityARM],
@@ -205,6 +211,7 @@ pub(crate) mod items {
             self.p_extensions = extensions.as_ptr();
             self
         }
+        #[inline]
         pub fn level(mut self, level: vk::DataGraphTOSALevelARM) -> Self {
             self.level = level;
             self

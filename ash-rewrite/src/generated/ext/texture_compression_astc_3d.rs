@@ -80,6 +80,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTextureCompressionASTC3DFeaturesEXT<'a> {
+        #[inline]
         pub fn texture_compression_astc_3d(
             mut self,
             texture_compression_astc_3d: bool,

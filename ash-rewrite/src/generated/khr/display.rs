@@ -177,6 +177,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -190,6 +191,7 @@ impl Instance {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDisplayPlanePropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_display_plane_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -203,6 +205,7 @@ impl Instance {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayPlaneSupportedDisplaysKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_plane_supported_displays(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -218,6 +221,7 @@ impl Instance {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayModePropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_mode_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -233,6 +237,7 @@ impl Instance {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDisplayModeKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_display_mode(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -256,6 +261,7 @@ impl Instance {
             .assume_init_on_success(mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDisplayPlaneCapabilitiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_display_plane_capabilities(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -274,6 +280,7 @@ impl Instance {
             .assume_init_on_success(capabilities)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDisplayPlaneSurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_display_plane_surface(
         &self,
         create_info: &vk::DisplaySurfaceCreateInfoKHR<'_>,
@@ -328,14 +335,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPropertiesKHR<'a> {
+        #[inline]
         pub fn display(mut self, display: vk::DisplayKHR) -> Self {
             self.display = display;
             self
         }
+        #[inline]
         pub fn display_name(mut self, display_name: &'a CStr) -> Self {
             self.display_name = display_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn display_name_as_c_str(&self) -> Option<&CStr> {
             if self.display_name.is_null() {
                 None
@@ -343,14 +353,17 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.display_name))
             }
         }
+        #[inline]
         pub fn physical_dimensions(mut self, physical_dimensions: vk::Extent2D) -> Self {
             self.physical_dimensions = physical_dimensions;
             self
         }
+        #[inline]
         pub fn physical_resolution(mut self, physical_resolution: vk::Extent2D) -> Self {
             self.physical_resolution = physical_resolution;
             self
         }
+        #[inline]
         pub fn supported_transforms(
             mut self,
             supported_transforms: vk::SurfaceTransformFlagsKHR,
@@ -358,10 +371,12 @@ pub(crate) mod items {
             self.supported_transforms = supported_transforms;
             self
         }
+        #[inline]
         pub fn plane_reorder_possible(mut self, plane_reorder_possible: bool) -> Self {
             self.plane_reorder_possible = plane_reorder_possible.into();
             self
         }
+        #[inline]
         pub fn persistent_content(mut self, persistent_content: bool) -> Self {
             self.persistent_content = persistent_content.into();
             self
@@ -379,10 +394,12 @@ pub(crate) mod items {
     unsafe impl Send for DisplayPlanePropertiesKHR {}
     unsafe impl Sync for DisplayPlanePropertiesKHR {}
     impl DisplayPlanePropertiesKHR {
+        #[inline]
         pub fn current_display(mut self, current_display: vk::DisplayKHR) -> Self {
             self.current_display = current_display;
             self
         }
+        #[inline]
         pub fn current_stack_index(mut self, current_stack_index: u32) -> Self {
             self.current_stack_index = current_stack_index;
             self
@@ -400,10 +417,12 @@ pub(crate) mod items {
     unsafe impl Send for DisplayModeParametersKHR {}
     unsafe impl Sync for DisplayModeParametersKHR {}
     impl DisplayModeParametersKHR {
+        #[inline]
         pub fn visible_region(mut self, visible_region: vk::Extent2D) -> Self {
             self.visible_region = visible_region;
             self
         }
+        #[inline]
         pub fn refresh_rate(mut self, refresh_rate: u32) -> Self {
             self.refresh_rate = refresh_rate;
             self
@@ -421,10 +440,12 @@ pub(crate) mod items {
     unsafe impl Send for DisplayModePropertiesKHR {}
     unsafe impl Sync for DisplayModePropertiesKHR {}
     impl DisplayModePropertiesKHR {
+        #[inline]
         pub fn display_mode(mut self, display_mode: vk::DisplayModeKHR) -> Self {
             self.display_mode = display_mode;
             self
         }
+        #[inline]
         pub fn parameters(mut self, parameters: vk::DisplayModeParametersKHR) -> Self {
             self.parameters = parameters;
             self
@@ -459,10 +480,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayModeCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DisplayModeCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn parameters(mut self, parameters: vk::DisplayModeParametersKHR) -> Self {
             self.parameters = parameters;
             self
@@ -487,6 +510,7 @@ pub(crate) mod items {
     unsafe impl Send for DisplayPlaneCapabilitiesKHR {}
     unsafe impl Sync for DisplayPlaneCapabilitiesKHR {}
     impl DisplayPlaneCapabilitiesKHR {
+        #[inline]
         pub fn supported_alpha(
             mut self,
             supported_alpha: vk::DisplayPlaneAlphaFlagsKHR,
@@ -494,34 +518,42 @@ pub(crate) mod items {
             self.supported_alpha = supported_alpha;
             self
         }
+        #[inline]
         pub fn min_src_position(mut self, min_src_position: vk::Offset2D) -> Self {
             self.min_src_position = min_src_position;
             self
         }
+        #[inline]
         pub fn max_src_position(mut self, max_src_position: vk::Offset2D) -> Self {
             self.max_src_position = max_src_position;
             self
         }
+        #[inline]
         pub fn min_src_extent(mut self, min_src_extent: vk::Extent2D) -> Self {
             self.min_src_extent = min_src_extent;
             self
         }
+        #[inline]
         pub fn max_src_extent(mut self, max_src_extent: vk::Extent2D) -> Self {
             self.max_src_extent = max_src_extent;
             self
         }
+        #[inline]
         pub fn min_dst_position(mut self, min_dst_position: vk::Offset2D) -> Self {
             self.min_dst_position = min_dst_position;
             self
         }
+        #[inline]
         pub fn max_dst_position(mut self, max_dst_position: vk::Offset2D) -> Self {
             self.max_dst_position = max_dst_position;
             self
         }
+        #[inline]
         pub fn min_dst_extent(mut self, min_dst_extent: vk::Extent2D) -> Self {
             self.min_dst_extent = min_dst_extent;
             self
         }
+        #[inline]
         pub fn max_dst_extent(mut self, max_dst_extent: vk::Extent2D) -> Self {
             self.max_dst_extent = max_dst_extent;
             self
@@ -568,30 +600,37 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplaySurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DisplaySurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn display_mode(mut self, display_mode: vk::DisplayModeKHR) -> Self {
             self.display_mode = display_mode;
             self
         }
+        #[inline]
         pub fn plane_index(mut self, plane_index: u32) -> Self {
             self.plane_index = plane_index;
             self
         }
+        #[inline]
         pub fn plane_stack_index(mut self, plane_stack_index: u32) -> Self {
             self.plane_stack_index = plane_stack_index;
             self
         }
+        #[inline]
         pub fn transform(mut self, transform: vk::SurfaceTransformFlagBitsKHR) -> Self {
             self.transform = transform;
             self
         }
+        #[inline]
         pub fn global_alpha(mut self, global_alpha: ffi::c_float) -> Self {
             self.global_alpha = global_alpha;
             self
         }
+        #[inline]
         pub fn alpha_mode(
             mut self,
             alpha_mode: vk::DisplayPlaneAlphaFlagBitsKHR,
@@ -599,6 +638,7 @@ pub(crate) mod items {
             self.alpha_mode = alpha_mode;
             self
         }
+        #[inline]
         pub fn image_extent(mut self, image_extent: vk::Extent2D) -> Self {
             self.image_extent = image_extent;
             self

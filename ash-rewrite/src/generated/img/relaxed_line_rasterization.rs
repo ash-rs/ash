@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRelaxedLineRasterizationFeaturesIMG<'a> {
+        #[inline]
         pub fn relaxed_line_rasterization(
             mut self,
             relaxed_line_rasterization: bool,

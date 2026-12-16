@@ -87,6 +87,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreZirconHandleFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn get_semaphore_zircon_handle(
         &self,
         get_zircon_handle_info: &vk::SemaphoreGetZirconHandleInfoFUCHSIA<'_>,
@@ -102,6 +103,7 @@ impl Device {
             .assume_init_on_success(zircon_handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkImportSemaphoreZirconHandleFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn import_semaphore_zircon_handle(
         &self,
         import_semaphore_zircon_handle_info: &vk::ImportSemaphoreZirconHandleInfoFUCHSIA<
@@ -152,14 +154,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportSemaphoreZirconHandleInfoFUCHSIA<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::SemaphoreImportFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,
@@ -167,6 +172,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn zircon_handle(mut self, zircon_handle: vk::zx_handle_t) -> Self {
             self.zircon_handle = zircon_handle;
             self
@@ -201,10 +207,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SemaphoreGetZirconHandleInfoFUCHSIA<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,

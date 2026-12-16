@@ -74,6 +74,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRefreshCycleDurationGOOGLE.html) · Device Function
+    #[inline]
     pub unsafe fn get_refresh_cycle_duration(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -89,6 +90,7 @@ impl Device {
             .assume_init_on_success(display_timing_properties)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPastPresentationTimingGOOGLE.html) · Device Function
+    #[inline]
     pub unsafe fn get_past_presentation_timing(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -116,6 +118,7 @@ pub(crate) mod items {
     unsafe impl Send for RefreshCycleDurationGOOGLE {}
     unsafe impl Sync for RefreshCycleDurationGOOGLE {}
     impl RefreshCycleDurationGOOGLE {
+        #[inline]
         pub fn refresh_duration(mut self, refresh_duration: u64) -> Self {
             self.refresh_duration = refresh_duration;
             self
@@ -136,22 +139,27 @@ pub(crate) mod items {
     unsafe impl Send for PastPresentationTimingGOOGLE {}
     unsafe impl Sync for PastPresentationTimingGOOGLE {}
     impl PastPresentationTimingGOOGLE {
+        #[inline]
         pub fn present_id(mut self, present_id: u32) -> Self {
             self.present_id = present_id;
             self
         }
+        #[inline]
         pub fn desired_present_time(mut self, desired_present_time: u64) -> Self {
             self.desired_present_time = desired_present_time;
             self
         }
+        #[inline]
         pub fn actual_present_time(mut self, actual_present_time: u64) -> Self {
             self.actual_present_time = actual_present_time;
             self
         }
+        #[inline]
         pub fn earliest_present_time(mut self, earliest_present_time: u64) -> Self {
             self.earliest_present_time = earliest_present_time;
             self
         }
+        #[inline]
         pub fn present_margin(mut self, present_margin: u64) -> Self {
             self.present_margin = present_margin;
             self
@@ -187,6 +195,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentTimesInfoGOOGLE<'a> {
+        #[inline]
         pub fn times(mut self, times: &'a [vk::PresentTimeGOOGLE]) -> Self {
             self.swapchain_count = times.len() as _;
             self.p_times = times.as_ptr();
@@ -205,10 +214,12 @@ pub(crate) mod items {
     unsafe impl Send for PresentTimeGOOGLE {}
     unsafe impl Sync for PresentTimeGOOGLE {}
     impl PresentTimeGOOGLE {
+        #[inline]
         pub fn present_id(mut self, present_id: u32) -> Self {
             self.present_id = present_id;
             self
         }
+        #[inline]
         pub fn desired_present_time(mut self, desired_present_time: u64) -> Self {
             self.desired_present_time = desired_present_time;
             self

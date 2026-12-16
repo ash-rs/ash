@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineCompilerControlCreateInfoAMD<'a> {
+        #[inline]
         pub fn compiler_control_flags(
             mut self,
             compiler_control_flags: vk::PipelineCompilerControlFlagsAMD,

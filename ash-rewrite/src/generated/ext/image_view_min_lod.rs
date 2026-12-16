@@ -46,6 +46,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageViewMinLodFeaturesEXT<'a> {
+        #[inline]
         pub fn min_lod(mut self, min_lod: bool) -> Self {
             self.min_lod = min_lod.into();
             self
@@ -80,6 +81,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewMinLodCreateInfoEXT<'a> {
+        #[inline]
         pub fn min_lod(mut self, min_lod: ffi::c_float) -> Self {
             self.min_lod = min_lod;
             self

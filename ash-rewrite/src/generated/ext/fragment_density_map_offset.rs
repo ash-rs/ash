@@ -79,6 +79,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRendering2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_rendering2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -129,6 +130,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT<'a> {
+        #[inline]
         pub fn fragment_density_map_offset(
             mut self,
             fragment_density_map_offset: bool,
@@ -167,6 +169,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT<'a> {
+        #[inline]
         pub fn fragment_density_offset_granularity(
             mut self,
             fragment_density_offset_granularity: vk::Extent2D,
@@ -209,6 +212,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassFragmentDensityMapOffsetEndInfoEXT<'a> {
+        #[inline]
         pub fn fragment_density_offsets(
             mut self,
             fragment_density_offsets: &'a [vk::Offset2D],

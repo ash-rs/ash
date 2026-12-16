@@ -57,6 +57,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_subgroup_partitioned(
             mut self,
             shader_subgroup_partitioned: bool,

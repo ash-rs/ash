@@ -123,6 +123,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchTileQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_tile(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -131,6 +132,7 @@ impl Device {
         (self.fp.cmd_dispatch_tile)(command_buffer, dispatch_tile_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginPerTileExecutionQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_per_tile_execution(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -139,6 +141,7 @@ impl Device {
         (self.fp.cmd_begin_per_tile_execution)(command_buffer, per_tile_begin_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndPerTileExecutionQCOM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_per_tile_execution(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -206,10 +209,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTileShadingFeaturesQCOM<'a> {
+        #[inline]
         pub fn tile_shading(mut self, tile_shading: bool) -> Self {
             self.tile_shading = tile_shading.into();
             self
         }
+        #[inline]
         pub fn tile_shading_fragment_stage(
             mut self,
             tile_shading_fragment_stage: bool,
@@ -217,6 +222,7 @@ pub(crate) mod items {
             self.tile_shading_fragment_stage = tile_shading_fragment_stage.into();
             self
         }
+        #[inline]
         pub fn tile_shading_color_attachments(
             mut self,
             tile_shading_color_attachments: bool,
@@ -224,6 +230,7 @@ pub(crate) mod items {
             self.tile_shading_color_attachments = tile_shading_color_attachments.into();
             self
         }
+        #[inline]
         pub fn tile_shading_depth_attachments(
             mut self,
             tile_shading_depth_attachments: bool,
@@ -231,6 +238,7 @@ pub(crate) mod items {
             self.tile_shading_depth_attachments = tile_shading_depth_attachments.into();
             self
         }
+        #[inline]
         pub fn tile_shading_stencil_attachments(
             mut self,
             tile_shading_stencil_attachments: bool,
@@ -239,6 +247,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn tile_shading_input_attachments(
             mut self,
             tile_shading_input_attachments: bool,
@@ -246,6 +255,7 @@ pub(crate) mod items {
             self.tile_shading_input_attachments = tile_shading_input_attachments.into();
             self
         }
+        #[inline]
         pub fn tile_shading_sampled_attachments(
             mut self,
             tile_shading_sampled_attachments: bool,
@@ -254,6 +264,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn tile_shading_per_tile_draw(
             mut self,
             tile_shading_per_tile_draw: bool,
@@ -261,6 +272,7 @@ pub(crate) mod items {
             self.tile_shading_per_tile_draw = tile_shading_per_tile_draw.into();
             self
         }
+        #[inline]
         pub fn tile_shading_per_tile_dispatch(
             mut self,
             tile_shading_per_tile_dispatch: bool,
@@ -268,6 +280,7 @@ pub(crate) mod items {
             self.tile_shading_per_tile_dispatch = tile_shading_per_tile_dispatch.into();
             self
         }
+        #[inline]
         pub fn tile_shading_dispatch_tile(
             mut self,
             tile_shading_dispatch_tile: bool,
@@ -275,10 +288,12 @@ pub(crate) mod items {
             self.tile_shading_dispatch_tile = tile_shading_dispatch_tile.into();
             self
         }
+        #[inline]
         pub fn tile_shading_apron(mut self, tile_shading_apron: bool) -> Self {
             self.tile_shading_apron = tile_shading_apron.into();
             self
         }
+        #[inline]
         pub fn tile_shading_anisotropic_apron(
             mut self,
             tile_shading_anisotropic_apron: bool,
@@ -286,10 +301,12 @@ pub(crate) mod items {
             self.tile_shading_anisotropic_apron = tile_shading_anisotropic_apron.into();
             self
         }
+        #[inline]
         pub fn tile_shading_atomic_ops(mut self, tile_shading_atomic_ops: bool) -> Self {
             self.tile_shading_atomic_ops = tile_shading_atomic_ops.into();
             self
         }
+        #[inline]
         pub fn tile_shading_image_processing(
             mut self,
             tile_shading_image_processing: bool,
@@ -333,18 +350,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTileShadingPropertiesQCOM<'a> {
+        #[inline]
         pub fn max_apron_size(mut self, max_apron_size: u32) -> Self {
             self.max_apron_size = max_apron_size;
             self
         }
+        #[inline]
         pub fn prefer_non_coherent(mut self, prefer_non_coherent: bool) -> Self {
             self.prefer_non_coherent = prefer_non_coherent.into();
             self
         }
+        #[inline]
         pub fn tile_granularity(mut self, tile_granularity: vk::Extent2D) -> Self {
             self.tile_granularity = tile_granularity;
             self
         }
+        #[inline]
         pub fn max_tile_shading_rate(
             mut self,
             max_tile_shading_rate: vk::Extent2D,
@@ -390,10 +411,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassTileShadingCreateInfoQCOM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::TileShadingRenderPassFlagsQCOM) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn tile_apron_size(mut self, tile_apron_size: vk::Extent2D) -> Self {
             self.tile_apron_size = tile_apron_size;
             self

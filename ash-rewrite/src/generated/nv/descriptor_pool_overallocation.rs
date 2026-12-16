@@ -61,6 +61,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorPoolOverallocationFeaturesNV<'a> {
+        #[inline]
         pub fn descriptor_pool_overallocation(
             mut self,
             descriptor_pool_overallocation: bool,

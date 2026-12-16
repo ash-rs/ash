@@ -74,6 +74,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetFenceWin32HandleKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_fence_win32_handle(
         &self,
         get_win32_handle_info: &vk::FenceGetWin32HandleInfoKHR<'_>,
@@ -89,6 +90,7 @@ impl Device {
             .assume_init_on_success(handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkImportFenceWin32HandleKHR.html) · Device Function
+    #[inline]
     pub unsafe fn import_fence_win32_handle(
         &self,
         import_fence_win32_handle_info: &vk::ImportFenceWin32HandleInfoKHR<'_>,
@@ -134,14 +136,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportFenceWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn fence(mut self, fence: vk::Fence) -> Self {
             self.fence = fence;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::FenceImportFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalFenceHandleTypeFlagBits,
@@ -149,10 +154,12 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: vk::HANDLE) -> Self {
             self.handle = handle;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -191,14 +198,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportFenceWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn attributes(mut self, attributes: *const vk::SECURITY_ATTRIBUTES) -> Self {
             self.p_attributes = attributes;
             self
         }
+        #[inline]
         pub fn dw_access(mut self, dw_access: vk::DWORD) -> Self {
             self.dw_access = dw_access;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -233,10 +243,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> FenceGetWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn fence(mut self, fence: vk::Fence) -> Self {
             self.fence = fence;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalFenceHandleTypeFlagBits,

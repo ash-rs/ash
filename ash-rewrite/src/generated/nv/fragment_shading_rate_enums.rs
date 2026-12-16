@@ -93,6 +93,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetFragmentShadingRateEnumNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_fragment_shading_rate_enum(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -146,6 +147,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentShadingRateEnumsFeaturesNV<'a> {
+        #[inline]
         pub fn fragment_shading_rate_enums(
             mut self,
             fragment_shading_rate_enums: bool,
@@ -153,6 +155,7 @@ pub(crate) mod items {
             self.fragment_shading_rate_enums = fragment_shading_rate_enums.into();
             self
         }
+        #[inline]
         pub fn supersample_fragment_shading_rates(
             mut self,
             supersample_fragment_shading_rates: bool,
@@ -161,6 +164,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn no_invocation_fragment_shading_rates(
             mut self,
             no_invocation_fragment_shading_rates: bool,
@@ -200,6 +204,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFragmentShadingRateEnumsPropertiesNV<'a> {
+        #[inline]
         pub fn max_fragment_shading_rate_invocation_count(
             mut self,
             max_fragment_shading_rate_invocation_count: vk::SampleCountFlagBits,
@@ -242,6 +247,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineFragmentShadingRateEnumStateCreateInfoNV<'a> {
+        #[inline]
         pub fn shading_rate_type(
             mut self,
             shading_rate_type: vk::FragmentShadingRateTypeNV,
@@ -249,10 +255,12 @@ pub(crate) mod items {
             self.shading_rate_type = shading_rate_type;
             self
         }
+        #[inline]
         pub fn shading_rate(mut self, shading_rate: vk::FragmentShadingRateNV) -> Self {
             self.shading_rate = shading_rate;
             self
         }
+        #[inline]
         pub fn combiner_ops(
             mut self,
             combiner_ops: [vk::FragmentShadingRateCombinerOpKHR; 2 as _],

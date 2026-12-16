@@ -46,10 +46,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceInfoPropertiesINTEL<'a> {
+        #[inline]
         pub fn device_ip_version_arch(mut self, device_ip_version_arch: u32) -> Self {
             self.device_ip_version_arch = device_ip_version_arch;
             self
         }
+        #[inline]
         pub fn device_ip_version_release(
             mut self,
             device_ip_version_release: u32,
@@ -57,6 +59,7 @@ pub(crate) mod items {
             self.device_ip_version_release = device_ip_version_release;
             self
         }
+        #[inline]
         pub fn device_ip_version_revision(
             mut self,
             device_ip_version_revision: u32,

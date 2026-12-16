@@ -62,6 +62,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAndroidSurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_android_surface(
         &self,
         create_info: &vk::AndroidSurfaceCreateInfoKHR<'_>,
@@ -113,10 +114,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AndroidSurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::AndroidSurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn window(mut self, window: *mut vk::ANativeWindow) -> Self {
             self.window = window;
             self

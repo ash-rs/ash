@@ -60,6 +60,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceInternalHandleNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_internal_handle(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -146,12 +147,14 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceInternalHandleNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_internal_handle(&self) -> vk::InternalHandleNV {
         let mut handle = MaybeUninit::uninit();
         (self.fp.get_device_internal_handle)(self.handle, handle.as_mut_ptr());
         handle.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetQueueInternalHandleNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_queue_internal_handle(
         &self,
         queue: vk::Queue,
@@ -161,6 +164,7 @@ impl Device {
         handle.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetCommandBufferInternalHandleNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_command_buffer_internal_handle(
         &self,
         command_buffer: vk::CommandBuffer,

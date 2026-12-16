@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSemaphoreFdKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_semaphore_fd(
         &self,
         get_fd_info: &vk::SemaphoreGetFdInfoKHR<'_>,
@@ -82,6 +83,7 @@ impl Device {
             .assume_init_on_success(fd)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkImportSemaphoreFdKHR.html) · Device Function
+    #[inline]
     pub unsafe fn import_semaphore_fd(
         &self,
         import_semaphore_fd_info: &vk::ImportSemaphoreFdInfoKHR<'_>,
@@ -124,14 +126,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportSemaphoreFdInfoKHR<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::SemaphoreImportFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,
@@ -139,6 +144,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn fd(mut self, fd: ffi::c_int) -> Self {
             self.fd = fd;
             self
@@ -173,10 +179,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SemaphoreGetFdInfoKHR<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,

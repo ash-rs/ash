@@ -81,6 +81,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateXlibSurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_xlib_surface(
         &self,
         create_info: &vk::XlibSurfaceCreateInfoKHR<'_>,
@@ -101,6 +102,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceXlibPresentationSupportKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_xlib_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -151,14 +153,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> XlibSurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::XlibSurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn dpy(mut self, dpy: *mut vk::Display) -> Self {
             self.dpy = dpy;
             self
         }
+        #[inline]
         pub fn window(mut self, window: vk::Window) -> Self {
             self.window = window;
             self

@@ -81,6 +81,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryWin32HandleKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_win32_handle(
         &self,
         get_win32_handle_info: &vk::MemoryGetWin32HandleInfoKHR<'_>,
@@ -96,6 +97,7 @@ impl Device {
             .assume_init_on_success(handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryWin32HandlePropertiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_win32_handle_properties(
         &self,
         handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -148,6 +150,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -155,10 +158,12 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: vk::HANDLE) -> Self {
             self.handle = handle;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -197,14 +202,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportMemoryWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn attributes(mut self, attributes: *const vk::SECURITY_ATTRIBUTES) -> Self {
             self.p_attributes = attributes;
             self
         }
+        #[inline]
         pub fn dw_access(mut self, dw_access: vk::DWORD) -> Self {
             self.dw_access = dw_access;
             self
         }
+        #[inline]
         pub fn name(mut self, name: vk::LPCWSTR) -> Self {
             self.name = name;
             self
@@ -237,6 +245,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryWin32HandlePropertiesKHR<'a> {
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
@@ -271,10 +280,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryGetWin32HandleInfoKHR<'a> {
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,

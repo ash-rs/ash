@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoDecodeVP9FeaturesKHR<'a> {
+        #[inline]
         pub fn video_decode_vp9(mut self, video_decode_vp9: bool) -> Self {
             self.video_decode_vp9 = video_decode_vp9.into();
             self
@@ -91,6 +92,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeVP9ProfileInfoKHR<'a> {
+        #[inline]
         pub fn std_profile(mut self, std_profile: vk::VP9Profile) -> Self {
             self.std_profile = std_profile;
             self
@@ -125,6 +127,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeVP9CapabilitiesKHR<'a> {
+        #[inline]
         pub fn max_level(mut self, max_level: vk::VP9Level) -> Self {
             self.max_level = max_level;
             self
@@ -168,6 +171,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeVP9PictureInfoKHR<'a> {
+        #[inline]
         pub fn std_picture_info(
             mut self,
             std_picture_info: &'a vk::DecodeVP9PictureInfo<'a>,
@@ -175,6 +179,7 @@ pub(crate) mod items {
             self.p_std_picture_info = std_picture_info;
             self
         }
+        #[inline]
         pub fn reference_name_slot_indices(
             mut self,
             reference_name_slot_indices: [i32; vk::MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR
@@ -183,6 +188,7 @@ pub(crate) mod items {
             self.reference_name_slot_indices = reference_name_slot_indices;
             self
         }
+        #[inline]
         pub fn uncompressed_header_offset(
             mut self,
             uncompressed_header_offset: u32,
@@ -190,6 +196,7 @@ pub(crate) mod items {
             self.uncompressed_header_offset = uncompressed_header_offset;
             self
         }
+        #[inline]
         pub fn compressed_header_offset(
             mut self,
             compressed_header_offset: u32,
@@ -197,6 +204,7 @@ pub(crate) mod items {
             self.compressed_header_offset = compressed_header_offset;
             self
         }
+        #[inline]
         pub fn tiles_offset(mut self, tiles_offset: u32) -> Self {
             self.tiles_offset = tiles_offset;
             self

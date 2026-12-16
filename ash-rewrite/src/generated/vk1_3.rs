@@ -972,6 +972,7 @@ impl crate::Device {
         &self.device_fn_1_3
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceBufferMemoryRequirements.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_buffer_memory_requirements(
         &self,
         info: &vk::DeviceBufferMemoryRequirements<'_>,
@@ -986,6 +987,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceImageMemoryRequirements.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_image_memory_requirements(
         &self,
         info: &vk::DeviceImageMemoryRequirements<'_>,
@@ -1000,6 +1002,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceImageSparseMemoryRequirements.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_image_sparse_memory_requirements_len(
         &self,
         info: &vk::DeviceImageMemoryRequirements<'_>,
@@ -1016,6 +1019,7 @@ impl crate::Device {
         sparse_memory_requirement_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceImageSparseMemoryRequirements.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_image_sparse_memory_requirements(
         &self,
         info: &vk::DeviceImageMemoryRequirements<'_>,
@@ -1036,6 +1040,7 @@ impl crate::Device {
         );
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCullMode.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_cull_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1044,6 +1049,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_set_cull_mode)(command_buffer, cull_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetFrontFace.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_front_face(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1052,6 +1058,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_set_front_face)(command_buffer, front_face)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveTopology.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_topology(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1062,6 +1069,7 @@ impl crate::Device {
             .cmd_set_primitive_topology)(command_buffer, primitive_topology)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportWithCount.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_with_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1076,6 +1084,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetScissorWithCount.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_scissor_with_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1090,6 +1099,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindVertexBuffers2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_vertex_buffers2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1115,6 +1125,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1125,6 +1136,7 @@ impl crate::Device {
             .cmd_set_depth_test_enable)(command_buffer, depth_test_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthWriteEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_write_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1135,6 +1147,7 @@ impl crate::Device {
             .cmd_set_depth_write_enable)(command_buffer, depth_write_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthCompareOp.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_compare_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1143,6 +1156,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_set_depth_compare_op)(command_buffer, depth_compare_op)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBoundsTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bounds_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1156,6 +1170,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetStencilTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_stencil_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1166,6 +1181,7 @@ impl crate::Device {
             .cmd_set_stencil_test_enable)(command_buffer, stencil_test_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetStencilOp.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_stencil_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1187,6 +1203,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizerDiscardEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterizer_discard_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1200,6 +1217,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBiasEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bias_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1210,6 +1228,7 @@ impl crate::Device {
             .cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveRestartEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_restart_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1223,6 +1242,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePrivateDataSlot.html) · Device Function
+    #[inline]
     pub unsafe fn create_private_data_slot(
         &self,
         create_info: &vk::PrivateDataSlotCreateInfo<'_>,
@@ -1243,6 +1263,7 @@ impl crate::Device {
             .assume_init_on_success(private_data_slot)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPrivateDataSlot.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_private_data_slot(
         &self,
         private_data_slot: vk::PrivateDataSlot,
@@ -1260,6 +1281,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetPrivateData.html) · Device Function
+    #[inline]
     pub unsafe fn set_private_data<T: Handle>(
         &self,
         object_handle: T,
@@ -1278,6 +1300,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPrivateData.html) · Device Function
+    #[inline]
     pub unsafe fn get_private_data<T: Handle>(
         &self,
         object_handle: T,
@@ -1297,6 +1320,7 @@ impl crate::Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBuffer2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1305,6 +1329,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_copy_buffer2)(command_buffer, copy_buffer_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1313,6 +1338,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_copy_image2)(command_buffer, copy_image_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBlitImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_blit_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1322,6 +1348,7 @@ impl crate::Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyBufferToImage2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_buffer_to_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1333,6 +1360,7 @@ impl crate::Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyImageToBuffer2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_copy_image_to_buffer2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1343,6 +1371,7 @@ impl crate::Device {
             .cmd_copy_image_to_buffer2)(command_buffer, copy_image_to_buffer_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResolveImage2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_resolve_image2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1351,6 +1380,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_resolve_image2)(command_buffer, resolve_image_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetEvent2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_event2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1360,6 +1390,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_set_event2)(command_buffer, event, dependency_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdResetEvent2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_reset_event2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1369,6 +1400,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_reset_event2)(command_buffer, event, stage_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWaitEvents2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_wait_events2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1386,6 +1418,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPipelineBarrier2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_pipeline_barrier2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1394,6 +1427,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_pipeline_barrier2)(command_buffer, dependency_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueSubmit2.html) · Device Function
+    #[inline]
     pub unsafe fn queue_submit2(
         &self,
         queue: vk::Queue,
@@ -1406,6 +1440,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteTimestamp2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_timestamp2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1418,6 +1453,7 @@ impl crate::Device {
             .cmd_write_timestamp2)(command_buffer, stage, query_pool, query)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginRendering.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_rendering(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1426,6 +1462,7 @@ impl crate::Device {
         (self.device_fn_1_3.cmd_begin_rendering)(command_buffer, rendering_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRendering.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_rendering(&self, command_buffer: vk::CommandBuffer) {
         (self.device_fn_1_3.cmd_end_rendering)(command_buffer)
     }
@@ -1468,6 +1505,7 @@ impl crate::Instance {
         &self.instance_fn_1_3
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceToolProperties.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_tool_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1484,6 +1522,7 @@ impl crate::Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceToolProperties.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_tool_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -1533,6 +1572,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DevicePrivateDataCreateInfo<'a> {
+        #[inline]
         pub fn private_data_slot_request_count(
             mut self,
             private_data_slot_request_count: u32,
@@ -1568,6 +1608,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PrivateDataSlotCreateInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PrivateDataSlotCreateFlags) -> Self {
             self.flags = flags;
             self
@@ -1604,6 +1645,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePrivateDataFeatures<'a> {
+        #[inline]
         pub fn private_data(mut self, private_data: bool) -> Self {
             self.private_data = private_data.into();
             self
@@ -1636,6 +1678,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceBufferMemoryRequirements<'a> {
+        #[inline]
         pub fn create_info(mut self, create_info: &'a vk::BufferCreateInfo<'a>) -> Self {
             self.p_create_info = create_info;
             self
@@ -1670,10 +1713,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceImageMemoryRequirements<'a> {
+        #[inline]
         pub fn create_info(mut self, create_info: &'a vk::ImageCreateInfo<'a>) -> Self {
             self.p_create_info = create_info;
             self
         }
+        #[inline]
         pub fn plane_aspect(mut self, plane_aspect: vk::ImageAspectFlagBits) -> Self {
             self.plane_aspect = plane_aspect;
             self
@@ -1713,10 +1758,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceInlineUniformBlockFeatures<'a> {
+        #[inline]
         pub fn inline_uniform_block(mut self, inline_uniform_block: bool) -> Self {
             self.inline_uniform_block = inline_uniform_block.into();
             self
         }
+        #[inline]
         pub fn descriptor_binding_inline_uniform_block_update_after_bind(
             mut self,
             descriptor_binding_inline_uniform_block_update_after_bind: bool,
@@ -1764,6 +1811,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceInlineUniformBlockProperties<'a> {
+        #[inline]
         pub fn max_inline_uniform_block_size(
             mut self,
             max_inline_uniform_block_size: u32,
@@ -1771,6 +1819,7 @@ pub(crate) mod items {
             self.max_inline_uniform_block_size = max_inline_uniform_block_size;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_inline_uniform_blocks(
             mut self,
             max_per_stage_descriptor_inline_uniform_blocks: u32,
@@ -1778,6 +1827,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_inline_uniform_blocks = max_per_stage_descriptor_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_update_after_bind_inline_uniform_blocks(
             mut self,
             max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: u32,
@@ -1785,6 +1835,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_update_after_bind_inline_uniform_blocks = max_per_stage_descriptor_update_after_bind_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_inline_uniform_blocks(
             mut self,
             max_descriptor_set_inline_uniform_blocks: u32,
@@ -1792,6 +1843,7 @@ pub(crate) mod items {
             self.max_descriptor_set_inline_uniform_blocks = max_descriptor_set_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_inline_uniform_blocks(
             mut self,
             max_descriptor_set_update_after_bind_inline_uniform_blocks: u32,
@@ -1831,6 +1883,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> WriteDescriptorSetInlineUniformBlock<'a> {
+        #[inline]
         pub fn data(mut self, data: &'a [u8]) -> Self {
             self.data_size = data.len() as _;
             self.p_data = data.as_ptr().cast();
@@ -1867,6 +1920,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorPoolInlineUniformBlockCreateInfo<'a> {
+        #[inline]
         pub fn max_inline_uniform_block_bindings(
             mut self,
             max_inline_uniform_block_bindings: u32,
@@ -1906,6 +1960,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance4Features<'a> {
+        #[inline]
         pub fn maintenance4(mut self, maintenance4: bool) -> Self {
             self.maintenance4 = maintenance4.into();
             self
@@ -1940,6 +1995,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance4Properties<'a> {
+        #[inline]
         pub fn max_buffer_size(mut self, max_buffer_size: vk::DeviceSize) -> Self {
             self.max_buffer_size = max_buffer_size;
             self
@@ -1977,6 +2033,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTextureCompressionASTCHDRFeatures<'a> {
+        #[inline]
         pub fn texture_compression_astc_hdr(
             mut self,
             texture_compression_astc_hdr: bool,
@@ -1997,10 +2054,12 @@ pub(crate) mod items {
     unsafe impl Send for PipelineCreationFeedback {}
     unsafe impl Sync for PipelineCreationFeedback {}
     impl PipelineCreationFeedback {
+        #[inline]
         pub fn flags(mut self, flags: vk::PipelineCreationFeedbackFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn duration(mut self, duration: u64) -> Self {
             self.duration = duration;
             self
@@ -2050,6 +2109,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineCreationFeedbackCreateInfo<'a> {
+        #[inline]
         pub fn pipeline_creation_feedback(
             mut self,
             pipeline_creation_feedback: &'a mut vk::PipelineCreationFeedback,
@@ -2057,6 +2117,7 @@ pub(crate) mod items {
             self.p_pipeline_creation_feedback = pipeline_creation_feedback;
             self
         }
+        #[inline]
         pub fn pipeline_stage_creation_feedbacks(
             mut self,
             pipeline_stage_creation_feedbacks: &'a mut [vk::PipelineCreationFeedback],
@@ -2100,6 +2161,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderDemoteToHelperInvocationFeatures<'a> {
+        #[inline]
         pub fn shader_demote_to_helper_invocation(
             mut self,
             shader_demote_to_helper_invocation: bool,
@@ -2145,6 +2207,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTexelBufferAlignmentProperties<'a> {
+        #[inline]
         pub fn storage_texel_buffer_offset_alignment_bytes(
             mut self,
             storage_texel_buffer_offset_alignment_bytes: vk::DeviceSize,
@@ -2152,6 +2215,7 @@ pub(crate) mod items {
             self.storage_texel_buffer_offset_alignment_bytes = storage_texel_buffer_offset_alignment_bytes;
             self
         }
+        #[inline]
         pub fn storage_texel_buffer_offset_single_texel_alignment(
             mut self,
             storage_texel_buffer_offset_single_texel_alignment: bool,
@@ -2160,6 +2224,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn uniform_texel_buffer_offset_alignment_bytes(
             mut self,
             uniform_texel_buffer_offset_alignment_bytes: vk::DeviceSize,
@@ -2167,6 +2232,7 @@ pub(crate) mod items {
             self.uniform_texel_buffer_offset_alignment_bytes = uniform_texel_buffer_offset_alignment_bytes;
             self
         }
+        #[inline]
         pub fn uniform_texel_buffer_offset_single_texel_alignment(
             mut self,
             uniform_texel_buffer_offset_single_texel_alignment: bool,
@@ -2210,10 +2276,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubgroupSizeControlFeatures<'a> {
+        #[inline]
         pub fn subgroup_size_control(mut self, subgroup_size_control: bool) -> Self {
             self.subgroup_size_control = subgroup_size_control.into();
             self
         }
+        #[inline]
         pub fn compute_full_subgroups(mut self, compute_full_subgroups: bool) -> Self {
             self.compute_full_subgroups = compute_full_subgroups.into();
             self
@@ -2255,14 +2323,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubgroupSizeControlProperties<'a> {
+        #[inline]
         pub fn min_subgroup_size(mut self, min_subgroup_size: u32) -> Self {
             self.min_subgroup_size = min_subgroup_size;
             self
         }
+        #[inline]
         pub fn max_subgroup_size(mut self, max_subgroup_size: u32) -> Self {
             self.max_subgroup_size = max_subgroup_size;
             self
         }
+        #[inline]
         pub fn max_compute_workgroup_subgroups(
             mut self,
             max_compute_workgroup_subgroups: u32,
@@ -2270,6 +2341,7 @@ pub(crate) mod items {
             self.max_compute_workgroup_subgroups = max_compute_workgroup_subgroups;
             self
         }
+        #[inline]
         pub fn required_subgroup_size_stages(
             mut self,
             required_subgroup_size_stages: vk::ShaderStageFlags,
@@ -2310,6 +2382,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineShaderStageRequiredSubgroupSizeCreateInfo<'a> {
+        #[inline]
         pub fn required_subgroup_size(mut self, required_subgroup_size: u32) -> Self {
             self.required_subgroup_size = required_subgroup_size;
             self
@@ -2347,6 +2420,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelineCreationCacheControlFeatures<'a> {
+        #[inline]
         pub fn pipeline_creation_cache_control(
             mut self,
             pipeline_creation_cache_control: bool,
@@ -2415,14 +2489,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVulkan13Features<'a> {
+        #[inline]
         pub fn robust_image_access(mut self, robust_image_access: bool) -> Self {
             self.robust_image_access = robust_image_access.into();
             self
         }
+        #[inline]
         pub fn inline_uniform_block(mut self, inline_uniform_block: bool) -> Self {
             self.inline_uniform_block = inline_uniform_block.into();
             self
         }
+        #[inline]
         pub fn descriptor_binding_inline_uniform_block_update_after_bind(
             mut self,
             descriptor_binding_inline_uniform_block_update_after_bind: bool,
@@ -2431,6 +2508,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn pipeline_creation_cache_control(
             mut self,
             pipeline_creation_cache_control: bool,
@@ -2439,10 +2517,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn private_data(mut self, private_data: bool) -> Self {
             self.private_data = private_data.into();
             self
         }
+        #[inline]
         pub fn shader_demote_to_helper_invocation(
             mut self,
             shader_demote_to_helper_invocation: bool,
@@ -2451,6 +2531,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn shader_terminate_invocation(
             mut self,
             shader_terminate_invocation: bool,
@@ -2458,18 +2539,22 @@ pub(crate) mod items {
             self.shader_terminate_invocation = shader_terminate_invocation.into();
             self
         }
+        #[inline]
         pub fn subgroup_size_control(mut self, subgroup_size_control: bool) -> Self {
             self.subgroup_size_control = subgroup_size_control.into();
             self
         }
+        #[inline]
         pub fn compute_full_subgroups(mut self, compute_full_subgroups: bool) -> Self {
             self.compute_full_subgroups = compute_full_subgroups.into();
             self
         }
+        #[inline]
         pub fn synchronization2(mut self, synchronization2: bool) -> Self {
             self.synchronization2 = synchronization2.into();
             self
         }
+        #[inline]
         pub fn texture_compression_astc_hdr(
             mut self,
             texture_compression_astc_hdr: bool,
@@ -2477,6 +2562,7 @@ pub(crate) mod items {
             self.texture_compression_astc_hdr = texture_compression_astc_hdr.into();
             self
         }
+        #[inline]
         pub fn shader_zero_initialize_workgroup_memory(
             mut self,
             shader_zero_initialize_workgroup_memory: bool,
@@ -2485,10 +2571,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn dynamic_rendering(mut self, dynamic_rendering: bool) -> Self {
             self.dynamic_rendering = dynamic_rendering.into();
             self
         }
+        #[inline]
         pub fn shader_integer_dot_product(
             mut self,
             shader_integer_dot_product: bool,
@@ -2496,6 +2584,7 @@ pub(crate) mod items {
             self.shader_integer_dot_product = shader_integer_dot_product.into();
             self
         }
+        #[inline]
         pub fn maintenance4(mut self, maintenance4: bool) -> Self {
             self.maintenance4 = maintenance4.into();
             self
@@ -2618,14 +2707,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVulkan13Properties<'a> {
+        #[inline]
         pub fn min_subgroup_size(mut self, min_subgroup_size: u32) -> Self {
             self.min_subgroup_size = min_subgroup_size;
             self
         }
+        #[inline]
         pub fn max_subgroup_size(mut self, max_subgroup_size: u32) -> Self {
             self.max_subgroup_size = max_subgroup_size;
             self
         }
+        #[inline]
         pub fn max_compute_workgroup_subgroups(
             mut self,
             max_compute_workgroup_subgroups: u32,
@@ -2633,6 +2725,7 @@ pub(crate) mod items {
             self.max_compute_workgroup_subgroups = max_compute_workgroup_subgroups;
             self
         }
+        #[inline]
         pub fn required_subgroup_size_stages(
             mut self,
             required_subgroup_size_stages: vk::ShaderStageFlags,
@@ -2640,6 +2733,7 @@ pub(crate) mod items {
             self.required_subgroup_size_stages = required_subgroup_size_stages;
             self
         }
+        #[inline]
         pub fn max_inline_uniform_block_size(
             mut self,
             max_inline_uniform_block_size: u32,
@@ -2647,6 +2741,7 @@ pub(crate) mod items {
             self.max_inline_uniform_block_size = max_inline_uniform_block_size;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_inline_uniform_blocks(
             mut self,
             max_per_stage_descriptor_inline_uniform_blocks: u32,
@@ -2654,6 +2749,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_inline_uniform_blocks = max_per_stage_descriptor_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_per_stage_descriptor_update_after_bind_inline_uniform_blocks(
             mut self,
             max_per_stage_descriptor_update_after_bind_inline_uniform_blocks: u32,
@@ -2661,6 +2757,7 @@ pub(crate) mod items {
             self.max_per_stage_descriptor_update_after_bind_inline_uniform_blocks = max_per_stage_descriptor_update_after_bind_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_inline_uniform_blocks(
             mut self,
             max_descriptor_set_inline_uniform_blocks: u32,
@@ -2668,6 +2765,7 @@ pub(crate) mod items {
             self.max_descriptor_set_inline_uniform_blocks = max_descriptor_set_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_update_after_bind_inline_uniform_blocks(
             mut self,
             max_descriptor_set_update_after_bind_inline_uniform_blocks: u32,
@@ -2675,6 +2773,7 @@ pub(crate) mod items {
             self.max_descriptor_set_update_after_bind_inline_uniform_blocks = max_descriptor_set_update_after_bind_inline_uniform_blocks;
             self
         }
+        #[inline]
         pub fn max_inline_uniform_total_size(
             mut self,
             max_inline_uniform_total_size: u32,
@@ -2682,6 +2781,7 @@ pub(crate) mod items {
             self.max_inline_uniform_total_size = max_inline_uniform_total_size;
             self
         }
+        #[inline]
         pub fn integer_dot_product8_bit_unsigned_accelerated(
             mut self,
             integer_dot_product8_bit_unsigned_accelerated: bool,
@@ -2690,6 +2790,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product8_bit_signed_accelerated(
             mut self,
             integer_dot_product8_bit_signed_accelerated: bool,
@@ -2698,6 +2799,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product8_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product8_bit_mixed_signedness_accelerated: bool,
@@ -2706,6 +2808,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_unsigned_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_unsigned_accelerated: bool,
@@ -2714,6 +2817,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_signed_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_signed_accelerated: bool,
@@ -2722,6 +2826,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_mixed_signedness_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: bool,
@@ -2730,6 +2835,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_unsigned_accelerated(
             mut self,
             integer_dot_product16_bit_unsigned_accelerated: bool,
@@ -2738,6 +2844,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_signed_accelerated(
             mut self,
             integer_dot_product16_bit_signed_accelerated: bool,
@@ -2746,6 +2853,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product16_bit_mixed_signedness_accelerated: bool,
@@ -2754,6 +2862,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_unsigned_accelerated(
             mut self,
             integer_dot_product32_bit_unsigned_accelerated: bool,
@@ -2762,6 +2871,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_signed_accelerated(
             mut self,
             integer_dot_product32_bit_signed_accelerated: bool,
@@ -2770,6 +2880,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product32_bit_mixed_signedness_accelerated: bool,
@@ -2778,6 +2889,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_unsigned_accelerated(
             mut self,
             integer_dot_product64_bit_unsigned_accelerated: bool,
@@ -2786,6 +2898,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_signed_accelerated(
             mut self,
             integer_dot_product64_bit_signed_accelerated: bool,
@@ -2794,6 +2907,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product64_bit_mixed_signedness_accelerated: bool,
@@ -2802,6 +2916,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: bool,
@@ -2810,6 +2925,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_signed_accelerated: bool,
@@ -2818,6 +2934,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: bool,
@@ -2827,6 +2944,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: bool,
@@ -2836,6 +2954,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: bool,
@@ -2845,6 +2964,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: bool,
@@ -2854,6 +2974,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: bool,
@@ -2863,6 +2984,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_signed_accelerated: bool,
@@ -2871,6 +2993,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: bool,
@@ -2880,6 +3003,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: bool,
@@ -2889,6 +3013,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_signed_accelerated: bool,
@@ -2897,6 +3022,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: bool,
@@ -2906,6 +3032,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: bool,
@@ -2915,6 +3042,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_signed_accelerated: bool,
@@ -2923,6 +3051,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: bool,
@@ -2932,6 +3061,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn storage_texel_buffer_offset_alignment_bytes(
             mut self,
             storage_texel_buffer_offset_alignment_bytes: vk::DeviceSize,
@@ -2939,6 +3069,7 @@ pub(crate) mod items {
             self.storage_texel_buffer_offset_alignment_bytes = storage_texel_buffer_offset_alignment_bytes;
             self
         }
+        #[inline]
         pub fn storage_texel_buffer_offset_single_texel_alignment(
             mut self,
             storage_texel_buffer_offset_single_texel_alignment: bool,
@@ -2947,6 +3078,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn uniform_texel_buffer_offset_alignment_bytes(
             mut self,
             uniform_texel_buffer_offset_alignment_bytes: vk::DeviceSize,
@@ -2954,6 +3086,7 @@ pub(crate) mod items {
             self.uniform_texel_buffer_offset_alignment_bytes = uniform_texel_buffer_offset_alignment_bytes;
             self
         }
+        #[inline]
         pub fn uniform_texel_buffer_offset_single_texel_alignment(
             mut self,
             uniform_texel_buffer_offset_single_texel_alignment: bool,
@@ -2962,6 +3095,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn max_buffer_size(mut self, max_buffer_size: vk::DeviceSize) -> Self {
             self.max_buffer_size = max_buffer_size;
             self
@@ -3015,30 +3149,36 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceToolProperties<'a> {
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn version(
             mut self,
             version: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.version, version).map(|_| self)
         }
+        #[inline]
         pub fn version_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.version)
         }
+        #[inline]
         pub fn purposes(mut self, purposes: vk::ToolPurposeFlags) -> Self {
             self.purposes = purposes;
             self
         }
+        #[inline]
         pub fn description(
             mut self,
             description: &CStr,
@@ -3046,17 +3186,20 @@ pub(crate) mod items {
             crate::write_c_str_slice_with_nul(&mut self.description, description)
                 .map(|_| self)
         }
+        #[inline]
         pub fn description_as_c_str(
             &self,
         ) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.description)
         }
+        #[inline]
         pub fn layer(
             mut self,
             layer: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.layer, layer).map(|_| self)
         }
+        #[inline]
         pub fn layer_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.layer)
         }
@@ -3093,6 +3236,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures<'a> {
+        #[inline]
         pub fn shader_zero_initialize_workgroup_memory(
             mut self,
             shader_zero_initialize_workgroup_memory: bool,
@@ -3133,6 +3277,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageRobustnessFeatures<'a> {
+        #[inline]
         pub fn robust_image_access(mut self, robust_image_access: bool) -> Self {
             self.robust_image_access = robust_image_access.into();
             self
@@ -3169,14 +3314,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferCopy2<'a> {
+        #[inline]
         pub fn src_offset(mut self, src_offset: vk::DeviceSize) -> Self {
             self.src_offset = src_offset;
             self
         }
+        #[inline]
         pub fn dst_offset(mut self, dst_offset: vk::DeviceSize) -> Self {
             self.dst_offset = dst_offset;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
@@ -3217,6 +3365,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageCopy2<'a> {
+        #[inline]
         pub fn src_subresource(
             mut self,
             src_subresource: vk::ImageSubresourceLayers,
@@ -3224,10 +3373,12 @@ pub(crate) mod items {
             self.src_subresource = src_subresource;
             self
         }
+        #[inline]
         pub fn src_offset(mut self, src_offset: vk::Offset3D) -> Self {
             self.src_offset = src_offset;
             self
         }
+        #[inline]
         pub fn dst_subresource(
             mut self,
             dst_subresource: vk::ImageSubresourceLayers,
@@ -3235,10 +3386,12 @@ pub(crate) mod items {
             self.dst_subresource = dst_subresource;
             self
         }
+        #[inline]
         pub fn dst_offset(mut self, dst_offset: vk::Offset3D) -> Self {
             self.dst_offset = dst_offset;
             self
         }
+        #[inline]
         pub fn extent(mut self, extent: vk::Extent3D) -> Self {
             self.extent = extent;
             self
@@ -3277,6 +3430,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageBlit2<'a> {
+        #[inline]
         pub fn src_subresource(
             mut self,
             src_subresource: vk::ImageSubresourceLayers,
@@ -3284,10 +3438,12 @@ pub(crate) mod items {
             self.src_subresource = src_subresource;
             self
         }
+        #[inline]
         pub fn src_offsets(mut self, src_offsets: [vk::Offset3D; 2 as _]) -> Self {
             self.src_offsets = src_offsets;
             self
         }
+        #[inline]
         pub fn dst_subresource(
             mut self,
             dst_subresource: vk::ImageSubresourceLayers,
@@ -3295,6 +3451,7 @@ pub(crate) mod items {
             self.dst_subresource = dst_subresource;
             self
         }
+        #[inline]
         pub fn dst_offsets(mut self, dst_offsets: [vk::Offset3D; 2 as _]) -> Self {
             self.dst_offsets = dst_offsets;
             self
@@ -3337,18 +3494,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferImageCopy2<'a> {
+        #[inline]
         pub fn buffer_offset(mut self, buffer_offset: vk::DeviceSize) -> Self {
             self.buffer_offset = buffer_offset;
             self
         }
+        #[inline]
         pub fn buffer_row_length(mut self, buffer_row_length: u32) -> Self {
             self.buffer_row_length = buffer_row_length;
             self
         }
+        #[inline]
         pub fn buffer_image_height(mut self, buffer_image_height: u32) -> Self {
             self.buffer_image_height = buffer_image_height;
             self
         }
+        #[inline]
         pub fn image_subresource(
             mut self,
             image_subresource: vk::ImageSubresourceLayers,
@@ -3356,10 +3517,12 @@ pub(crate) mod items {
             self.image_subresource = image_subresource;
             self
         }
+        #[inline]
         pub fn image_offset(mut self, image_offset: vk::Offset3D) -> Self {
             self.image_offset = image_offset;
             self
         }
+        #[inline]
         pub fn image_extent(mut self, image_extent: vk::Extent3D) -> Self {
             self.image_extent = image_extent;
             self
@@ -3400,6 +3563,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageResolve2<'a> {
+        #[inline]
         pub fn src_subresource(
             mut self,
             src_subresource: vk::ImageSubresourceLayers,
@@ -3407,10 +3571,12 @@ pub(crate) mod items {
             self.src_subresource = src_subresource;
             self
         }
+        #[inline]
         pub fn src_offset(mut self, src_offset: vk::Offset3D) -> Self {
             self.src_offset = src_offset;
             self
         }
+        #[inline]
         pub fn dst_subresource(
             mut self,
             dst_subresource: vk::ImageSubresourceLayers,
@@ -3418,10 +3584,12 @@ pub(crate) mod items {
             self.dst_subresource = dst_subresource;
             self
         }
+        #[inline]
         pub fn dst_offset(mut self, dst_offset: vk::Offset3D) -> Self {
             self.dst_offset = dst_offset;
             self
         }
+        #[inline]
         pub fn extent(mut self, extent: vk::Extent3D) -> Self {
             self.extent = extent;
             self
@@ -3460,14 +3628,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyBufferInfo2<'a> {
+        #[inline]
         pub fn src_buffer(mut self, src_buffer: vk::Buffer) -> Self {
             self.src_buffer = src_buffer;
             self
         }
+        #[inline]
         pub fn dst_buffer(mut self, dst_buffer: vk::Buffer) -> Self {
             self.dst_buffer = dst_buffer;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::BufferCopy2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -3511,22 +3682,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyImageInfo2<'a> {
+        #[inline]
         pub fn src_image(mut self, src_image: vk::Image) -> Self {
             self.src_image = src_image;
             self
         }
+        #[inline]
         pub fn src_image_layout(mut self, src_image_layout: vk::ImageLayout) -> Self {
             self.src_image_layout = src_image_layout;
             self
         }
+        #[inline]
         pub fn dst_image(mut self, dst_image: vk::Image) -> Self {
             self.dst_image = dst_image;
             self
         }
+        #[inline]
         pub fn dst_image_layout(mut self, dst_image_layout: vk::ImageLayout) -> Self {
             self.dst_image_layout = dst_image_layout;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::ImageCopy2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -3572,27 +3748,33 @@ pub(crate) mod items {
         }
     }
     impl<'a> BlitImageInfo2<'a> {
+        #[inline]
         pub fn src_image(mut self, src_image: vk::Image) -> Self {
             self.src_image = src_image;
             self
         }
+        #[inline]
         pub fn src_image_layout(mut self, src_image_layout: vk::ImageLayout) -> Self {
             self.src_image_layout = src_image_layout;
             self
         }
+        #[inline]
         pub fn dst_image(mut self, dst_image: vk::Image) -> Self {
             self.dst_image = dst_image;
             self
         }
+        #[inline]
         pub fn dst_image_layout(mut self, dst_image_layout: vk::ImageLayout) -> Self {
             self.dst_image_layout = dst_image_layout;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::ImageBlit2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
             self
         }
+        #[inline]
         pub fn filter(mut self, filter: vk::Filter) -> Self {
             self.filter = filter;
             self
@@ -3633,18 +3815,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyBufferToImageInfo2<'a> {
+        #[inline]
         pub fn src_buffer(mut self, src_buffer: vk::Buffer) -> Self {
             self.src_buffer = src_buffer;
             self
         }
+        #[inline]
         pub fn dst_image(mut self, dst_image: vk::Image) -> Self {
             self.dst_image = dst_image;
             self
         }
+        #[inline]
         pub fn dst_image_layout(mut self, dst_image_layout: vk::ImageLayout) -> Self {
             self.dst_image_layout = dst_image_layout;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::BufferImageCopy2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -3686,18 +3872,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyImageToBufferInfo2<'a> {
+        #[inline]
         pub fn src_image(mut self, src_image: vk::Image) -> Self {
             self.src_image = src_image;
             self
         }
+        #[inline]
         pub fn src_image_layout(mut self, src_image_layout: vk::ImageLayout) -> Self {
             self.src_image_layout = src_image_layout;
             self
         }
+        #[inline]
         pub fn dst_buffer(mut self, dst_buffer: vk::Buffer) -> Self {
             self.dst_buffer = dst_buffer;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::BufferImageCopy2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -3741,22 +3931,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> ResolveImageInfo2<'a> {
+        #[inline]
         pub fn src_image(mut self, src_image: vk::Image) -> Self {
             self.src_image = src_image;
             self
         }
+        #[inline]
         pub fn src_image_layout(mut self, src_image_layout: vk::ImageLayout) -> Self {
             self.src_image_layout = src_image_layout;
             self
         }
+        #[inline]
         pub fn dst_image(mut self, dst_image: vk::Image) -> Self {
             self.dst_image = dst_image;
             self
         }
+        #[inline]
         pub fn dst_image_layout(mut self, dst_image_layout: vk::ImageLayout) -> Self {
             self.dst_image_layout = dst_image_layout;
             self
         }
+        #[inline]
         pub fn regions(mut self, regions: &'a [vk::ImageResolve2<'a>]) -> Self {
             self.region_count = regions.len() as _;
             self.p_regions = regions.as_ptr();
@@ -3795,6 +3990,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderTerminateInvocationFeatures<'a> {
+        #[inline]
         pub fn shader_terminate_invocation(
             mut self,
             shader_terminate_invocation: bool,
@@ -3837,6 +4033,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryBarrier2<'a> {
+        #[inline]
         pub fn src_stage_mask(
             mut self,
             src_stage_mask: vk::PipelineStageFlags2,
@@ -3844,10 +4041,12 @@ pub(crate) mod items {
             self.src_stage_mask = src_stage_mask;
             self
         }
+        #[inline]
         pub fn src_access_mask(mut self, src_access_mask: vk::AccessFlags2) -> Self {
             self.src_access_mask = src_access_mask;
             self
         }
+        #[inline]
         pub fn dst_stage_mask(
             mut self,
             dst_stage_mask: vk::PipelineStageFlags2,
@@ -3855,6 +4054,7 @@ pub(crate) mod items {
             self.dst_stage_mask = dst_stage_mask;
             self
         }
+        #[inline]
         pub fn dst_access_mask(mut self, dst_access_mask: vk::AccessFlags2) -> Self {
             self.dst_access_mask = dst_access_mask;
             self
@@ -3905,6 +4105,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageMemoryBarrier2<'a> {
+        #[inline]
         pub fn src_stage_mask(
             mut self,
             src_stage_mask: vk::PipelineStageFlags2,
@@ -3912,10 +4113,12 @@ pub(crate) mod items {
             self.src_stage_mask = src_stage_mask;
             self
         }
+        #[inline]
         pub fn src_access_mask(mut self, src_access_mask: vk::AccessFlags2) -> Self {
             self.src_access_mask = src_access_mask;
             self
         }
+        #[inline]
         pub fn dst_stage_mask(
             mut self,
             dst_stage_mask: vk::PipelineStageFlags2,
@@ -3923,30 +4126,37 @@ pub(crate) mod items {
             self.dst_stage_mask = dst_stage_mask;
             self
         }
+        #[inline]
         pub fn dst_access_mask(mut self, dst_access_mask: vk::AccessFlags2) -> Self {
             self.dst_access_mask = dst_access_mask;
             self
         }
+        #[inline]
         pub fn old_layout(mut self, old_layout: vk::ImageLayout) -> Self {
             self.old_layout = old_layout;
             self
         }
+        #[inline]
         pub fn new_layout(mut self, new_layout: vk::ImageLayout) -> Self {
             self.new_layout = new_layout;
             self
         }
+        #[inline]
         pub fn src_queue_family_index(mut self, src_queue_family_index: u32) -> Self {
             self.src_queue_family_index = src_queue_family_index;
             self
         }
+        #[inline]
         pub fn dst_queue_family_index(mut self, dst_queue_family_index: u32) -> Self {
             self.dst_queue_family_index = dst_queue_family_index;
             self
         }
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
         }
+        #[inline]
         pub fn subresource_range(
             mut self,
             subresource_range: vk::ImageSubresourceRange,
@@ -3998,6 +4208,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferMemoryBarrier2<'a> {
+        #[inline]
         pub fn src_stage_mask(
             mut self,
             src_stage_mask: vk::PipelineStageFlags2,
@@ -4005,10 +4216,12 @@ pub(crate) mod items {
             self.src_stage_mask = src_stage_mask;
             self
         }
+        #[inline]
         pub fn src_access_mask(mut self, src_access_mask: vk::AccessFlags2) -> Self {
             self.src_access_mask = src_access_mask;
             self
         }
+        #[inline]
         pub fn dst_stage_mask(
             mut self,
             dst_stage_mask: vk::PipelineStageFlags2,
@@ -4016,26 +4229,32 @@ pub(crate) mod items {
             self.dst_stage_mask = dst_stage_mask;
             self
         }
+        #[inline]
         pub fn dst_access_mask(mut self, dst_access_mask: vk::AccessFlags2) -> Self {
             self.dst_access_mask = dst_access_mask;
             self
         }
+        #[inline]
         pub fn src_queue_family_index(mut self, src_queue_family_index: u32) -> Self {
             self.src_queue_family_index = src_queue_family_index;
             self
         }
+        #[inline]
         pub fn dst_queue_family_index(mut self, dst_queue_family_index: u32) -> Self {
             self.dst_queue_family_index = dst_queue_family_index;
             self
         }
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
@@ -4080,6 +4299,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DependencyInfo<'a> {
+        #[inline]
         pub fn dependency_flags(
             mut self,
             dependency_flags: vk::DependencyFlags,
@@ -4087,6 +4307,7 @@ pub(crate) mod items {
             self.dependency_flags = dependency_flags;
             self
         }
+        #[inline]
         pub fn memory_barriers(
             mut self,
             memory_barriers: &'a [vk::MemoryBarrier2<'a>],
@@ -4095,6 +4316,7 @@ pub(crate) mod items {
             self.p_memory_barriers = memory_barriers.as_ptr();
             self
         }
+        #[inline]
         pub fn buffer_memory_barriers(
             mut self,
             buffer_memory_barriers: &'a [vk::BufferMemoryBarrier2<'a>],
@@ -4103,6 +4325,7 @@ pub(crate) mod items {
             self.p_buffer_memory_barriers = buffer_memory_barriers.as_ptr();
             self
         }
+        #[inline]
         pub fn image_memory_barriers(
             mut self,
             image_memory_barriers: &'a [vk::ImageMemoryBarrier2<'a>],
@@ -4145,18 +4368,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> SemaphoreSubmitInfo<'a> {
+        #[inline]
         pub fn semaphore(mut self, semaphore: vk::Semaphore) -> Self {
             self.semaphore = semaphore;
             self
         }
+        #[inline]
         pub fn value(mut self, value: u64) -> Self {
             self.value = value;
             self
         }
+        #[inline]
         pub fn stage_mask(mut self, stage_mask: vk::PipelineStageFlags2) -> Self {
             self.stage_mask = stage_mask;
             self
         }
+        #[inline]
         pub fn device_index(mut self, device_index: u32) -> Self {
             self.device_index = device_index;
             self
@@ -4191,10 +4418,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> CommandBufferSubmitInfo<'a> {
+        #[inline]
         pub fn command_buffer(mut self, command_buffer: vk::CommandBuffer) -> Self {
             self.command_buffer = command_buffer;
             self
         }
+        #[inline]
         pub fn device_mask(mut self, device_mask: u32) -> Self {
             self.device_mask = device_mask;
             self
@@ -4239,10 +4468,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SubmitInfo2<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::SubmitFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn wait_semaphore_infos(
             mut self,
             wait_semaphore_infos: &'a [vk::SemaphoreSubmitInfo<'a>],
@@ -4251,6 +4482,7 @@ pub(crate) mod items {
             self.p_wait_semaphore_infos = wait_semaphore_infos.as_ptr();
             self
         }
+        #[inline]
         pub fn command_buffer_infos(
             mut self,
             command_buffer_infos: &'a [vk::CommandBufferSubmitInfo<'a>],
@@ -4259,6 +4491,7 @@ pub(crate) mod items {
             self.p_command_buffer_infos = command_buffer_infos.as_ptr();
             self
         }
+        #[inline]
         pub fn signal_semaphore_infos(
             mut self,
             signal_semaphore_infos: &'a [vk::SemaphoreSubmitInfo<'a>],
@@ -4299,6 +4532,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSynchronization2Features<'a> {
+        #[inline]
         pub fn synchronization2(mut self, synchronization2: bool) -> Self {
             self.synchronization2 = synchronization2.into();
             self
@@ -4336,6 +4570,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderIntegerDotProductFeatures<'a> {
+        #[inline]
         pub fn shader_integer_dot_product(
             mut self,
             shader_integer_dot_product: bool,
@@ -4432,6 +4667,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderIntegerDotProductProperties<'a> {
+        #[inline]
         pub fn integer_dot_product8_bit_unsigned_accelerated(
             mut self,
             integer_dot_product8_bit_unsigned_accelerated: bool,
@@ -4440,6 +4676,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product8_bit_signed_accelerated(
             mut self,
             integer_dot_product8_bit_signed_accelerated: bool,
@@ -4448,6 +4685,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product8_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product8_bit_mixed_signedness_accelerated: bool,
@@ -4456,6 +4694,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_unsigned_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_unsigned_accelerated: bool,
@@ -4464,6 +4703,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_signed_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_signed_accelerated: bool,
@@ -4472,6 +4712,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product4x8_bit_packed_mixed_signedness_accelerated(
             mut self,
             integer_dot_product4x8_bit_packed_mixed_signedness_accelerated: bool,
@@ -4480,6 +4721,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_unsigned_accelerated(
             mut self,
             integer_dot_product16_bit_unsigned_accelerated: bool,
@@ -4488,6 +4730,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_signed_accelerated(
             mut self,
             integer_dot_product16_bit_signed_accelerated: bool,
@@ -4496,6 +4739,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product16_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product16_bit_mixed_signedness_accelerated: bool,
@@ -4504,6 +4748,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_unsigned_accelerated(
             mut self,
             integer_dot_product32_bit_unsigned_accelerated: bool,
@@ -4512,6 +4757,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_signed_accelerated(
             mut self,
             integer_dot_product32_bit_signed_accelerated: bool,
@@ -4520,6 +4766,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product32_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product32_bit_mixed_signedness_accelerated: bool,
@@ -4528,6 +4775,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_unsigned_accelerated(
             mut self,
             integer_dot_product64_bit_unsigned_accelerated: bool,
@@ -4536,6 +4784,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_signed_accelerated(
             mut self,
             integer_dot_product64_bit_signed_accelerated: bool,
@@ -4544,6 +4793,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product64_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product64_bit_mixed_signedness_accelerated: bool,
@@ -4552,6 +4802,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_unsigned_accelerated: bool,
@@ -4560,6 +4811,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_signed_accelerated: bool,
@@ -4568,6 +4820,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating8_bit_mixed_signedness_accelerated: bool,
@@ -4577,6 +4830,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_unsigned_accelerated: bool,
@@ -4586,6 +4840,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_signed_accelerated: bool,
@@ -4595,6 +4850,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating4x8_bit_packed_mixed_signedness_accelerated: bool,
@@ -4604,6 +4860,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_unsigned_accelerated: bool,
@@ -4613,6 +4870,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_signed_accelerated: bool,
@@ -4621,6 +4879,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating16_bit_mixed_signedness_accelerated: bool,
@@ -4630,6 +4889,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_unsigned_accelerated: bool,
@@ -4639,6 +4899,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_signed_accelerated: bool,
@@ -4647,6 +4908,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating32_bit_mixed_signedness_accelerated: bool,
@@ -4656,6 +4918,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_unsigned_accelerated: bool,
@@ -4665,6 +4928,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_signed_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_signed_accelerated: bool,
@@ -4673,6 +4937,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated(
             mut self,
             integer_dot_product_accumulating_saturating64_bit_mixed_signedness_accelerated: bool,
@@ -4715,6 +4980,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FormatProperties3<'a> {
+        #[inline]
         pub fn linear_tiling_features(
             mut self,
             linear_tiling_features: vk::FormatFeatureFlags2,
@@ -4722,6 +4988,7 @@ pub(crate) mod items {
             self.linear_tiling_features = linear_tiling_features;
             self
         }
+        #[inline]
         pub fn optimal_tiling_features(
             mut self,
             optimal_tiling_features: vk::FormatFeatureFlags2,
@@ -4729,6 +4996,7 @@ pub(crate) mod items {
             self.optimal_tiling_features = optimal_tiling_features;
             self
         }
+        #[inline]
         pub fn buffer_features(
             mut self,
             buffer_features: vk::FormatFeatureFlags2,
@@ -4774,10 +5042,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRenderingCreateInfo<'a> {
+        #[inline]
         pub fn view_mask(mut self, view_mask: u32) -> Self {
             self.view_mask = view_mask;
             self
         }
+        #[inline]
         pub fn color_attachment_formats(
             mut self,
             color_attachment_formats: &'a [vk::Format],
@@ -4786,6 +5056,7 @@ pub(crate) mod items {
             self.p_color_attachment_formats = color_attachment_formats.as_ptr();
             self
         }
+        #[inline]
         pub fn depth_attachment_format(
             mut self,
             depth_attachment_format: vk::Format,
@@ -4793,6 +5064,7 @@ pub(crate) mod items {
             self.depth_attachment_format = depth_attachment_format;
             self
         }
+        #[inline]
         pub fn stencil_attachment_format(
             mut self,
             stencil_attachment_format: vk::Format,
@@ -4842,22 +5114,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderingInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::RenderingFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn render_area(mut self, render_area: vk::Rect2D) -> Self {
             self.render_area = render_area;
             self
         }
+        #[inline]
         pub fn layer_count(mut self, layer_count: u32) -> Self {
             self.layer_count = layer_count;
             self
         }
+        #[inline]
         pub fn view_mask(mut self, view_mask: u32) -> Self {
             self.view_mask = view_mask;
             self
         }
+        #[inline]
         pub fn color_attachments(
             mut self,
             color_attachments: &'a [vk::RenderingAttachmentInfo<'a>],
@@ -4866,6 +5143,7 @@ pub(crate) mod items {
             self.p_color_attachments = color_attachments.as_ptr();
             self
         }
+        #[inline]
         pub fn depth_attachment(
             mut self,
             depth_attachment: &'a vk::RenderingAttachmentInfo<'a>,
@@ -4873,6 +5151,7 @@ pub(crate) mod items {
             self.p_depth_attachment = depth_attachment;
             self
         }
+        #[inline]
         pub fn stencil_attachment(
             mut self,
             stencil_attachment: &'a vk::RenderingAttachmentInfo<'a>,
@@ -4922,22 +5201,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderingAttachmentInfo<'a> {
+        #[inline]
         pub fn image_view(mut self, image_view: vk::ImageView) -> Self {
             self.image_view = image_view;
             self
         }
+        #[inline]
         pub fn image_layout(mut self, image_layout: vk::ImageLayout) -> Self {
             self.image_layout = image_layout;
             self
         }
+        #[inline]
         pub fn resolve_mode(mut self, resolve_mode: vk::ResolveModeFlagBits) -> Self {
             self.resolve_mode = resolve_mode;
             self
         }
+        #[inline]
         pub fn resolve_image_view(mut self, resolve_image_view: vk::ImageView) -> Self {
             self.resolve_image_view = resolve_image_view;
             self
         }
+        #[inline]
         pub fn resolve_image_layout(
             mut self,
             resolve_image_layout: vk::ImageLayout,
@@ -4945,14 +5229,17 @@ pub(crate) mod items {
             self.resolve_image_layout = resolve_image_layout;
             self
         }
+        #[inline]
         pub fn load_op(mut self, load_op: vk::AttachmentLoadOp) -> Self {
             self.load_op = load_op;
             self
         }
+        #[inline]
         pub fn store_op(mut self, store_op: vk::AttachmentStoreOp) -> Self {
             self.store_op = store_op;
             self
         }
+        #[inline]
         pub fn clear_value(mut self, clear_value: vk::ClearValue) -> Self {
             self.clear_value = clear_value;
             self
@@ -4989,6 +5276,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDynamicRenderingFeatures<'a> {
+        #[inline]
         pub fn dynamic_rendering(mut self, dynamic_rendering: bool) -> Self {
             self.dynamic_rendering = dynamic_rendering.into();
             self
@@ -5035,14 +5323,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CommandBufferInheritanceRenderingInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::RenderingFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn view_mask(mut self, view_mask: u32) -> Self {
             self.view_mask = view_mask;
             self
         }
+        #[inline]
         pub fn color_attachment_formats(
             mut self,
             color_attachment_formats: &'a [vk::Format],
@@ -5051,6 +5342,7 @@ pub(crate) mod items {
             self.p_color_attachment_formats = color_attachment_formats.as_ptr();
             self
         }
+        #[inline]
         pub fn depth_attachment_format(
             mut self,
             depth_attachment_format: vk::Format,
@@ -5058,6 +5350,7 @@ pub(crate) mod items {
             self.depth_attachment_format = depth_attachment_format;
             self
         }
+        #[inline]
         pub fn stencil_attachment_format(
             mut self,
             stencil_attachment_format: vk::Format,
@@ -5065,6 +5358,7 @@ pub(crate) mod items {
             self.stencil_attachment_format = stencil_attachment_format;
             self
         }
+        #[inline]
         pub fn rasterization_samples(
             mut self,
             rasterization_samples: vk::SampleCountFlagBits,

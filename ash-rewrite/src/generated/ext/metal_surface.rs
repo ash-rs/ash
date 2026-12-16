@@ -62,6 +62,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateMetalSurfaceEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn create_metal_surface(
         &self,
         create_info: &vk::MetalSurfaceCreateInfoEXT<'_>,
@@ -113,10 +114,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MetalSurfaceCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::MetalSurfaceCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn layer(mut self, layer: *mut vk::CAMetalLayer) -> Self {
             self.p_layer = layer;
             self

@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT<'a> {
+        #[inline]
         pub fn dynamic_rendering_unused_attachments(
             mut self,
             dynamic_rendering_unused_attachments: bool,

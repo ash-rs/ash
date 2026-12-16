@@ -78,6 +78,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_supported_framebuffer_mixed_samples_combinations_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -94,6 +95,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_supported_framebuffer_mixed_samples_combinations(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -146,6 +148,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCoverageReductionModeFeaturesNV<'a> {
+        #[inline]
         pub fn coverage_reduction_mode(mut self, coverage_reduction_mode: bool) -> Self {
             self.coverage_reduction_mode = coverage_reduction_mode.into();
             self
@@ -183,6 +186,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineCoverageReductionStateCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineCoverageReductionStateCreateFlagsNV,
@@ -190,6 +194,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn coverage_reduction_mode(
             mut self,
             coverage_reduction_mode: vk::CoverageReductionModeNV,
@@ -231,6 +236,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FramebufferMixedSamplesCombinationNV<'a> {
+        #[inline]
         pub fn coverage_reduction_mode(
             mut self,
             coverage_reduction_mode: vk::CoverageReductionModeNV,
@@ -238,6 +244,7 @@ pub(crate) mod items {
             self.coverage_reduction_mode = coverage_reduction_mode;
             self
         }
+        #[inline]
         pub fn rasterization_samples(
             mut self,
             rasterization_samples: vk::SampleCountFlagBits,
@@ -245,6 +252,7 @@ pub(crate) mod items {
             self.rasterization_samples = rasterization_samples;
             self
         }
+        #[inline]
         pub fn depth_stencil_samples(
             mut self,
             depth_stencil_samples: vk::SampleCountFlags,
@@ -252,6 +260,7 @@ pub(crate) mod items {
             self.depth_stencil_samples = depth_stencil_samples;
             self
         }
+        #[inline]
         pub fn color_samples(mut self, color_samples: vk::SampleCountFlags) -> Self {
             self.color_samples = color_samples;
             self

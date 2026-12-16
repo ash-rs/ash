@@ -43,6 +43,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewASTCDecodeModeEXT<'a> {
+        #[inline]
         pub fn decode_mode(mut self, decode_mode: vk::Format) -> Self {
             self.decode_mode = decode_mode;
             self
@@ -79,6 +80,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceASTCDecodeFeaturesEXT<'a> {
+        #[inline]
         pub fn decode_mode_shared_exponent(
             mut self,
             decode_mode_shared_exponent: bool,

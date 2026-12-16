@@ -68,6 +68,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireWinrtDisplayNV.html) · Instance Function
+    #[inline]
     pub unsafe fn acquire_winrt_display(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -76,6 +77,7 @@ impl Instance {
         (self.fp.acquire_winrt_display)(physical_device, display).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetWinrtDisplayNV.html) · Instance Function
+    #[inline]
     pub unsafe fn get_winrt_display(
         &self,
         physical_device: vk::PhysicalDevice,

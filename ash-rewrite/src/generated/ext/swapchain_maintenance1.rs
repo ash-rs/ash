@@ -75,6 +75,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkReleaseSwapchainImagesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn release_swapchain_images(
         &self,
         release_info: &vk::ReleaseSwapchainImagesInfoKHR<'_>,

@@ -123,6 +123,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateCuModuleNVX.html) · Device Function
+    #[inline]
     pub unsafe fn create_cu_module(
         &self,
         create_info: &vk::CuModuleCreateInfoNVX<'_>,
@@ -143,6 +144,7 @@ impl Device {
             .assume_init_on_success(module)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateCuFunctionNVX.html) · Device Function
+    #[inline]
     pub unsafe fn create_cu_function(
         &self,
         create_info: &vk::CuFunctionCreateInfoNVX<'_>,
@@ -163,6 +165,7 @@ impl Device {
             .assume_init_on_success(function)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyCuModuleNVX.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_cu_module(
         &self,
         module: vk::CuModuleNVX,
@@ -180,6 +183,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyCuFunctionNVX.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_cu_function(
         &self,
         function: vk::CuFunctionNVX,
@@ -197,6 +201,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCuLaunchKernelNVX.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_cu_launch_kernel(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -236,6 +241,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CuModuleCreateInfoNVX<'a> {
+        #[inline]
         pub fn data(mut self, data: &'a [u8]) -> Self {
             self.data_size = data.len() as _;
             self.p_data = data.as_ptr().cast();
@@ -271,6 +277,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CuModuleTexturingModeCreateInfoNVX<'a> {
+        #[inline]
         pub fn use64bit_texturing(mut self, use64bit_texturing: bool) -> Self {
             self.use64bit_texturing = use64bit_texturing.into();
             self
@@ -305,14 +312,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CuFunctionCreateInfoNVX<'a> {
+        #[inline]
         pub fn module(mut self, module: vk::CuModuleNVX) -> Self {
             self.module = module;
             self
         }
+        #[inline]
         pub fn name(mut self, name: &'a CStr) -> Self {
             self.p_name = name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn name_as_c_str(&self) -> Option<&CStr> {
             if self.p_name.is_null() { None } else { Some(CStr::from_ptr(self.p_name)) }
         }
@@ -366,43 +376,53 @@ pub(crate) mod items {
         }
     }
     impl<'a> CuLaunchInfoNVX<'a> {
+        #[inline]
         pub fn function(mut self, function: vk::CuFunctionNVX) -> Self {
             self.function = function;
             self
         }
+        #[inline]
         pub fn grid_dim_x(mut self, grid_dim_x: u32) -> Self {
             self.grid_dim_x = grid_dim_x;
             self
         }
+        #[inline]
         pub fn grid_dim_y(mut self, grid_dim_y: u32) -> Self {
             self.grid_dim_y = grid_dim_y;
             self
         }
+        #[inline]
         pub fn grid_dim_z(mut self, grid_dim_z: u32) -> Self {
             self.grid_dim_z = grid_dim_z;
             self
         }
+        #[inline]
         pub fn block_dim_x(mut self, block_dim_x: u32) -> Self {
             self.block_dim_x = block_dim_x;
             self
         }
+        #[inline]
         pub fn block_dim_y(mut self, block_dim_y: u32) -> Self {
             self.block_dim_y = block_dim_y;
             self
         }
+        #[inline]
         pub fn block_dim_z(mut self, block_dim_z: u32) -> Self {
             self.block_dim_z = block_dim_z;
             self
         }
+        #[inline]
         pub fn shared_mem_bytes(mut self, shared_mem_bytes: u32) -> Self {
             self.shared_mem_bytes = shared_mem_bytes;
             self
         }
+        #[inline]
         pub fn params(mut self, params: &'a [*const ffi::c_void]) -> Self {
             self.param_count = params.len() as _;
             self.p_params = params.as_ptr();
             self
         }
+        #[inline]
         pub fn extras(mut self, extras: &'a [*const ffi::c_void]) -> Self {
             self.extra_count = extras.len() as _;
             self.p_extras = extras.as_ptr();

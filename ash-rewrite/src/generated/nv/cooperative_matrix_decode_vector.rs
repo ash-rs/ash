@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV<'a> {
+        #[inline]
         pub fn cooperative_matrix_decode_vector(
             mut self,
             cooperative_matrix_decode_vector: bool,

@@ -79,6 +79,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateWin32SurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_win32_surface(
         &self,
         create_info: &vk::Win32SurfaceCreateInfoKHR<'_>,
@@ -99,6 +100,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceWin32PresentationSupportKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_win32_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -145,14 +147,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> Win32SurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::Win32SurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn hinstance(mut self, hinstance: vk::HINSTANCE) -> Self {
             self.hinstance = hinstance;
             self
         }
+        #[inline]
         pub fn hwnd(mut self, hwnd: vk::HWND) -> Self {
             self.hwnd = hwnd;
             self

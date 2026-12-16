@@ -203,6 +203,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPresentCapabilitiesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_present_capabilities(
         &self,
         device_group_present_capabilities: &mut vk::DeviceGroupPresentCapabilitiesKHR<'_>,
@@ -216,6 +217,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupSurfacePresentModesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_surface_present_modes(
         &self,
         surface: vk::SurfaceKHR,
@@ -231,6 +233,7 @@ impl Device {
             .assume_init_on_success(modes)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireNextImage2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn acquire_next_image2(
         &self,
         acquire_info: &vk::AcquireNextImageInfoKHR<'_>,
@@ -242,6 +245,7 @@ impl Device {
             .assume_init_on_success(image_index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPeerMemoryFeatures.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_peer_memory_features(
         &self,
         heap_index: u32,
@@ -261,6 +265,7 @@ impl Device {
         peer_memory_features.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDeviceMask.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_device_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -269,6 +274,7 @@ impl Device {
         (self.fp.cmd_set_device_mask)(command_buffer, device_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchBase.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_base(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -347,6 +353,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDevicePresentRectanglesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_present_rectangles(
         &self,
         physical_device: vk::PhysicalDevice,

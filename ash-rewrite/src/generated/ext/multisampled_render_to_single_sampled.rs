@@ -59,6 +59,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT<'a> {
+        #[inline]
         pub fn multisampled_render_to_single_sampled(
             mut self,
             multisampled_render_to_single_sampled: bool,
@@ -97,6 +98,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SubpassResolvePerformanceQueryEXT<'a> {
+        #[inline]
         pub fn optimal(mut self, optimal: bool) -> Self {
             self.optimal = optimal.into();
             self
@@ -136,6 +138,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MultisampledRenderToSingleSampledInfoEXT<'a> {
+        #[inline]
         pub fn multisampled_render_to_single_sampled_enable(
             mut self,
             multisampled_render_to_single_sampled_enable: bool,
@@ -144,6 +147,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn rasterization_samples(
             mut self,
             rasterization_samples: vk::SampleCountFlagBits,

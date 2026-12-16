@@ -142,6 +142,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndRendering2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_rendering2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -194,6 +195,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance10PropertiesKHR<'a> {
+        #[inline]
         pub fn rgba4_opaque_black_swizzled(
             mut self,
             rgba4_opaque_black_swizzled: bool,
@@ -201,6 +203,7 @@ pub(crate) mod items {
             self.rgba4_opaque_black_swizzled = rgba4_opaque_black_swizzled.into();
             self
         }
+        #[inline]
         pub fn resolve_srgb_format_applies_transfer_function(
             mut self,
             resolve_srgb_format_applies_transfer_function: bool,
@@ -209,6 +212,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn resolve_srgb_format_supports_transfer_function_control(
             mut self,
             resolve_srgb_format_supports_transfer_function_control: bool,
@@ -249,6 +253,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance10FeaturesKHR<'a> {
+        #[inline]
         pub fn maintenance10(mut self, maintenance10: bool) -> Self {
             self.maintenance10 = maintenance10.into();
             self
@@ -308,6 +313,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderingAttachmentFlagsInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::RenderingAttachmentFlagsKHR) -> Self {
             self.flags = flags;
             self
@@ -345,14 +351,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ResolveImageModeInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ResolveImageFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn resolve_mode(mut self, resolve_mode: vk::ResolveModeFlagBits) -> Self {
             self.resolve_mode = resolve_mode;
             self
         }
+        #[inline]
         pub fn stencil_resolve_mode(
             mut self,
             stencil_resolve_mode: vk::ResolveModeFlagBits,

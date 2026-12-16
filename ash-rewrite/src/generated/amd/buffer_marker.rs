@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteBufferMarkerAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_buffer_marker(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -93,6 +94,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteBufferMarker2AMD.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_write_buffer_marker2(
         &self,
         command_buffer: vk::CommandBuffer,

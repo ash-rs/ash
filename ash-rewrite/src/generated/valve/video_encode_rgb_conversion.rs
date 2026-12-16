@@ -104,6 +104,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE<'a> {
+        #[inline]
         pub fn video_encode_rgb_conversion(
             mut self,
             video_encode_rgb_conversion: bool,
@@ -148,6 +149,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeRgbConversionCapabilitiesVALVE<'a> {
+        #[inline]
         pub fn rgb_models(
             mut self,
             rgb_models: vk::VideoEncodeRgbModelConversionFlagsVALVE,
@@ -155,6 +157,7 @@ pub(crate) mod items {
             self.rgb_models = rgb_models;
             self
         }
+        #[inline]
         pub fn rgb_ranges(
             mut self,
             rgb_ranges: vk::VideoEncodeRgbRangeCompressionFlagsVALVE,
@@ -162,6 +165,7 @@ pub(crate) mod items {
             self.rgb_ranges = rgb_ranges;
             self
         }
+        #[inline]
         pub fn x_chroma_offsets(
             mut self,
             x_chroma_offsets: vk::VideoEncodeRgbChromaOffsetFlagsVALVE,
@@ -169,6 +173,7 @@ pub(crate) mod items {
             self.x_chroma_offsets = x_chroma_offsets;
             self
         }
+        #[inline]
         pub fn y_chroma_offsets(
             mut self,
             y_chroma_offsets: vk::VideoEncodeRgbChromaOffsetFlagsVALVE,
@@ -207,6 +212,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeProfileRgbConversionInfoVALVE<'a> {
+        #[inline]
         pub fn perform_encode_rgb_conversion(
             mut self,
             perform_encode_rgb_conversion: bool,
@@ -251,6 +257,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeSessionRgbConversionCreateInfoVALVE<'a> {
+        #[inline]
         pub fn rgb_model(
             mut self,
             rgb_model: vk::VideoEncodeRgbModelConversionFlagBitsVALVE,
@@ -258,6 +265,7 @@ pub(crate) mod items {
             self.rgb_model = rgb_model;
             self
         }
+        #[inline]
         pub fn rgb_range(
             mut self,
             rgb_range: vk::VideoEncodeRgbRangeCompressionFlagBitsVALVE,
@@ -265,6 +273,7 @@ pub(crate) mod items {
             self.rgb_range = rgb_range;
             self
         }
+        #[inline]
         pub fn x_chroma_offset(
             mut self,
             x_chroma_offset: vk::VideoEncodeRgbChromaOffsetFlagBitsVALVE,
@@ -272,6 +281,7 @@ pub(crate) mod items {
             self.x_chroma_offset = x_chroma_offset;
             self
         }
+        #[inline]
         pub fn y_chroma_offset(
             mut self,
             y_chroma_offset: vk::VideoEncodeRgbChromaOffsetFlagBitsVALVE,

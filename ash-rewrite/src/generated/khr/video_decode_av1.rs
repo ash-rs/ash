@@ -60,10 +60,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeAV1ProfileInfoKHR<'a> {
+        #[inline]
         pub fn std_profile(mut self, std_profile: vk::AV1Profile) -> Self {
             self.std_profile = std_profile;
             self
         }
+        #[inline]
         pub fn film_grain_support(mut self, film_grain_support: bool) -> Self {
             self.film_grain_support = film_grain_support.into();
             self
@@ -98,6 +100,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeAV1CapabilitiesKHR<'a> {
+        #[inline]
         pub fn max_level(mut self, max_level: vk::AV1Level) -> Self {
             self.max_level = max_level;
             self
@@ -133,6 +136,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeAV1SessionParametersCreateInfoKHR<'a> {
+        #[inline]
         pub fn std_sequence_header(
             mut self,
             std_sequence_header: &'a vk::AV1SequenceHeader<'a>,
@@ -181,6 +185,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeAV1PictureInfoKHR<'a> {
+        #[inline]
         pub fn std_picture_info(
             mut self,
             std_picture_info: &'a vk::DecodeAV1PictureInfo<'a>,
@@ -188,6 +193,7 @@ pub(crate) mod items {
             self.p_std_picture_info = std_picture_info;
             self
         }
+        #[inline]
         pub fn reference_name_slot_indices(
             mut self,
             reference_name_slot_indices: [i32; vk::MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR
@@ -196,15 +202,18 @@ pub(crate) mod items {
             self.reference_name_slot_indices = reference_name_slot_indices;
             self
         }
+        #[inline]
         pub fn frame_header_offset(mut self, frame_header_offset: u32) -> Self {
             self.frame_header_offset = frame_header_offset;
             self
         }
+        #[inline]
         pub fn tile_offsets(mut self, tile_offsets: &'a [u32]) -> Self {
             self.tile_count = tile_offsets.len() as _;
             self.p_tile_offsets = tile_offsets.as_ptr();
             self
         }
+        #[inline]
         pub fn tile_sizes(mut self, tile_sizes: &'a [u32]) -> Self {
             self.tile_count = tile_sizes.len() as _;
             self.p_tile_sizes = tile_sizes.as_ptr();
@@ -240,6 +249,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeAV1DpbSlotInfoKHR<'a> {
+        #[inline]
         pub fn std_reference_info(
             mut self,
             std_reference_info: &'a vk::DecodeAV1ReferenceInfo,

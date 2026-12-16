@@ -76,6 +76,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceGroups.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_groups_len(&self) -> VkResult<usize> {
         let mut physical_device_group_count = MaybeUninit::uninit();
         (self
@@ -89,6 +90,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceGroups.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_groups(
         &self,
         physical_device_group_properties: &mut [vk::PhysicalDeviceGroupProperties<'_>],

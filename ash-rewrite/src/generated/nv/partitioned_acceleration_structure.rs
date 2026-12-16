@@ -135,6 +135,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPartitionedAccelerationStructuresBuildSizesNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_partitioned_acceleration_structures_build_sizes(
         &self,
         info: &vk::PartitionedAccelerationStructureInstancesInputNV<'_>,
@@ -149,6 +150,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildPartitionedAccelerationStructuresNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_partitioned_acceleration_structures(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -193,6 +195,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePartitionedAccelerationStructureFeaturesNV<'a> {
+        #[inline]
         pub fn partitioned_acceleration_structure(
             mut self,
             partitioned_acceleration_structure: bool,
@@ -232,6 +235,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePartitionedAccelerationStructurePropertiesNV<'a> {
+        #[inline]
         pub fn max_partition_count(mut self, max_partition_count: u32) -> Self {
             self.max_partition_count = max_partition_count;
             self
@@ -250,6 +254,7 @@ pub(crate) mod items {
     unsafe impl Send for BuildPartitionedAccelerationStructureIndirectCommandNV {}
     unsafe impl Sync for BuildPartitionedAccelerationStructureIndirectCommandNV {}
     impl BuildPartitionedAccelerationStructureIndirectCommandNV {
+        #[inline]
         pub fn op_type(
             mut self,
             op_type: vk::PartitionedAccelerationStructureOpTypeNV,
@@ -257,10 +262,12 @@ pub(crate) mod items {
             self.op_type = op_type;
             self
         }
+        #[inline]
         pub fn arg_count(mut self, arg_count: u32) -> Self {
             self.arg_count = arg_count;
             self
         }
+        #[inline]
         pub fn arg_data(mut self, arg_data: vk::StridedDeviceAddressNV) -> Self {
             self.arg_data = arg_data;
             self
@@ -295,6 +302,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PartitionedAccelerationStructureFlagsNV<'a> {
+        #[inline]
         pub fn enable_partition_translation(
             mut self,
             enable_partition_translation: bool,
@@ -337,22 +345,27 @@ pub(crate) mod items {
         }
     }
     impl PartitionedAccelerationStructureWriteInstanceDataNV {
+        #[inline]
         pub fn transform(mut self, transform: vk::TransformMatrixKHR) -> Self {
             self.transform = transform;
             self
         }
+        #[inline]
         pub fn explicit_aabb(mut self, explicit_aabb: [ffi::c_float; 6 as _]) -> Self {
             self.explicit_aabb = explicit_aabb;
             self
         }
+        #[inline]
         pub fn instance_id(mut self, instance_id: u32) -> Self {
             self.instance_id = instance_id;
             self
         }
+        #[inline]
         pub fn instance_mask(mut self, instance_mask: u32) -> Self {
             self.instance_mask = instance_mask;
             self
         }
+        #[inline]
         pub fn instance_contribution_to_hit_group_index(
             mut self,
             instance_contribution_to_hit_group_index: u32,
@@ -360,6 +373,7 @@ pub(crate) mod items {
             self.instance_contribution_to_hit_group_index = instance_contribution_to_hit_group_index;
             self
         }
+        #[inline]
         pub fn instance_flags(
             mut self,
             instance_flags: vk::PartitionedAccelerationStructureInstanceFlagsNV,
@@ -367,14 +381,17 @@ pub(crate) mod items {
             self.instance_flags = instance_flags;
             self
         }
+        #[inline]
         pub fn instance_index(mut self, instance_index: u32) -> Self {
             self.instance_index = instance_index;
             self
         }
+        #[inline]
         pub fn partition_index(mut self, partition_index: u32) -> Self {
             self.partition_index = partition_index;
             self
         }
+        #[inline]
         pub fn acceleration_structure(
             mut self,
             acceleration_structure: vk::DeviceAddress,
@@ -396,10 +413,12 @@ pub(crate) mod items {
     unsafe impl Send for PartitionedAccelerationStructureUpdateInstanceDataNV {}
     unsafe impl Sync for PartitionedAccelerationStructureUpdateInstanceDataNV {}
     impl PartitionedAccelerationStructureUpdateInstanceDataNV {
+        #[inline]
         pub fn instance_index(mut self, instance_index: u32) -> Self {
             self.instance_index = instance_index;
             self
         }
+        #[inline]
         pub fn instance_contribution_to_hit_group_index(
             mut self,
             instance_contribution_to_hit_group_index: u32,
@@ -407,6 +426,7 @@ pub(crate) mod items {
             self.instance_contribution_to_hit_group_index = instance_contribution_to_hit_group_index;
             self
         }
+        #[inline]
         pub fn acceleration_structure(
             mut self,
             acceleration_structure: vk::DeviceAddress,
@@ -437,10 +457,12 @@ pub(crate) mod items {
         }
     }
     impl PartitionedAccelerationStructureWritePartitionTranslationDataNV {
+        #[inline]
         pub fn partition_index(mut self, partition_index: u32) -> Self {
             self.partition_index = partition_index;
             self
         }
+        #[inline]
         pub fn partition_translation(
             mut self,
             partition_translation: [ffi::c_float; 3 as _],
@@ -481,6 +503,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> WriteDescriptorSetPartitionedAccelerationStructureNV<'a> {
+        #[inline]
         pub fn acceleration_structures(
             mut self,
             acceleration_structures: &'a [vk::DeviceAddress],
@@ -526,14 +549,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PartitionedAccelerationStructureInstancesInputNV<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::BuildAccelerationStructureFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn instance_count(mut self, instance_count: u32) -> Self {
             self.instance_count = instance_count;
             self
         }
+        #[inline]
         pub fn max_instance_per_partition_count(
             mut self,
             max_instance_per_partition_count: u32,
@@ -541,10 +567,12 @@ pub(crate) mod items {
             self.max_instance_per_partition_count = max_instance_per_partition_count;
             self
         }
+        #[inline]
         pub fn partition_count(mut self, partition_count: u32) -> Self {
             self.partition_count = partition_count;
             self
         }
+        #[inline]
         pub fn max_instance_in_global_partition_count(
             mut self,
             max_instance_in_global_partition_count: u32,
@@ -591,6 +619,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BuildPartitionedAccelerationStructureInfoNV<'a> {
+        #[inline]
         pub fn input(
             mut self,
             input: vk::PartitionedAccelerationStructureInstancesInputNV<'a>,
@@ -598,6 +627,7 @@ pub(crate) mod items {
             self.input = input;
             self
         }
+        #[inline]
         pub fn src_acceleration_structure_data(
             mut self,
             src_acceleration_structure_data: vk::DeviceAddress,
@@ -605,6 +635,7 @@ pub(crate) mod items {
             self.src_acceleration_structure_data = src_acceleration_structure_data;
             self
         }
+        #[inline]
         pub fn dst_acceleration_structure_data(
             mut self,
             dst_acceleration_structure_data: vk::DeviceAddress,
@@ -612,14 +643,17 @@ pub(crate) mod items {
             self.dst_acceleration_structure_data = dst_acceleration_structure_data;
             self
         }
+        #[inline]
         pub fn scratch_data(mut self, scratch_data: vk::DeviceAddress) -> Self {
             self.scratch_data = scratch_data;
             self
         }
+        #[inline]
         pub fn src_infos(mut self, src_infos: vk::DeviceAddress) -> Self {
             self.src_infos = src_infos;
             self
         }
+        #[inline]
         pub fn src_infos_count(mut self, src_infos_count: vk::DeviceAddress) -> Self {
             self.src_infos_count = src_infos_count;
             self

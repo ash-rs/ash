@@ -408,6 +408,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateMicromapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn create_micromap(
         &self,
         create_info: &vk::MicromapCreateInfoEXT<'_>,
@@ -428,6 +429,7 @@ impl Device {
             .assume_init_on_success(micromap)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildMicromapsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_micromaps(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -437,6 +439,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBuildMicromapsEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn build_micromaps(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -453,6 +456,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyMicromapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_micromap(
         &self,
         micromap: vk::MicromapEXT,
@@ -470,6 +474,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMicromapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_micromap(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -479,6 +484,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_micromap(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -487,6 +493,7 @@ impl Device {
         (self.fp.copy_micromap)(self.handle, deferred_operation, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMicromapToMemoryEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_micromap_to_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -496,6 +503,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMicromapToMemoryEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_micromap_to_memory(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -504,6 +512,7 @@ impl Device {
         (self.fp.copy_micromap_to_memory)(self.handle, deferred_operation, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryToMicromapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_to_micromap(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -513,6 +522,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToMicromapEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn copy_memory_to_micromap(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -521,6 +531,7 @@ impl Device {
         (self.fp.copy_memory_to_micromap)(self.handle, deferred_operation, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteMicromapsPropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_micromaps_properties(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -542,6 +553,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteMicromapsPropertiesEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-host-builds>
+    #[inline]
     pub unsafe fn write_micromaps_properties(
         &self,
         micromaps: &[vk::MicromapEXT],
@@ -564,6 +576,7 @@ impl Device {
             .set_vec_len_on_success(data, data_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceMicromapCompatibilityEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_micromap_compatibility(
         &self,
         version_info: &vk::MicromapVersionInfoEXT<'_>,
@@ -579,6 +592,7 @@ impl Device {
         compatibility.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMicromapBuildSizesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_micromap_build_sizes(
         &self,
         build_type: vk::AccelerationStructureBuildTypeKHR,
@@ -639,27 +653,33 @@ pub(crate) mod items {
         }
     }
     impl<'a> MicromapBuildInfoEXT<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::MicromapTypeEXT) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::BuildMicromapFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::BuildMicromapModeEXT) -> Self {
             self.mode = mode;
             self
         }
+        #[inline]
         pub fn dst_micromap(mut self, dst_micromap: vk::MicromapEXT) -> Self {
             self.dst_micromap = dst_micromap;
             self
         }
+        #[inline]
         pub fn usage_counts(mut self, usage_counts: &'a [vk::MicromapUsageEXT]) -> Self {
             self.usage_counts_count = usage_counts.len() as _;
             self.p_usage_counts = usage_counts.as_ptr();
             self
         }
+        #[inline]
         pub fn usage_counts_ptrs(
             mut self,
             usage_counts_ptrs: &'a [&'a vk::MicromapUsageEXT],
@@ -668,14 +688,17 @@ pub(crate) mod items {
             self.pp_usage_counts = usage_counts_ptrs.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::DeviceOrHostAddressConstKHR) -> Self {
             self.data = data;
             self
         }
+        #[inline]
         pub fn scratch_data(mut self, scratch_data: vk::DeviceOrHostAddressKHR) -> Self {
             self.scratch_data = scratch_data;
             self
         }
+        #[inline]
         pub fn triangle_array(
             mut self,
             triangle_array: vk::DeviceOrHostAddressConstKHR,
@@ -683,6 +706,7 @@ pub(crate) mod items {
             self.triangle_array = triangle_array;
             self
         }
+        #[inline]
         pub fn triangle_array_stride(
             mut self,
             triangle_array_stride: vk::DeviceSize,
@@ -728,26 +752,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> MicromapCreateInfoEXT<'a> {
+        #[inline]
         pub fn create_flags(mut self, create_flags: vk::MicromapCreateFlagsEXT) -> Self {
             self.create_flags = create_flags;
             self
         }
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::MicromapTypeEXT) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn device_address(mut self, device_address: vk::DeviceAddress) -> Self {
             self.device_address = device_address;
             self
@@ -780,6 +810,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MicromapVersionInfoEXT<'a> {
+        #[inline]
         pub fn version_data(
             mut self,
             version_data: &'a [u8; 2 * vk::UUID_SIZE as usize],
@@ -819,14 +850,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMicromapInfoEXT<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::MicromapEXT) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::MicromapEXT) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyMicromapModeEXT) -> Self {
             self.mode = mode;
             self
@@ -863,14 +897,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMicromapToMemoryInfoEXT<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::MicromapEXT) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::DeviceOrHostAddressKHR) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyMicromapModeEXT) -> Self {
             self.mode = mode;
             self
@@ -907,14 +944,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMemoryToMicromapInfoEXT<'a> {
+        #[inline]
         pub fn src(mut self, src: vk::DeviceOrHostAddressConstKHR) -> Self {
             self.src = src;
             self
         }
+        #[inline]
         pub fn dst(mut self, dst: vk::MicromapEXT) -> Self {
             self.dst = dst;
             self
         }
+        #[inline]
         pub fn mode(mut self, mode: vk::CopyMicromapModeEXT) -> Self {
             self.mode = mode;
             self
@@ -951,14 +991,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> MicromapBuildSizesInfoEXT<'a> {
+        #[inline]
         pub fn micromap_size(mut self, micromap_size: vk::DeviceSize) -> Self {
             self.micromap_size = micromap_size;
             self
         }
+        #[inline]
         pub fn build_scratch_size(mut self, build_scratch_size: vk::DeviceSize) -> Self {
             self.build_scratch_size = build_scratch_size;
             self
         }
+        #[inline]
         pub fn discardable(mut self, discardable: bool) -> Self {
             self.discardable = discardable.into();
             self
@@ -977,14 +1020,17 @@ pub(crate) mod items {
     unsafe impl Send for MicromapUsageEXT {}
     unsafe impl Sync for MicromapUsageEXT {}
     impl MicromapUsageEXT {
+        #[inline]
         pub fn count(mut self, count: u32) -> Self {
             self.count = count;
             self
         }
+        #[inline]
         pub fn subdivision_level(mut self, subdivision_level: u32) -> Self {
             self.subdivision_level = subdivision_level;
             self
         }
+        #[inline]
         pub fn format(mut self, format: u32) -> Self {
             self.format = format;
             self
@@ -1026,14 +1072,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpacityMicromapFeaturesEXT<'a> {
+        #[inline]
         pub fn micromap(mut self, micromap: bool) -> Self {
             self.micromap = micromap.into();
             self
         }
+        #[inline]
         pub fn micromap_capture_replay(mut self, micromap_capture_replay: bool) -> Self {
             self.micromap_capture_replay = micromap_capture_replay.into();
             self
         }
+        #[inline]
         pub fn micromap_host_commands(mut self, micromap_host_commands: bool) -> Self {
             self.micromap_host_commands = micromap_host_commands.into();
             self
@@ -1071,6 +1120,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpacityMicromapPropertiesEXT<'a> {
+        #[inline]
         pub fn max_opacity2_state_subdivision_level(
             mut self,
             max_opacity2_state_subdivision_level: u32,
@@ -1078,6 +1128,7 @@ pub(crate) mod items {
             self.max_opacity2_state_subdivision_level = max_opacity2_state_subdivision_level;
             self
         }
+        #[inline]
         pub fn max_opacity4_state_subdivision_level(
             mut self,
             max_opacity4_state_subdivision_level: u32,
@@ -1135,10 +1186,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureTrianglesOpacityMicromapEXT<'a> {
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_buffer(
             mut self,
             index_buffer: vk::DeviceOrHostAddressConstKHR,
@@ -1146,19 +1199,23 @@ pub(crate) mod items {
             self.index_buffer = index_buffer;
             self
         }
+        #[inline]
         pub fn index_stride(mut self, index_stride: vk::DeviceSize) -> Self {
             self.index_stride = index_stride;
             self
         }
+        #[inline]
         pub fn base_triangle(mut self, base_triangle: u32) -> Self {
             self.base_triangle = base_triangle;
             self
         }
+        #[inline]
         pub fn usage_counts(mut self, usage_counts: &'a [vk::MicromapUsageEXT]) -> Self {
             self.usage_counts_count = usage_counts.len() as _;
             self.p_usage_counts = usage_counts.as_ptr();
             self
         }
+        #[inline]
         pub fn usage_counts_ptrs(
             mut self,
             usage_counts_ptrs: &'a [&'a vk::MicromapUsageEXT],
@@ -1167,6 +1224,7 @@ pub(crate) mod items {
             self.pp_usage_counts = usage_counts_ptrs.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn micromap(mut self, micromap: vk::MicromapEXT) -> Self {
             self.micromap = micromap;
             self

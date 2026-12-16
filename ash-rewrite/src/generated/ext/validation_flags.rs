@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ValidationFlagsEXT<'a> {
+        #[inline]
         pub fn disabled_validation_checks(
             mut self,
             disabled_validation_checks: &'a [vk::ValidationCheckEXT],

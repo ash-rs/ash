@@ -44,6 +44,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DedicatedAllocationImageCreateInfoNV<'a> {
+        #[inline]
         pub fn dedicated_allocation(mut self, dedicated_allocation: bool) -> Self {
             self.dedicated_allocation = dedicated_allocation.into();
             self
@@ -78,6 +79,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DedicatedAllocationBufferCreateInfoNV<'a> {
+        #[inline]
         pub fn dedicated_allocation(mut self, dedicated_allocation: bool) -> Self {
             self.dedicated_allocation = dedicated_allocation.into();
             self
@@ -114,10 +116,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DedicatedAllocationMemoryAllocateInfoNV<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
         }
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self

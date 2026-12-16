@@ -148,6 +148,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyMemoryToImage.html) · Device Function
+    #[inline]
     pub unsafe fn copy_memory_to_image(
         &self,
         copy_memory_to_image_info: &vk::CopyMemoryToImageInfo<'_>,
@@ -155,6 +156,7 @@ impl Device {
         (self.fp.copy_memory_to_image)(self.handle, copy_memory_to_image_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyImageToMemory.html) · Device Function
+    #[inline]
     pub unsafe fn copy_image_to_memory(
         &self,
         copy_image_to_memory_info: &vk::CopyImageToMemoryInfo<'_>,
@@ -162,6 +164,7 @@ impl Device {
         (self.fp.copy_image_to_memory)(self.handle, copy_image_to_memory_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCopyImageToImage.html) · Device Function
+    #[inline]
     pub unsafe fn copy_image_to_image(
         &self,
         copy_image_to_image_info: &vk::CopyImageToImageInfo<'_>,
@@ -169,6 +172,7 @@ impl Device {
         (self.fp.copy_image_to_image)(self.handle, copy_image_to_image_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkTransitionImageLayout.html) · Device Function
+    #[inline]
     pub unsafe fn transition_image_layout(
         &self,
         transitions: &[vk::HostImageLayoutTransitionInfo<'_>],
@@ -183,6 +187,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSubresourceLayout2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_subresource_layout2(
         &self,
         image: vk::Image,

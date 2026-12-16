@@ -80,6 +80,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDirectFBSurfaceEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn create_direct_fb_surface(
         &self,
         create_info: &vk::DirectFBSurfaceCreateInfoEXT<'_>,
@@ -100,6 +101,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDirectFBPresentationSupportEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_direct_fb_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -148,14 +150,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DirectFBSurfaceCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DirectFBSurfaceCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn dfb(mut self, dfb: *mut vk::IDirectFB) -> Self {
             self.dfb = dfb;
             self
         }
+        #[inline]
         pub fn surface(mut self, surface: *mut vk::IDirectFBSurface) -> Self {
             self.surface = surface;
             self

@@ -382,22 +382,27 @@ pub(crate) mod items {
         }
     }
     impl H264HrdParameters {
+        #[inline]
         pub fn cpb_cnt_minus1(mut self, cpb_cnt_minus1: u8) -> Self {
             self.cpb_cnt_minus1 = cpb_cnt_minus1;
             self
         }
+        #[inline]
         pub fn bit_rate_scale(mut self, bit_rate_scale: u8) -> Self {
             self.bit_rate_scale = bit_rate_scale;
             self
         }
+        #[inline]
         pub fn cpb_size_scale(mut self, cpb_size_scale: u8) -> Self {
             self.cpb_size_scale = cpb_size_scale;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn bit_rate_value_minus1(
             mut self,
             bit_rate_value_minus1: [u32; vk::H264_CPB_CNT_LIST_SIZE as _],
@@ -405,6 +410,7 @@ pub(crate) mod items {
             self.bit_rate_value_minus1 = bit_rate_value_minus1;
             self
         }
+        #[inline]
         pub fn cpb_size_value_minus1(
             mut self,
             cpb_size_value_minus1: [u32; vk::H264_CPB_CNT_LIST_SIZE as _],
@@ -412,6 +418,7 @@ pub(crate) mod items {
             self.cpb_size_value_minus1 = cpb_size_value_minus1;
             self
         }
+        #[inline]
         pub fn cbr_flag(
             mut self,
             cbr_flag: [u8; vk::H264_CPB_CNT_LIST_SIZE as _],
@@ -419,6 +426,7 @@ pub(crate) mod items {
             self.cbr_flag = cbr_flag;
             self
         }
+        #[inline]
         pub fn initial_cpb_removal_delay_length_minus1(
             mut self,
             initial_cpb_removal_delay_length_minus1: u32,
@@ -426,6 +434,7 @@ pub(crate) mod items {
             self.initial_cpb_removal_delay_length_minus1 = initial_cpb_removal_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn cpb_removal_delay_length_minus1(
             mut self,
             cpb_removal_delay_length_minus1: u32,
@@ -433,6 +442,7 @@ pub(crate) mod items {
             self.cpb_removal_delay_length_minus1 = cpb_removal_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn dpb_output_delay_length_minus1(
             mut self,
             dpb_output_delay_length_minus1: u32,
@@ -440,6 +450,7 @@ pub(crate) mod items {
             self.dpb_output_delay_length_minus1 = dpb_output_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn time_offset_length(mut self, time_offset_length: u32) -> Self {
             self.time_offset_length = time_offset_length;
             self
@@ -495,10 +506,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> H264SequenceParameterSetVui<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H264SpsVuiFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn aspect_ratio_idc(
             mut self,
             aspect_ratio_idc: vk::H264AspectRatioIdc,
@@ -506,46 +519,57 @@ pub(crate) mod items {
             self.aspect_ratio_idc = aspect_ratio_idc;
             self
         }
+        #[inline]
         pub fn sar_width(mut self, sar_width: u16) -> Self {
             self.sar_width = sar_width;
             self
         }
+        #[inline]
         pub fn sar_height(mut self, sar_height: u16) -> Self {
             self.sar_height = sar_height;
             self
         }
+        #[inline]
         pub fn video_format(mut self, video_format: u8) -> Self {
             self.video_format = video_format;
             self
         }
+        #[inline]
         pub fn colour_primaries(mut self, colour_primaries: u8) -> Self {
             self.colour_primaries = colour_primaries;
             self
         }
+        #[inline]
         pub fn transfer_characteristics(mut self, transfer_characteristics: u8) -> Self {
             self.transfer_characteristics = transfer_characteristics;
             self
         }
+        #[inline]
         pub fn matrix_coefficients(mut self, matrix_coefficients: u8) -> Self {
             self.matrix_coefficients = matrix_coefficients;
             self
         }
+        #[inline]
         pub fn num_units_in_tick(mut self, num_units_in_tick: u32) -> Self {
             self.num_units_in_tick = num_units_in_tick;
             self
         }
+        #[inline]
         pub fn time_scale(mut self, time_scale: u32) -> Self {
             self.time_scale = time_scale;
             self
         }
+        #[inline]
         pub fn max_num_reorder_frames(mut self, max_num_reorder_frames: u8) -> Self {
             self.max_num_reorder_frames = max_num_reorder_frames;
             self
         }
+        #[inline]
         pub fn max_dec_frame_buffering(mut self, max_dec_frame_buffering: u8) -> Self {
             self.max_dec_frame_buffering = max_dec_frame_buffering;
             self
         }
+        #[inline]
         pub fn chroma_sample_loc_type_top_field(
             mut self,
             chroma_sample_loc_type_top_field: u8,
@@ -553,6 +577,7 @@ pub(crate) mod items {
             self.chroma_sample_loc_type_top_field = chroma_sample_loc_type_top_field;
             self
         }
+        #[inline]
         pub fn chroma_sample_loc_type_bottom_field(
             mut self,
             chroma_sample_loc_type_bottom_field: u8,
@@ -560,10 +585,12 @@ pub(crate) mod items {
             self.chroma_sample_loc_type_bottom_field = chroma_sample_loc_type_bottom_field;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u32) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn hrd_parameters(
             mut self,
             hrd_parameters: &'a vk::H264HrdParameters,
@@ -830,6 +857,7 @@ pub(crate) mod items {
         }
     }
     impl H264ScalingLists {
+        #[inline]
         pub fn scaling_list_present_mask(
             mut self,
             scaling_list_present_mask: u16,
@@ -837,6 +865,7 @@ pub(crate) mod items {
             self.scaling_list_present_mask = scaling_list_present_mask;
             self
         }
+        #[inline]
         pub fn use_default_scaling_matrix_mask(
             mut self,
             use_default_scaling_matrix_mask: u16,
@@ -844,6 +873,7 @@ pub(crate) mod items {
             self.use_default_scaling_matrix_mask = use_default_scaling_matrix_mask;
             self
         }
+        #[inline]
         pub fn scaling_list4x4(
             mut self,
             scaling_list4x4: [[u8; vk::H264_SCALING_LIST_4X4_NUM_ELEMENTS
@@ -852,6 +882,7 @@ pub(crate) mod items {
             self.scaling_list4x4 = scaling_list4x4;
             self
         }
+        #[inline]
         pub fn scaling_list8x8(
             mut self,
             scaling_list8x8: [[u8; vk::H264_SCALING_LIST_8X8_NUM_ELEMENTS
@@ -929,18 +960,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> H264SequenceParameterSet<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H264SpsFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn profile_idc(mut self, profile_idc: vk::H264ProfileIdc) -> Self {
             self.profile_idc = profile_idc;
             self
         }
+        #[inline]
         pub fn level_idc(mut self, level_idc: vk::H264LevelIdc) -> Self {
             self.level_idc = level_idc;
             self
         }
+        #[inline]
         pub fn chroma_format_idc(
             mut self,
             chroma_format_idc: vk::H264ChromaFormatIdc,
@@ -948,18 +983,22 @@ pub(crate) mod items {
             self.chroma_format_idc = chroma_format_idc;
             self
         }
+        #[inline]
         pub fn seq_parameter_set_id(mut self, seq_parameter_set_id: u8) -> Self {
             self.seq_parameter_set_id = seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn bit_depth_luma_minus8(mut self, bit_depth_luma_minus8: u8) -> Self {
             self.bit_depth_luma_minus8 = bit_depth_luma_minus8;
             self
         }
+        #[inline]
         pub fn bit_depth_chroma_minus8(mut self, bit_depth_chroma_minus8: u8) -> Self {
             self.bit_depth_chroma_minus8 = bit_depth_chroma_minus8;
             self
         }
+        #[inline]
         pub fn log2_max_frame_num_minus4(
             mut self,
             log2_max_frame_num_minus4: u8,
@@ -967,6 +1006,7 @@ pub(crate) mod items {
             self.log2_max_frame_num_minus4 = log2_max_frame_num_minus4;
             self
         }
+        #[inline]
         pub fn pic_order_cnt_type(
             mut self,
             pic_order_cnt_type: vk::H264PocType,
@@ -974,10 +1014,12 @@ pub(crate) mod items {
             self.pic_order_cnt_type = pic_order_cnt_type;
             self
         }
+        #[inline]
         pub fn offset_for_non_ref_pic(mut self, offset_for_non_ref_pic: i32) -> Self {
             self.offset_for_non_ref_pic = offset_for_non_ref_pic;
             self
         }
+        #[inline]
         pub fn offset_for_top_to_bottom_field(
             mut self,
             offset_for_top_to_bottom_field: i32,
@@ -985,6 +1027,7 @@ pub(crate) mod items {
             self.offset_for_top_to_bottom_field = offset_for_top_to_bottom_field;
             self
         }
+        #[inline]
         pub fn log2_max_pic_order_cnt_lsb_minus4(
             mut self,
             log2_max_pic_order_cnt_lsb_minus4: u8,
@@ -992,18 +1035,22 @@ pub(crate) mod items {
             self.log2_max_pic_order_cnt_lsb_minus4 = log2_max_pic_order_cnt_lsb_minus4;
             self
         }
+        #[inline]
         pub fn max_num_ref_frames(mut self, max_num_ref_frames: u8) -> Self {
             self.max_num_ref_frames = max_num_ref_frames;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn pic_width_in_mbs_minus1(mut self, pic_width_in_mbs_minus1: u32) -> Self {
             self.pic_width_in_mbs_minus1 = pic_width_in_mbs_minus1;
             self
         }
+        #[inline]
         pub fn pic_height_in_map_units_minus1(
             mut self,
             pic_height_in_map_units_minus1: u32,
@@ -1011,18 +1058,22 @@ pub(crate) mod items {
             self.pic_height_in_map_units_minus1 = pic_height_in_map_units_minus1;
             self
         }
+        #[inline]
         pub fn frame_crop_left_offset(mut self, frame_crop_left_offset: u32) -> Self {
             self.frame_crop_left_offset = frame_crop_left_offset;
             self
         }
+        #[inline]
         pub fn frame_crop_right_offset(mut self, frame_crop_right_offset: u32) -> Self {
             self.frame_crop_right_offset = frame_crop_right_offset;
             self
         }
+        #[inline]
         pub fn frame_crop_top_offset(mut self, frame_crop_top_offset: u32) -> Self {
             self.frame_crop_top_offset = frame_crop_top_offset;
             self
         }
+        #[inline]
         pub fn frame_crop_bottom_offset(
             mut self,
             frame_crop_bottom_offset: u32,
@@ -1030,19 +1081,23 @@ pub(crate) mod items {
             self.frame_crop_bottom_offset = frame_crop_bottom_offset;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u32) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn offset_for_ref_frame(mut self, offset_for_ref_frame: &'a [i32]) -> Self {
             self.num_ref_frames_in_pic_order_cnt_cycle = offset_for_ref_frame.len() as _;
             self.p_offset_for_ref_frame = offset_for_ref_frame.as_ptr();
             self
         }
+        #[inline]
         pub fn scaling_lists(mut self, scaling_lists: &'a vk::H264ScalingLists) -> Self {
             self.p_scaling_lists = scaling_lists;
             self
         }
+        #[inline]
         pub fn sequence_parameter_set_vui(
             mut self,
             sequence_parameter_set_vui: &'a vk::H264SequenceParameterSetVui<'a>,
@@ -1226,18 +1281,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> H264PictureParameterSet<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H264PpsFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn seq_parameter_set_id(mut self, seq_parameter_set_id: u8) -> Self {
             self.seq_parameter_set_id = seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pic_parameter_set_id(mut self, pic_parameter_set_id: u8) -> Self {
             self.pic_parameter_set_id = pic_parameter_set_id;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l0_default_active_minus1(
             mut self,
             num_ref_idx_l0_default_active_minus1: u8,
@@ -1245,6 +1304,7 @@ pub(crate) mod items {
             self.num_ref_idx_l0_default_active_minus1 = num_ref_idx_l0_default_active_minus1;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l1_default_active_minus1(
             mut self,
             num_ref_idx_l1_default_active_minus1: u8,
@@ -1252,6 +1312,7 @@ pub(crate) mod items {
             self.num_ref_idx_l1_default_active_minus1 = num_ref_idx_l1_default_active_minus1;
             self
         }
+        #[inline]
         pub fn weighted_bipred_idc(
             mut self,
             weighted_bipred_idc: vk::H264WeightedBipredIdc,
@@ -1259,18 +1320,22 @@ pub(crate) mod items {
             self.weighted_bipred_idc = weighted_bipred_idc;
             self
         }
+        #[inline]
         pub fn pic_init_qp_minus26(mut self, pic_init_qp_minus26: i8) -> Self {
             self.pic_init_qp_minus26 = pic_init_qp_minus26;
             self
         }
+        #[inline]
         pub fn pic_init_qs_minus26(mut self, pic_init_qs_minus26: i8) -> Self {
             self.pic_init_qs_minus26 = pic_init_qs_minus26;
             self
         }
+        #[inline]
         pub fn chroma_qp_index_offset(mut self, chroma_qp_index_offset: i8) -> Self {
             self.chroma_qp_index_offset = chroma_qp_index_offset;
             self
         }
+        #[inline]
         pub fn second_chroma_qp_index_offset(
             mut self,
             second_chroma_qp_index_offset: i8,
@@ -1278,6 +1343,7 @@ pub(crate) mod items {
             self.second_chroma_qp_index_offset = second_chroma_qp_index_offset;
             self
         }
+        #[inline]
         pub fn scaling_lists(mut self, scaling_lists: &'a vk::H264ScalingLists) -> Self {
             self.p_scaling_lists = scaling_lists;
             self

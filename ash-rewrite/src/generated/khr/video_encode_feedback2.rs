@@ -101,6 +101,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeFeedback2FeaturesKHR<'a> {
+        #[inline]
         pub fn video_encode_feedback2(mut self, video_encode_feedback2: bool) -> Self {
             self.video_encode_feedback2 = video_encode_feedback2.into();
             self
@@ -137,6 +138,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeFeedback2CapabilitiesKHR<'a> {
+        #[inline]
         pub fn max_per_partition_feedback_entries(
             mut self,
             max_per_partition_feedback_entries: u32,
@@ -144,6 +146,7 @@ pub(crate) mod items {
             self.max_per_partition_feedback_entries = max_per_partition_feedback_entries;
             self
         }
+        #[inline]
         pub fn supported_per_partition_encode_feedback_flags(
             mut self,
             supported_per_partition_encode_feedback_flags: vk::VideoEncodePerPartitionFeedbackFlagsKHR,
@@ -184,6 +187,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR<'a> {
+        #[inline]
         pub fn max_per_partition_feedback_entries(
             mut self,
             max_per_partition_feedback_entries: u32,
@@ -191,6 +195,7 @@ pub(crate) mod items {
             self.max_per_partition_feedback_entries = max_per_partition_feedback_entries;
             self
         }
+        #[inline]
         pub fn per_partition_encode_feedback_flags(
             mut self,
             per_partition_encode_feedback_flags: vk::VideoEncodePerPartitionFeedbackFlagsKHR,

@@ -99,14 +99,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewSampleWeightCreateInfoQCOM<'a> {
+        #[inline]
         pub fn filter_center(mut self, filter_center: vk::Offset2D) -> Self {
             self.filter_center = filter_center;
             self
         }
+        #[inline]
         pub fn filter_size(mut self, filter_size: vk::Extent2D) -> Self {
             self.filter_size = filter_size;
             self
         }
+        #[inline]
         pub fn num_phases(mut self, num_phases: u32) -> Self {
             self.num_phases = num_phases;
             self
@@ -148,14 +151,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageProcessingFeaturesQCOM<'a> {
+        #[inline]
         pub fn texture_sample_weighted(mut self, texture_sample_weighted: bool) -> Self {
             self.texture_sample_weighted = texture_sample_weighted.into();
             self
         }
+        #[inline]
         pub fn texture_box_filter(mut self, texture_box_filter: bool) -> Self {
             self.texture_box_filter = texture_box_filter.into();
             self
         }
+        #[inline]
         pub fn texture_block_match(mut self, texture_block_match: bool) -> Self {
             self.texture_block_match = texture_block_match.into();
             self
@@ -197,6 +203,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageProcessingPropertiesQCOM<'a> {
+        #[inline]
         pub fn max_weight_filter_phases(
             mut self,
             max_weight_filter_phases: u32,
@@ -204,6 +211,7 @@ pub(crate) mod items {
             self.max_weight_filter_phases = max_weight_filter_phases;
             self
         }
+        #[inline]
         pub fn max_weight_filter_dimension(
             mut self,
             max_weight_filter_dimension: vk::Extent2D,
@@ -211,6 +219,7 @@ pub(crate) mod items {
             self.max_weight_filter_dimension = max_weight_filter_dimension;
             self
         }
+        #[inline]
         pub fn max_block_match_region(
             mut self,
             max_block_match_region: vk::Extent2D,
@@ -218,6 +227,7 @@ pub(crate) mod items {
             self.max_block_match_region = max_block_match_region;
             self
         }
+        #[inline]
         pub fn max_box_filter_block_size(
             mut self,
             max_box_filter_block_size: vk::Extent2D,

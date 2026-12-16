@@ -54,11 +54,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> HdrSmpteSt209450GOOGLE<'a> {
+        #[inline]
         pub fn metadata(mut self, metadata: &'a [u8]) -> Self {
             self.metadata_size = metadata.len() as _;
             self.p_metadata = metadata.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn power_preference(
             mut self,
             power_preference: vk::HdrSmpteSt209450PowerPreferenceGOOGLE,
@@ -97,6 +99,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SurfaceCapabilitiesHdrSmpteSt209450GOOGLE<'a> {
+        #[inline]
         pub fn hdr_smpte_st209450_supported(
             mut self,
             hdr_smpte_st209450_supported: bool,
@@ -137,6 +140,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE<'a> {
+        #[inline]
         pub fn hdr_smpte_st209450(mut self, hdr_smpte_st209450: bool) -> Self {
             self.hdr_smpte_st209450 = hdr_smpte_st209450.into();
             self

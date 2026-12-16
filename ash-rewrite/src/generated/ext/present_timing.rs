@@ -187,6 +187,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetSwapchainPresentTimingQueueSizeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn set_swapchain_present_timing_queue_size(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -196,6 +197,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainTimingPropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_swapchain_timing_properties(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -216,6 +218,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainTimeDomainPropertiesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_swapchain_time_domain_properties(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -236,6 +239,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPastPresentationTimingEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_past_presentation_timing(
         &self,
         past_presentation_timing_info: &vk::PastPresentationTimingInfoEXT<'_>,
@@ -290,10 +294,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePresentTimingFeaturesEXT<'a> {
+        #[inline]
         pub fn present_timing(mut self, present_timing: bool) -> Self {
             self.present_timing = present_timing.into();
             self
         }
+        #[inline]
         pub fn present_at_absolute_time(
             mut self,
             present_at_absolute_time: bool,
@@ -301,6 +307,7 @@ pub(crate) mod items {
             self.present_at_absolute_time = present_at_absolute_time.into();
             self
         }
+        #[inline]
         pub fn present_at_relative_time(
             mut self,
             present_at_relative_time: bool,
@@ -344,6 +351,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentTimingSurfaceCapabilitiesEXT<'a> {
+        #[inline]
         pub fn present_timing_supported(
             mut self,
             present_timing_supported: bool,
@@ -351,6 +359,7 @@ pub(crate) mod items {
             self.present_timing_supported = present_timing_supported.into();
             self
         }
+        #[inline]
         pub fn present_at_absolute_time_supported(
             mut self,
             present_at_absolute_time_supported: bool,
@@ -359,6 +368,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn present_at_relative_time_supported(
             mut self,
             present_at_relative_time_supported: bool,
@@ -367,6 +377,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn present_stage_queries(
             mut self,
             present_stage_queries: vk::PresentStageFlagsEXT,
@@ -404,10 +415,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainTimingPropertiesEXT<'a> {
+        #[inline]
         pub fn refresh_duration(mut self, refresh_duration: u64) -> Self {
             self.refresh_duration = refresh_duration;
             self
         }
+        #[inline]
         pub fn refresh_interval(mut self, refresh_interval: u64) -> Self {
             self.refresh_interval = refresh_interval;
             self
@@ -444,6 +457,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainTimeDomainPropertiesEXT<'a> {
+        #[inline]
         pub fn time_domains(
             mut self,
             time_domains: &'a mut [vk::TimeDomainKHR],
@@ -452,6 +466,7 @@ pub(crate) mod items {
             self.p_time_domains = time_domains.as_mut_ptr();
             self
         }
+        #[inline]
         pub fn time_domain_ids(mut self, time_domain_ids: &'a mut [u64]) -> Self {
             self.time_domain_count = time_domain_ids.len() as _;
             self.p_time_domain_ids = time_domain_ids.as_mut_ptr();
@@ -470,10 +485,12 @@ pub(crate) mod items {
     unsafe impl Send for PresentStageTimeEXT {}
     unsafe impl Sync for PresentStageTimeEXT {}
     impl PresentStageTimeEXT {
+        #[inline]
         pub fn stage(mut self, stage: vk::PresentStageFlagsEXT) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn time(mut self, time: u64) -> Self {
             self.time = time;
             self
@@ -508,10 +525,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PastPresentationTimingInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PastPresentationTimingFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
@@ -550,6 +569,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PastPresentationTimingPropertiesEXT<'a> {
+        #[inline]
         pub fn timing_properties_counter(
             mut self,
             timing_properties_counter: u64,
@@ -557,10 +577,12 @@ pub(crate) mod items {
             self.timing_properties_counter = timing_properties_counter;
             self
         }
+        #[inline]
         pub fn time_domains_counter(mut self, time_domains_counter: u64) -> Self {
             self.time_domains_counter = time_domains_counter;
             self
         }
+        #[inline]
         pub fn presentation_timings(
             mut self,
             presentation_timings: &'a mut [vk::PastPresentationTimingEXT<'a>],
@@ -609,14 +631,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PastPresentationTimingEXT<'a> {
+        #[inline]
         pub fn present_id(mut self, present_id: u64) -> Self {
             self.present_id = present_id;
             self
         }
+        #[inline]
         pub fn target_time(mut self, target_time: u64) -> Self {
             self.target_time = target_time;
             self
         }
+        #[inline]
         pub fn present_stages(
             mut self,
             present_stages: &'a mut [vk::PresentStageTimeEXT],
@@ -625,14 +650,17 @@ pub(crate) mod items {
             self.p_present_stages = present_stages.as_mut_ptr();
             self
         }
+        #[inline]
         pub fn time_domain(mut self, time_domain: vk::TimeDomainKHR) -> Self {
             self.time_domain = time_domain;
             self
         }
+        #[inline]
         pub fn time_domain_id(mut self, time_domain_id: u64) -> Self {
             self.time_domain_id = time_domain_id;
             self
         }
+        #[inline]
         pub fn report_complete(mut self, report_complete: bool) -> Self {
             self.report_complete = report_complete.into();
             self
@@ -668,6 +696,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentTimingsInfoEXT<'a> {
+        #[inline]
         pub fn timing_infos(
             mut self,
             timing_infos: &'a [vk::PresentTimingInfoEXT<'a>],
@@ -712,18 +741,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentTimingInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PresentTimingInfoFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn target_time(mut self, target_time: u64) -> Self {
             self.target_time = target_time;
             self
         }
+        #[inline]
         pub fn time_domain_id(mut self, time_domain_id: u64) -> Self {
             self.time_domain_id = time_domain_id;
             self
         }
+        #[inline]
         pub fn present_stage_queries(
             mut self,
             present_stage_queries: vk::PresentStageFlagsEXT,
@@ -731,6 +764,7 @@ pub(crate) mod items {
             self.present_stage_queries = present_stage_queries;
             self
         }
+        #[inline]
         pub fn target_time_domain_present_stage(
             mut self,
             target_time_domain_present_stage: vk::PresentStageFlagsEXT,
@@ -772,14 +806,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainCalibratedTimestampInfoEXT<'a> {
+        #[inline]
         pub fn swapchain(mut self, swapchain: vk::SwapchainKHR) -> Self {
             self.swapchain = swapchain;
             self
         }
+        #[inline]
         pub fn present_stage(mut self, present_stage: vk::PresentStageFlagsEXT) -> Self {
             self.present_stage = present_stage;
             self
         }
+        #[inline]
         pub fn time_domain_id(mut self, time_domain_id: u64) -> Self {
             self.time_domain_id = time_domain_id;
             self

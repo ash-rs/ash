@@ -62,6 +62,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWaitForPresentKHR.html) · Device Function
+    #[inline]
     pub unsafe fn wait_for_present(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -104,6 +105,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePresentWaitFeaturesKHR<'a> {
+        #[inline]
         pub fn present_wait(mut self, present_wait: bool) -> Self {
             self.present_wait = present_wait.into();
             self

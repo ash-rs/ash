@@ -67,6 +67,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSharedSwapchainsKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_shared_swapchains(
         &self,
         create_infos: &[vk::SwapchainCreateInfoKHR<'_>],
@@ -129,14 +130,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPresentInfoKHR<'a> {
+        #[inline]
         pub fn src_rect(mut self, src_rect: vk::Rect2D) -> Self {
             self.src_rect = src_rect;
             self
         }
+        #[inline]
         pub fn dst_rect(mut self, dst_rect: vk::Rect2D) -> Self {
             self.dst_rect = dst_rect;
             self
         }
+        #[inline]
         pub fn persistent(mut self, persistent: bool) -> Self {
             self.persistent = persistent.into();
             self

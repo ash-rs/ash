@@ -49,6 +49,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT<'a> {
+        #[inline]
         pub fn primitive_topology_list_restart(
             mut self,
             primitive_topology_list_restart: bool,
@@ -57,6 +58,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn primitive_topology_patch_list_restart(
             mut self,
             primitive_topology_patch_list_restart: bool,

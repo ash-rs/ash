@@ -51,6 +51,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageAlignmentControlFeaturesMESA<'a> {
+        #[inline]
         pub fn image_alignment_control(mut self, image_alignment_control: bool) -> Self {
             self.image_alignment_control = image_alignment_control.into();
             self
@@ -86,6 +87,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageAlignmentControlPropertiesMESA<'a> {
+        #[inline]
         pub fn supported_image_alignment_mask(
             mut self,
             supported_image_alignment_mask: u32,
@@ -123,6 +125,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageAlignmentControlCreateInfoMESA<'a> {
+        #[inline]
         pub fn maximum_requested_alignment(
             mut self,
             maximum_requested_alignment: u32,

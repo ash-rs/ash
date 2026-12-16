@@ -49,6 +49,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderImageAtomicInt64FeaturesEXT<'a> {
+        #[inline]
         pub fn shader_image_int64_atomics(
             mut self,
             shader_image_int64_atomics: bool,
@@ -56,6 +57,7 @@ pub(crate) mod items {
             self.shader_image_int64_atomics = shader_image_int64_atomics.into();
             self
         }
+        #[inline]
         pub fn sparse_image_int64_atomics(
             mut self,
             sparse_image_int64_atomics: bool,

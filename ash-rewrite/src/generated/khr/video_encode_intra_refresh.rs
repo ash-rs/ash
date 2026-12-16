@@ -120,6 +120,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeIntraRefreshCapabilitiesKHR<'a> {
+        #[inline]
         pub fn intra_refresh_modes(
             mut self,
             intra_refresh_modes: vk::VideoEncodeIntraRefreshModeFlagsKHR,
@@ -127,6 +128,7 @@ pub(crate) mod items {
             self.intra_refresh_modes = intra_refresh_modes;
             self
         }
+        #[inline]
         pub fn max_intra_refresh_cycle_duration(
             mut self,
             max_intra_refresh_cycle_duration: u32,
@@ -134,6 +136,7 @@ pub(crate) mod items {
             self.max_intra_refresh_cycle_duration = max_intra_refresh_cycle_duration;
             self
         }
+        #[inline]
         pub fn max_intra_refresh_active_reference_pictures(
             mut self,
             max_intra_refresh_active_reference_pictures: u32,
@@ -141,6 +144,7 @@ pub(crate) mod items {
             self.max_intra_refresh_active_reference_pictures = max_intra_refresh_active_reference_pictures;
             self
         }
+        #[inline]
         pub fn partition_independent_intra_refresh_regions(
             mut self,
             partition_independent_intra_refresh_regions: bool,
@@ -149,6 +153,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn non_rectangular_intra_refresh_regions(
             mut self,
             non_rectangular_intra_refresh_regions: bool,
@@ -188,6 +193,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeSessionIntraRefreshCreateInfoKHR<'a> {
+        #[inline]
         pub fn intra_refresh_mode(
             mut self,
             intra_refresh_mode: vk::VideoEncodeIntraRefreshModeFlagBitsKHR,
@@ -227,6 +233,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeIntraRefreshInfoKHR<'a> {
+        #[inline]
         pub fn intra_refresh_cycle_duration(
             mut self,
             intra_refresh_cycle_duration: u32,
@@ -234,6 +241,7 @@ pub(crate) mod items {
             self.intra_refresh_cycle_duration = intra_refresh_cycle_duration;
             self
         }
+        #[inline]
         pub fn intra_refresh_index(mut self, intra_refresh_index: u32) -> Self {
             self.intra_refresh_index = intra_refresh_index;
             self
@@ -268,6 +276,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoReferenceIntraRefreshInfoKHR<'a> {
+        #[inline]
         pub fn dirty_intra_refresh_regions(
             mut self,
             dirty_intra_refresh_regions: u32,
@@ -308,6 +317,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR<'a> {
+        #[inline]
         pub fn video_encode_intra_refresh(
             mut self,
             video_encode_intra_refresh: bool,

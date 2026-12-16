@@ -66,6 +66,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportWScalingNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_w_scaling(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -96,10 +97,12 @@ pub(crate) mod items {
     unsafe impl Send for ViewportWScalingNV {}
     unsafe impl Sync for ViewportWScalingNV {}
     impl ViewportWScalingNV {
+        #[inline]
         pub fn xcoeff(mut self, xcoeff: ffi::c_float) -> Self {
             self.xcoeff = xcoeff;
             self
         }
+        #[inline]
         pub fn ycoeff(mut self, ycoeff: ffi::c_float) -> Self {
             self.ycoeff = ycoeff;
             self
@@ -139,6 +142,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportWScalingStateCreateInfoNV<'a> {
+        #[inline]
         pub fn viewport_w_scaling_enable(
             mut self,
             viewport_w_scaling_enable: bool,
@@ -146,6 +150,7 @@ pub(crate) mod items {
             self.viewport_w_scaling_enable = viewport_w_scaling_enable.into();
             self
         }
+        #[inline]
         pub fn viewport_w_scalings(
             mut self,
             viewport_w_scalings: &'a [vk::ViewportWScalingNV],

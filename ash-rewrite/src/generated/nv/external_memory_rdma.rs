@@ -82,6 +82,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryRemoteAddressNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_remote_address(
         &self,
         memory_get_remote_address_info: &vk::MemoryGetRemoteAddressInfoNV<'_>,
@@ -131,6 +132,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalMemoryRDMAFeaturesNV<'a> {
+        #[inline]
         pub fn external_memory_rdma(mut self, external_memory_rdma: bool) -> Self {
             self.external_memory_rdma = external_memory_rdma.into();
             self
@@ -165,10 +167,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryGetRemoteAddressInfoNV<'a> {
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,

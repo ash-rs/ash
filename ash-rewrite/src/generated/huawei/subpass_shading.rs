@@ -101,6 +101,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_subpass_shading_max_workgroup_size(
         &self,
         renderpass: vk::RenderPass,
@@ -116,6 +117,7 @@ impl Device {
             .assume_init_on_success(max_workgroup_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSubpassShadingHUAWEI.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_subpass_shading(&self, command_buffer: vk::CommandBuffer) {
         (self.fp.cmd_subpass_shading)(command_buffer)
     }
@@ -153,10 +155,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SubpassShadingPipelineCreateInfoHUAWEI<'a> {
+        #[inline]
         pub fn render_pass(mut self, render_pass: vk::RenderPass) -> Self {
             self.render_pass = render_pass;
             self
         }
+        #[inline]
         pub fn subpass(mut self, subpass: u32) -> Self {
             self.subpass = subpass;
             self
@@ -192,6 +196,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubpassShadingPropertiesHUAWEI<'a> {
+        #[inline]
         pub fn max_subpass_shading_workgroup_size_aspect_ratio(
             mut self,
             max_subpass_shading_workgroup_size_aspect_ratio: u32,
@@ -232,6 +237,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubpassShadingFeaturesHUAWEI<'a> {
+        #[inline]
         pub fn subpass_shading(mut self, subpass_shading: bool) -> Self {
             self.subpass_shading = subpass_shading.into();
             self

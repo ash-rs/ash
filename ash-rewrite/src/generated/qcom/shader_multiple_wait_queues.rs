@@ -50,6 +50,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM<'a> {
+        #[inline]
         pub fn shader_multiple_wait_queues(
             mut self,
             shader_multiple_wait_queues: bool,
@@ -88,6 +89,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM<'a> {
+        #[inline]
         pub fn max_shader_wait_queues(mut self, max_shader_wait_queues: u32) -> Self {
             self.max_shader_wait_queues = max_shader_wait_queues;
             self

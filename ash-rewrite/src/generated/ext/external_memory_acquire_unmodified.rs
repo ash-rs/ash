@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalMemoryAcquireUnmodifiedEXT<'a> {
+        #[inline]
         pub fn acquire_unmodified_memory(
             mut self,
             acquire_unmodified_memory: bool,

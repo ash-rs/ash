@@ -66,6 +66,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorWriteEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_write_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -114,6 +115,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceColorWriteEnableFeaturesEXT<'a> {
+        #[inline]
         pub fn color_write_enable(mut self, color_write_enable: bool) -> Self {
             self.color_write_enable = color_write_enable.into();
             self
@@ -150,6 +152,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineColorWriteCreateInfoEXT<'a> {
+        #[inline]
         pub fn color_write_enables(
             mut self,
             color_write_enables: &'a [vk::Bool32],

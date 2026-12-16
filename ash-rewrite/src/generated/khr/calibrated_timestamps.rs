@@ -74,6 +74,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCalibrateableTimeDomainsKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_calibrateable_time_domains(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -140,6 +141,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetCalibratedTimestampsKHR.html) · Device Function
     /// Returns a tuple containing `(timestamps, max_deviation)`
+    #[inline]
     pub unsafe fn get_calibrated_timestamps(
         &self,
         info: &[vk::CalibratedTimestampInfoEXT<'_>],
@@ -189,6 +191,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CalibratedTimestampInfoKHR<'a> {
+        #[inline]
         pub fn time_domain(mut self, time_domain: vk::TimeDomainKHR) -> Self {
             self.time_domain = time_domain;
             self

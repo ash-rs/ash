@@ -518,6 +518,7 @@ impl crate::Entry {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumerateInstanceVersion.html) · Entry Function
     #[deprecated = "This function is unavailable and therefore panics on Vulkan 1.0, please use `try_enumerate_instance_version()` instead"]
+    #[inline]
     pub unsafe fn enumerate_instance_version(&self) -> VkResult<u32> {
         let mut api_version = MaybeUninit::uninit();
         (self.entry_fn_1_1.enumerate_instance_version)(api_version.as_mut_ptr())
@@ -545,6 +546,7 @@ impl crate::Entry {
     /// }
     /// # Ok(()) }
     /// ```
+    #[inline]
     pub unsafe fn try_enumerate_instance_version(&self) -> VkResult<Option<u32>> {
         let enumerate_instance_version: Option<vk::PFN_vkEnumerateInstanceVersion> = {
             transmute(
@@ -766,6 +768,7 @@ impl crate::Instance {
         &self.instance_fn_1_1
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFeatures2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_features2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -774,6 +777,7 @@ impl crate::Instance {
         (self.instance_fn_1_1.get_physical_device_features2)(physical_device, features)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -784,6 +788,7 @@ impl crate::Instance {
             .get_physical_device_properties2)(physical_device, properties)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceFormatProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_format_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -799,6 +804,7 @@ impl crate::Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceImageFormatProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_image_format_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -815,6 +821,7 @@ impl crate::Instance {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -830,6 +837,7 @@ impl crate::Instance {
         queue_family_property_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -846,6 +854,7 @@ impl crate::Instance {
         assert_eq!(queue_family_property_count as usize, queue_family_properties.len());
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceMemoryProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_memory_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -856,6 +865,7 @@ impl crate::Instance {
             .get_physical_device_memory_properties2)(physical_device, memory_properties)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSparseImageFormatProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_sparse_image_format_properties2_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -873,6 +883,7 @@ impl crate::Instance {
         property_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceSparseImageFormatProperties2.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_sparse_image_format_properties2(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -891,6 +902,7 @@ impl crate::Instance {
         assert_eq!(property_count as usize, properties.len());
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceExternalBufferProperties.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_external_buffer_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -906,6 +918,7 @@ impl crate::Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceExternalSemaphoreProperties.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_external_semaphore_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -921,6 +934,7 @@ impl crate::Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceExternalFenceProperties.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_external_fence_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -936,6 +950,7 @@ impl crate::Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceGroups.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_groups_len(&self) -> VkResult<usize> {
         let mut physical_device_group_count = MaybeUninit::uninit();
         (self
@@ -949,6 +964,7 @@ impl crate::Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkEnumeratePhysicalDeviceGroups.html) · Instance Function
+    #[inline]
     pub unsafe fn enumerate_physical_device_groups(
         &self,
         physical_device_group_properties: &mut [vk::PhysicalDeviceGroupProperties<'_>],
@@ -1232,6 +1248,7 @@ impl crate::Device {
         &self.device_fn_1_1
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkTrimCommandPool.html) · Device Function
+    #[inline]
     pub unsafe fn trim_command_pool(
         &self,
         command_pool: vk::CommandPool,
@@ -1240,6 +1257,7 @@ impl crate::Device {
         (self.device_fn_1_1.trim_command_pool)(self.handle, command_pool, flags)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceGroupPeerMemoryFeatures.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_group_peer_memory_features(
         &self,
         heap_index: u32,
@@ -1259,6 +1277,7 @@ impl crate::Device {
         peer_memory_features.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindBufferMemory2.html) · Device Function
+    #[inline]
     pub unsafe fn bind_buffer_memory2(
         &self,
         bind_infos: &[vk::BindBufferMemoryInfo<'_>],
@@ -1273,6 +1292,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindImageMemory2.html) · Device Function
+    #[inline]
     pub unsafe fn bind_image_memory2(
         &self,
         bind_infos: &[vk::BindImageMemoryInfo<'_>],
@@ -1283,6 +1303,7 @@ impl crate::Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDeviceMask.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_device_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1291,6 +1312,7 @@ impl crate::Device {
         (self.device_fn_1_1.cmd_set_device_mask)(command_buffer, device_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchBase.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_base(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1314,6 +1336,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDescriptorUpdateTemplate.html) · Device Function
+    #[inline]
     pub unsafe fn create_descriptor_update_template(
         &self,
         create_info: &vk::DescriptorUpdateTemplateCreateInfo<'_>,
@@ -1334,6 +1357,7 @@ impl crate::Device {
             .assume_init_on_success(descriptor_update_template)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDescriptorUpdateTemplate.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_descriptor_update_template(
         &self,
         descriptor_update_template: vk::DescriptorUpdateTemplate,
@@ -1351,6 +1375,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUpdateDescriptorSetWithTemplate.html) · Device Function
+    #[inline]
     pub unsafe fn update_descriptor_set_with_template(
         &self,
         descriptor_set: vk::DescriptorSet,
@@ -1367,6 +1392,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetBufferMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_buffer_memory_requirements2(
         &self,
         info: &vk::BufferMemoryRequirementsInfo2<'_>,
@@ -1377,6 +1403,7 @@ impl crate::Device {
             .get_buffer_memory_requirements2)(self.handle, info, memory_requirements)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_memory_requirements2(
         &self,
         info: &vk::ImageMemoryRequirementsInfo2<'_>,
@@ -1387,6 +1414,7 @@ impl crate::Device {
             .get_image_memory_requirements2)(self.handle, info, memory_requirements)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSparseMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_sparse_memory_requirements2_len(
         &self,
         info: &vk::ImageSparseMemoryRequirementsInfo2<'_>,
@@ -1403,6 +1431,7 @@ impl crate::Device {
         sparse_memory_requirement_count.assume_init() as usize
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageSparseMemoryRequirements2.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_sparse_memory_requirements2(
         &self,
         info: &vk::ImageSparseMemoryRequirementsInfo2<'_>,
@@ -1423,6 +1452,7 @@ impl crate::Device {
         );
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateSamplerYcbcrConversion.html) · Device Function
+    #[inline]
     pub unsafe fn create_sampler_ycbcr_conversion(
         &self,
         create_info: &vk::SamplerYcbcrConversionCreateInfo<'_>,
@@ -1443,6 +1473,7 @@ impl crate::Device {
             .assume_init_on_success(ycbcr_conversion)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroySamplerYcbcrConversion.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_sampler_ycbcr_conversion(
         &self,
         ycbcr_conversion: vk::SamplerYcbcrConversion,
@@ -1460,6 +1491,7 @@ impl crate::Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeviceQueue2.html) · Device Function
+    #[inline]
     pub unsafe fn get_device_queue2(
         &self,
         queue_info: &vk::DeviceQueueInfo2<'_>,
@@ -1471,6 +1503,7 @@ impl crate::Device {
         queue.assume_init()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDescriptorSetLayoutSupport.html) · Device Function
+    #[inline]
     pub unsafe fn get_descriptor_set_layout_support(
         &self,
         create_info: &vk::DescriptorSetLayoutCreateInfo<'_>,
@@ -1511,6 +1544,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFeatures2<'a> {
+        #[inline]
         pub fn features(mut self, features: vk::PhysicalDeviceFeatures) -> Self {
             self.features = features;
             self
@@ -1543,6 +1577,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceProperties2<'a> {
+        #[inline]
         pub fn properties(mut self, properties: vk::PhysicalDeviceProperties) -> Self {
             self.properties = properties;
             self
@@ -1575,6 +1610,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> FormatProperties2<'a> {
+        #[inline]
         pub fn format_properties(
             mut self,
             format_properties: vk::FormatProperties,
@@ -1610,6 +1646,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageFormatProperties2<'a> {
+        #[inline]
         pub fn image_format_properties(
             mut self,
             image_format_properties: vk::ImageFormatProperties,
@@ -1653,22 +1690,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageFormatInfo2<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::ImageType) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn tiling(mut self, tiling: vk::ImageTiling) -> Self {
             self.tiling = tiling;
             self
         }
+        #[inline]
         pub fn usage(mut self, usage: vk::ImageUsageFlags) -> Self {
             self.usage = usage;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::ImageCreateFlags) -> Self {
             self.flags = flags;
             self
@@ -1701,6 +1743,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyProperties2<'a> {
+        #[inline]
         pub fn queue_family_properties(
             mut self,
             queue_family_properties: vk::QueueFamilyProperties,
@@ -1736,6 +1779,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMemoryProperties2<'a> {
+        #[inline]
         pub fn memory_properties(
             mut self,
             memory_properties: vk::PhysicalDeviceMemoryProperties,
@@ -1771,6 +1815,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SparseImageFormatProperties2<'a> {
+        #[inline]
         pub fn properties(
             mut self,
             properties: vk::SparseImageFormatProperties,
@@ -1814,22 +1859,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSparseImageFormatInfo2<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::ImageType) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn samples(mut self, samples: vk::SampleCountFlagBits) -> Self {
             self.samples = samples;
             self
         }
+        #[inline]
         pub fn usage(mut self, usage: vk::ImageUsageFlags) -> Self {
             self.usage = usage;
             self
         }
+        #[inline]
         pub fn tiling(mut self, tiling: vk::ImageTiling) -> Self {
             self.tiling = tiling;
             self
@@ -1868,6 +1918,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVariablePointersFeatures<'a> {
+        #[inline]
         pub fn variable_pointers_storage_buffer(
             mut self,
             variable_pointers_storage_buffer: bool,
@@ -1876,6 +1927,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn variable_pointers(mut self, variable_pointers: bool) -> Self {
             self.variable_pointers = variable_pointers.into();
             self
@@ -1894,6 +1946,7 @@ pub(crate) mod items {
     unsafe impl Send for ExternalMemoryProperties {}
     unsafe impl Sync for ExternalMemoryProperties {}
     impl ExternalMemoryProperties {
+        #[inline]
         pub fn external_memory_features(
             mut self,
             external_memory_features: vk::ExternalMemoryFeatureFlags,
@@ -1901,6 +1954,7 @@ pub(crate) mod items {
             self.external_memory_features = external_memory_features;
             self
         }
+        #[inline]
         pub fn export_from_imported_handle_types(
             mut self,
             export_from_imported_handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -1908,6 +1962,7 @@ pub(crate) mod items {
             self.export_from_imported_handle_types = export_from_imported_handle_types;
             self
         }
+        #[inline]
         pub fn compatible_handle_types(
             mut self,
             compatible_handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -1945,6 +2000,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalImageFormatInfo<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -1982,6 +2038,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalImageFormatProperties<'a> {
+        #[inline]
         pub fn external_memory_properties(
             mut self,
             external_memory_properties: vk::ExternalMemoryProperties,
@@ -2021,14 +2078,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalBufferInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::BufferCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn usage(mut self, usage: vk::BufferUsageFlags) -> Self {
             self.usage = usage;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -2064,6 +2124,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalBufferProperties<'a> {
+        #[inline]
         pub fn external_memory_properties(
             mut self,
             external_memory_properties: vk::ExternalMemoryProperties,
@@ -2109,22 +2170,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceIDProperties<'a> {
+        #[inline]
         pub fn device_uuid(mut self, device_uuid: [u8; vk::UUID_SIZE as _]) -> Self {
             self.device_uuid = device_uuid;
             self
         }
+        #[inline]
         pub fn driver_uuid(mut self, driver_uuid: [u8; vk::UUID_SIZE as _]) -> Self {
             self.driver_uuid = driver_uuid;
             self
         }
+        #[inline]
         pub fn device_luid(mut self, device_luid: [u8; vk::LUID_SIZE as _]) -> Self {
             self.device_luid = device_luid;
             self
         }
+        #[inline]
         pub fn device_node_mask(mut self, device_node_mask: u32) -> Self {
             self.device_node_mask = device_node_mask;
             self
         }
+        #[inline]
         pub fn device_luid_valid(mut self, device_luid_valid: bool) -> Self {
             self.device_luid_valid = device_luid_valid.into();
             self
@@ -2159,6 +2225,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalMemoryImageCreateInfo<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -2196,6 +2263,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalMemoryBufferCreateInfo<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -2233,6 +2301,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportMemoryAllocateInfo<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -2268,6 +2337,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalSemaphoreInfo<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalSemaphoreHandleTypeFlagBits,
@@ -2307,6 +2377,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalSemaphoreProperties<'a> {
+        #[inline]
         pub fn export_from_imported_handle_types(
             mut self,
             export_from_imported_handle_types: vk::ExternalSemaphoreHandleTypeFlags,
@@ -2314,6 +2385,7 @@ pub(crate) mod items {
             self.export_from_imported_handle_types = export_from_imported_handle_types;
             self
         }
+        #[inline]
         pub fn compatible_handle_types(
             mut self,
             compatible_handle_types: vk::ExternalSemaphoreHandleTypeFlags,
@@ -2321,6 +2393,7 @@ pub(crate) mod items {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
+        #[inline]
         pub fn external_semaphore_features(
             mut self,
             external_semaphore_features: vk::ExternalSemaphoreFeatureFlags,
@@ -2358,6 +2431,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportSemaphoreCreateInfo<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalSemaphoreHandleTypeFlags,
@@ -2393,6 +2467,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExternalFenceInfo<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalFenceHandleTypeFlagBits,
@@ -2432,6 +2507,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalFenceProperties<'a> {
+        #[inline]
         pub fn export_from_imported_handle_types(
             mut self,
             export_from_imported_handle_types: vk::ExternalFenceHandleTypeFlags,
@@ -2439,6 +2515,7 @@ pub(crate) mod items {
             self.export_from_imported_handle_types = export_from_imported_handle_types;
             self
         }
+        #[inline]
         pub fn compatible_handle_types(
             mut self,
             compatible_handle_types: vk::ExternalFenceHandleTypeFlags,
@@ -2446,6 +2523,7 @@ pub(crate) mod items {
             self.compatible_handle_types = compatible_handle_types;
             self
         }
+        #[inline]
         pub fn external_fence_features(
             mut self,
             external_fence_features: vk::ExternalFenceFeatureFlags,
@@ -2482,6 +2560,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportFenceCreateInfo<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalFenceHandleTypeFlags,
@@ -2525,10 +2604,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultiviewFeatures<'a> {
+        #[inline]
         pub fn multiview(mut self, multiview: bool) -> Self {
             self.multiview = multiview.into();
             self
         }
+        #[inline]
         pub fn multiview_geometry_shader(
             mut self,
             multiview_geometry_shader: bool,
@@ -2536,6 +2617,7 @@ pub(crate) mod items {
             self.multiview_geometry_shader = multiview_geometry_shader.into();
             self
         }
+        #[inline]
         pub fn multiview_tessellation_shader(
             mut self,
             multiview_tessellation_shader: bool,
@@ -2575,6 +2657,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultiviewProperties<'a> {
+        #[inline]
         pub fn max_multiview_view_count(
             mut self,
             max_multiview_view_count: u32,
@@ -2582,6 +2665,7 @@ pub(crate) mod items {
             self.max_multiview_view_count = max_multiview_view_count;
             self
         }
+        #[inline]
         pub fn max_multiview_instance_index(
             mut self,
             max_multiview_instance_index: u32,
@@ -2629,16 +2713,19 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassMultiviewCreateInfo<'a> {
+        #[inline]
         pub fn view_masks(mut self, view_masks: &'a [u32]) -> Self {
             self.subpass_count = view_masks.len() as _;
             self.p_view_masks = view_masks.as_ptr();
             self
         }
+        #[inline]
         pub fn view_offsets(mut self, view_offsets: &'a [i32]) -> Self {
             self.dependency_count = view_offsets.len() as _;
             self.p_view_offsets = view_offsets.as_ptr();
             self
         }
+        #[inline]
         pub fn correlation_masks(mut self, correlation_masks: &'a [u32]) -> Self {
             self.correlation_mask_count = correlation_masks.len() as _;
             self.p_correlation_masks = correlation_masks.as_ptr();
@@ -2676,6 +2763,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGroupProperties<'a> {
+        #[inline]
         pub fn physical_devices(
             mut self,
             physical_devices: &[vk::PhysicalDevice],
@@ -2685,9 +2773,11 @@ pub(crate) mod items {
                 .copy_from_slice(physical_devices);
             self
         }
+        #[inline]
         pub fn physical_devices_as_slice(&self) -> &[vk::PhysicalDevice] {
             &self.physical_devices[..self.physical_device_count as _]
         }
+        #[inline]
         pub fn subset_allocation(mut self, subset_allocation: bool) -> Self {
             self.subset_allocation = subset_allocation.into();
             self
@@ -2723,10 +2813,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryAllocateFlagsInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::MemoryAllocateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn device_mask(mut self, device_mask: u32) -> Self {
             self.device_mask = device_mask;
             self
@@ -2763,14 +2855,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindBufferMemoryInfo<'a> {
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
@@ -2807,6 +2902,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindBufferMemoryDeviceGroupInfo<'a> {
+        #[inline]
         pub fn device_indices(mut self, device_indices: &'a [u32]) -> Self {
             self.device_index_count = device_indices.len() as _;
             self.p_device_indices = device_indices.as_ptr();
@@ -2844,14 +2940,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindImageMemoryInfo<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
@@ -2892,11 +2991,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindImageMemoryDeviceGroupInfo<'a> {
+        #[inline]
         pub fn device_indices(mut self, device_indices: &'a [u32]) -> Self {
             self.device_index_count = device_indices.len() as _;
             self.p_device_indices = device_indices.as_ptr();
             self
         }
+        #[inline]
         pub fn split_instance_bind_regions(
             mut self,
             split_instance_bind_regions: &'a [vk::Rect2D],
@@ -2942,10 +3043,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupRenderPassBeginInfo<'a> {
+        #[inline]
         pub fn device_mask(mut self, device_mask: u32) -> Self {
             self.device_mask = device_mask;
             self
         }
+        #[inline]
         pub fn device_render_areas(
             mut self,
             device_render_areas: &'a [vk::Rect2D],
@@ -2984,6 +3087,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupCommandBufferBeginInfo<'a> {
+        #[inline]
         pub fn device_mask(mut self, device_mask: u32) -> Self {
             self.device_mask = device_mask;
             self
@@ -3027,6 +3131,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupSubmitInfo<'a> {
+        #[inline]
         pub fn wait_semaphore_device_indices(
             mut self,
             wait_semaphore_device_indices: &'a [u32],
@@ -3036,6 +3141,7 @@ pub(crate) mod items {
                 .as_ptr();
             self
         }
+        #[inline]
         pub fn command_buffer_device_masks(
             mut self,
             command_buffer_device_masks: &'a [u32],
@@ -3044,6 +3150,7 @@ pub(crate) mod items {
             self.p_command_buffer_device_masks = command_buffer_device_masks.as_ptr();
             self
         }
+        #[inline]
         pub fn signal_semaphore_device_indices(
             mut self,
             signal_semaphore_device_indices: &'a [u32],
@@ -3084,10 +3191,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupBindSparseInfo<'a> {
+        #[inline]
         pub fn resource_device_index(mut self, resource_device_index: u32) -> Self {
             self.resource_device_index = resource_device_index;
             self
         }
+        #[inline]
         pub fn memory_device_index(mut self, memory_device_index: u32) -> Self {
             self.memory_device_index = memory_device_index;
             self
@@ -3124,6 +3233,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceGroupDeviceCreateInfo<'a> {
+        #[inline]
         pub fn physical_devices(
             mut self,
             physical_devices: &'a [vk::PhysicalDevice],
@@ -3149,26 +3259,32 @@ pub(crate) mod items {
     unsafe impl Send for DescriptorUpdateTemplateEntry {}
     unsafe impl Sync for DescriptorUpdateTemplateEntry {}
     impl DescriptorUpdateTemplateEntry {
+        #[inline]
         pub fn dst_binding(mut self, dst_binding: u32) -> Self {
             self.dst_binding = dst_binding;
             self
         }
+        #[inline]
         pub fn dst_array_element(mut self, dst_array_element: u32) -> Self {
             self.dst_array_element = dst_array_element;
             self
         }
+        #[inline]
         pub fn descriptor_count(mut self, descriptor_count: u32) -> Self {
             self.descriptor_count = descriptor_count;
             self
         }
+        #[inline]
         pub fn descriptor_type(mut self, descriptor_type: vk::DescriptorType) -> Self {
             self.descriptor_type = descriptor_type;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: usize) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: usize) -> Self {
             self.stride = stride;
             self
@@ -3215,10 +3331,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorUpdateTemplateCreateInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DescriptorUpdateTemplateCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn descriptor_update_entries(
             mut self,
             descriptor_update_entries: &'a [vk::DescriptorUpdateTemplateEntry],
@@ -3227,6 +3345,7 @@ pub(crate) mod items {
             self.p_descriptor_update_entries = descriptor_update_entries.as_ptr();
             self
         }
+        #[inline]
         pub fn template_type(
             mut self,
             template_type: vk::DescriptorUpdateTemplateType,
@@ -3234,6 +3353,7 @@ pub(crate) mod items {
             self.template_type = template_type;
             self
         }
+        #[inline]
         pub fn descriptor_set_layout(
             mut self,
             descriptor_set_layout: vk::DescriptorSetLayout,
@@ -3241,6 +3361,7 @@ pub(crate) mod items {
             self.descriptor_set_layout = descriptor_set_layout;
             self
         }
+        #[inline]
         pub fn pipeline_bind_point(
             mut self,
             pipeline_bind_point: vk::PipelineBindPoint,
@@ -3248,10 +3369,12 @@ pub(crate) mod items {
             self.pipeline_bind_point = pipeline_bind_point;
             self
         }
+        #[inline]
         pub fn pipeline_layout(mut self, pipeline_layout: vk::PipelineLayout) -> Self {
             self.pipeline_layout = pipeline_layout;
             self
         }
+        #[inline]
         pub fn set(mut self, set: u32) -> Self {
             self.set = set;
             self
@@ -3270,14 +3393,17 @@ pub(crate) mod items {
     unsafe impl Send for InputAttachmentAspectReference {}
     unsafe impl Sync for InputAttachmentAspectReference {}
     impl InputAttachmentAspectReference {
+        #[inline]
         pub fn subpass(mut self, subpass: u32) -> Self {
             self.subpass = subpass;
             self
         }
+        #[inline]
         pub fn input_attachment_index(mut self, input_attachment_index: u32) -> Self {
             self.input_attachment_index = input_attachment_index;
             self
         }
+        #[inline]
         pub fn aspect_mask(mut self, aspect_mask: vk::ImageAspectFlags) -> Self {
             self.aspect_mask = aspect_mask;
             self
@@ -3315,6 +3441,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassInputAttachmentAspectCreateInfo<'a> {
+        #[inline]
         pub fn aspect_references(
             mut self,
             aspect_references: &'a [vk::InputAttachmentAspectReference],
@@ -3361,6 +3488,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevice16BitStorageFeatures<'a> {
+        #[inline]
         pub fn storage_buffer16_bit_access(
             mut self,
             storage_buffer16_bit_access: bool,
@@ -3368,6 +3496,7 @@ pub(crate) mod items {
             self.storage_buffer16_bit_access = storage_buffer16_bit_access.into();
             self
         }
+        #[inline]
         pub fn uniform_and_storage_buffer16_bit_access(
             mut self,
             uniform_and_storage_buffer16_bit_access: bool,
@@ -3376,10 +3505,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn storage_push_constant16(mut self, storage_push_constant16: bool) -> Self {
             self.storage_push_constant16 = storage_push_constant16.into();
             self
         }
+        #[inline]
         pub fn storage_input_output16(mut self, storage_input_output16: bool) -> Self {
             self.storage_input_output16 = storage_input_output16.into();
             self
@@ -3420,10 +3551,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSubgroupProperties<'a> {
+        #[inline]
         pub fn subgroup_size(mut self, subgroup_size: u32) -> Self {
             self.subgroup_size = subgroup_size;
             self
         }
+        #[inline]
         pub fn supported_stages(
             mut self,
             supported_stages: vk::ShaderStageFlags,
@@ -3431,6 +3564,7 @@ pub(crate) mod items {
             self.supported_stages = supported_stages;
             self
         }
+        #[inline]
         pub fn supported_operations(
             mut self,
             supported_operations: vk::SubgroupFeatureFlags,
@@ -3438,6 +3572,7 @@ pub(crate) mod items {
             self.supported_operations = supported_operations;
             self
         }
+        #[inline]
         pub fn quad_operations_in_all_stages(
             mut self,
             quad_operations_in_all_stages: bool,
@@ -3473,6 +3608,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferMemoryRequirementsInfo2<'a> {
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
@@ -3505,6 +3641,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageMemoryRequirementsInfo2<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
@@ -3537,6 +3674,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageSparseMemoryRequirementsInfo2<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
@@ -3569,6 +3707,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryRequirements2<'a> {
+        #[inline]
         pub fn memory_requirements(
             mut self,
             memory_requirements: vk::MemoryRequirements,
@@ -3604,6 +3743,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SparseImageMemoryRequirements2<'a> {
+        #[inline]
         pub fn memory_requirements(
             mut self,
             memory_requirements: vk::SparseImageMemoryRequirements,
@@ -3641,6 +3781,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePointClippingProperties<'a> {
+        #[inline]
         pub fn point_clipping_behavior(
             mut self,
             point_clipping_behavior: vk::PointClippingBehavior,
@@ -3680,6 +3821,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryDedicatedRequirements<'a> {
+        #[inline]
         pub fn prefers_dedicated_allocation(
             mut self,
             prefers_dedicated_allocation: bool,
@@ -3687,6 +3829,7 @@ pub(crate) mod items {
             self.prefers_dedicated_allocation = prefers_dedicated_allocation.into();
             self
         }
+        #[inline]
         pub fn requires_dedicated_allocation(
             mut self,
             requires_dedicated_allocation: bool,
@@ -3726,10 +3869,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryDedicatedAllocateInfo<'a> {
+        #[inline]
         pub fn image(mut self, image: vk::Image) -> Self {
             self.image = image;
             self
         }
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
@@ -3764,6 +3909,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageViewUsageCreateInfo<'a> {
+        #[inline]
         pub fn usage(mut self, usage: vk::ImageUsageFlags) -> Self {
             self.usage = usage;
             self
@@ -3799,6 +3945,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineTessellationDomainOriginStateCreateInfo<'a> {
+        #[inline]
         pub fn domain_origin(
             mut self,
             domain_origin: vk::TessellationDomainOrigin,
@@ -3838,6 +3985,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerYcbcrConversionInfo<'a> {
+        #[inline]
         pub fn conversion(mut self, conversion: vk::SamplerYcbcrConversion) -> Self {
             self.conversion = conversion;
             self
@@ -3884,10 +4032,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerYcbcrConversionCreateInfo<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn ycbcr_model(
             mut self,
             ycbcr_model: vk::SamplerYcbcrModelConversion,
@@ -3895,26 +4045,32 @@ pub(crate) mod items {
             self.ycbcr_model = ycbcr_model;
             self
         }
+        #[inline]
         pub fn ycbcr_range(mut self, ycbcr_range: vk::SamplerYcbcrRange) -> Self {
             self.ycbcr_range = ycbcr_range;
             self
         }
+        #[inline]
         pub fn components(mut self, components: vk::ComponentMapping) -> Self {
             self.components = components;
             self
         }
+        #[inline]
         pub fn x_chroma_offset(mut self, x_chroma_offset: vk::ChromaLocation) -> Self {
             self.x_chroma_offset = x_chroma_offset;
             self
         }
+        #[inline]
         pub fn y_chroma_offset(mut self, y_chroma_offset: vk::ChromaLocation) -> Self {
             self.y_chroma_offset = y_chroma_offset;
             self
         }
+        #[inline]
         pub fn chroma_filter(mut self, chroma_filter: vk::Filter) -> Self {
             self.chroma_filter = chroma_filter;
             self
         }
+        #[inline]
         pub fn force_explicit_reconstruction(
             mut self,
             force_explicit_reconstruction: bool,
@@ -3952,6 +4108,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindImagePlaneMemoryInfo<'a> {
+        #[inline]
         pub fn plane_aspect(mut self, plane_aspect: vk::ImageAspectFlagBits) -> Self {
             self.plane_aspect = plane_aspect;
             self
@@ -3986,6 +4143,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImagePlaneMemoryRequirementsInfo<'a> {
+        #[inline]
         pub fn plane_aspect(mut self, plane_aspect: vk::ImageAspectFlagBits) -> Self {
             self.plane_aspect = plane_aspect;
             self
@@ -4023,6 +4181,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSamplerYcbcrConversionFeatures<'a> {
+        #[inline]
         pub fn sampler_ycbcr_conversion(
             mut self,
             sampler_ycbcr_conversion: bool,
@@ -4061,6 +4220,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerYcbcrConversionImageFormatProperties<'a> {
+        #[inline]
         pub fn combined_image_sampler_descriptor_count(
             mut self,
             combined_image_sampler_descriptor_count: u32,
@@ -4097,6 +4257,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ProtectedSubmitInfo<'a> {
+        #[inline]
         pub fn protected_submit(mut self, protected_submit: bool) -> Self {
             self.protected_submit = protected_submit.into();
             self
@@ -4133,6 +4294,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceProtectedMemoryFeatures<'a> {
+        #[inline]
         pub fn protected_memory(mut self, protected_memory: bool) -> Self {
             self.protected_memory = protected_memory.into();
             self
@@ -4167,6 +4329,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceProtectedMemoryProperties<'a> {
+        #[inline]
         pub fn protected_no_fault(mut self, protected_no_fault: bool) -> Self {
             self.protected_no_fault = protected_no_fault.into();
             self
@@ -4203,14 +4366,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceQueueInfo2<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DeviceQueueCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn queue_family_index(mut self, queue_family_index: u32) -> Self {
             self.queue_family_index = queue_family_index;
             self
         }
+        #[inline]
         pub fn queue_index(mut self, queue_index: u32) -> Self {
             self.queue_index = queue_index;
             self
@@ -4247,10 +4413,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance3Properties<'a> {
+        #[inline]
         pub fn max_per_set_descriptors(mut self, max_per_set_descriptors: u32) -> Self {
             self.max_per_set_descriptors = max_per_set_descriptors;
             self
         }
+        #[inline]
         pub fn max_memory_allocation_size(
             mut self,
             max_memory_allocation_size: vk::DeviceSize,
@@ -4286,6 +4454,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorSetLayoutSupport<'a> {
+        #[inline]
         pub fn supported(mut self, supported: bool) -> Self {
             self.supported = supported.into();
             self
@@ -4323,6 +4492,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderDrawParametersFeatures<'a> {
+        #[inline]
         pub fn shader_draw_parameters(mut self, shader_draw_parameters: bool) -> Self {
             self.shader_draw_parameters = shader_draw_parameters.into();
             self

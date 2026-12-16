@@ -43,6 +43,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExternalMemoryImageCreateInfoNV<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlagsNV,
@@ -80,6 +81,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExportMemoryAllocateInfoNV<'a> {
+        #[inline]
         pub fn handle_types(
             mut self,
             handle_types: vk::ExternalMemoryHandleTypeFlagsNV,

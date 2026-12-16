@@ -45,6 +45,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyCommandTransformInfoQCOM<'a> {
+        #[inline]
         pub fn transform(mut self, transform: vk::SurfaceTransformFlagBitsKHR) -> Self {
             self.transform = transform;
             self

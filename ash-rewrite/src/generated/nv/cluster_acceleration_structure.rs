@@ -224,6 +224,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetClusterAccelerationStructureBuildSizesNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_cluster_acceleration_structure_build_sizes(
         &self,
         info: &vk::ClusterAccelerationStructureInputInfoNV<'_>,
@@ -238,6 +239,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildClusterAccelerationStructureIndirectNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_cluster_acceleration_structure_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -285,6 +287,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceClusterAccelerationStructureFeaturesNV<'a> {
+        #[inline]
         pub fn cluster_acceleration_structure(
             mut self,
             cluster_acceleration_structure: bool,
@@ -337,6 +340,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceClusterAccelerationStructurePropertiesNV<'a> {
+        #[inline]
         pub fn max_vertices_per_cluster(
             mut self,
             max_vertices_per_cluster: u32,
@@ -344,6 +348,7 @@ pub(crate) mod items {
             self.max_vertices_per_cluster = max_vertices_per_cluster;
             self
         }
+        #[inline]
         pub fn max_triangles_per_cluster(
             mut self,
             max_triangles_per_cluster: u32,
@@ -351,6 +356,7 @@ pub(crate) mod items {
             self.max_triangles_per_cluster = max_triangles_per_cluster;
             self
         }
+        #[inline]
         pub fn cluster_scratch_byte_alignment(
             mut self,
             cluster_scratch_byte_alignment: u32,
@@ -358,10 +364,12 @@ pub(crate) mod items {
             self.cluster_scratch_byte_alignment = cluster_scratch_byte_alignment;
             self
         }
+        #[inline]
         pub fn cluster_byte_alignment(mut self, cluster_byte_alignment: u32) -> Self {
             self.cluster_byte_alignment = cluster_byte_alignment;
             self
         }
+        #[inline]
         pub fn cluster_template_byte_alignment(
             mut self,
             cluster_template_byte_alignment: u32,
@@ -369,6 +377,7 @@ pub(crate) mod items {
             self.cluster_template_byte_alignment = cluster_template_byte_alignment;
             self
         }
+        #[inline]
         pub fn cluster_bottom_level_byte_alignment(
             mut self,
             cluster_bottom_level_byte_alignment: u32,
@@ -376,6 +385,7 @@ pub(crate) mod items {
             self.cluster_bottom_level_byte_alignment = cluster_bottom_level_byte_alignment;
             self
         }
+        #[inline]
         pub fn cluster_template_bounds_byte_alignment(
             mut self,
             cluster_template_bounds_byte_alignment: u32,
@@ -383,6 +393,7 @@ pub(crate) mod items {
             self.cluster_template_bounds_byte_alignment = cluster_template_bounds_byte_alignment;
             self
         }
+        #[inline]
         pub fn max_cluster_geometry_index(
             mut self,
             max_cluster_geometry_index: u32,
@@ -403,10 +414,12 @@ pub(crate) mod items {
     unsafe impl Send for StridedDeviceAddressNV {}
     unsafe impl Sync for StridedDeviceAddressNV {}
     impl StridedDeviceAddressNV {
+        #[inline]
         pub fn start_address(mut self, start_address: vk::DeviceAddress) -> Self {
             self.start_address = start_address;
             self
         }
+        #[inline]
         pub fn stride_in_bytes(mut self, stride_in_bytes: vk::DeviceSize) -> Self {
             self.stride_in_bytes = stride_in_bytes;
             self
@@ -442,6 +455,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingPipelineClusterAccelerationStructureCreateInfoNV<'a> {
+        #[inline]
         pub fn allow_cluster_acceleration_structure(
             mut self,
             allow_cluster_acceleration_structure: bool,
@@ -500,6 +514,7 @@ pub(crate) mod items {
     unsafe impl Send for ClusterAccelerationStructureMoveObjectsInfoNV {}
     unsafe impl Sync for ClusterAccelerationStructureMoveObjectsInfoNV {}
     impl ClusterAccelerationStructureMoveObjectsInfoNV {
+        #[inline]
         pub fn src_acceleration_structure(
             mut self,
             src_acceleration_structure: vk::DeviceAddress,
@@ -521,6 +536,7 @@ pub(crate) mod items {
     unsafe impl Send for ClusterAccelerationStructureBuildClustersBottomLevelInfoNV {}
     unsafe impl Sync for ClusterAccelerationStructureBuildClustersBottomLevelInfoNV {}
     impl ClusterAccelerationStructureBuildClustersBottomLevelInfoNV {
+        #[inline]
         pub fn cluster_references_count(
             mut self,
             cluster_references_count: u32,
@@ -528,6 +544,7 @@ pub(crate) mod items {
             self.cluster_references_count = cluster_references_count;
             self
         }
+        #[inline]
         pub fn cluster_references_stride(
             mut self,
             cluster_references_stride: u32,
@@ -535,6 +552,7 @@ pub(crate) mod items {
             self.cluster_references_stride = cluster_references_stride;
             self
         }
+        #[inline]
         pub fn cluster_references(
             mut self,
             cluster_references: vk::DeviceAddress,
@@ -554,6 +572,7 @@ pub(crate) mod items {
     unsafe impl Send for ClusterAccelerationStructureGetTemplateIndicesInfoNV {}
     unsafe impl Sync for ClusterAccelerationStructureGetTemplateIndicesInfoNV {}
     impl ClusterAccelerationStructureGetTemplateIndicesInfoNV {
+        #[inline]
         pub fn cluster_template_address(
             mut self,
             cluster_template_address: vk::DeviceAddress,
@@ -634,10 +653,12 @@ pub(crate) mod items {
         }
     }
     impl ClusterAccelerationStructureBuildTriangleClusterInfoNV {
+        #[inline]
         pub fn cluster_id(mut self, cluster_id: u32) -> Self {
             self.cluster_id = cluster_id;
             self
         }
+        #[inline]
         pub fn cluster_flags(
             mut self,
             cluster_flags: vk::ClusterAccelerationStructureClusterFlagsNV,
@@ -693,6 +714,7 @@ pub(crate) mod items {
         pub fn get_opacity_micromap_index_type(&self) -> u32 {
             (self.bitfield0 & 0xF0000000) >> 28u32
         }
+        #[inline]
         pub fn base_geometry_index_and_geometry_flags(
             mut self,
             base_geometry_index_and_geometry_flags: vk::ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
@@ -700,14 +722,17 @@ pub(crate) mod items {
             self.base_geometry_index_and_geometry_flags = base_geometry_index_and_geometry_flags;
             self
         }
+        #[inline]
         pub fn index_buffer_stride(mut self, index_buffer_stride: u16) -> Self {
             self.index_buffer_stride = index_buffer_stride;
             self
         }
+        #[inline]
         pub fn vertex_buffer_stride(mut self, vertex_buffer_stride: u16) -> Self {
             self.vertex_buffer_stride = vertex_buffer_stride;
             self
         }
+        #[inline]
         pub fn geometry_index_and_flags_buffer_stride(
             mut self,
             geometry_index_and_flags_buffer_stride: u16,
@@ -715,6 +740,7 @@ pub(crate) mod items {
             self.geometry_index_and_flags_buffer_stride = geometry_index_and_flags_buffer_stride;
             self
         }
+        #[inline]
         pub fn opacity_micromap_index_buffer_stride(
             mut self,
             opacity_micromap_index_buffer_stride: u16,
@@ -722,14 +748,17 @@ pub(crate) mod items {
             self.opacity_micromap_index_buffer_stride = opacity_micromap_index_buffer_stride;
             self
         }
+        #[inline]
         pub fn index_buffer(mut self, index_buffer: vk::DeviceAddress) -> Self {
             self.index_buffer = index_buffer;
             self
         }
+        #[inline]
         pub fn vertex_buffer(mut self, vertex_buffer: vk::DeviceAddress) -> Self {
             self.vertex_buffer = vertex_buffer;
             self
         }
+        #[inline]
         pub fn geometry_index_and_flags_buffer(
             mut self,
             geometry_index_and_flags_buffer: vk::DeviceAddress,
@@ -737,6 +766,7 @@ pub(crate) mod items {
             self.geometry_index_and_flags_buffer = geometry_index_and_flags_buffer;
             self
         }
+        #[inline]
         pub fn opacity_micromap_array(
             mut self,
             opacity_micromap_array: vk::DeviceAddress,
@@ -744,6 +774,7 @@ pub(crate) mod items {
             self.opacity_micromap_array = opacity_micromap_array;
             self
         }
+        #[inline]
         pub fn opacity_micromap_index_buffer(
             mut self,
             opacity_micromap_index_buffer: vk::DeviceAddress,
@@ -831,10 +862,12 @@ pub(crate) mod items {
         }
     }
     impl ClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV {
+        #[inline]
         pub fn cluster_id(mut self, cluster_id: u32) -> Self {
             self.cluster_id = cluster_id;
             self
         }
+        #[inline]
         pub fn cluster_flags(
             mut self,
             cluster_flags: vk::ClusterAccelerationStructureClusterFlagsNV,
@@ -890,6 +923,7 @@ pub(crate) mod items {
         pub fn get_opacity_micromap_index_type(&self) -> u32 {
             (self.bitfield0 & 0xF0000000) >> 28u32
         }
+        #[inline]
         pub fn base_geometry_index_and_geometry_flags(
             mut self,
             base_geometry_index_and_geometry_flags: vk::ClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV,
@@ -897,14 +931,17 @@ pub(crate) mod items {
             self.base_geometry_index_and_geometry_flags = base_geometry_index_and_geometry_flags;
             self
         }
+        #[inline]
         pub fn index_buffer_stride(mut self, index_buffer_stride: u16) -> Self {
             self.index_buffer_stride = index_buffer_stride;
             self
         }
+        #[inline]
         pub fn vertex_buffer_stride(mut self, vertex_buffer_stride: u16) -> Self {
             self.vertex_buffer_stride = vertex_buffer_stride;
             self
         }
+        #[inline]
         pub fn geometry_index_and_flags_buffer_stride(
             mut self,
             geometry_index_and_flags_buffer_stride: u16,
@@ -912,6 +949,7 @@ pub(crate) mod items {
             self.geometry_index_and_flags_buffer_stride = geometry_index_and_flags_buffer_stride;
             self
         }
+        #[inline]
         pub fn opacity_micromap_index_buffer_stride(
             mut self,
             opacity_micromap_index_buffer_stride: u16,
@@ -919,14 +957,17 @@ pub(crate) mod items {
             self.opacity_micromap_index_buffer_stride = opacity_micromap_index_buffer_stride;
             self
         }
+        #[inline]
         pub fn index_buffer(mut self, index_buffer: vk::DeviceAddress) -> Self {
             self.index_buffer = index_buffer;
             self
         }
+        #[inline]
         pub fn vertex_buffer(mut self, vertex_buffer: vk::DeviceAddress) -> Self {
             self.vertex_buffer = vertex_buffer;
             self
         }
+        #[inline]
         pub fn geometry_index_and_flags_buffer(
             mut self,
             geometry_index_and_flags_buffer: vk::DeviceAddress,
@@ -934,6 +975,7 @@ pub(crate) mod items {
             self.geometry_index_and_flags_buffer = geometry_index_and_flags_buffer;
             self
         }
+        #[inline]
         pub fn opacity_micromap_array(
             mut self,
             opacity_micromap_array: vk::DeviceAddress,
@@ -941,6 +983,7 @@ pub(crate) mod items {
             self.opacity_micromap_array = opacity_micromap_array;
             self
         }
+        #[inline]
         pub fn opacity_micromap_index_buffer(
             mut self,
             opacity_micromap_index_buffer: vk::DeviceAddress,
@@ -948,6 +991,7 @@ pub(crate) mod items {
             self.opacity_micromap_index_buffer = opacity_micromap_index_buffer;
             self
         }
+        #[inline]
         pub fn instantiation_bounding_box_limit(
             mut self,
             instantiation_bounding_box_limit: vk::DeviceAddress,
@@ -981,6 +1025,7 @@ pub(crate) mod items {
         }
     }
     impl ClusterAccelerationStructureInstantiateClusterInfoNV {
+        #[inline]
         pub fn cluster_id_offset(mut self, cluster_id_offset: u32) -> Self {
             self.cluster_id_offset = cluster_id_offset;
             self
@@ -993,6 +1038,7 @@ pub(crate) mod items {
         pub fn get_geometry_index_offset(&self) -> u32 {
             self.bitfield0 & 0x00FFFFFF
         }
+        #[inline]
         pub fn cluster_template_address(
             mut self,
             cluster_template_address: vk::DeviceAddress,
@@ -1000,6 +1046,7 @@ pub(crate) mod items {
             self.cluster_template_address = cluster_template_address;
             self
         }
+        #[inline]
         pub fn vertex_buffer(
             mut self,
             vertex_buffer: vk::StridedDeviceAddressNV,
@@ -1038,10 +1085,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ClusterAccelerationStructureClustersBottomLevelInputNV<'a> {
+        #[inline]
         pub fn max_total_cluster_count(mut self, max_total_cluster_count: u32) -> Self {
             self.max_total_cluster_count = max_total_cluster_count;
             self
         }
+        #[inline]
         pub fn max_cluster_count_per_acceleration_structure(
             mut self,
             max_cluster_count_per_acceleration_structure: u32,
@@ -1092,10 +1141,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ClusterAccelerationStructureTriangleClusterInputNV<'a> {
+        #[inline]
         pub fn vertex_format(mut self, vertex_format: vk::Format) -> Self {
             self.vertex_format = vertex_format;
             self
         }
+        #[inline]
         pub fn max_geometry_index_value(
             mut self,
             max_geometry_index_value: u32,
@@ -1103,6 +1154,7 @@ pub(crate) mod items {
             self.max_geometry_index_value = max_geometry_index_value;
             self
         }
+        #[inline]
         pub fn max_cluster_unique_geometry_count(
             mut self,
             max_cluster_unique_geometry_count: u32,
@@ -1110,6 +1162,7 @@ pub(crate) mod items {
             self.max_cluster_unique_geometry_count = max_cluster_unique_geometry_count;
             self
         }
+        #[inline]
         pub fn max_cluster_triangle_count(
             mut self,
             max_cluster_triangle_count: u32,
@@ -1117,6 +1170,7 @@ pub(crate) mod items {
             self.max_cluster_triangle_count = max_cluster_triangle_count;
             self
         }
+        #[inline]
         pub fn max_cluster_vertex_count(
             mut self,
             max_cluster_vertex_count: u32,
@@ -1124,6 +1178,7 @@ pub(crate) mod items {
             self.max_cluster_vertex_count = max_cluster_vertex_count;
             self
         }
+        #[inline]
         pub fn max_total_triangle_count(
             mut self,
             max_total_triangle_count: u32,
@@ -1131,10 +1186,12 @@ pub(crate) mod items {
             self.max_total_triangle_count = max_total_triangle_count;
             self
         }
+        #[inline]
         pub fn max_total_vertex_count(mut self, max_total_vertex_count: u32) -> Self {
             self.max_total_vertex_count = max_total_vertex_count;
             self
         }
+        #[inline]
         pub fn min_position_truncate_bit_count(
             mut self,
             min_position_truncate_bit_count: u32,
@@ -1175,14 +1232,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ClusterAccelerationStructureMoveObjectsInputNV<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::ClusterAccelerationStructureTypeNV) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn no_move_overlap(mut self, no_move_overlap: bool) -> Self {
             self.no_move_overlap = no_move_overlap.into();
             self
         }
+        #[inline]
         pub fn max_moved_bytes(mut self, max_moved_bytes: vk::DeviceSize) -> Self {
             self.max_moved_bytes = max_moved_bytes;
             self
@@ -1223,6 +1283,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ClusterAccelerationStructureInputInfoNV<'a> {
+        #[inline]
         pub fn max_acceleration_structure_count(
             mut self,
             max_acceleration_structure_count: u32,
@@ -1230,10 +1291,12 @@ pub(crate) mod items {
             self.max_acceleration_structure_count = max_acceleration_structure_count;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::BuildAccelerationStructureFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn op_type(
             mut self,
             op_type: vk::ClusterAccelerationStructureOpTypeNV,
@@ -1241,6 +1304,7 @@ pub(crate) mod items {
             self.op_type = op_type;
             self
         }
+        #[inline]
         pub fn op_mode(
             mut self,
             op_mode: vk::ClusterAccelerationStructureOpModeNV,
@@ -1248,6 +1312,7 @@ pub(crate) mod items {
             self.op_mode = op_mode;
             self
         }
+        #[inline]
         pub fn op_input(
             mut self,
             op_input: vk::ClusterAccelerationStructureOpInputNV<'a>,
@@ -1298,6 +1363,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ClusterAccelerationStructureCommandsInfoNV<'a> {
+        #[inline]
         pub fn input(
             mut self,
             input: vk::ClusterAccelerationStructureInputInfoNV<'a>,
@@ -1305,6 +1371,7 @@ pub(crate) mod items {
             self.input = input;
             self
         }
+        #[inline]
         pub fn dst_implicit_data(
             mut self,
             dst_implicit_data: vk::DeviceAddress,
@@ -1312,10 +1379,12 @@ pub(crate) mod items {
             self.dst_implicit_data = dst_implicit_data;
             self
         }
+        #[inline]
         pub fn scratch_data(mut self, scratch_data: vk::DeviceAddress) -> Self {
             self.scratch_data = scratch_data;
             self
         }
+        #[inline]
         pub fn dst_addresses_array(
             mut self,
             dst_addresses_array: vk::StridedDeviceAddressRegionKHR,
@@ -1323,6 +1392,7 @@ pub(crate) mod items {
             self.dst_addresses_array = dst_addresses_array;
             self
         }
+        #[inline]
         pub fn dst_sizes_array(
             mut self,
             dst_sizes_array: vk::StridedDeviceAddressRegionKHR,
@@ -1330,6 +1400,7 @@ pub(crate) mod items {
             self.dst_sizes_array = dst_sizes_array;
             self
         }
+        #[inline]
         pub fn src_infos_array(
             mut self,
             src_infos_array: vk::StridedDeviceAddressRegionKHR,
@@ -1337,10 +1408,12 @@ pub(crate) mod items {
             self.src_infos_array = src_infos_array;
             self
         }
+        #[inline]
         pub fn src_infos_count(mut self, src_infos_count: vk::DeviceAddress) -> Self {
             self.src_infos_count = src_infos_count;
             self
         }
+        #[inline]
         pub fn address_resolution_flags(
             mut self,
             address_resolution_flags: vk::ClusterAccelerationStructureAddressResolutionFlagsNV,

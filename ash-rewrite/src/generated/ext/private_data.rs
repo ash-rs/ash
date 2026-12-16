@@ -108,6 +108,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreatePrivateDataSlot.html) · Device Function
+    #[inline]
     pub unsafe fn create_private_data_slot(
         &self,
         create_info: &vk::PrivateDataSlotCreateInfo<'_>,
@@ -128,6 +129,7 @@ impl Device {
             .assume_init_on_success(private_data_slot)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyPrivateDataSlot.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_private_data_slot(
         &self,
         private_data_slot: vk::PrivateDataSlot,
@@ -145,6 +147,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetPrivateData.html) · Device Function
+    #[inline]
     pub unsafe fn set_private_data<T: Handle>(
         &self,
         object_handle: T,
@@ -163,6 +166,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPrivateData.html) · Device Function
+    #[inline]
     pub unsafe fn get_private_data<T: Handle>(
         &self,
         object_handle: T,

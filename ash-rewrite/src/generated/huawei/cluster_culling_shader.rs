@@ -112,6 +112,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawClusterHUAWEI.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_cluster(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -129,6 +130,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawClusterIndirectHUAWEI.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_draw_cluster_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -176,6 +178,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceClusterCullingShaderPropertiesHUAWEI<'a> {
+        #[inline]
         pub fn max_work_group_count(
             mut self,
             max_work_group_count: [u32; 3 as _],
@@ -183,6 +186,7 @@ pub(crate) mod items {
             self.max_work_group_count = max_work_group_count;
             self
         }
+        #[inline]
         pub fn max_work_group_size(
             mut self,
             max_work_group_size: [u32; 3 as _],
@@ -190,6 +194,7 @@ pub(crate) mod items {
             self.max_work_group_size = max_work_group_size;
             self
         }
+        #[inline]
         pub fn max_output_cluster_count(
             mut self,
             max_output_cluster_count: u32,
@@ -197,6 +202,7 @@ pub(crate) mod items {
             self.max_output_cluster_count = max_output_cluster_count;
             self
         }
+        #[inline]
         pub fn indirect_buffer_offset_alignment(
             mut self,
             indirect_buffer_offset_alignment: vk::DeviceSize,
@@ -239,10 +245,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceClusterCullingShaderFeaturesHUAWEI<'a> {
+        #[inline]
         pub fn clusterculling_shader(mut self, clusterculling_shader: bool) -> Self {
             self.clusterculling_shader = clusterculling_shader.into();
             self
         }
+        #[inline]
         pub fn multiview_cluster_culling_shader(
             mut self,
             multiview_cluster_culling_shader: bool,
@@ -282,6 +290,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI<'a> {
+        #[inline]
         pub fn cluster_shading_rate(mut self, cluster_shading_rate: bool) -> Self {
             self.cluster_shading_rate = cluster_shading_rate.into();
             self

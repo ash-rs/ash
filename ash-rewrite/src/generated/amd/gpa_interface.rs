@@ -297,6 +297,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateGpaSessionAMD.html) · Device Function
+    #[inline]
     pub unsafe fn create_gpa_session(
         &self,
         create_info: &vk::GpaSessionCreateInfoAMD<'_>,
@@ -317,6 +318,7 @@ impl Device {
             .assume_init_on_success(gpa_session)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyGpaSessionAMD.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_gpa_session(
         &self,
         gpa_session: vk::GpaSessionAMD,
@@ -334,6 +336,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetGpaDeviceClockModeAMD.html) · Device Function
+    #[inline]
     pub unsafe fn set_gpa_device_clock_mode(
         &self,
         info: &mut vk::GpaDeviceClockModeInfoAMD<'_>,
@@ -341,6 +344,7 @@ impl Device {
         (self.fp.set_gpa_device_clock_mode)(self.handle, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetGpaDeviceClockInfoAMD.html) · Device Function
+    #[inline]
     pub unsafe fn get_gpa_device_clock_info(
         &self,
         info: &mut vk::GpaDeviceGetClockInfoAMD<'_>,
@@ -348,6 +352,7 @@ impl Device {
         (self.fp.get_gpa_device_clock_info)(self.handle, info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginGpaSessionAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_gpa_session(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -356,6 +361,7 @@ impl Device {
         (self.fp.cmd_begin_gpa_session)(command_buffer, gpa_session).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndGpaSessionAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_gpa_session(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -364,6 +370,7 @@ impl Device {
         (self.fp.cmd_end_gpa_session)(command_buffer, gpa_session).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginGpaSampleAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_gpa_sample(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -382,6 +389,7 @@ impl Device {
             .assume_init_on_success(sample_id)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndGpaSampleAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_gpa_sample(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -391,6 +399,7 @@ impl Device {
         (self.fp.cmd_end_gpa_sample)(command_buffer, gpa_session, sample_id)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetGpaSessionStatusAMD.html) · Device Function
+    #[inline]
     pub unsafe fn get_gpa_session_status(
         &self,
         gpa_session: vk::GpaSessionAMD,
@@ -398,6 +407,7 @@ impl Device {
         (self.fp.get_gpa_session_status)(self.handle, gpa_session).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetGpaSessionResultsAMD.html) · Device Function
+    #[inline]
     pub unsafe fn get_gpa_session_results(
         &self,
         gpa_session: vk::GpaSessionAMD,
@@ -414,6 +424,7 @@ impl Device {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkResetGpaSessionAMD.html) · Device Function
+    #[inline]
     pub unsafe fn reset_gpa_session(
         &self,
         gpa_session: vk::GpaSessionAMD,
@@ -421,6 +432,7 @@ impl Device {
         (self.fp.reset_gpa_session)(self.handle, gpa_session).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyGpaSessionResultsAMD.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_gpa_session_results(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -448,22 +460,27 @@ pub(crate) mod items {
     unsafe impl Send for GpaPerfBlockPropertiesAMD {}
     unsafe impl Sync for GpaPerfBlockPropertiesAMD {}
     impl GpaPerfBlockPropertiesAMD {
+        #[inline]
         pub fn block_type(mut self, block_type: vk::GpaPerfBlockAMD) -> Self {
             self.block_type = block_type;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::GpaPerfBlockPropertiesFlagsAMD) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn instance_count(mut self, instance_count: u32) -> Self {
             self.instance_count = instance_count;
             self
         }
+        #[inline]
         pub fn max_event_id(mut self, max_event_id: u32) -> Self {
             self.max_event_id = max_event_id;
             self
         }
+        #[inline]
         pub fn max_global_only_counters(
             mut self,
             max_global_only_counters: u32,
@@ -471,6 +488,7 @@ pub(crate) mod items {
             self.max_global_only_counters = max_global_only_counters;
             self
         }
+        #[inline]
         pub fn max_global_shared_counters(
             mut self,
             max_global_shared_counters: u32,
@@ -478,6 +496,7 @@ pub(crate) mod items {
             self.max_global_shared_counters = max_global_shared_counters;
             self
         }
+        #[inline]
         pub fn max_streaming_counters(mut self, max_streaming_counters: u32) -> Self {
             self.max_streaming_counters = max_streaming_counters;
             self
@@ -520,18 +539,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGpaFeaturesAMD<'a> {
+        #[inline]
         pub fn perf_counters(mut self, perf_counters: bool) -> Self {
             self.perf_counters = perf_counters.into();
             self
         }
+        #[inline]
         pub fn streaming_perf_counters(mut self, streaming_perf_counters: bool) -> Self {
             self.streaming_perf_counters = streaming_perf_counters.into();
             self
         }
+        #[inline]
         pub fn sq_thread_tracing(mut self, sq_thread_tracing: bool) -> Self {
             self.sq_thread_tracing = sq_thread_tracing.into();
             self
         }
+        #[inline]
         pub fn clock_modes(mut self, clock_modes: bool) -> Self {
             self.clock_modes = clock_modes.into();
             self
@@ -574,10 +597,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGpaPropertiesAMD<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PhysicalDeviceGpaPropertiesFlagsAMD) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn max_sqtt_se_buffer_size(
             mut self,
             max_sqtt_se_buffer_size: vk::DeviceSize,
@@ -585,10 +610,12 @@ pub(crate) mod items {
             self.max_sqtt_se_buffer_size = max_sqtt_se_buffer_size;
             self
         }
+        #[inline]
         pub fn shader_engine_count(mut self, shader_engine_count: u32) -> Self {
             self.shader_engine_count = shader_engine_count;
             self
         }
+        #[inline]
         pub fn perf_blocks(
             mut self,
             perf_blocks: &'a mut [vk::GpaPerfBlockPropertiesAMD],
@@ -627,6 +654,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGpaProperties2AMD<'a> {
+        #[inline]
         pub fn revision_id(mut self, revision_id: u32) -> Self {
             self.revision_id = revision_id;
             self
@@ -645,14 +673,17 @@ pub(crate) mod items {
     unsafe impl Send for GpaPerfCounterAMD {}
     unsafe impl Sync for GpaPerfCounterAMD {}
     impl GpaPerfCounterAMD {
+        #[inline]
         pub fn block_type(mut self, block_type: vk::GpaPerfBlockAMD) -> Self {
             self.block_type = block_type;
             self
         }
+        #[inline]
         pub fn block_instance(mut self, block_instance: u32) -> Self {
             self.block_instance = block_instance;
             self
         }
+        #[inline]
         pub fn event_id(mut self, event_id: u32) -> Self {
             self.event_id = event_id;
             self
@@ -711,10 +742,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> GpaSampleBeginInfoAMD<'a> {
+        #[inline]
         pub fn sample_type(mut self, sample_type: vk::GpaSampleTypeAMD) -> Self {
             self.sample_type = sample_type;
             self
         }
+        #[inline]
         pub fn sample_internal_operations(
             mut self,
             sample_internal_operations: bool,
@@ -722,6 +755,7 @@ pub(crate) mod items {
             self.sample_internal_operations = sample_internal_operations.into();
             self
         }
+        #[inline]
         pub fn cache_flush_on_counter_collection(
             mut self,
             cache_flush_on_counter_collection: bool,
@@ -730,10 +764,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sq_shader_mask_enable(mut self, sq_shader_mask_enable: bool) -> Self {
             self.sq_shader_mask_enable = sq_shader_mask_enable.into();
             self
         }
+        #[inline]
         pub fn sq_shader_mask(
             mut self,
             sq_shader_mask: vk::GpaSqShaderStageFlagsAMD,
@@ -741,6 +777,7 @@ pub(crate) mod items {
             self.sq_shader_mask = sq_shader_mask;
             self
         }
+        #[inline]
         pub fn perf_counters(
             mut self,
             perf_counters: &'a [vk::GpaPerfCounterAMD],
@@ -749,6 +786,7 @@ pub(crate) mod items {
             self.p_perf_counters = perf_counters.as_ptr();
             self
         }
+        #[inline]
         pub fn streaming_perf_trace_sample_interval(
             mut self,
             streaming_perf_trace_sample_interval: u32,
@@ -756,6 +794,7 @@ pub(crate) mod items {
             self.streaming_perf_trace_sample_interval = streaming_perf_trace_sample_interval;
             self
         }
+        #[inline]
         pub fn perf_counter_device_memory_limit(
             mut self,
             perf_counter_device_memory_limit: vk::DeviceSize,
@@ -763,10 +802,12 @@ pub(crate) mod items {
             self.perf_counter_device_memory_limit = perf_counter_device_memory_limit;
             self
         }
+        #[inline]
         pub fn sq_thread_trace_enable(mut self, sq_thread_trace_enable: bool) -> Self {
             self.sq_thread_trace_enable = sq_thread_trace_enable.into();
             self
         }
+        #[inline]
         pub fn sq_thread_trace_suppress_instruction_tokens(
             mut self,
             sq_thread_trace_suppress_instruction_tokens: bool,
@@ -775,6 +816,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sq_thread_trace_device_memory_limit(
             mut self,
             sq_thread_trace_device_memory_limit: vk::DeviceSize,
@@ -782,6 +824,7 @@ pub(crate) mod items {
             self.sq_thread_trace_device_memory_limit = sq_thread_trace_device_memory_limit;
             self
         }
+        #[inline]
         pub fn timing_pre_sample(
             mut self,
             timing_pre_sample: vk::PipelineStageFlags,
@@ -789,6 +832,7 @@ pub(crate) mod items {
             self.timing_pre_sample = timing_pre_sample;
             self
         }
+        #[inline]
         pub fn timing_post_sample(
             mut self,
             timing_post_sample: vk::PipelineStageFlags,
@@ -828,10 +872,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> GpaDeviceClockModeInfoAMD<'a> {
+        #[inline]
         pub fn clock_mode(mut self, clock_mode: vk::GpaDeviceClockModeAMD) -> Self {
             self.clock_mode = clock_mode;
             self
         }
+        #[inline]
         pub fn memory_clock_ratio_to_peak(
             mut self,
             memory_clock_ratio_to_peak: ffi::c_float,
@@ -839,6 +885,7 @@ pub(crate) mod items {
             self.memory_clock_ratio_to_peak = memory_clock_ratio_to_peak;
             self
         }
+        #[inline]
         pub fn engine_clock_ratio_to_peak(
             mut self,
             engine_clock_ratio_to_peak: ffi::c_float,
@@ -880,6 +927,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GpaDeviceGetClockInfoAMD<'a> {
+        #[inline]
         pub fn memory_clock_ratio_to_peak(
             mut self,
             memory_clock_ratio_to_peak: ffi::c_float,
@@ -887,6 +935,7 @@ pub(crate) mod items {
             self.memory_clock_ratio_to_peak = memory_clock_ratio_to_peak;
             self
         }
+        #[inline]
         pub fn engine_clock_ratio_to_peak(
             mut self,
             engine_clock_ratio_to_peak: ffi::c_float,
@@ -894,10 +943,12 @@ pub(crate) mod items {
             self.engine_clock_ratio_to_peak = engine_clock_ratio_to_peak;
             self
         }
+        #[inline]
         pub fn memory_clock_frequency(mut self, memory_clock_frequency: u32) -> Self {
             self.memory_clock_frequency = memory_clock_frequency;
             self
         }
+        #[inline]
         pub fn engine_clock_frequency(mut self, engine_clock_frequency: u32) -> Self {
             self.engine_clock_frequency = engine_clock_frequency;
             self
@@ -930,6 +981,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GpaSessionCreateInfoAMD<'a> {
+        #[inline]
         pub fn secondary_copy_source(
             mut self,
             secondary_copy_source: vk::GpaSessionAMD,

@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDeviceMemoryReportFeaturesEXT<'a> {
+        #[inline]
         pub fn device_memory_report(mut self, device_memory_report: bool) -> Self {
             self.device_memory_report = device_memory_report.into();
             self
@@ -93,10 +94,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceDeviceMemoryReportCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DeviceMemoryReportFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pfn_user_callback(
             mut self,
             pfn_user_callback: vk::PFN_vkDeviceMemoryReportCallbackEXT,
@@ -104,6 +107,7 @@ pub(crate) mod items {
             self.pfn_user_callback = pfn_user_callback;
             self
         }
+        #[inline]
         pub fn user_data(mut self, user_data: *mut ffi::c_void) -> Self {
             self.p_user_data = user_data;
             self
@@ -148,27 +152,33 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceMemoryReportCallbackDataEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DeviceMemoryReportFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::DeviceMemoryReportEventTypeEXT) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn memory_object_id(mut self, memory_object_id: u64) -> Self {
             self.memory_object_id = memory_object_id;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn object_handle<T: Handle>(mut self, object_handle: T) -> Self {
             self.object_handle = object_handle.as_raw();
             self.object_type = T::TYPE;
             self
         }
+        #[inline]
         pub fn heap_index(mut self, heap_index: u32) -> Self {
             self.heap_index = heap_index;
             self

@@ -158,6 +158,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDebugReportCallbackEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn create_debug_report_callback(
         &self,
         create_info: &vk::DebugReportCallbackCreateInfoEXT<'_>,
@@ -178,6 +179,7 @@ impl Instance {
             .assume_init_on_success(callback)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDebugReportCallbackEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn destroy_debug_report_callback(
         &self,
         callback: vk::DebugReportCallbackEXT,
@@ -195,6 +197,7 @@ impl Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDebugReportMessageEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn debug_report_message(
         &self,
         flags: vk::DebugReportFlagsEXT,
@@ -254,10 +257,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugReportCallbackCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DebugReportFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pfn_callback(
             mut self,
             pfn_callback: vk::PFN_vkDebugReportCallbackEXT,
@@ -265,6 +270,7 @@ pub(crate) mod items {
             self.pfn_callback = pfn_callback;
             self
         }
+        #[inline]
         pub fn user_data(mut self, user_data: *mut ffi::c_void) -> Self {
             self.p_user_data = user_data;
             self

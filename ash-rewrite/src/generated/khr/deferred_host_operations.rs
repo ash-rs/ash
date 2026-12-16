@@ -121,6 +121,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDeferredOperationKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_deferred_operation(
         &self,
         allocator: Option<&vk::AllocationCallbacks<'_>>,
@@ -139,6 +140,7 @@ impl Device {
             .assume_init_on_success(deferred_operation)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDeferredOperationKHR.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_deferred_operation(
         &self,
         operation: vk::DeferredOperationKHR,
@@ -156,6 +158,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeferredOperationMaxConcurrencyKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_deferred_operation_max_concurrency(
         &self,
         operation: vk::DeferredOperationKHR,
@@ -163,6 +166,7 @@ impl Device {
         (self.fp.get_deferred_operation_max_concurrency)(self.handle, operation)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDeferredOperationResultKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_deferred_operation_result(
         &self,
         operation: vk::DeferredOperationKHR,
@@ -170,6 +174,7 @@ impl Device {
         (self.fp.get_deferred_operation_result)(self.handle, operation).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDeferredOperationJoinKHR.html) · Device Function
+    #[inline]
     pub unsafe fn deferred_operation_join(
         &self,
         operation: vk::DeferredOperationKHR,

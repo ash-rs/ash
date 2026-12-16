@@ -66,6 +66,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateStreamDescriptorSurfaceGGP.html) · Instance Function
+    #[inline]
     pub unsafe fn create_stream_descriptor_surface(
         &self,
         create_info: &vk::StreamDescriptorSurfaceCreateInfoGGP<'_>,
@@ -117,6 +118,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> StreamDescriptorSurfaceCreateInfoGGP<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::StreamDescriptorSurfaceCreateFlagsGGP,
@@ -124,6 +126,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn stream_descriptor(
             mut self,
             stream_descriptor: vk::GgpStreamDescriptor,

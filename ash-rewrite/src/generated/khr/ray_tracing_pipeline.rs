@@ -278,6 +278,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdTraceRaysKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_trace_rays(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -303,6 +304,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRayTracingShaderGroupHandlesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_ray_tracing_shader_group_handles(
         &self,
         pipeline: vk::Pipeline,
@@ -324,6 +326,7 @@ impl Device {
             .set_vec_len_on_success(data, data_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRayTracingCaptureReplayShaderGroupHandlesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_ray_tracing_capture_replay_shader_group_handles(
         &self,
         pipeline: vk::Pipeline,
@@ -345,6 +348,7 @@ impl Device {
             .set_vec_len_on_success(data, data_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRayTracingPipelinesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn create_ray_tracing_pipelines(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -374,6 +378,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdTraceRaysIndirectKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_trace_rays_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -395,6 +400,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRayTracingShaderGroupStackSizeKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_ray_tracing_shader_group_stack_size(
         &self,
         pipeline: vk::Pipeline,
@@ -411,6 +417,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRayTracingPipelineStackSizeKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_ray_tracing_pipeline_stack_size(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -463,26 +470,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingShaderGroupCreateInfoKHR<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::RayTracingShaderGroupTypeKHR) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn general_shader(mut self, general_shader: u32) -> Self {
             self.general_shader = general_shader;
             self
         }
+        #[inline]
         pub fn closest_hit_shader(mut self, closest_hit_shader: u32) -> Self {
             self.closest_hit_shader = closest_hit_shader;
             self
         }
+        #[inline]
         pub fn any_hit_shader(mut self, any_hit_shader: u32) -> Self {
             self.any_hit_shader = any_hit_shader;
             self
         }
+        #[inline]
         pub fn intersection_shader(mut self, intersection_shader: u32) -> Self {
             self.intersection_shader = intersection_shader;
             self
         }
+        #[inline]
         pub fn shader_group_capture_replay_handle(
             mut self,
             shader_group_capture_replay_handle: *const ffi::c_void,
@@ -542,10 +555,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingPipelineCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PipelineCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn stages(
             mut self,
             stages: &'a [vk::PipelineShaderStageCreateInfo<'a>],
@@ -554,6 +569,7 @@ pub(crate) mod items {
             self.p_stages = stages.as_ptr();
             self
         }
+        #[inline]
         pub fn groups(
             mut self,
             groups: &'a [vk::RayTracingShaderGroupCreateInfoKHR<'a>],
@@ -562,6 +578,7 @@ pub(crate) mod items {
             self.p_groups = groups.as_ptr();
             self
         }
+        #[inline]
         pub fn max_pipeline_ray_recursion_depth(
             mut self,
             max_pipeline_ray_recursion_depth: u32,
@@ -569,6 +586,7 @@ pub(crate) mod items {
             self.max_pipeline_ray_recursion_depth = max_pipeline_ray_recursion_depth;
             self
         }
+        #[inline]
         pub fn library_info(
             mut self,
             library_info: &'a vk::PipelineLibraryCreateInfoKHR<'a>,
@@ -576,6 +594,7 @@ pub(crate) mod items {
             self.p_library_info = library_info;
             self
         }
+        #[inline]
         pub fn library_interface(
             mut self,
             library_interface: &'a vk::RayTracingPipelineInterfaceCreateInfoKHR<'a>,
@@ -583,6 +602,7 @@ pub(crate) mod items {
             self.p_library_interface = library_interface;
             self
         }
+        #[inline]
         pub fn dynamic_state(
             mut self,
             dynamic_state: &'a vk::PipelineDynamicStateCreateInfo<'a>,
@@ -590,10 +610,12 @@ pub(crate) mod items {
             self.p_dynamic_state = dynamic_state;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn base_pipeline_handle(
             mut self,
             base_pipeline_handle: vk::Pipeline,
@@ -601,6 +623,7 @@ pub(crate) mod items {
             self.base_pipeline_handle = base_pipeline_handle;
             self
         }
+        #[inline]
         pub fn base_pipeline_index(mut self, base_pipeline_index: i32) -> Self {
             self.base_pipeline_index = base_pipeline_index;
             self
@@ -646,10 +669,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingPipelineFeaturesKHR<'a> {
+        #[inline]
         pub fn ray_tracing_pipeline(mut self, ray_tracing_pipeline: bool) -> Self {
             self.ray_tracing_pipeline = ray_tracing_pipeline.into();
             self
         }
+        #[inline]
         pub fn ray_tracing_pipeline_shader_group_handle_capture_replay(
             mut self,
             ray_tracing_pipeline_shader_group_handle_capture_replay: bool,
@@ -658,6 +683,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn ray_tracing_pipeline_shader_group_handle_capture_replay_mixed(
             mut self,
             ray_tracing_pipeline_shader_group_handle_capture_replay_mixed: bool,
@@ -666,6 +692,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn ray_tracing_pipeline_trace_rays_indirect(
             mut self,
             ray_tracing_pipeline_trace_rays_indirect: bool,
@@ -674,6 +701,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn ray_traversal_primitive_culling(
             mut self,
             ray_traversal_primitive_culling: bool,
@@ -727,6 +755,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingPipelinePropertiesKHR<'a> {
+        #[inline]
         pub fn shader_group_handle_size(
             mut self,
             shader_group_handle_size: u32,
@@ -734,14 +763,17 @@ pub(crate) mod items {
             self.shader_group_handle_size = shader_group_handle_size;
             self
         }
+        #[inline]
         pub fn max_ray_recursion_depth(mut self, max_ray_recursion_depth: u32) -> Self {
             self.max_ray_recursion_depth = max_ray_recursion_depth;
             self
         }
+        #[inline]
         pub fn max_shader_group_stride(mut self, max_shader_group_stride: u32) -> Self {
             self.max_shader_group_stride = max_shader_group_stride;
             self
         }
+        #[inline]
         pub fn shader_group_base_alignment(
             mut self,
             shader_group_base_alignment: u32,
@@ -749,6 +781,7 @@ pub(crate) mod items {
             self.shader_group_base_alignment = shader_group_base_alignment;
             self
         }
+        #[inline]
         pub fn shader_group_handle_capture_replay_size(
             mut self,
             shader_group_handle_capture_replay_size: u32,
@@ -756,6 +789,7 @@ pub(crate) mod items {
             self.shader_group_handle_capture_replay_size = shader_group_handle_capture_replay_size;
             self
         }
+        #[inline]
         pub fn max_ray_dispatch_invocation_count(
             mut self,
             max_ray_dispatch_invocation_count: u32,
@@ -763,6 +797,7 @@ pub(crate) mod items {
             self.max_ray_dispatch_invocation_count = max_ray_dispatch_invocation_count;
             self
         }
+        #[inline]
         pub fn shader_group_handle_alignment(
             mut self,
             shader_group_handle_alignment: u32,
@@ -770,6 +805,7 @@ pub(crate) mod items {
             self.shader_group_handle_alignment = shader_group_handle_alignment;
             self
         }
+        #[inline]
         pub fn max_ray_hit_attribute_size(
             mut self,
             max_ray_hit_attribute_size: u32,
@@ -791,14 +827,17 @@ pub(crate) mod items {
     unsafe impl Send for StridedDeviceAddressRegionKHR {}
     unsafe impl Sync for StridedDeviceAddressRegionKHR {}
     impl StridedDeviceAddressRegionKHR {
+        #[inline]
         pub fn device_address(mut self, device_address: vk::DeviceAddress) -> Self {
             self.device_address = device_address;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: vk::DeviceSize) -> Self {
             self.stride = stride;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
@@ -817,14 +856,17 @@ pub(crate) mod items {
     unsafe impl Send for TraceRaysIndirectCommandKHR {}
     unsafe impl Sync for TraceRaysIndirectCommandKHR {}
     impl TraceRaysIndirectCommandKHR {
+        #[inline]
         pub fn width(mut self, width: u32) -> Self {
             self.width = width;
             self
         }
+        #[inline]
         pub fn height(mut self, height: u32) -> Self {
             self.height = height;
             self
         }
+        #[inline]
         pub fn depth(mut self, depth: u32) -> Self {
             self.depth = depth;
             self
@@ -860,6 +902,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingPipelineInterfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn max_pipeline_ray_payload_size(
             mut self,
             max_pipeline_ray_payload_size: u32,
@@ -867,6 +910,7 @@ pub(crate) mod items {
             self.max_pipeline_ray_payload_size = max_pipeline_ray_payload_size;
             self
         }
+        #[inline]
         pub fn max_pipeline_ray_hit_attribute_size(
             mut self,
             max_pipeline_ray_hit_attribute_size: u32,

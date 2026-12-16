@@ -435,34 +435,42 @@ pub(crate) mod items {
         }
     }
     impl<'a> DecodeAV1PictureInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DecodeAV1PictureInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn frame_type(mut self, frame_type: vk::AV1FrameType) -> Self {
             self.frame_type = frame_type;
             self
         }
+        #[inline]
         pub fn current_frame_id(mut self, current_frame_id: u32) -> Self {
             self.current_frame_id = current_frame_id;
             self
         }
+        #[inline]
         pub fn order_hint(mut self, order_hint: u8) -> Self {
             self.order_hint = order_hint;
             self
         }
+        #[inline]
         pub fn primary_ref_frame(mut self, primary_ref_frame: u8) -> Self {
             self.primary_ref_frame = primary_ref_frame;
             self
         }
+        #[inline]
         pub fn refresh_frame_flags(mut self, refresh_frame_flags: u8) -> Self {
             self.refresh_frame_flags = refresh_frame_flags;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn interpolation_filter(
             mut self,
             interpolation_filter: vk::AV1InterpolationFilter,
@@ -470,18 +478,22 @@ pub(crate) mod items {
             self.interpolation_filter = interpolation_filter;
             self
         }
+        #[inline]
         pub fn tx_mode(mut self, tx_mode: vk::AV1TxMode) -> Self {
             self.tx_mode = tx_mode;
             self
         }
+        #[inline]
         pub fn delta_q_res(mut self, delta_q_res: u8) -> Self {
             self.delta_q_res = delta_q_res;
             self
         }
+        #[inline]
         pub fn delta_lf_res(mut self, delta_lf_res: u8) -> Self {
             self.delta_lf_res = delta_lf_res;
             self
         }
+        #[inline]
         pub fn skip_mode_frame(
             mut self,
             skip_mode_frame: [u8; vk::AV1_SKIP_MODE_FRAMES as _],
@@ -489,14 +501,17 @@ pub(crate) mod items {
             self.skip_mode_frame = skip_mode_frame;
             self
         }
+        #[inline]
         pub fn coded_denom(mut self, coded_denom: u8) -> Self {
             self.coded_denom = coded_denom;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: [u8; 3 as _]) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn order_hints(
             mut self,
             order_hints: [u8; vk::AV1_NUM_REF_FRAMES as _],
@@ -504,6 +519,7 @@ pub(crate) mod items {
             self.order_hints = order_hints;
             self
         }
+        #[inline]
         pub fn expected_frame_id(
             mut self,
             expected_frame_id: [u32; vk::AV1_NUM_REF_FRAMES as _],
@@ -511,26 +527,32 @@ pub(crate) mod items {
             self.expected_frame_id = expected_frame_id;
             self
         }
+        #[inline]
         pub fn tile_info(mut self, tile_info: &'a vk::AV1TileInfo<'a>) -> Self {
             self.p_tile_info = tile_info;
             self
         }
+        #[inline]
         pub fn quantization(mut self, quantization: &'a vk::AV1Quantization) -> Self {
             self.p_quantization = quantization;
             self
         }
+        #[inline]
         pub fn segmentation(mut self, segmentation: &'a vk::AV1Segmentation) -> Self {
             self.p_segmentation = segmentation;
             self
         }
+        #[inline]
         pub fn loop_filter(mut self, loop_filter: &'a vk::AV1LoopFilter) -> Self {
             self.p_loop_filter = loop_filter;
             self
         }
+        #[inline]
         pub fn cdef(mut self, cdef: &'a vk::AV1CDEF) -> Self {
             self.p_cdef = cdef;
             self
         }
+        #[inline]
         pub fn loop_restoration(
             mut self,
             loop_restoration: &'a vk::AV1LoopRestoration,
@@ -538,10 +560,12 @@ pub(crate) mod items {
             self.p_loop_restoration = loop_restoration;
             self
         }
+        #[inline]
         pub fn global_motion(mut self, global_motion: &'a vk::AV1GlobalMotion) -> Self {
             self.p_global_motion = global_motion;
             self
         }
+        #[inline]
         pub fn film_grain(mut self, film_grain: &'a vk::AV1FilmGrain) -> Self {
             self.p_film_grain = film_grain;
             self
@@ -617,22 +641,27 @@ pub(crate) mod items {
         }
     }
     impl DecodeAV1ReferenceInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::DecodeAV1ReferenceInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn frame_type(mut self, frame_type: u8) -> Self {
             self.frame_type = frame_type;
             self
         }
+        #[inline]
         pub fn ref_frame_sign_bias(mut self, ref_frame_sign_bias: u8) -> Self {
             self.ref_frame_sign_bias = ref_frame_sign_bias;
             self
         }
+        #[inline]
         pub fn order_hint(mut self, order_hint: u8) -> Self {
             self.order_hint = order_hint;
             self
         }
+        #[inline]
         pub fn saved_order_hints(
             mut self,
             saved_order_hints: [u8; vk::AV1_NUM_REF_FRAMES as _],

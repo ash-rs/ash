@@ -42,6 +42,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> TextureLODGatherFormatPropertiesAMD<'a> {
+        #[inline]
         pub fn supports_texture_gather_lod_bias_amd(
             mut self,
             supports_texture_gather_lod_bias_amd: bool,

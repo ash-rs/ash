@@ -138,6 +138,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDescriptorBufferOffsets2EXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
+    #[inline]
     pub unsafe fn cmd_set_descriptor_buffer_offsets2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -152,6 +153,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorBufferEmbeddedSamplers2EXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
+    #[inline]
     pub unsafe fn cmd_bind_descriptor_buffer_embedded_samplers2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -168,6 +170,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindDescriptorSets2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
+    #[inline]
     pub unsafe fn cmd_bind_descriptor_sets2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -177,6 +180,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushConstants2.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-descriptor-sets>
+    #[inline]
     pub unsafe fn cmd_push_constants2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -185,6 +189,7 @@ impl Device {
         (self.fp.cmd_push_constants2)(command_buffer, push_constants_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushDescriptorSet2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_push_descriptor_set2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -193,6 +198,7 @@ impl Device {
         (self.fp.cmd_push_descriptor_set2)(command_buffer, push_descriptor_set_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushDescriptorSetWithTemplate2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_push_descriptor_set_with_template2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -247,23 +253,28 @@ pub(crate) mod items {
         }
     }
     impl<'a> SetDescriptorBufferOffsetsInfoEXT<'a> {
+        #[inline]
         pub fn stage_flags(mut self, stage_flags: vk::ShaderStageFlags) -> Self {
             self.stage_flags = stage_flags;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn first_set(mut self, first_set: u32) -> Self {
             self.first_set = first_set;
             self
         }
+        #[inline]
         pub fn buffer_indices(mut self, buffer_indices: &'a [u32]) -> Self {
             self.set_count = buffer_indices.len() as _;
             self.p_buffer_indices = buffer_indices.as_ptr();
             self
         }
+        #[inline]
         pub fn offsets(mut self, offsets: &'a [vk::DeviceSize]) -> Self {
             self.set_count = offsets.len() as _;
             self.p_offsets = offsets.as_ptr();
@@ -302,14 +313,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindDescriptorBufferEmbeddedSamplersInfoEXT<'a> {
+        #[inline]
         pub fn stage_flags(mut self, stage_flags: vk::ShaderStageFlags) -> Self {
             self.stage_flags = stage_flags;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn set(mut self, set: u32) -> Self {
             self.set = set;
             self

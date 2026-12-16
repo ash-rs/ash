@@ -139,6 +139,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetLatencySleepModeLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn set_latency_sleep_mode_legacy(
         &self,
         low_latency_mode: bool,
@@ -155,6 +156,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkLatencySleepLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn latency_sleep_legacy(
         &self,
         signal_semaphore: vk::Semaphore,
@@ -163,14 +165,17 @@ impl Device {
         (self.fp.latency_sleep_legacy)(self.handle, signal_semaphore, value)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetLatencyMarkerLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn set_latency_marker_legacy(&self, frame_id: u64, marker: u32) {
         (self.fp.set_latency_marker_legacy)(self.handle, frame_id, marker)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetLatencyTimingsLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_latency_timings_legacy(&self, timings: *mut ffi::c_void) {
         (self.fp.get_latency_timings_legacy)(self.handle, timings)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueNotifyOutOfBandLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn queue_notify_out_of_band_legacy(
         &self,
         queue: vk::Queue,
@@ -179,12 +184,14 @@ impl Device {
         (self.fp.queue_notify_out_of_band_legacy)(queue, queue_type)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSleepStatusLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_sleep_status_legacy(&self) -> bool {
         let mut low_latency_mode = MaybeUninit::uninit();
         (self.fp.get_sleep_status_legacy)(self.handle, low_latency_mode.as_mut_ptr());
         low_latency_mode.assume_init() > 0
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkShutdownLatencyDeviceLegacyNV.html) · Device Function
+    #[inline]
     pub unsafe fn shutdown_latency_device_legacy(&self) {
         (self.fp.shutdown_latency_device_legacy)(self.handle)
     }
@@ -220,6 +227,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueryLowLatencySupportNV<'a> {
+        #[inline]
         pub fn queried_low_latency_data(
             mut self,
             queried_low_latency_data: *mut ffi::c_void,

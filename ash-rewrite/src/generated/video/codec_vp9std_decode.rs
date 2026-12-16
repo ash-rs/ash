@@ -168,34 +168,42 @@ pub(crate) mod items {
         }
     }
     impl<'a> DecodeVP9PictureInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DecodeVP9PictureInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn profile(mut self, profile: vk::VP9Profile) -> Self {
             self.profile = profile;
             self
         }
+        #[inline]
         pub fn frame_type(mut self, frame_type: vk::VP9FrameType) -> Self {
             self.frame_type = frame_type;
             self
         }
+        #[inline]
         pub fn frame_context_idx(mut self, frame_context_idx: u8) -> Self {
             self.frame_context_idx = frame_context_idx;
             self
         }
+        #[inline]
         pub fn reset_frame_context(mut self, reset_frame_context: u8) -> Self {
             self.reset_frame_context = reset_frame_context;
             self
         }
+        #[inline]
         pub fn refresh_frame_flags(mut self, refresh_frame_flags: u8) -> Self {
             self.refresh_frame_flags = refresh_frame_flags;
             self
         }
+        #[inline]
         pub fn ref_frame_sign_bias_mask(mut self, ref_frame_sign_bias_mask: u8) -> Self {
             self.ref_frame_sign_bias_mask = ref_frame_sign_bias_mask;
             self
         }
+        #[inline]
         pub fn interpolation_filter(
             mut self,
             interpolation_filter: vk::VP9InterpolationFilter,
@@ -203,42 +211,52 @@ pub(crate) mod items {
             self.interpolation_filter = interpolation_filter;
             self
         }
+        #[inline]
         pub fn base_q_idx(mut self, base_q_idx: u8) -> Self {
             self.base_q_idx = base_q_idx;
             self
         }
+        #[inline]
         pub fn delta_q_y_dc(mut self, delta_q_y_dc: i8) -> Self {
             self.delta_q_y_dc = delta_q_y_dc;
             self
         }
+        #[inline]
         pub fn delta_q_uv_dc(mut self, delta_q_uv_dc: i8) -> Self {
             self.delta_q_uv_dc = delta_q_uv_dc;
             self
         }
+        #[inline]
         pub fn delta_q_uv_ac(mut self, delta_q_uv_ac: i8) -> Self {
             self.delta_q_uv_ac = delta_q_uv_ac;
             self
         }
+        #[inline]
         pub fn tile_cols_log2(mut self, tile_cols_log2: u8) -> Self {
             self.tile_cols_log2 = tile_cols_log2;
             self
         }
+        #[inline]
         pub fn tile_rows_log2(mut self, tile_rows_log2: u8) -> Self {
             self.tile_rows_log2 = tile_rows_log2;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u16; 3 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn color_config(mut self, color_config: &'a vk::VP9ColorConfig) -> Self {
             self.p_color_config = color_config;
             self
         }
+        #[inline]
         pub fn loop_filter(mut self, loop_filter: &'a vk::VP9LoopFilter) -> Self {
             self.p_loop_filter = loop_filter;
             self
         }
+        #[inline]
         pub fn segmentation(mut self, segmentation: &'a vk::VP9Segmentation) -> Self {
             self.p_segmentation = segmentation;
             self

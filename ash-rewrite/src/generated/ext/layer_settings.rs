@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> LayerSettingsCreateInfoEXT<'a> {
+        #[inline]
         pub fn settings(mut self, settings: &'a [vk::LayerSettingEXT<'a>]) -> Self {
             self.setting_count = settings.len() as _;
             self.p_settings = settings.as_ptr();
@@ -89,10 +90,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> LayerSettingEXT<'a> {
+        #[inline]
         pub fn layer_name(mut self, layer_name: &'a CStr) -> Self {
             self.p_layer_name = layer_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn layer_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_layer_name.is_null() {
                 None
@@ -100,10 +103,12 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_layer_name))
             }
         }
+        #[inline]
         pub fn setting_name(mut self, setting_name: &'a CStr) -> Self {
             self.p_setting_name = setting_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn setting_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_setting_name.is_null() {
                 None
@@ -111,6 +116,7 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_setting_name))
             }
         }
+        #[inline]
         pub fn ty(mut self, ty: vk::LayerSettingTypeEXT) -> Self {
             self.ty = ty;
             self
@@ -132,6 +138,7 @@ pub(crate) mod items {
         ///     .values(&actions);
         /// assert_eq!(setting.value_count, 2);
         /// ```
+        #[inline]
         pub fn values<T: LayerSettingValue>(mut self, values: &'a [T]) -> Self {
             self.value_count = values.len() as _;
             self.p_values = values.as_ptr().cast();

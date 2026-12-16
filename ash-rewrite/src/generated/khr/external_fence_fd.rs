@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetFenceFdKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_fence_fd(
         &self,
         get_fd_info: &vk::FenceGetFdInfoKHR<'_>,
@@ -82,6 +83,7 @@ impl Device {
             .assume_init_on_success(fd)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkImportFenceFdKHR.html) · Device Function
+    #[inline]
     pub unsafe fn import_fence_fd(
         &self,
         import_fence_fd_info: &vk::ImportFenceFdInfoKHR<'_>,
@@ -124,14 +126,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportFenceFdInfoKHR<'a> {
+        #[inline]
         pub fn fence(mut self, fence: vk::Fence) -> Self {
             self.fence = fence;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::FenceImportFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalFenceHandleTypeFlagBits,
@@ -139,6 +144,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn fd(mut self, fd: ffi::c_int) -> Self {
             self.fd = fd;
             self
@@ -173,10 +179,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> FenceGetFdInfoKHR<'a> {
+        #[inline]
         pub fn fence(mut self, fence: vk::Fence) -> Self {
             self.fence = fence;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalFenceHandleTypeFlagBits,

@@ -185,10 +185,12 @@ pub(crate) mod items {
     unsafe impl Send for H265ProfileTierLevel {}
     unsafe impl Sync for H265ProfileTierLevel {}
     impl H265ProfileTierLevel {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265ProfileTierLevelFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn general_profile_idc(
             mut self,
             general_profile_idc: vk::H265ProfileIdc,
@@ -196,6 +198,7 @@ pub(crate) mod items {
             self.general_profile_idc = general_profile_idc;
             self
         }
+        #[inline]
         pub fn general_level_idc(mut self, general_level_idc: vk::H265LevelIdc) -> Self {
             self.general_level_idc = general_level_idc;
             self
@@ -223,6 +226,7 @@ pub(crate) mod items {
         }
     }
     impl H265DecPicBufMgr {
+        #[inline]
         pub fn max_latency_increase_plus1(
             mut self,
             max_latency_increase_plus1: [u32; vk::H265_SUBLAYERS_LIST_SIZE as _],
@@ -230,6 +234,7 @@ pub(crate) mod items {
             self.max_latency_increase_plus1 = max_latency_increase_plus1;
             self
         }
+        #[inline]
         pub fn max_dec_pic_buffering_minus1(
             mut self,
             max_dec_pic_buffering_minus1: [u8; vk::H265_SUBLAYERS_LIST_SIZE as _],
@@ -237,6 +242,7 @@ pub(crate) mod items {
             self.max_dec_pic_buffering_minus1 = max_dec_pic_buffering_minus1;
             self
         }
+        #[inline]
         pub fn max_num_reorder_pics(
             mut self,
             max_num_reorder_pics: [u8; vk::H265_SUBLAYERS_LIST_SIZE as _],
@@ -271,6 +277,7 @@ pub(crate) mod items {
         }
     }
     impl H265SubLayerHrdParameters {
+        #[inline]
         pub fn bit_rate_value_minus1(
             mut self,
             bit_rate_value_minus1: [u32; vk::H265_CPB_CNT_LIST_SIZE as _],
@@ -278,6 +285,7 @@ pub(crate) mod items {
             self.bit_rate_value_minus1 = bit_rate_value_minus1;
             self
         }
+        #[inline]
         pub fn cpb_size_value_minus1(
             mut self,
             cpb_size_value_minus1: [u32; vk::H265_CPB_CNT_LIST_SIZE as _],
@@ -285,6 +293,7 @@ pub(crate) mod items {
             self.cpb_size_value_minus1 = cpb_size_value_minus1;
             self
         }
+        #[inline]
         pub fn cpb_size_du_value_minus1(
             mut self,
             cpb_size_du_value_minus1: [u32; vk::H265_CPB_CNT_LIST_SIZE as _],
@@ -292,6 +301,7 @@ pub(crate) mod items {
             self.cpb_size_du_value_minus1 = cpb_size_du_value_minus1;
             self
         }
+        #[inline]
         pub fn bit_rate_du_value_minus1(
             mut self,
             bit_rate_du_value_minus1: [u32; vk::H265_CPB_CNT_LIST_SIZE as _],
@@ -299,6 +309,7 @@ pub(crate) mod items {
             self.bit_rate_du_value_minus1 = bit_rate_du_value_minus1;
             self
         }
+        #[inline]
         pub fn cbr_flag(mut self, cbr_flag: u32) -> Self {
             self.cbr_flag = cbr_flag;
             self
@@ -480,14 +491,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> H265HrdParameters<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265HrdFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn tick_divisor_minus2(mut self, tick_divisor_minus2: u8) -> Self {
             self.tick_divisor_minus2 = tick_divisor_minus2;
             self
         }
+        #[inline]
         pub fn du_cpb_removal_delay_increment_length_minus1(
             mut self,
             du_cpb_removal_delay_increment_length_minus1: u8,
@@ -495,6 +509,7 @@ pub(crate) mod items {
             self.du_cpb_removal_delay_increment_length_minus1 = du_cpb_removal_delay_increment_length_minus1;
             self
         }
+        #[inline]
         pub fn dpb_output_delay_du_length_minus1(
             mut self,
             dpb_output_delay_du_length_minus1: u8,
@@ -502,18 +517,22 @@ pub(crate) mod items {
             self.dpb_output_delay_du_length_minus1 = dpb_output_delay_du_length_minus1;
             self
         }
+        #[inline]
         pub fn bit_rate_scale(mut self, bit_rate_scale: u8) -> Self {
             self.bit_rate_scale = bit_rate_scale;
             self
         }
+        #[inline]
         pub fn cpb_size_scale(mut self, cpb_size_scale: u8) -> Self {
             self.cpb_size_scale = cpb_size_scale;
             self
         }
+        #[inline]
         pub fn cpb_size_du_scale(mut self, cpb_size_du_scale: u8) -> Self {
             self.cpb_size_du_scale = cpb_size_du_scale;
             self
         }
+        #[inline]
         pub fn initial_cpb_removal_delay_length_minus1(
             mut self,
             initial_cpb_removal_delay_length_minus1: u8,
@@ -521,6 +540,7 @@ pub(crate) mod items {
             self.initial_cpb_removal_delay_length_minus1 = initial_cpb_removal_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn au_cpb_removal_delay_length_minus1(
             mut self,
             au_cpb_removal_delay_length_minus1: u8,
@@ -528,6 +548,7 @@ pub(crate) mod items {
             self.au_cpb_removal_delay_length_minus1 = au_cpb_removal_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn dpb_output_delay_length_minus1(
             mut self,
             dpb_output_delay_length_minus1: u8,
@@ -535,6 +556,7 @@ pub(crate) mod items {
             self.dpb_output_delay_length_minus1 = dpb_output_delay_length_minus1;
             self
         }
+        #[inline]
         pub fn cpb_cnt_minus1(
             mut self,
             cpb_cnt_minus1: [u8; vk::H265_SUBLAYERS_LIST_SIZE as _],
@@ -542,6 +564,7 @@ pub(crate) mod items {
             self.cpb_cnt_minus1 = cpb_cnt_minus1;
             self
         }
+        #[inline]
         pub fn elemental_duration_in_tc_minus1(
             mut self,
             elemental_duration_in_tc_minus1: [u16; vk::H265_SUBLAYERS_LIST_SIZE as _],
@@ -549,10 +572,12 @@ pub(crate) mod items {
             self.elemental_duration_in_tc_minus1 = elemental_duration_in_tc_minus1;
             self
         }
+        #[inline]
         pub fn reserved(mut self, reserved: [u16; 3 as _]) -> Self {
             self.reserved = reserved;
             self
         }
+        #[inline]
         pub fn sub_layer_hrd_parameters_nal(
             mut self,
             sub_layer_hrd_parameters_nal: *const vk::H265SubLayerHrdParameters,
@@ -560,6 +585,7 @@ pub(crate) mod items {
             self.p_sub_layer_hrd_parameters_nal = sub_layer_hrd_parameters_nal;
             self
         }
+        #[inline]
         pub fn sub_layer_hrd_parameters_vcl(
             mut self,
             sub_layer_hrd_parameters_vcl: *const vk::H265SubLayerHrdParameters,
@@ -695,10 +721,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> H265VideoParameterSet<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265VpsFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn vps_video_parameter_set_id(
             mut self,
             vps_video_parameter_set_id: u8,
@@ -706,6 +734,7 @@ pub(crate) mod items {
             self.vps_video_parameter_set_id = vps_video_parameter_set_id;
             self
         }
+        #[inline]
         pub fn vps_max_sub_layers_minus1(
             mut self,
             vps_max_sub_layers_minus1: u8,
@@ -713,22 +742,27 @@ pub(crate) mod items {
             self.vps_max_sub_layers_minus1 = vps_max_sub_layers_minus1;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u8) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn vps_num_units_in_tick(mut self, vps_num_units_in_tick: u32) -> Self {
             self.vps_num_units_in_tick = vps_num_units_in_tick;
             self
         }
+        #[inline]
         pub fn vps_time_scale(mut self, vps_time_scale: u32) -> Self {
             self.vps_time_scale = vps_time_scale;
             self
         }
+        #[inline]
         pub fn vps_num_ticks_poc_diff_one_minus1(
             mut self,
             vps_num_ticks_poc_diff_one_minus1: u32,
@@ -736,10 +770,12 @@ pub(crate) mod items {
             self.vps_num_ticks_poc_diff_one_minus1 = vps_num_ticks_poc_diff_one_minus1;
             self
         }
+        #[inline]
         pub fn reserved3(mut self, reserved3: u32) -> Self {
             self.reserved3 = reserved3;
             self
         }
+        #[inline]
         pub fn dec_pic_buf_mgr(
             mut self,
             dec_pic_buf_mgr: &'a vk::H265DecPicBufMgr,
@@ -747,6 +783,7 @@ pub(crate) mod items {
             self.p_dec_pic_buf_mgr = dec_pic_buf_mgr;
             self
         }
+        #[inline]
         pub fn hrd_parameters(
             mut self,
             hrd_parameters: &'a vk::H265HrdParameters<'a>,
@@ -754,6 +791,7 @@ pub(crate) mod items {
             self.p_hrd_parameters = hrd_parameters;
             self
         }
+        #[inline]
         pub fn profile_tier_level(
             mut self,
             profile_tier_level: &'a vk::H265ProfileTierLevel,
@@ -794,6 +832,7 @@ pub(crate) mod items {
         }
     }
     impl H265ScalingLists {
+        #[inline]
         pub fn scaling_list4x4(
             mut self,
             scaling_list4x4: [[u8; vk::H265_SCALING_LIST_4X4_NUM_ELEMENTS
@@ -802,6 +841,7 @@ pub(crate) mod items {
             self.scaling_list4x4 = scaling_list4x4;
             self
         }
+        #[inline]
         pub fn scaling_list8x8(
             mut self,
             scaling_list8x8: [[u8; vk::H265_SCALING_LIST_8X8_NUM_ELEMENTS
@@ -810,6 +850,7 @@ pub(crate) mod items {
             self.scaling_list8x8 = scaling_list8x8;
             self
         }
+        #[inline]
         pub fn scaling_list16x16(
             mut self,
             scaling_list16x16: [[u8; vk::H265_SCALING_LIST_16X16_NUM_ELEMENTS
@@ -818,6 +859,7 @@ pub(crate) mod items {
             self.scaling_list16x16 = scaling_list16x16;
             self
         }
+        #[inline]
         pub fn scaling_list32x32(
             mut self,
             scaling_list32x32: [[u8; vk::H265_SCALING_LIST_32X32_NUM_ELEMENTS
@@ -826,6 +868,7 @@ pub(crate) mod items {
             self.scaling_list32x32 = scaling_list32x32;
             self
         }
+        #[inline]
         pub fn scaling_list_dc_coef16x16(
             mut self,
             scaling_list_dc_coef16x16: [u8; vk::H265_SCALING_LIST_16X16_NUM_LISTS as _],
@@ -833,6 +876,7 @@ pub(crate) mod items {
             self.scaling_list_dc_coef16x16 = scaling_list_dc_coef16x16;
             self
         }
+        #[inline]
         pub fn scaling_list_dc_coef32x32(
             mut self,
             scaling_list_dc_coef32x32: [u8; vk::H265_SCALING_LIST_32X32_NUM_LISTS as _],
@@ -929,26 +973,32 @@ pub(crate) mod items {
         }
     }
     impl H265ShortTermRefPicSet {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265ShortTermRefPicSetFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn delta_idx_minus1(mut self, delta_idx_minus1: u32) -> Self {
             self.delta_idx_minus1 = delta_idx_minus1;
             self
         }
+        #[inline]
         pub fn use_delta_flag(mut self, use_delta_flag: u16) -> Self {
             self.use_delta_flag = use_delta_flag;
             self
         }
+        #[inline]
         pub fn abs_delta_rps_minus1(mut self, abs_delta_rps_minus1: u16) -> Self {
             self.abs_delta_rps_minus1 = abs_delta_rps_minus1;
             self
         }
+        #[inline]
         pub fn used_by_curr_pic_flag(mut self, used_by_curr_pic_flag: u16) -> Self {
             self.used_by_curr_pic_flag = used_by_curr_pic_flag;
             self
         }
+        #[inline]
         pub fn used_by_curr_pic_s0_flag(
             mut self,
             used_by_curr_pic_s0_flag: u16,
@@ -956,6 +1006,7 @@ pub(crate) mod items {
             self.used_by_curr_pic_s0_flag = used_by_curr_pic_s0_flag;
             self
         }
+        #[inline]
         pub fn used_by_curr_pic_s1_flag(
             mut self,
             used_by_curr_pic_s1_flag: u16,
@@ -963,26 +1014,32 @@ pub(crate) mod items {
             self.used_by_curr_pic_s1_flag = used_by_curr_pic_s1_flag;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u16) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u8) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn reserved3(mut self, reserved3: u8) -> Self {
             self.reserved3 = reserved3;
             self
         }
+        #[inline]
         pub fn num_negative_pics(mut self, num_negative_pics: u8) -> Self {
             self.num_negative_pics = num_negative_pics;
             self
         }
+        #[inline]
         pub fn num_positive_pics(mut self, num_positive_pics: u8) -> Self {
             self.num_positive_pics = num_positive_pics;
             self
         }
+        #[inline]
         pub fn delta_poc_s0_minus1(
             mut self,
             delta_poc_s0_minus1: [u16; vk::H265_MAX_DPB_SIZE as _],
@@ -990,6 +1047,7 @@ pub(crate) mod items {
             self.delta_poc_s0_minus1 = delta_poc_s0_minus1;
             self
         }
+        #[inline]
         pub fn delta_poc_s1_minus1(
             mut self,
             delta_poc_s1_minus1: [u16; vk::H265_MAX_DPB_SIZE as _],
@@ -1018,6 +1076,7 @@ pub(crate) mod items {
         }
     }
     impl H265LongTermRefPicsSps {
+        #[inline]
         pub fn used_by_curr_pic_lt_sps_flag(
             mut self,
             used_by_curr_pic_lt_sps_flag: u32,
@@ -1025,6 +1084,7 @@ pub(crate) mod items {
             self.used_by_curr_pic_lt_sps_flag = used_by_curr_pic_lt_sps_flag;
             self
         }
+        #[inline]
         pub fn lt_ref_pic_poc_lsb_sps(
             mut self,
             lt_ref_pic_poc_lsb_sps: [u32; vk::H265_MAX_LONG_TERM_REF_PICS_SPS as _],
@@ -1408,10 +1468,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> H265SequenceParameterSetVui<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265SpsVuiFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn aspect_ratio_idc(
             mut self,
             aspect_ratio_idc: vk::H265AspectRatioIdc,
@@ -1419,30 +1481,37 @@ pub(crate) mod items {
             self.aspect_ratio_idc = aspect_ratio_idc;
             self
         }
+        #[inline]
         pub fn sar_width(mut self, sar_width: u16) -> Self {
             self.sar_width = sar_width;
             self
         }
+        #[inline]
         pub fn sar_height(mut self, sar_height: u16) -> Self {
             self.sar_height = sar_height;
             self
         }
+        #[inline]
         pub fn video_format(mut self, video_format: u8) -> Self {
             self.video_format = video_format;
             self
         }
+        #[inline]
         pub fn colour_primaries(mut self, colour_primaries: u8) -> Self {
             self.colour_primaries = colour_primaries;
             self
         }
+        #[inline]
         pub fn transfer_characteristics(mut self, transfer_characteristics: u8) -> Self {
             self.transfer_characteristics = transfer_characteristics;
             self
         }
+        #[inline]
         pub fn matrix_coeffs(mut self, matrix_coeffs: u8) -> Self {
             self.matrix_coeffs = matrix_coeffs;
             self
         }
+        #[inline]
         pub fn chroma_sample_loc_type_top_field(
             mut self,
             chroma_sample_loc_type_top_field: u8,
@@ -1450,6 +1519,7 @@ pub(crate) mod items {
             self.chroma_sample_loc_type_top_field = chroma_sample_loc_type_top_field;
             self
         }
+        #[inline]
         pub fn chroma_sample_loc_type_bottom_field(
             mut self,
             chroma_sample_loc_type_bottom_field: u8,
@@ -1457,14 +1527,17 @@ pub(crate) mod items {
             self.chroma_sample_loc_type_bottom_field = chroma_sample_loc_type_bottom_field;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u8) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn def_disp_win_left_offset(
             mut self,
             def_disp_win_left_offset: u16,
@@ -1472,6 +1545,7 @@ pub(crate) mod items {
             self.def_disp_win_left_offset = def_disp_win_left_offset;
             self
         }
+        #[inline]
         pub fn def_disp_win_right_offset(
             mut self,
             def_disp_win_right_offset: u16,
@@ -1479,10 +1553,12 @@ pub(crate) mod items {
             self.def_disp_win_right_offset = def_disp_win_right_offset;
             self
         }
+        #[inline]
         pub fn def_disp_win_top_offset(mut self, def_disp_win_top_offset: u16) -> Self {
             self.def_disp_win_top_offset = def_disp_win_top_offset;
             self
         }
+        #[inline]
         pub fn def_disp_win_bottom_offset(
             mut self,
             def_disp_win_bottom_offset: u16,
@@ -1490,14 +1566,17 @@ pub(crate) mod items {
             self.def_disp_win_bottom_offset = def_disp_win_bottom_offset;
             self
         }
+        #[inline]
         pub fn vui_num_units_in_tick(mut self, vui_num_units_in_tick: u32) -> Self {
             self.vui_num_units_in_tick = vui_num_units_in_tick;
             self
         }
+        #[inline]
         pub fn vui_time_scale(mut self, vui_time_scale: u32) -> Self {
             self.vui_time_scale = vui_time_scale;
             self
         }
+        #[inline]
         pub fn vui_num_ticks_poc_diff_one_minus1(
             mut self,
             vui_num_ticks_poc_diff_one_minus1: u32,
@@ -1505,6 +1584,7 @@ pub(crate) mod items {
             self.vui_num_ticks_poc_diff_one_minus1 = vui_num_ticks_poc_diff_one_minus1;
             self
         }
+        #[inline]
         pub fn min_spatial_segmentation_idc(
             mut self,
             min_spatial_segmentation_idc: u16,
@@ -1512,14 +1592,17 @@ pub(crate) mod items {
             self.min_spatial_segmentation_idc = min_spatial_segmentation_idc;
             self
         }
+        #[inline]
         pub fn reserved3(mut self, reserved3: u16) -> Self {
             self.reserved3 = reserved3;
             self
         }
+        #[inline]
         pub fn max_bytes_per_pic_denom(mut self, max_bytes_per_pic_denom: u8) -> Self {
             self.max_bytes_per_pic_denom = max_bytes_per_pic_denom;
             self
         }
+        #[inline]
         pub fn max_bits_per_min_cu_denom(
             mut self,
             max_bits_per_min_cu_denom: u8,
@@ -1527,6 +1610,7 @@ pub(crate) mod items {
             self.max_bits_per_min_cu_denom = max_bits_per_min_cu_denom;
             self
         }
+        #[inline]
         pub fn log2_max_mv_length_horizontal(
             mut self,
             log2_max_mv_length_horizontal: u8,
@@ -1534,6 +1618,7 @@ pub(crate) mod items {
             self.log2_max_mv_length_horizontal = log2_max_mv_length_horizontal;
             self
         }
+        #[inline]
         pub fn log2_max_mv_length_vertical(
             mut self,
             log2_max_mv_length_vertical: u8,
@@ -1541,6 +1626,7 @@ pub(crate) mod items {
             self.log2_max_mv_length_vertical = log2_max_mv_length_vertical;
             self
         }
+        #[inline]
         pub fn hrd_parameters(
             mut self,
             hrd_parameters: &'a vk::H265HrdParameters<'a>,
@@ -1568,6 +1654,7 @@ pub(crate) mod items {
         }
     }
     impl H265PredictorPaletteEntries {
+        #[inline]
         pub fn predictor_palette_entries(
             mut self,
             predictor_palette_entries: [[u16; vk::H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE
@@ -2164,10 +2251,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> H265SequenceParameterSet<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265SpsFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn chroma_format_idc(
             mut self,
             chroma_format_idc: vk::H265ChromaFormatIdc,
@@ -2175,6 +2264,7 @@ pub(crate) mod items {
             self.chroma_format_idc = chroma_format_idc;
             self
         }
+        #[inline]
         pub fn pic_width_in_luma_samples(
             mut self,
             pic_width_in_luma_samples: u32,
@@ -2182,6 +2272,7 @@ pub(crate) mod items {
             self.pic_width_in_luma_samples = pic_width_in_luma_samples;
             self
         }
+        #[inline]
         pub fn pic_height_in_luma_samples(
             mut self,
             pic_height_in_luma_samples: u32,
@@ -2189,6 +2280,7 @@ pub(crate) mod items {
             self.pic_height_in_luma_samples = pic_height_in_luma_samples;
             self
         }
+        #[inline]
         pub fn sps_video_parameter_set_id(
             mut self,
             sps_video_parameter_set_id: u8,
@@ -2196,6 +2288,7 @@ pub(crate) mod items {
             self.sps_video_parameter_set_id = sps_video_parameter_set_id;
             self
         }
+        #[inline]
         pub fn sps_max_sub_layers_minus1(
             mut self,
             sps_max_sub_layers_minus1: u8,
@@ -2203,18 +2296,22 @@ pub(crate) mod items {
             self.sps_max_sub_layers_minus1 = sps_max_sub_layers_minus1;
             self
         }
+        #[inline]
         pub fn sps_seq_parameter_set_id(mut self, sps_seq_parameter_set_id: u8) -> Self {
             self.sps_seq_parameter_set_id = sps_seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn bit_depth_luma_minus8(mut self, bit_depth_luma_minus8: u8) -> Self {
             self.bit_depth_luma_minus8 = bit_depth_luma_minus8;
             self
         }
+        #[inline]
         pub fn bit_depth_chroma_minus8(mut self, bit_depth_chroma_minus8: u8) -> Self {
             self.bit_depth_chroma_minus8 = bit_depth_chroma_minus8;
             self
         }
+        #[inline]
         pub fn log2_max_pic_order_cnt_lsb_minus4(
             mut self,
             log2_max_pic_order_cnt_lsb_minus4: u8,
@@ -2222,6 +2319,7 @@ pub(crate) mod items {
             self.log2_max_pic_order_cnt_lsb_minus4 = log2_max_pic_order_cnt_lsb_minus4;
             self
         }
+        #[inline]
         pub fn log2_min_luma_coding_block_size_minus3(
             mut self,
             log2_min_luma_coding_block_size_minus3: u8,
@@ -2229,6 +2327,7 @@ pub(crate) mod items {
             self.log2_min_luma_coding_block_size_minus3 = log2_min_luma_coding_block_size_minus3;
             self
         }
+        #[inline]
         pub fn log2_diff_max_min_luma_coding_block_size(
             mut self,
             log2_diff_max_min_luma_coding_block_size: u8,
@@ -2236,6 +2335,7 @@ pub(crate) mod items {
             self.log2_diff_max_min_luma_coding_block_size = log2_diff_max_min_luma_coding_block_size;
             self
         }
+        #[inline]
         pub fn log2_min_luma_transform_block_size_minus2(
             mut self,
             log2_min_luma_transform_block_size_minus2: u8,
@@ -2243,6 +2343,7 @@ pub(crate) mod items {
             self.log2_min_luma_transform_block_size_minus2 = log2_min_luma_transform_block_size_minus2;
             self
         }
+        #[inline]
         pub fn log2_diff_max_min_luma_transform_block_size(
             mut self,
             log2_diff_max_min_luma_transform_block_size: u8,
@@ -2250,6 +2351,7 @@ pub(crate) mod items {
             self.log2_diff_max_min_luma_transform_block_size = log2_diff_max_min_luma_transform_block_size;
             self
         }
+        #[inline]
         pub fn max_transform_hierarchy_depth_inter(
             mut self,
             max_transform_hierarchy_depth_inter: u8,
@@ -2257,6 +2359,7 @@ pub(crate) mod items {
             self.max_transform_hierarchy_depth_inter = max_transform_hierarchy_depth_inter;
             self
         }
+        #[inline]
         pub fn max_transform_hierarchy_depth_intra(
             mut self,
             max_transform_hierarchy_depth_intra: u8,
@@ -2264,6 +2367,7 @@ pub(crate) mod items {
             self.max_transform_hierarchy_depth_intra = max_transform_hierarchy_depth_intra;
             self
         }
+        #[inline]
         pub fn num_long_term_ref_pics_sps(
             mut self,
             num_long_term_ref_pics_sps: u8,
@@ -2271,6 +2375,7 @@ pub(crate) mod items {
             self.num_long_term_ref_pics_sps = num_long_term_ref_pics_sps;
             self
         }
+        #[inline]
         pub fn pcm_sample_bit_depth_luma_minus1(
             mut self,
             pcm_sample_bit_depth_luma_minus1: u8,
@@ -2278,6 +2383,7 @@ pub(crate) mod items {
             self.pcm_sample_bit_depth_luma_minus1 = pcm_sample_bit_depth_luma_minus1;
             self
         }
+        #[inline]
         pub fn pcm_sample_bit_depth_chroma_minus1(
             mut self,
             pcm_sample_bit_depth_chroma_minus1: u8,
@@ -2285,6 +2391,7 @@ pub(crate) mod items {
             self.pcm_sample_bit_depth_chroma_minus1 = pcm_sample_bit_depth_chroma_minus1;
             self
         }
+        #[inline]
         pub fn log2_min_pcm_luma_coding_block_size_minus3(
             mut self,
             log2_min_pcm_luma_coding_block_size_minus3: u8,
@@ -2292,6 +2399,7 @@ pub(crate) mod items {
             self.log2_min_pcm_luma_coding_block_size_minus3 = log2_min_pcm_luma_coding_block_size_minus3;
             self
         }
+        #[inline]
         pub fn log2_diff_max_min_pcm_luma_coding_block_size(
             mut self,
             log2_diff_max_min_pcm_luma_coding_block_size: u8,
@@ -2299,18 +2407,22 @@ pub(crate) mod items {
             self.log2_diff_max_min_pcm_luma_coding_block_size = log2_diff_max_min_pcm_luma_coding_block_size;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u8) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn palette_max_size(mut self, palette_max_size: u8) -> Self {
             self.palette_max_size = palette_max_size;
             self
         }
+        #[inline]
         pub fn delta_palette_max_predictor_size(
             mut self,
             delta_palette_max_predictor_size: u8,
@@ -2318,6 +2430,7 @@ pub(crate) mod items {
             self.delta_palette_max_predictor_size = delta_palette_max_predictor_size;
             self
         }
+        #[inline]
         pub fn motion_vector_resolution_control_idc(
             mut self,
             motion_vector_resolution_control_idc: u8,
@@ -2325,6 +2438,7 @@ pub(crate) mod items {
             self.motion_vector_resolution_control_idc = motion_vector_resolution_control_idc;
             self
         }
+        #[inline]
         pub fn sps_num_palette_predictor_initializers_minus1(
             mut self,
             sps_num_palette_predictor_initializers_minus1: u8,
@@ -2332,22 +2446,27 @@ pub(crate) mod items {
             self.sps_num_palette_predictor_initializers_minus1 = sps_num_palette_predictor_initializers_minus1;
             self
         }
+        #[inline]
         pub fn conf_win_left_offset(mut self, conf_win_left_offset: u32) -> Self {
             self.conf_win_left_offset = conf_win_left_offset;
             self
         }
+        #[inline]
         pub fn conf_win_right_offset(mut self, conf_win_right_offset: u32) -> Self {
             self.conf_win_right_offset = conf_win_right_offset;
             self
         }
+        #[inline]
         pub fn conf_win_top_offset(mut self, conf_win_top_offset: u32) -> Self {
             self.conf_win_top_offset = conf_win_top_offset;
             self
         }
+        #[inline]
         pub fn conf_win_bottom_offset(mut self, conf_win_bottom_offset: u32) -> Self {
             self.conf_win_bottom_offset = conf_win_bottom_offset;
             self
         }
+        #[inline]
         pub fn profile_tier_level(
             mut self,
             profile_tier_level: &'a vk::H265ProfileTierLevel,
@@ -2355,6 +2474,7 @@ pub(crate) mod items {
             self.p_profile_tier_level = profile_tier_level;
             self
         }
+        #[inline]
         pub fn dec_pic_buf_mgr(
             mut self,
             dec_pic_buf_mgr: &'a vk::H265DecPicBufMgr,
@@ -2362,10 +2482,12 @@ pub(crate) mod items {
             self.p_dec_pic_buf_mgr = dec_pic_buf_mgr;
             self
         }
+        #[inline]
         pub fn scaling_lists(mut self, scaling_lists: &'a vk::H265ScalingLists) -> Self {
             self.p_scaling_lists = scaling_lists;
             self
         }
+        #[inline]
         pub fn short_term_ref_pic_set(
             mut self,
             short_term_ref_pic_set: &'a [vk::H265ShortTermRefPicSet],
@@ -2374,6 +2496,7 @@ pub(crate) mod items {
             self.p_short_term_ref_pic_set = short_term_ref_pic_set.as_ptr();
             self
         }
+        #[inline]
         pub fn long_term_ref_pics_sps(
             mut self,
             long_term_ref_pics_sps: &'a vk::H265LongTermRefPicsSps,
@@ -2381,6 +2504,7 @@ pub(crate) mod items {
             self.p_long_term_ref_pics_sps = long_term_ref_pics_sps;
             self
         }
+        #[inline]
         pub fn sequence_parameter_set_vui(
             mut self,
             sequence_parameter_set_vui: &'a vk::H265SequenceParameterSetVui<'a>,
@@ -2388,6 +2512,7 @@ pub(crate) mod items {
             self.p_sequence_parameter_set_vui = sequence_parameter_set_vui;
             self
         }
+        #[inline]
         pub fn predictor_palette_entries(
             mut self,
             predictor_palette_entries: &'a vk::H265PredictorPaletteEntries,
@@ -2974,18 +3099,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> H265PictureParameterSet<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::H265PpsFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pps_pic_parameter_set_id(mut self, pps_pic_parameter_set_id: u8) -> Self {
             self.pps_pic_parameter_set_id = pps_pic_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pps_seq_parameter_set_id(mut self, pps_seq_parameter_set_id: u8) -> Self {
             self.pps_seq_parameter_set_id = pps_seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn sps_video_parameter_set_id(
             mut self,
             sps_video_parameter_set_id: u8,
@@ -2993,6 +3122,7 @@ pub(crate) mod items {
             self.sps_video_parameter_set_id = sps_video_parameter_set_id;
             self
         }
+        #[inline]
         pub fn num_extra_slice_header_bits(
             mut self,
             num_extra_slice_header_bits: u8,
@@ -3000,6 +3130,7 @@ pub(crate) mod items {
             self.num_extra_slice_header_bits = num_extra_slice_header_bits;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l0_default_active_minus1(
             mut self,
             num_ref_idx_l0_default_active_minus1: u8,
@@ -3007,6 +3138,7 @@ pub(crate) mod items {
             self.num_ref_idx_l0_default_active_minus1 = num_ref_idx_l0_default_active_minus1;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l1_default_active_minus1(
             mut self,
             num_ref_idx_l1_default_active_minus1: u8,
@@ -3014,30 +3146,37 @@ pub(crate) mod items {
             self.num_ref_idx_l1_default_active_minus1 = num_ref_idx_l1_default_active_minus1;
             self
         }
+        #[inline]
         pub fn init_qp_minus26(mut self, init_qp_minus26: i8) -> Self {
             self.init_qp_minus26 = init_qp_minus26;
             self
         }
+        #[inline]
         pub fn diff_cu_qp_delta_depth(mut self, diff_cu_qp_delta_depth: u8) -> Self {
             self.diff_cu_qp_delta_depth = diff_cu_qp_delta_depth;
             self
         }
+        #[inline]
         pub fn pps_cb_qp_offset(mut self, pps_cb_qp_offset: i8) -> Self {
             self.pps_cb_qp_offset = pps_cb_qp_offset;
             self
         }
+        #[inline]
         pub fn pps_cr_qp_offset(mut self, pps_cr_qp_offset: i8) -> Self {
             self.pps_cr_qp_offset = pps_cr_qp_offset;
             self
         }
+        #[inline]
         pub fn pps_beta_offset_div2(mut self, pps_beta_offset_div2: i8) -> Self {
             self.pps_beta_offset_div2 = pps_beta_offset_div2;
             self
         }
+        #[inline]
         pub fn pps_tc_offset_div2(mut self, pps_tc_offset_div2: i8) -> Self {
             self.pps_tc_offset_div2 = pps_tc_offset_div2;
             self
         }
+        #[inline]
         pub fn log2_parallel_merge_level_minus2(
             mut self,
             log2_parallel_merge_level_minus2: u8,
@@ -3045,6 +3184,7 @@ pub(crate) mod items {
             self.log2_parallel_merge_level_minus2 = log2_parallel_merge_level_minus2;
             self
         }
+        #[inline]
         pub fn log2_max_transform_skip_block_size_minus2(
             mut self,
             log2_max_transform_skip_block_size_minus2: u8,
@@ -3052,6 +3192,7 @@ pub(crate) mod items {
             self.log2_max_transform_skip_block_size_minus2 = log2_max_transform_skip_block_size_minus2;
             self
         }
+        #[inline]
         pub fn diff_cu_chroma_qp_offset_depth(
             mut self,
             diff_cu_chroma_qp_offset_depth: u8,
@@ -3059,6 +3200,7 @@ pub(crate) mod items {
             self.diff_cu_chroma_qp_offset_depth = diff_cu_chroma_qp_offset_depth;
             self
         }
+        #[inline]
         pub fn chroma_qp_offset_list_len_minus1(
             mut self,
             chroma_qp_offset_list_len_minus1: u8,
@@ -3066,6 +3208,7 @@ pub(crate) mod items {
             self.chroma_qp_offset_list_len_minus1 = chroma_qp_offset_list_len_minus1;
             self
         }
+        #[inline]
         pub fn cb_qp_offset_list(
             mut self,
             cb_qp_offset_list: [i8; vk::H265_CHROMA_QP_OFFSET_LIST_SIZE as _],
@@ -3073,6 +3216,7 @@ pub(crate) mod items {
             self.cb_qp_offset_list = cb_qp_offset_list;
             self
         }
+        #[inline]
         pub fn cr_qp_offset_list(
             mut self,
             cr_qp_offset_list: [i8; vk::H265_CHROMA_QP_OFFSET_LIST_SIZE as _],
@@ -3080,6 +3224,7 @@ pub(crate) mod items {
             self.cr_qp_offset_list = cr_qp_offset_list;
             self
         }
+        #[inline]
         pub fn log2_sao_offset_scale_luma(
             mut self,
             log2_sao_offset_scale_luma: u8,
@@ -3087,6 +3232,7 @@ pub(crate) mod items {
             self.log2_sao_offset_scale_luma = log2_sao_offset_scale_luma;
             self
         }
+        #[inline]
         pub fn log2_sao_offset_scale_chroma(
             mut self,
             log2_sao_offset_scale_chroma: u8,
@@ -3094,6 +3240,7 @@ pub(crate) mod items {
             self.log2_sao_offset_scale_chroma = log2_sao_offset_scale_chroma;
             self
         }
+        #[inline]
         pub fn pps_act_y_qp_offset_plus5(
             mut self,
             pps_act_y_qp_offset_plus5: i8,
@@ -3101,6 +3248,7 @@ pub(crate) mod items {
             self.pps_act_y_qp_offset_plus5 = pps_act_y_qp_offset_plus5;
             self
         }
+        #[inline]
         pub fn pps_act_cb_qp_offset_plus5(
             mut self,
             pps_act_cb_qp_offset_plus5: i8,
@@ -3108,6 +3256,7 @@ pub(crate) mod items {
             self.pps_act_cb_qp_offset_plus5 = pps_act_cb_qp_offset_plus5;
             self
         }
+        #[inline]
         pub fn pps_act_cr_qp_offset_plus3(
             mut self,
             pps_act_cr_qp_offset_plus3: i8,
@@ -3115,6 +3264,7 @@ pub(crate) mod items {
             self.pps_act_cr_qp_offset_plus3 = pps_act_cr_qp_offset_plus3;
             self
         }
+        #[inline]
         pub fn pps_num_palette_predictor_initializers(
             mut self,
             pps_num_palette_predictor_initializers: u8,
@@ -3122,6 +3272,7 @@ pub(crate) mod items {
             self.pps_num_palette_predictor_initializers = pps_num_palette_predictor_initializers;
             self
         }
+        #[inline]
         pub fn luma_bit_depth_entry_minus8(
             mut self,
             luma_bit_depth_entry_minus8: u8,
@@ -3129,6 +3280,7 @@ pub(crate) mod items {
             self.luma_bit_depth_entry_minus8 = luma_bit_depth_entry_minus8;
             self
         }
+        #[inline]
         pub fn chroma_bit_depth_entry_minus8(
             mut self,
             chroma_bit_depth_entry_minus8: u8,
@@ -3136,22 +3288,27 @@ pub(crate) mod items {
             self.chroma_bit_depth_entry_minus8 = chroma_bit_depth_entry_minus8;
             self
         }
+        #[inline]
         pub fn num_tile_columns_minus1(mut self, num_tile_columns_minus1: u8) -> Self {
             self.num_tile_columns_minus1 = num_tile_columns_minus1;
             self
         }
+        #[inline]
         pub fn num_tile_rows_minus1(mut self, num_tile_rows_minus1: u8) -> Self {
             self.num_tile_rows_minus1 = num_tile_rows_minus1;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn reserved2(mut self, reserved2: u8) -> Self {
             self.reserved2 = reserved2;
             self
         }
+        #[inline]
         pub fn column_width_minus1(
             mut self,
             column_width_minus1: [u16; vk::H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE
@@ -3160,6 +3317,7 @@ pub(crate) mod items {
             self.column_width_minus1 = column_width_minus1;
             self
         }
+        #[inline]
         pub fn row_height_minus1(
             mut self,
             row_height_minus1: [u16; vk::H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE as _],
@@ -3167,14 +3325,17 @@ pub(crate) mod items {
             self.row_height_minus1 = row_height_minus1;
             self
         }
+        #[inline]
         pub fn reserved3(mut self, reserved3: u32) -> Self {
             self.reserved3 = reserved3;
             self
         }
+        #[inline]
         pub fn scaling_lists(mut self, scaling_lists: &'a vk::H265ScalingLists) -> Self {
             self.p_scaling_lists = scaling_lists;
             self
         }
+        #[inline]
         pub fn predictor_palette_entries(
             mut self,
             predictor_palette_entries: &'a vk::H265PredictorPaletteEntries,

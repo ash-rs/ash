@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClampRangeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clamp_range(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -125,6 +126,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDepthClampControlFeaturesEXT<'a> {
+        #[inline]
         pub fn depth_clamp_control(mut self, depth_clamp_control: bool) -> Self {
             self.depth_clamp_control = depth_clamp_control.into();
             self
@@ -162,6 +164,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportDepthClampControlCreateInfoEXT<'a> {
+        #[inline]
         pub fn depth_clamp_mode(
             mut self,
             depth_clamp_mode: vk::DepthClampModeEXT,
@@ -169,6 +172,7 @@ pub(crate) mod items {
             self.depth_clamp_mode = depth_clamp_mode;
             self
         }
+        #[inline]
         pub fn depth_clamp_range(
             mut self,
             depth_clamp_range: &'a vk::DepthClampRangeEXT,
@@ -189,10 +193,12 @@ pub(crate) mod items {
     unsafe impl Send for DepthClampRangeEXT {}
     unsafe impl Sync for DepthClampRangeEXT {}
     impl DepthClampRangeEXT {
+        #[inline]
         pub fn min_depth_clamp(mut self, min_depth_clamp: ffi::c_float) -> Self {
             self.min_depth_clamp = min_depth_clamp;
             self
         }
+        #[inline]
         pub fn max_depth_clamp(mut self, max_depth_clamp: ffi::c_float) -> Self {
             self.max_depth_clamp = max_depth_clamp;
             self

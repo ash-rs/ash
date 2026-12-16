@@ -112,10 +112,12 @@ pub(crate) mod items {
         }
     }
     impl DecodeH265PictureInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::DecodeH265PictureInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn sps_video_parameter_set_id(
             mut self,
             sps_video_parameter_set_id: u8,
@@ -123,14 +125,17 @@ pub(crate) mod items {
             self.sps_video_parameter_set_id = sps_video_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pps_seq_parameter_set_id(mut self, pps_seq_parameter_set_id: u8) -> Self {
             self.pps_seq_parameter_set_id = pps_seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pps_pic_parameter_set_id(mut self, pps_pic_parameter_set_id: u8) -> Self {
             self.pps_pic_parameter_set_id = pps_pic_parameter_set_id;
             self
         }
+        #[inline]
         pub fn num_delta_pocs_of_ref_rps_idx(
             mut self,
             num_delta_pocs_of_ref_rps_idx: u8,
@@ -138,10 +143,12 @@ pub(crate) mod items {
             self.num_delta_pocs_of_ref_rps_idx = num_delta_pocs_of_ref_rps_idx;
             self
         }
+        #[inline]
         pub fn pic_order_cnt_val(mut self, pic_order_cnt_val: i32) -> Self {
             self.pic_order_cnt_val = pic_order_cnt_val;
             self
         }
+        #[inline]
         pub fn num_bits_for_st_ref_pic_set_in_slice(
             mut self,
             num_bits_for_st_ref_pic_set_in_slice: u16,
@@ -149,10 +156,12 @@ pub(crate) mod items {
             self.num_bits_for_st_ref_pic_set_in_slice = num_bits_for_st_ref_pic_set_in_slice;
             self
         }
+        #[inline]
         pub fn reserved(mut self, reserved: u16) -> Self {
             self.reserved = reserved;
             self
         }
+        #[inline]
         pub fn ref_pic_set_st_curr_before(
             mut self,
             ref_pic_set_st_curr_before: [u8; vk::DECODE_H265_REF_PIC_SET_LIST_SIZE as _],
@@ -160,6 +169,7 @@ pub(crate) mod items {
             self.ref_pic_set_st_curr_before = ref_pic_set_st_curr_before;
             self
         }
+        #[inline]
         pub fn ref_pic_set_st_curr_after(
             mut self,
             ref_pic_set_st_curr_after: [u8; vk::DECODE_H265_REF_PIC_SET_LIST_SIZE as _],
@@ -167,6 +177,7 @@ pub(crate) mod items {
             self.ref_pic_set_st_curr_after = ref_pic_set_st_curr_after;
             self
         }
+        #[inline]
         pub fn ref_pic_set_lt_curr(
             mut self,
             ref_pic_set_lt_curr: [u8; vk::DECODE_H265_REF_PIC_SET_LIST_SIZE as _],
@@ -231,10 +242,12 @@ pub(crate) mod items {
     unsafe impl Send for DecodeH265ReferenceInfo {}
     unsafe impl Sync for DecodeH265ReferenceInfo {}
     impl DecodeH265ReferenceInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::DecodeH265ReferenceInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pic_order_cnt_val(mut self, pic_order_cnt_val: i32) -> Self {
             self.pic_order_cnt_val = pic_order_cnt_val;
             self

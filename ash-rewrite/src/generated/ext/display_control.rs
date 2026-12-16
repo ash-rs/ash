@@ -118,6 +118,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDisplayPowerControlEXT.html) · Device Function
+    #[inline]
     pub unsafe fn display_power_control(
         &self,
         display: vk::DisplayKHR,
@@ -127,6 +128,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkRegisterDeviceEventEXT.html) · Device Function
+    #[inline]
     pub unsafe fn register_device_event(
         &self,
         device_event_info: &vk::DeviceEventInfoEXT<'_>,
@@ -147,6 +149,7 @@ impl Device {
             .assume_init_on_success(fence)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkRegisterDisplayEventEXT.html) · Device Function
+    #[inline]
     pub unsafe fn register_display_event(
         &self,
         display: vk::DisplayKHR,
@@ -169,6 +172,7 @@ impl Device {
             .assume_init_on_success(fence)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetSwapchainCounterEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_swapchain_counter(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -215,6 +219,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayPowerInfoEXT<'a> {
+        #[inline]
         pub fn power_state(mut self, power_state: vk::DisplayPowerStateEXT) -> Self {
             self.power_state = power_state;
             self
@@ -247,6 +252,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceEventInfoEXT<'a> {
+        #[inline]
         pub fn device_event(mut self, device_event: vk::DeviceEventTypeEXT) -> Self {
             self.device_event = device_event;
             self
@@ -279,6 +285,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayEventInfoEXT<'a> {
+        #[inline]
         pub fn display_event(mut self, display_event: vk::DisplayEventTypeEXT) -> Self {
             self.display_event = display_event;
             self
@@ -313,6 +320,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainCounterCreateInfoEXT<'a> {
+        #[inline]
         pub fn surface_counters(
             mut self,
             surface_counters: vk::SurfaceCounterFlagsEXT,

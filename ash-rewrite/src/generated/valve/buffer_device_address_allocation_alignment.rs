@@ -56,6 +56,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE<'a> {
+        #[inline]
         pub fn buffer_device_address_allocation_alignment(
             mut self,
             buffer_device_address_allocation_alignment: bool,
@@ -98,6 +99,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE<'a> {
+        #[inline]
         pub fn max_buffer_device_address_allocation_alignment(
             mut self,
             max_buffer_device_address_allocation_alignment: u32,
@@ -138,6 +140,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BufferDeviceAddressAlignmentAllocateInfoVALVE<'a> {
+        #[inline]
         pub fn alignment(mut self, alignment: u32) -> Self {
             self.alignment = alignment;
             self

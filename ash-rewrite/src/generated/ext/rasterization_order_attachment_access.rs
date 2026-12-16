@@ -100,6 +100,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT<'a> {
+        #[inline]
         pub fn rasterization_order_color_attachment_access(
             mut self,
             rasterization_order_color_attachment_access: bool,
@@ -108,6 +109,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn rasterization_order_depth_attachment_access(
             mut self,
             rasterization_order_depth_attachment_access: bool,
@@ -116,6 +118,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn rasterization_order_stencil_attachment_access(
             mut self,
             rasterization_order_stencil_attachment_access: bool,

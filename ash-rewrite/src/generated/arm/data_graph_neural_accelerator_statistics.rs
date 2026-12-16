@@ -71,6 +71,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM<'a> {
+        #[inline]
         pub fn data_graph_neural_accelerator_statistics(
             mut self,
             data_graph_neural_accelerator_statistics: bool,
@@ -110,6 +111,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineNeuralStatisticsCreateInfoARM<'a> {
+        #[inline]
         pub fn allow_neural_statistics(mut self, allow_neural_statistics: bool) -> Self {
             self.allow_neural_statistics = allow_neural_statistics.into();
             self
@@ -145,6 +147,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSessionNeuralStatisticsCreateInfoARM<'a> {
+        #[inline]
         pub fn mode(mut self, mode: vk::NeuralAcceleratorStatisticsModeARM) -> Self {
             self.mode = mode;
             self

@@ -136,6 +136,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetLatencySleepModeNV.html) · Device Function
+    #[inline]
     pub unsafe fn set_latency_sleep_mode(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -145,6 +146,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkLatencySleepNV.html) · Device Function
+    #[inline]
     pub unsafe fn latency_sleep(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -153,6 +155,7 @@ impl Device {
         (self.fp.latency_sleep)(self.handle, swapchain, sleep_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetLatencyMarkerNV.html) · Device Function
+    #[inline]
     pub unsafe fn set_latency_marker(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -161,6 +164,7 @@ impl Device {
         (self.fp.set_latency_marker)(self.handle, swapchain, latency_marker_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetLatencyTimingsNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_latency_timings(
         &self,
         swapchain: vk::SwapchainKHR,
@@ -169,6 +173,7 @@ impl Device {
         (self.fp.get_latency_timings)(self.handle, swapchain, latency_marker_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueNotifyOutOfBandNV.html) · Device Function
+    #[inline]
     pub unsafe fn queue_notify_out_of_band(
         &self,
         queue: vk::Queue,
@@ -210,14 +215,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> LatencySleepModeInfoNV<'a> {
+        #[inline]
         pub fn low_latency_mode(mut self, low_latency_mode: bool) -> Self {
             self.low_latency_mode = low_latency_mode.into();
             self
         }
+        #[inline]
         pub fn low_latency_boost(mut self, low_latency_boost: bool) -> Self {
             self.low_latency_boost = low_latency_boost.into();
             self
         }
+        #[inline]
         pub fn minimum_interval_us(mut self, minimum_interval_us: u32) -> Self {
             self.minimum_interval_us = minimum_interval_us;
             self
@@ -252,10 +260,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> LatencySleepInfoNV<'a> {
+        #[inline]
         pub fn signal_semaphore(mut self, signal_semaphore: vk::Semaphore) -> Self {
             self.signal_semaphore = signal_semaphore;
             self
         }
+        #[inline]
         pub fn value(mut self, value: u64) -> Self {
             self.value = value;
             self
@@ -290,10 +300,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> SetLatencyMarkerInfoNV<'a> {
+        #[inline]
         pub fn present_id(mut self, present_id: u64) -> Self {
             self.present_id = present_id;
             self
         }
+        #[inline]
         pub fn marker(mut self, marker: vk::LatencyMarkerNV) -> Self {
             self.marker = marker;
             self
@@ -328,6 +340,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GetLatencyMarkerInfoNV<'a> {
+        #[inline]
         pub fn timings(
             mut self,
             timings: &'a mut [vk::LatencyTimingsFrameReportNV<'a>],
@@ -390,22 +403,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> LatencyTimingsFrameReportNV<'a> {
+        #[inline]
         pub fn present_id(mut self, present_id: u64) -> Self {
             self.present_id = present_id;
             self
         }
+        #[inline]
         pub fn input_sample_time_us(mut self, input_sample_time_us: u64) -> Self {
             self.input_sample_time_us = input_sample_time_us;
             self
         }
+        #[inline]
         pub fn sim_start_time_us(mut self, sim_start_time_us: u64) -> Self {
             self.sim_start_time_us = sim_start_time_us;
             self
         }
+        #[inline]
         pub fn sim_end_time_us(mut self, sim_end_time_us: u64) -> Self {
             self.sim_end_time_us = sim_end_time_us;
             self
         }
+        #[inline]
         pub fn render_submit_start_time_us(
             mut self,
             render_submit_start_time_us: u64,
@@ -413,6 +431,7 @@ pub(crate) mod items {
             self.render_submit_start_time_us = render_submit_start_time_us;
             self
         }
+        #[inline]
         pub fn render_submit_end_time_us(
             mut self,
             render_submit_end_time_us: u64,
@@ -420,22 +439,27 @@ pub(crate) mod items {
             self.render_submit_end_time_us = render_submit_end_time_us;
             self
         }
+        #[inline]
         pub fn present_start_time_us(mut self, present_start_time_us: u64) -> Self {
             self.present_start_time_us = present_start_time_us;
             self
         }
+        #[inline]
         pub fn present_end_time_us(mut self, present_end_time_us: u64) -> Self {
             self.present_end_time_us = present_end_time_us;
             self
         }
+        #[inline]
         pub fn driver_start_time_us(mut self, driver_start_time_us: u64) -> Self {
             self.driver_start_time_us = driver_start_time_us;
             self
         }
+        #[inline]
         pub fn driver_end_time_us(mut self, driver_end_time_us: u64) -> Self {
             self.driver_end_time_us = driver_end_time_us;
             self
         }
+        #[inline]
         pub fn os_render_queue_start_time_us(
             mut self,
             os_render_queue_start_time_us: u64,
@@ -443,6 +467,7 @@ pub(crate) mod items {
             self.os_render_queue_start_time_us = os_render_queue_start_time_us;
             self
         }
+        #[inline]
         pub fn os_render_queue_end_time_us(
             mut self,
             os_render_queue_end_time_us: u64,
@@ -450,6 +475,7 @@ pub(crate) mod items {
             self.os_render_queue_end_time_us = os_render_queue_end_time_us;
             self
         }
+        #[inline]
         pub fn gpu_render_start_time_us(
             mut self,
             gpu_render_start_time_us: u64,
@@ -457,6 +483,7 @@ pub(crate) mod items {
             self.gpu_render_start_time_us = gpu_render_start_time_us;
             self
         }
+        #[inline]
         pub fn gpu_render_end_time_us(mut self, gpu_render_end_time_us: u64) -> Self {
             self.gpu_render_end_time_us = gpu_render_end_time_us;
             self
@@ -489,6 +516,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> OutOfBandQueueTypeInfoNV<'a> {
+        #[inline]
         pub fn queue_type(mut self, queue_type: vk::OutOfBandQueueTypeNV) -> Self {
             self.queue_type = queue_type;
             self
@@ -523,6 +551,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> LatencySubmissionPresentIdNV<'a> {
+        #[inline]
         pub fn present_id(mut self, present_id: u64) -> Self {
             self.present_id = present_id;
             self
@@ -557,6 +586,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainLatencyCreateInfoNV<'a> {
+        #[inline]
         pub fn latency_mode_enable(mut self, latency_mode_enable: bool) -> Self {
             self.latency_mode_enable = latency_mode_enable.into();
             self
@@ -593,6 +623,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> LatencySurfaceCapabilitiesNV<'a> {
+        #[inline]
         pub fn present_modes(
             mut self,
             present_modes: &'a mut [vk::PresentModeKHR],

@@ -57,6 +57,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceNonSeamlessCubeMapFeaturesEXT<'a> {
+        #[inline]
         pub fn non_seamless_cube_map(mut self, non_seamless_cube_map: bool) -> Self {
             self.non_seamless_cube_map = non_seamless_cube_map.into();
             self

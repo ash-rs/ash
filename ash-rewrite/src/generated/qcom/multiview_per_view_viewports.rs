@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM<'a> {
+        #[inline]
         pub fn multiview_per_view_viewports(
             mut self,
             multiview_per_view_viewports: bool,

@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePipelineOpacityMicromapFeaturesARM<'a> {
+        #[inline]
         pub fn pipeline_opacity_micromap(
             mut self,
             pipeline_opacity_micromap: bool,

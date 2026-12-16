@@ -52,6 +52,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceImageTilingControlFeaturesEXT<'a> {
+        #[inline]
         pub fn image_tiling_control(mut self, image_tiling_control: bool) -> Self {
             self.image_tiling_control = image_tiling_control.into();
             self
@@ -86,6 +87,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageTilingControlCreateInfoEXT<'a> {
+        #[inline]
         pub fn tiling_control(
             mut self,
             tiling_control: vk::ImageTilingControlEXT,

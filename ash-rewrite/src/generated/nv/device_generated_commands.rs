@@ -232,6 +232,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdExecuteGeneratedCommandsNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_execute_generated_commands(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -247,6 +248,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPreprocessGeneratedCommandsNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_preprocess_generated_commands(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -257,6 +259,7 @@ impl Device {
             .cmd_preprocess_generated_commands)(command_buffer, generated_commands_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindPipelineShaderGroupNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_pipeline_shader_group(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -274,6 +277,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetGeneratedCommandsMemoryRequirementsNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_generated_commands_memory_requirements(
         &self,
         info: &vk::GeneratedCommandsMemoryRequirementsInfoNV<'_>,
@@ -288,6 +292,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateIndirectCommandsLayoutNV.html) · Device Function
+    #[inline]
     pub unsafe fn create_indirect_commands_layout(
         &self,
         create_info: &vk::IndirectCommandsLayoutCreateInfoNV<'_>,
@@ -308,6 +313,7 @@ impl Device {
             .assume_init_on_success(indirect_commands_layout)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyIndirectCommandsLayoutNV.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_indirect_commands_layout(
         &self,
         indirect_commands_layout: vk::IndirectCommandsLayoutNV,
@@ -359,6 +365,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDeviceGeneratedCommandsFeaturesNV<'a> {
+        #[inline]
         pub fn device_generated_commands(
             mut self,
             device_generated_commands: bool,
@@ -413,6 +420,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDeviceGeneratedCommandsPropertiesNV<'a> {
+        #[inline]
         pub fn max_graphics_shader_group_count(
             mut self,
             max_graphics_shader_group_count: u32,
@@ -420,6 +428,7 @@ pub(crate) mod items {
             self.max_graphics_shader_group_count = max_graphics_shader_group_count;
             self
         }
+        #[inline]
         pub fn max_indirect_sequence_count(
             mut self,
             max_indirect_sequence_count: u32,
@@ -427,6 +436,7 @@ pub(crate) mod items {
             self.max_indirect_sequence_count = max_indirect_sequence_count;
             self
         }
+        #[inline]
         pub fn max_indirect_commands_token_count(
             mut self,
             max_indirect_commands_token_count: u32,
@@ -434,6 +444,7 @@ pub(crate) mod items {
             self.max_indirect_commands_token_count = max_indirect_commands_token_count;
             self
         }
+        #[inline]
         pub fn max_indirect_commands_stream_count(
             mut self,
             max_indirect_commands_stream_count: u32,
@@ -441,6 +452,7 @@ pub(crate) mod items {
             self.max_indirect_commands_stream_count = max_indirect_commands_stream_count;
             self
         }
+        #[inline]
         pub fn max_indirect_commands_token_offset(
             mut self,
             max_indirect_commands_token_offset: u32,
@@ -448,6 +460,7 @@ pub(crate) mod items {
             self.max_indirect_commands_token_offset = max_indirect_commands_token_offset;
             self
         }
+        #[inline]
         pub fn max_indirect_commands_stream_stride(
             mut self,
             max_indirect_commands_stream_stride: u32,
@@ -455,6 +468,7 @@ pub(crate) mod items {
             self.max_indirect_commands_stream_stride = max_indirect_commands_stream_stride;
             self
         }
+        #[inline]
         pub fn min_sequences_count_buffer_offset_alignment(
             mut self,
             min_sequences_count_buffer_offset_alignment: u32,
@@ -462,6 +476,7 @@ pub(crate) mod items {
             self.min_sequences_count_buffer_offset_alignment = min_sequences_count_buffer_offset_alignment;
             self
         }
+        #[inline]
         pub fn min_sequences_index_buffer_offset_alignment(
             mut self,
             min_sequences_index_buffer_offset_alignment: u32,
@@ -469,6 +484,7 @@ pub(crate) mod items {
             self.min_sequences_index_buffer_offset_alignment = min_sequences_index_buffer_offset_alignment;
             self
         }
+        #[inline]
         pub fn min_indirect_commands_buffer_offset_alignment(
             mut self,
             min_indirect_commands_buffer_offset_alignment: u32,
@@ -510,6 +526,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GraphicsShaderGroupCreateInfoNV<'a> {
+        #[inline]
         pub fn stages(
             mut self,
             stages: &'a [vk::PipelineShaderStageCreateInfo<'a>],
@@ -518,6 +535,7 @@ pub(crate) mod items {
             self.p_stages = stages.as_ptr();
             self
         }
+        #[inline]
         pub fn vertex_input_state(
             mut self,
             vertex_input_state: &'a vk::PipelineVertexInputStateCreateInfo<'a>,
@@ -525,6 +543,7 @@ pub(crate) mod items {
             self.p_vertex_input_state = vertex_input_state;
             self
         }
+        #[inline]
         pub fn tessellation_state(
             mut self,
             tessellation_state: &'a vk::PipelineTessellationStateCreateInfo<'a>,
@@ -569,6 +588,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GraphicsPipelineShaderGroupsCreateInfoNV<'a> {
+        #[inline]
         pub fn groups(
             mut self,
             groups: &'a [vk::GraphicsShaderGroupCreateInfoNV<'a>],
@@ -577,6 +597,7 @@ pub(crate) mod items {
             self.p_groups = groups.as_ptr();
             self
         }
+        #[inline]
         pub fn pipelines(mut self, pipelines: &'a [vk::Pipeline]) -> Self {
             self.pipeline_count = pipelines.len() as _;
             self.p_pipelines = pipelines.as_ptr();
@@ -594,6 +615,7 @@ pub(crate) mod items {
     unsafe impl Send for BindShaderGroupIndirectCommandNV {}
     unsafe impl Sync for BindShaderGroupIndirectCommandNV {}
     impl BindShaderGroupIndirectCommandNV {
+        #[inline]
         pub fn group_index(mut self, group_index: u32) -> Self {
             self.group_index = group_index;
             self
@@ -612,14 +634,17 @@ pub(crate) mod items {
     unsafe impl Send for BindIndexBufferIndirectCommandNV {}
     unsafe impl Sync for BindIndexBufferIndirectCommandNV {}
     impl BindIndexBufferIndirectCommandNV {
+        #[inline]
         pub fn buffer_address(mut self, buffer_address: vk::DeviceAddress) -> Self {
             self.buffer_address = buffer_address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: u32) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
@@ -638,14 +663,17 @@ pub(crate) mod items {
     unsafe impl Send for BindVertexBufferIndirectCommandNV {}
     unsafe impl Sync for BindVertexBufferIndirectCommandNV {}
     impl BindVertexBufferIndirectCommandNV {
+        #[inline]
         pub fn buffer_address(mut self, buffer_address: vk::DeviceAddress) -> Self {
             self.buffer_address = buffer_address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: u32) -> Self {
             self.size = size;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: u32) -> Self {
             self.stride = stride;
             self
@@ -662,6 +690,7 @@ pub(crate) mod items {
     unsafe impl Send for SetStateFlagsIndirectCommandNV {}
     unsafe impl Sync for SetStateFlagsIndirectCommandNV {}
     impl SetStateFlagsIndirectCommandNV {
+        #[inline]
         pub fn data(mut self, data: u32) -> Self {
             self.data = data;
             self
@@ -679,10 +708,12 @@ pub(crate) mod items {
     unsafe impl Send for IndirectCommandsStreamNV {}
     unsafe impl Sync for IndirectCommandsStreamNV {}
     impl IndirectCommandsStreamNV {
+        #[inline]
         pub fn buffer(mut self, buffer: vk::Buffer) -> Self {
             self.buffer = buffer;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
@@ -739,6 +770,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> IndirectCommandsLayoutTokenNV<'a> {
+        #[inline]
         pub fn token_type(
             mut self,
             token_type: vk::IndirectCommandsTokenTypeNV,
@@ -746,22 +778,27 @@ pub(crate) mod items {
             self.token_type = token_type;
             self
         }
+        #[inline]
         pub fn stream(mut self, stream: u32) -> Self {
             self.stream = stream;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: u32) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn vertex_binding_unit(mut self, vertex_binding_unit: u32) -> Self {
             self.vertex_binding_unit = vertex_binding_unit;
             self
         }
+        #[inline]
         pub fn vertex_dynamic_stride(mut self, vertex_dynamic_stride: bool) -> Self {
             self.vertex_dynamic_stride = vertex_dynamic_stride.into();
             self
         }
+        #[inline]
         pub fn pushconstant_pipeline_layout(
             mut self,
             pushconstant_pipeline_layout: vk::PipelineLayout,
@@ -769,6 +806,7 @@ pub(crate) mod items {
             self.pushconstant_pipeline_layout = pushconstant_pipeline_layout;
             self
         }
+        #[inline]
         pub fn pushconstant_shader_stage_flags(
             mut self,
             pushconstant_shader_stage_flags: vk::ShaderStageFlags,
@@ -776,14 +814,17 @@ pub(crate) mod items {
             self.pushconstant_shader_stage_flags = pushconstant_shader_stage_flags;
             self
         }
+        #[inline]
         pub fn pushconstant_offset(mut self, pushconstant_offset: u32) -> Self {
             self.pushconstant_offset = pushconstant_offset;
             self
         }
+        #[inline]
         pub fn pushconstant_size(mut self, pushconstant_size: u32) -> Self {
             self.pushconstant_size = pushconstant_size;
             self
         }
+        #[inline]
         pub fn indirect_state_flags(
             mut self,
             indirect_state_flags: vk::IndirectStateFlagsNV,
@@ -791,11 +832,13 @@ pub(crate) mod items {
             self.indirect_state_flags = indirect_state_flags;
             self
         }
+        #[inline]
         pub fn index_types(mut self, index_types: &'a [vk::IndexType]) -> Self {
             self.index_type_count = index_types.len() as _;
             self.p_index_types = index_types.as_ptr();
             self
         }
+        #[inline]
         pub fn index_type_values(mut self, index_type_values: &'a [u32]) -> Self {
             self.index_type_count = index_type_values.len() as _;
             self.p_index_type_values = index_type_values.as_ptr();
@@ -839,10 +882,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> IndirectCommandsLayoutCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::IndirectCommandsLayoutUsageFlagsNV) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pipeline_bind_point(
             mut self,
             pipeline_bind_point: vk::PipelineBindPoint,
@@ -850,6 +895,7 @@ pub(crate) mod items {
             self.pipeline_bind_point = pipeline_bind_point;
             self
         }
+        #[inline]
         pub fn tokens(
             mut self,
             tokens: &'a [vk::IndirectCommandsLayoutTokenNV<'a>],
@@ -858,6 +904,7 @@ pub(crate) mod items {
             self.p_tokens = tokens.as_ptr();
             self
         }
+        #[inline]
         pub fn stream_strides(mut self, stream_strides: &'a [u32]) -> Self {
             self.stream_count = stream_strides.len() as _;
             self.p_stream_strides = stream_strides.as_ptr();
@@ -915,6 +962,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GeneratedCommandsInfoNV<'a> {
+        #[inline]
         pub fn pipeline_bind_point(
             mut self,
             pipeline_bind_point: vk::PipelineBindPoint,
@@ -922,10 +970,12 @@ pub(crate) mod items {
             self.pipeline_bind_point = pipeline_bind_point;
             self
         }
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
         }
+        #[inline]
         pub fn indirect_commands_layout(
             mut self,
             indirect_commands_layout: vk::IndirectCommandsLayoutNV,
@@ -933,27 +983,33 @@ pub(crate) mod items {
             self.indirect_commands_layout = indirect_commands_layout;
             self
         }
+        #[inline]
         pub fn streams(mut self, streams: &'a [vk::IndirectCommandsStreamNV]) -> Self {
             self.stream_count = streams.len() as _;
             self.p_streams = streams.as_ptr();
             self
         }
+        #[inline]
         pub fn sequences_count(mut self, sequences_count: u32) -> Self {
             self.sequences_count = sequences_count;
             self
         }
+        #[inline]
         pub fn preprocess_buffer(mut self, preprocess_buffer: vk::Buffer) -> Self {
             self.preprocess_buffer = preprocess_buffer;
             self
         }
+        #[inline]
         pub fn preprocess_offset(mut self, preprocess_offset: vk::DeviceSize) -> Self {
             self.preprocess_offset = preprocess_offset;
             self
         }
+        #[inline]
         pub fn preprocess_size(mut self, preprocess_size: vk::DeviceSize) -> Self {
             self.preprocess_size = preprocess_size;
             self
         }
+        #[inline]
         pub fn sequences_count_buffer(
             mut self,
             sequences_count_buffer: vk::Buffer,
@@ -961,6 +1017,7 @@ pub(crate) mod items {
             self.sequences_count_buffer = sequences_count_buffer;
             self
         }
+        #[inline]
         pub fn sequences_count_offset(
             mut self,
             sequences_count_offset: vk::DeviceSize,
@@ -968,6 +1025,7 @@ pub(crate) mod items {
             self.sequences_count_offset = sequences_count_offset;
             self
         }
+        #[inline]
         pub fn sequences_index_buffer(
             mut self,
             sequences_index_buffer: vk::Buffer,
@@ -975,6 +1033,7 @@ pub(crate) mod items {
             self.sequences_index_buffer = sequences_index_buffer;
             self
         }
+        #[inline]
         pub fn sequences_index_offset(
             mut self,
             sequences_index_offset: vk::DeviceSize,
@@ -1017,6 +1076,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GeneratedCommandsMemoryRequirementsInfoNV<'a> {
+        #[inline]
         pub fn pipeline_bind_point(
             mut self,
             pipeline_bind_point: vk::PipelineBindPoint,
@@ -1024,10 +1084,12 @@ pub(crate) mod items {
             self.pipeline_bind_point = pipeline_bind_point;
             self
         }
+        #[inline]
         pub fn pipeline(mut self, pipeline: vk::Pipeline) -> Self {
             self.pipeline = pipeline;
             self
         }
+        #[inline]
         pub fn indirect_commands_layout(
             mut self,
             indirect_commands_layout: vk::IndirectCommandsLayoutNV,
@@ -1035,6 +1097,7 @@ pub(crate) mod items {
             self.indirect_commands_layout = indirect_commands_layout;
             self
         }
+        #[inline]
         pub fn max_sequences_count(mut self, max_sequences_count: u32) -> Self {
             self.max_sequences_count = max_sequences_count;
             self

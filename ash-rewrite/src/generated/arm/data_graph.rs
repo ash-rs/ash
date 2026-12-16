@@ -329,6 +329,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDataGraphPipelinesARM.html) · Device Function
+    #[inline]
     pub unsafe fn create_data_graph_pipelines(
         &self,
         deferred_operation: vk::DeferredOperationKHR,
@@ -358,6 +359,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDataGraphPipelineSessionARM.html) · Device Function
+    #[inline]
     pub unsafe fn create_data_graph_pipeline_session(
         &self,
         create_info: &vk::DataGraphPipelineSessionCreateInfoARM<'_>,
@@ -378,6 +380,7 @@ impl Device {
             .assume_init_on_success(session)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDataGraphPipelineSessionBindPointRequirementsARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_data_graph_pipeline_session_bind_point_requirements_len(
         &self,
         info: &vk::DataGraphPipelineSessionBindPointRequirementsInfoARM<'_>,
@@ -395,6 +398,7 @@ impl Device {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDataGraphPipelineSessionBindPointRequirementsARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_data_graph_pipeline_session_bind_point_requirements(
         &self,
         info: &vk::DataGraphPipelineSessionBindPointRequirementsInfoARM<'_>,
@@ -416,6 +420,7 @@ impl Device {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDataGraphPipelineSessionMemoryRequirementsARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_data_graph_pipeline_session_memory_requirements(
         &self,
         info: &vk::DataGraphPipelineSessionMemoryRequirementsInfoARM<'_>,
@@ -430,6 +435,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindDataGraphPipelineSessionMemoryARM.html) · Device Function
+    #[inline]
     pub unsafe fn bind_data_graph_pipeline_session_memory(
         &self,
         bind_infos: &[vk::BindDataGraphPipelineSessionMemoryInfoARM<'_>],
@@ -444,6 +450,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDataGraphPipelineSessionARM.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_data_graph_pipeline_session(
         &self,
         session: vk::DataGraphPipelineSessionARM,
@@ -461,6 +468,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchDataGraphARM.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_data_graph(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -479,6 +487,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDataGraphPipelineAvailablePropertiesARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_data_graph_pipeline_available_properties(
         &self,
         pipeline_info: &vk::DataGraphPipelineInfoARM<'_>,
@@ -493,6 +502,7 @@ impl Device {
         ))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDataGraphPipelinePropertiesARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_data_graph_pipeline_properties(
         &self,
         pipeline_info: &vk::DataGraphPipelineInfoARM<'_>,
@@ -588,6 +598,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -606,6 +617,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -632,6 +644,7 @@ impl Instance {
         Ok(())
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_queue_family_data_graph_processing_engine_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -692,10 +705,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDataGraphFeaturesARM<'a> {
+        #[inline]
         pub fn data_graph(mut self, data_graph: bool) -> Self {
             self.data_graph = data_graph.into();
             self
         }
+        #[inline]
         pub fn data_graph_update_after_bind(
             mut self,
             data_graph_update_after_bind: bool,
@@ -703,6 +718,7 @@ pub(crate) mod items {
             self.data_graph_update_after_bind = data_graph_update_after_bind.into();
             self
         }
+        #[inline]
         pub fn data_graph_specialization_constants(
             mut self,
             data_graph_specialization_constants: bool,
@@ -711,6 +727,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn data_graph_descriptor_buffer(
             mut self,
             data_graph_descriptor_buffer: bool,
@@ -718,6 +735,7 @@ pub(crate) mod items {
             self.data_graph_descriptor_buffer = data_graph_descriptor_buffer.into();
             self
         }
+        #[inline]
         pub fn data_graph_shader_module(
             mut self,
             data_graph_shader_module: bool,
@@ -763,14 +781,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM<'a> {
+        #[inline]
         pub fn dimension(mut self, dimension: u32) -> Self {
             self.dimension = dimension;
             self
         }
+        #[inline]
         pub fn zero_count(mut self, zero_count: u32) -> Self {
             self.zero_count = zero_count;
             self
         }
+        #[inline]
         pub fn group_size(mut self, group_size: u32) -> Self {
             self.group_size = group_size;
             self
@@ -805,10 +826,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineConstantARM<'a> {
+        #[inline]
         pub fn id(mut self, id: u32) -> Self {
             self.id = id;
             self
         }
+        #[inline]
         pub fn constant_data(mut self, constant_data: *const ffi::c_void) -> Self {
             self.p_constant_data = constant_data;
             self
@@ -845,14 +868,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineResourceInfoARM<'a> {
+        #[inline]
         pub fn descriptor_set(mut self, descriptor_set: u32) -> Self {
             self.descriptor_set = descriptor_set;
             self
         }
+        #[inline]
         pub fn binding(mut self, binding: u32) -> Self {
             self.binding = binding;
             self
         }
+        #[inline]
         pub fn array_element(mut self, array_element: u32) -> Self {
             self.array_element = array_element;
             self
@@ -888,10 +914,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineCompilerControlCreateInfoARM<'a> {
+        #[inline]
         pub fn vendor_options(mut self, vendor_options: &'a CStr) -> Self {
             self.p_vendor_options = vendor_options.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn vendor_options_as_c_str(&self) -> Option<&CStr> {
             if self.p_vendor_options.is_null() {
                 None
@@ -933,14 +961,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineCreateInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PipelineCreateFlags2) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn resource_infos(
             mut self,
             resource_infos: &'a [vk::DataGraphPipelineResourceInfoARM<'a>],
@@ -988,17 +1019,21 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineShaderModuleCreateInfoARM<'a> {
+        #[inline]
         pub fn module(mut self, module: vk::ShaderModule) -> Self {
             self.module = module;
             self
         }
+        #[inline]
         pub fn name(mut self, name: &'a CStr) -> Self {
             self.p_name = name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn name_as_c_str(&self) -> Option<&CStr> {
             if self.p_name.is_null() { None } else { Some(CStr::from_ptr(self.p_name)) }
         }
+        #[inline]
         pub fn specialization_info(
             mut self,
             specialization_info: &'a vk::SpecializationInfo<'a>,
@@ -1006,6 +1041,7 @@ pub(crate) mod items {
             self.p_specialization_info = specialization_info;
             self
         }
+        #[inline]
         pub fn constants(
             mut self,
             constants: &'a [vk::DataGraphPipelineConstantARM<'a>],
@@ -1044,6 +1080,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSessionCreateInfoARM<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::DataGraphPipelineSessionCreateFlagsARM,
@@ -1051,6 +1088,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn data_graph_pipeline(mut self, data_graph_pipeline: vk::Pipeline) -> Self {
             self.data_graph_pipeline = data_graph_pipeline;
             self
@@ -1084,6 +1122,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSessionBindPointRequirementsInfoARM<'a> {
+        #[inline]
         pub fn session(mut self, session: vk::DataGraphPipelineSessionARM) -> Self {
             self.session = session;
             self
@@ -1121,6 +1160,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSessionBindPointRequirementARM<'a> {
+        #[inline]
         pub fn bind_point(
             mut self,
             bind_point: vk::DataGraphPipelineSessionBindPointARM,
@@ -1128,6 +1168,7 @@ pub(crate) mod items {
             self.bind_point = bind_point;
             self
         }
+        #[inline]
         pub fn bind_point_type(
             mut self,
             bind_point_type: vk::DataGraphPipelineSessionBindPointTypeARM,
@@ -1135,6 +1176,7 @@ pub(crate) mod items {
             self.bind_point_type = bind_point_type;
             self
         }
+        #[inline]
         pub fn num_objects(mut self, num_objects: u32) -> Self {
             self.num_objects = num_objects;
             self
@@ -1172,10 +1214,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineSessionMemoryRequirementsInfoARM<'a> {
+        #[inline]
         pub fn session(mut self, session: vk::DataGraphPipelineSessionARM) -> Self {
             self.session = session;
             self
         }
+        #[inline]
         pub fn bind_point(
             mut self,
             bind_point: vk::DataGraphPipelineSessionBindPointARM,
@@ -1183,6 +1227,7 @@ pub(crate) mod items {
             self.bind_point = bind_point;
             self
         }
+        #[inline]
         pub fn object_index(mut self, object_index: u32) -> Self {
             self.object_index = object_index;
             self
@@ -1224,10 +1269,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindDataGraphPipelineSessionMemoryInfoARM<'a> {
+        #[inline]
         pub fn session(mut self, session: vk::DataGraphPipelineSessionARM) -> Self {
             self.session = session;
             self
         }
+        #[inline]
         pub fn bind_point(
             mut self,
             bind_point: vk::DataGraphPipelineSessionBindPointARM,
@@ -1235,14 +1282,17 @@ pub(crate) mod items {
             self.bind_point = bind_point;
             self
         }
+        #[inline]
         pub fn object_index(mut self, object_index: u32) -> Self {
             self.object_index = object_index;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
@@ -1275,6 +1325,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineInfoARM<'a> {
+        #[inline]
         pub fn data_graph_pipeline(mut self, data_graph_pipeline: vk::Pipeline) -> Self {
             self.data_graph_pipeline = data_graph_pipeline;
             self
@@ -1313,14 +1364,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelinePropertyQueryResultARM<'a> {
+        #[inline]
         pub fn property(mut self, property: vk::DataGraphPipelinePropertyARM) -> Self {
             self.property = property;
             self
         }
+        #[inline]
         pub fn is_text(mut self, is_text: bool) -> Self {
             self.is_text = is_text.into();
             self
         }
+        #[inline]
         pub fn data(mut self, data: &'a mut [u8]) -> Self {
             self.data_size = data.len() as _;
             self.p_data = data.as_mut_ptr().cast();
@@ -1359,6 +1413,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineIdentifierCreateInfoARM<'a> {
+        #[inline]
         pub fn identifier(mut self, identifier: &'a [u8]) -> Self {
             self.identifier_size = identifier.len() as _;
             self.p_identifier = identifier.as_ptr();
@@ -1392,6 +1447,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphPipelineDispatchInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DataGraphPipelineDispatchFlagsARM) -> Self {
             self.flags = flags;
             self
@@ -1409,6 +1465,7 @@ pub(crate) mod items {
     unsafe impl Send for PhysicalDeviceDataGraphProcessingEngineARM {}
     unsafe impl Sync for PhysicalDeviceDataGraphProcessingEngineARM {}
     impl PhysicalDeviceDataGraphProcessingEngineARM {
+        #[inline]
         pub fn ty(
             mut self,
             ty: vk::PhysicalDeviceDataGraphProcessingEngineTypeARM,
@@ -1416,6 +1473,7 @@ pub(crate) mod items {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn is_foreign(mut self, is_foreign: bool) -> Self {
             self.is_foreign = is_foreign.into();
             self
@@ -1453,6 +1511,7 @@ pub(crate) mod items {
         }
     }
     impl PhysicalDeviceDataGraphOperationSupportARM {
+        #[inline]
         pub fn operation_type(
             mut self,
             operation_type: vk::PhysicalDeviceDataGraphOperationTypeARM,
@@ -1460,15 +1519,18 @@ pub(crate) mod items {
             self.operation_type = operation_type;
             self
         }
+        #[inline]
         pub fn name(
             mut self,
             name: &CStr,
         ) -> CoreResult<Self, crate::CStrTooLargeForStaticArray> {
             crate::write_c_str_slice_with_nul(&mut self.name, name).map(|_| self)
         }
+        #[inline]
         pub fn name_as_c_str(&self) -> CoreResult<&CStr, ffi::FromBytesUntilNulError> {
             crate::wrap_c_str_slice_until_nul(&self.name)
         }
+        #[inline]
         pub fn version(mut self, version: u32) -> Self {
             self.version = version;
             self
@@ -1503,6 +1565,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyDataGraphPropertiesARM<'a> {
+        #[inline]
         pub fn engine(
             mut self,
             engine: vk::PhysicalDeviceDataGraphProcessingEngineARM,
@@ -1510,6 +1573,7 @@ pub(crate) mod items {
             self.engine = engine;
             self
         }
+        #[inline]
         pub fn operation(
             mut self,
             operation: vk::PhysicalDeviceDataGraphOperationSupportARM,
@@ -1548,10 +1612,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM<'a> {
+        #[inline]
         pub fn queue_family_index(mut self, queue_family_index: u32) -> Self {
             self.queue_family_index = queue_family_index;
             self
         }
+        #[inline]
         pub fn engine_type(
             mut self,
             engine_type: vk::PhysicalDeviceDataGraphProcessingEngineTypeARM,
@@ -1590,6 +1656,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyDataGraphProcessingEnginePropertiesARM<'a> {
+        #[inline]
         pub fn foreign_semaphore_handle_types(
             mut self,
             foreign_semaphore_handle_types: vk::ExternalSemaphoreHandleTypeFlags,
@@ -1597,6 +1664,7 @@ pub(crate) mod items {
             self.foreign_semaphore_handle_types = foreign_semaphore_handle_types;
             self
         }
+        #[inline]
         pub fn foreign_memory_handle_types(
             mut self,
             foreign_memory_handle_types: vk::ExternalMemoryHandleTypeFlags,
@@ -1640,6 +1708,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DataGraphProcessingEngineCreateInfoARM<'a> {
+        #[inline]
         pub fn processing_engines(
             mut self,
             processing_engines: &'a mut [vk::PhysicalDeviceDataGraphProcessingEngineARM],

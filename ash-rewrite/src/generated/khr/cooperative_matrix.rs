@@ -76,6 +76,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties_len(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -92,6 +93,7 @@ impl Instance {
             .map(|c| c as usize)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_cooperative_matrix_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -146,10 +148,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixFeaturesKHR<'a> {
+        #[inline]
         pub fn cooperative_matrix(mut self, cooperative_matrix: bool) -> Self {
             self.cooperative_matrix = cooperative_matrix.into();
             self
         }
+        #[inline]
         pub fn cooperative_matrix_robust_buffer_access(
             mut self,
             cooperative_matrix_robust_buffer_access: bool,
@@ -202,38 +206,47 @@ pub(crate) mod items {
         }
     }
     impl<'a> CooperativeMatrixPropertiesKHR<'a> {
+        #[inline]
         pub fn m_size(mut self, m_size: u32) -> Self {
             self.m_size = m_size;
             self
         }
+        #[inline]
         pub fn n_size(mut self, n_size: u32) -> Self {
             self.n_size = n_size;
             self
         }
+        #[inline]
         pub fn k_size(mut self, k_size: u32) -> Self {
             self.k_size = k_size;
             self
         }
+        #[inline]
         pub fn a_type(mut self, a_type: vk::ComponentTypeKHR) -> Self {
             self.a_type = a_type;
             self
         }
+        #[inline]
         pub fn b_type(mut self, b_type: vk::ComponentTypeKHR) -> Self {
             self.b_type = b_type;
             self
         }
+        #[inline]
         pub fn c_type(mut self, c_type: vk::ComponentTypeKHR) -> Self {
             self.c_type = c_type;
             self
         }
+        #[inline]
         pub fn result_type(mut self, result_type: vk::ComponentTypeKHR) -> Self {
             self.result_type = result_type;
             self
         }
+        #[inline]
         pub fn saturating_accumulation(mut self, saturating_accumulation: bool) -> Self {
             self.saturating_accumulation = saturating_accumulation.into();
             self
         }
+        #[inline]
         pub fn scope(mut self, scope: vk::ScopeKHR) -> Self {
             self.scope = scope;
             self
@@ -269,6 +282,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixPropertiesKHR<'a> {
+        #[inline]
         pub fn cooperative_matrix_supported_stages(
             mut self,
             cooperative_matrix_supported_stages: vk::ShaderStageFlags,

@@ -45,6 +45,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDevicePresentIdFeaturesKHR<'a> {
+        #[inline]
         pub fn present_id(mut self, present_id: bool) -> Self {
             self.present_id = present_id.into();
             self
@@ -80,6 +81,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PresentIdKHR<'a> {
+        #[inline]
         pub fn present_ids(mut self, present_ids: &'a [u64]) -> Self {
             self.swapchain_count = present_ids.len() as _;
             self.p_present_ids = present_ids.as_ptr();

@@ -57,6 +57,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR<'a> {
+        #[inline]
         pub fn internally_synchronized_queues(
             mut self,
             internally_synchronized_queues: bool,

@@ -148,11 +148,13 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureGeometryMicromapDataKHR<'a> {
+        #[inline]
         pub fn usage_counts(mut self, usage_counts: &'a [vk::MicromapUsageKHR]) -> Self {
             self.usage_counts_count = usage_counts.len() as _;
             self.p_usage_counts = usage_counts.as_ptr();
             self
         }
+        #[inline]
         pub fn usage_counts_ptrs(
             mut self,
             usage_counts_ptrs: &'a [&'a vk::MicromapUsageKHR],
@@ -161,14 +163,17 @@ pub(crate) mod items {
             self.pp_usage_counts = usage_counts_ptrs.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::DeviceAddress) -> Self {
             self.data = data;
             self
         }
+        #[inline]
         pub fn triangle_array(mut self, triangle_array: vk::DeviceAddress) -> Self {
             self.triangle_array = triangle_array;
             self
         }
+        #[inline]
         pub fn triangle_array_stride(
             mut self,
             triangle_array_stride: vk::DeviceSize,
@@ -190,14 +195,17 @@ pub(crate) mod items {
     unsafe impl Send for MicromapUsageKHR {}
     unsafe impl Sync for MicromapUsageKHR {}
     impl MicromapUsageKHR {
+        #[inline]
         pub fn count(mut self, count: u32) -> Self {
             self.count = count;
             self
         }
+        #[inline]
         pub fn subdivision_level(mut self, subdivision_level: u32) -> Self {
             self.subdivision_level = subdivision_level;
             self
         }
+        #[inline]
         pub fn format(mut self, format: vk::OpacityMicromapFormatKHR) -> Self {
             self.format = format;
             self
@@ -216,14 +224,17 @@ pub(crate) mod items {
     unsafe impl Send for MicromapTriangleKHR {}
     unsafe impl Sync for MicromapTriangleKHR {}
     impl MicromapTriangleKHR {
+        #[inline]
         pub fn data_offset(mut self, data_offset: u32) -> Self {
             self.data_offset = data_offset;
             self
         }
+        #[inline]
         pub fn subdivision_level(mut self, subdivision_level: u16) -> Self {
             self.subdivision_level = subdivision_level;
             self
         }
+        #[inline]
         pub fn format(mut self, format: u16) -> Self {
             self.format = format;
             self
@@ -261,6 +272,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpacityMicromapFeaturesKHR<'a> {
+        #[inline]
         pub fn micromap(mut self, micromap: bool) -> Self {
             self.micromap = micromap.into();
             self
@@ -302,6 +314,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceOpacityMicromapPropertiesKHR<'a> {
+        #[inline]
         pub fn max_opacity2_state_subdivision_level(
             mut self,
             max_opacity2_state_subdivision_level: u32,
@@ -309,6 +322,7 @@ pub(crate) mod items {
             self.max_opacity2_state_subdivision_level = max_opacity2_state_subdivision_level;
             self
         }
+        #[inline]
         pub fn max_opacity4_state_subdivision_level(
             mut self,
             max_opacity4_state_subdivision_level: u32,
@@ -316,6 +330,7 @@ pub(crate) mod items {
             self.max_opacity4_state_subdivision_level = max_opacity4_state_subdivision_level;
             self
         }
+        #[inline]
         pub fn max_opacity_lossy4_state_subdivision_level(
             mut self,
             max_opacity_lossy4_state_subdivision_level: u32,
@@ -323,6 +338,7 @@ pub(crate) mod items {
             self.max_opacity_lossy4_state_subdivision_level = max_opacity_lossy4_state_subdivision_level;
             self
         }
+        #[inline]
         pub fn max_micromap_triangles(mut self, max_micromap_triangles: u64) -> Self {
             self.max_micromap_triangles = max_micromap_triangles;
             self
@@ -371,22 +387,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureTrianglesOpacityMicromapKHR<'a> {
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn index_buffer(mut self, index_buffer: vk::DeviceAddress) -> Self {
             self.index_buffer = index_buffer;
             self
         }
+        #[inline]
         pub fn index_stride(mut self, index_stride: vk::DeviceSize) -> Self {
             self.index_stride = index_stride;
             self
         }
+        #[inline]
         pub fn base_triangle(mut self, base_triangle: u32) -> Self {
             self.base_triangle = base_triangle;
             self
         }
+        #[inline]
         pub fn micromap(mut self, micromap: vk::AccelerationStructureKHR) -> Self {
             self.micromap = micromap;
             self

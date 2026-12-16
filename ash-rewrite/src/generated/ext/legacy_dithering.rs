@@ -75,6 +75,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceLegacyDitheringFeaturesEXT<'a> {
+        #[inline]
         pub fn legacy_dithering(mut self, legacy_dithering: bool) -> Self {
             self.legacy_dithering = legacy_dithering.into();
             self

@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderReplicatedCompositesFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_replicated_composites(
             mut self,
             shader_replicated_composites: bool,

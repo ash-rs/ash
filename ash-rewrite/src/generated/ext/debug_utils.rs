@@ -175,6 +175,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetDebugUtilsObjectNameEXT.html) · Device Function
+    #[inline]
     pub unsafe fn set_debug_utils_object_name(
         &self,
         name_info: &vk::DebugUtilsObjectNameInfoEXT<'_>,
@@ -182,6 +183,7 @@ impl Device {
         (self.fp.set_debug_utils_object_name)(self.handle, name_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetDebugUtilsObjectTagEXT.html) · Device Function
+    #[inline]
     pub unsafe fn set_debug_utils_object_tag(
         &self,
         tag_info: &vk::DebugUtilsObjectTagInfoEXT<'_>,
@@ -189,6 +191,7 @@ impl Device {
         (self.fp.set_debug_utils_object_tag)(self.handle, tag_info).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueBeginDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn queue_begin_debug_utils_label(
         &self,
         queue: vk::Queue,
@@ -197,10 +200,12 @@ impl Device {
         (self.fp.queue_begin_debug_utils_label)(queue, label_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueEndDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn queue_end_debug_utils_label(&self, queue: vk::Queue) {
         (self.fp.queue_end_debug_utils_label)(queue)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueInsertDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn queue_insert_debug_utils_label(
         &self,
         queue: vk::Queue,
@@ -209,6 +214,7 @@ impl Device {
         (self.fp.queue_insert_debug_utils_label)(queue, label_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_debug_utils_label(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -217,10 +223,12 @@ impl Device {
         (self.fp.cmd_begin_debug_utils_label)(command_buffer, label_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_debug_utils_label(&self, command_buffer: vk::CommandBuffer) {
         (self.fp.cmd_end_debug_utils_label)(command_buffer)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdInsertDebugUtilsLabelEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_insert_debug_utils_label(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -309,6 +317,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateDebugUtilsMessengerEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn create_debug_utils_messenger(
         &self,
         create_info: &vk::DebugUtilsMessengerCreateInfoEXT<'_>,
@@ -329,6 +338,7 @@ impl Instance {
             .assume_init_on_success(messenger)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyDebugUtilsMessengerEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn destroy_debug_utils_messenger(
         &self,
         messenger: vk::DebugUtilsMessengerEXT,
@@ -346,6 +356,7 @@ impl Instance {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSubmitDebugUtilsMessageEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn submit_debug_utils_message(
         &self,
         message_severity: vk::DebugUtilsMessageSeverityFlagBitsEXT,
@@ -401,15 +412,18 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugUtilsObjectNameInfoEXT<'a> {
+        #[inline]
         pub fn object_handle<T: Handle>(mut self, object_handle: T) -> Self {
             self.object_handle = object_handle.as_raw();
             self.object_type = T::TYPE;
             self
         }
+        #[inline]
         pub fn object_name(mut self, object_name: &'a CStr) -> Self {
             self.p_object_name = object_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn object_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_object_name.is_null() {
                 None
@@ -453,15 +467,18 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugUtilsObjectTagInfoEXT<'a> {
+        #[inline]
         pub fn object_handle<T: Handle>(mut self, object_handle: T) -> Self {
             self.object_handle = object_handle.as_raw();
             self.object_type = T::TYPE;
             self
         }
+        #[inline]
         pub fn tag_name(mut self, tag_name: u64) -> Self {
             self.tag_name = tag_name;
             self
         }
+        #[inline]
         pub fn tag(mut self, tag: &'a [u8]) -> Self {
             self.tag_size = tag.len() as _;
             self.p_tag = tag.as_ptr().cast();
@@ -497,10 +514,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugUtilsLabelEXT<'a> {
+        #[inline]
         pub fn label_name(mut self, label_name: &'a CStr) -> Self {
             self.p_label_name = label_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn label_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_label_name.is_null() {
                 None
@@ -508,6 +527,7 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_label_name))
             }
         }
+        #[inline]
         pub fn color(mut self, color: [ffi::c_float; 4 as _]) -> Self {
             self.color = color;
             self
@@ -550,10 +570,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugUtilsMessengerCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DebugUtilsMessengerCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn message_severity(
             mut self,
             message_severity: vk::DebugUtilsMessageSeverityFlagsEXT,
@@ -561,6 +583,7 @@ pub(crate) mod items {
             self.message_severity = message_severity;
             self
         }
+        #[inline]
         pub fn message_type(
             mut self,
             message_type: vk::DebugUtilsMessageTypeFlagsEXT,
@@ -568,6 +591,7 @@ pub(crate) mod items {
             self.message_type = message_type;
             self
         }
+        #[inline]
         pub fn pfn_user_callback(
             mut self,
             pfn_user_callback: vk::PFN_vkDebugUtilsMessengerCallbackEXT,
@@ -575,6 +599,7 @@ pub(crate) mod items {
             self.pfn_user_callback = pfn_user_callback;
             self
         }
+        #[inline]
         pub fn user_data(mut self, user_data: *mut ffi::c_void) -> Self {
             self.p_user_data = user_data;
             self
@@ -625,6 +650,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DebugUtilsMessengerCallbackDataEXT<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::DebugUtilsMessengerCallbackDataFlagsEXT,
@@ -632,10 +658,12 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn message_id_name(mut self, message_id_name: &'a CStr) -> Self {
             self.p_message_id_name = message_id_name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn message_id_name_as_c_str(&self) -> Option<&CStr> {
             if self.p_message_id_name.is_null() {
                 None
@@ -643,14 +671,17 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_message_id_name))
             }
         }
+        #[inline]
         pub fn message_id_number(mut self, message_id_number: i32) -> Self {
             self.message_id_number = message_id_number;
             self
         }
+        #[inline]
         pub fn message(mut self, message: &'a CStr) -> Self {
             self.p_message = message.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn message_as_c_str(&self) -> Option<&CStr> {
             if self.p_message.is_null() {
                 None
@@ -658,6 +689,7 @@ pub(crate) mod items {
                 Some(CStr::from_ptr(self.p_message))
             }
         }
+        #[inline]
         pub fn queue_labels(
             mut self,
             queue_labels: &'a [vk::DebugUtilsLabelEXT<'a>],
@@ -666,6 +698,7 @@ pub(crate) mod items {
             self.p_queue_labels = queue_labels.as_ptr();
             self
         }
+        #[inline]
         pub fn cmd_buf_labels(
             mut self,
             cmd_buf_labels: &'a [vk::DebugUtilsLabelEXT<'a>],
@@ -674,6 +707,7 @@ pub(crate) mod items {
             self.p_cmd_buf_labels = cmd_buf_labels.as_ptr();
             self
         }
+        #[inline]
         pub fn objects(
             mut self,
             objects: &'a [vk::DebugUtilsObjectNameInfoEXT<'a>],

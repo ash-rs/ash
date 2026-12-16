@@ -806,6 +806,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPatchControlPointsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_patch_control_points(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -814,6 +815,7 @@ impl Device {
         (self.fp.cmd_set_patch_control_points)(command_buffer, patch_control_points)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLogicOpEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_logic_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -822,6 +824,7 @@ impl Device {
         (self.fp.cmd_set_logic_op)(command_buffer, logic_op)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetTessellationDomainOriginEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_tessellation_domain_origin(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -830,6 +833,7 @@ impl Device {
         (self.fp.cmd_set_tessellation_domain_origin)(command_buffer, domain_origin)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClampEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clamp_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -838,6 +842,7 @@ impl Device {
         (self.fp.cmd_set_depth_clamp_enable)(command_buffer, depth_clamp_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPolygonModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_polygon_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -846,6 +851,7 @@ impl Device {
         (self.fp.cmd_set_polygon_mode)(command_buffer, polygon_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizationSamplesEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterization_samples(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -854,6 +860,7 @@ impl Device {
         (self.fp.cmd_set_rasterization_samples)(command_buffer, rasterization_samples)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetSampleMaskEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_sample_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -863,6 +870,7 @@ impl Device {
         (self.fp.cmd_set_sample_mask)(command_buffer, samples, sample_mask)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetAlphaToCoverageEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_alpha_to_coverage_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -876,6 +884,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetAlphaToOneEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_alpha_to_one_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -884,6 +893,7 @@ impl Device {
         (self.fp.cmd_set_alpha_to_one_enable)(command_buffer, alpha_to_one_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLogicOpEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_logic_op_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -892,6 +902,7 @@ impl Device {
         (self.fp.cmd_set_logic_op_enable)(command_buffer, logic_op_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -908,6 +919,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendEquationEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_equation(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -924,6 +936,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorWriteMaskEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_write_mask(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -940,6 +953,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizationStreamEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterization_stream(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -948,6 +962,7 @@ impl Device {
         (self.fp.cmd_set_rasterization_stream)(command_buffer, rasterization_stream)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetConservativeRasterizationModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_conservative_rasterization_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -961,6 +976,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetExtraPrimitiveOverestimationSizeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_extra_primitive_overestimation_size(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -974,6 +990,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClipEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clip_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -982,6 +999,7 @@ impl Device {
         (self.fp.cmd_set_depth_clip_enable)(command_buffer, depth_clip_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetSampleLocationsEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_sample_locations_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -995,6 +1013,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetColorBlendAdvancedEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_color_blend_advanced(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1011,6 +1030,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetProvokingVertexModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_provoking_vertex_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1019,6 +1039,7 @@ impl Device {
         (self.fp.cmd_set_provoking_vertex_mode)(command_buffer, provoking_vertex_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLineRasterizationModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_line_rasterization_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1029,6 +1050,7 @@ impl Device {
             .cmd_set_line_rasterization_mode)(command_buffer, line_rasterization_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetLineStippleEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_line_stipple_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1037,6 +1059,7 @@ impl Device {
         (self.fp.cmd_set_line_stipple_enable)(command_buffer, stippled_line_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClipNegativeOneToOneEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clip_negative_one_to_one(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1050,6 +1073,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportWScalingEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_w_scaling_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1063,6 +1087,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportSwizzleNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_swizzle(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1079,6 +1104,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageToColorEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_to_color_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1092,6 +1118,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageToColorLocationNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_to_color_location(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1105,6 +1132,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationModeNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1115,6 +1143,7 @@ impl Device {
             .cmd_set_coverage_modulation_mode)(command_buffer, coverage_modulation_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationTableEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_table_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1128,6 +1157,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageModulationTableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_modulation_table(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1142,6 +1172,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetShadingRateImageEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_shading_rate_image_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1155,6 +1186,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCoverageReductionModeNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_coverage_reduction_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1165,6 +1197,7 @@ impl Device {
             .cmd_set_coverage_reduction_mode)(command_buffer, coverage_reduction_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRepresentativeFragmentTestEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_representative_fragment_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1178,6 +1211,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetVertexInputEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_vertex_input(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1195,6 +1229,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateShadersEXT.html) · Device Function
+    #[inline]
     pub unsafe fn create_shaders(
         &self,
         create_infos: &[vk::ShaderCreateInfoEXT<'_>],
@@ -1220,6 +1255,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyShaderEXT.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_shader(
         &self,
         shader: vk::ShaderEXT,
@@ -1237,6 +1273,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetShaderBinaryDataEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_shader_binary_data(
         &self,
         shader: vk::ShaderEXT,
@@ -1246,6 +1283,7 @@ impl Device {
             .get_shader_binary_data)(self.handle, shader, data_size, data.cast()))
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindShadersEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_shaders(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1263,6 +1301,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthClampRangeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_clamp_range(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1281,6 +1320,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetCullMode.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_cull_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1289,6 +1329,7 @@ impl Device {
         (self.fp.cmd_set_cull_mode)(command_buffer, cull_mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetFrontFace.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_front_face(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1297,6 +1338,7 @@ impl Device {
         (self.fp.cmd_set_front_face)(command_buffer, front_face)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveTopology.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_topology(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1305,6 +1347,7 @@ impl Device {
         (self.fp.cmd_set_primitive_topology)(command_buffer, primitive_topology)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetViewportWithCount.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_viewport_with_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1319,6 +1362,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetScissorWithCount.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_scissor_with_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1333,6 +1377,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindVertexBuffers2.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_vertex_buffers2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1358,6 +1403,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1366,6 +1412,7 @@ impl Device {
         (self.fp.cmd_set_depth_test_enable)(command_buffer, depth_test_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthWriteEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_write_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1374,6 +1421,7 @@ impl Device {
         (self.fp.cmd_set_depth_write_enable)(command_buffer, depth_write_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthCompareOp.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_compare_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1382,6 +1430,7 @@ impl Device {
         (self.fp.cmd_set_depth_compare_op)(command_buffer, depth_compare_op)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBoundsTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bounds_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1395,6 +1444,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetStencilTestEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_stencil_test_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1403,6 +1453,7 @@ impl Device {
         (self.fp.cmd_set_stencil_test_enable)(command_buffer, stencil_test_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetStencilOp.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_stencil_op(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1424,6 +1475,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRasterizerDiscardEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rasterizer_discard_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1437,6 +1489,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDepthBiasEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_depth_bias_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1445,6 +1498,7 @@ impl Device {
         (self.fp.cmd_set_depth_bias_enable)(command_buffer, depth_bias_enable as _)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetPrimitiveRestartEnable.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_primitive_restart_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1491,6 +1545,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderObjectFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_object(mut self, shader_object: bool) -> Self {
             self.shader_object = shader_object.into();
             self
@@ -1527,6 +1582,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderObjectPropertiesEXT<'a> {
+        #[inline]
         pub fn shader_binary_uuid(
             mut self,
             shader_binary_uuid: [u8; vk::UUID_SIZE as _],
@@ -1534,6 +1590,7 @@ pub(crate) mod items {
             self.shader_binary_uuid = shader_binary_uuid;
             self
         }
+        #[inline]
         pub fn shader_binary_version(mut self, shader_binary_version: u32) -> Self {
             self.shader_binary_version = shader_binary_version;
             self
@@ -1588,34 +1645,42 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShaderCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ShaderCreateFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn stage(mut self, stage: vk::ShaderStageFlagBits) -> Self {
             self.stage = stage;
             self
         }
+        #[inline]
         pub fn next_stage(mut self, next_stage: vk::ShaderStageFlags) -> Self {
             self.next_stage = next_stage;
             self
         }
+        #[inline]
         pub fn code_type(mut self, code_type: vk::ShaderCodeTypeEXT) -> Self {
             self.code_type = code_type;
             self
         }
+        #[inline]
         pub fn code(mut self, code: &'a [u8]) -> Self {
             self.code_size = code.len() as _;
             self.p_code = code.as_ptr().cast();
             self
         }
+        #[inline]
         pub fn name(mut self, name: &'a CStr) -> Self {
             self.p_name = name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn name_as_c_str(&self) -> Option<&CStr> {
             if self.p_name.is_null() { None } else { Some(CStr::from_ptr(self.p_name)) }
         }
+        #[inline]
         pub fn set_layouts(
             mut self,
             set_layouts: &'a [vk::DescriptorSetLayout],
@@ -1624,6 +1689,7 @@ pub(crate) mod items {
             self.p_set_layouts = set_layouts.as_ptr();
             self
         }
+        #[inline]
         pub fn push_constant_ranges(
             mut self,
             push_constant_ranges: &'a [vk::PushConstantRange],
@@ -1632,6 +1698,7 @@ pub(crate) mod items {
             self.p_push_constant_ranges = push_constant_ranges.as_ptr();
             self
         }
+        #[inline]
         pub fn specialization_info(
             mut self,
             specialization_info: &'a vk::SpecializationInfo<'a>,

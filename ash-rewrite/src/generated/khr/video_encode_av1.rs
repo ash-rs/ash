@@ -199,14 +199,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1CapabilitiesKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEncodeAV1CapabilityFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn max_level(mut self, max_level: vk::AV1Level) -> Self {
             self.max_level = max_level;
             self
         }
+        #[inline]
         pub fn coded_picture_alignment(
             mut self,
             coded_picture_alignment: vk::Extent2D,
@@ -214,18 +217,22 @@ pub(crate) mod items {
             self.coded_picture_alignment = coded_picture_alignment;
             self
         }
+        #[inline]
         pub fn max_tiles(mut self, max_tiles: vk::Extent2D) -> Self {
             self.max_tiles = max_tiles;
             self
         }
+        #[inline]
         pub fn min_tile_size(mut self, min_tile_size: vk::Extent2D) -> Self {
             self.min_tile_size = min_tile_size;
             self
         }
+        #[inline]
         pub fn max_tile_size(mut self, max_tile_size: vk::Extent2D) -> Self {
             self.max_tile_size = max_tile_size;
             self
         }
+        #[inline]
         pub fn superblock_sizes(
             mut self,
             superblock_sizes: vk::VideoEncodeAV1SuperblockSizeFlagsKHR,
@@ -233,6 +240,7 @@ pub(crate) mod items {
             self.superblock_sizes = superblock_sizes;
             self
         }
+        #[inline]
         pub fn max_single_reference_count(
             mut self,
             max_single_reference_count: u32,
@@ -240,6 +248,7 @@ pub(crate) mod items {
             self.max_single_reference_count = max_single_reference_count;
             self
         }
+        #[inline]
         pub fn single_reference_name_mask(
             mut self,
             single_reference_name_mask: u32,
@@ -247,6 +256,7 @@ pub(crate) mod items {
             self.single_reference_name_mask = single_reference_name_mask;
             self
         }
+        #[inline]
         pub fn max_unidirectional_compound_reference_count(
             mut self,
             max_unidirectional_compound_reference_count: u32,
@@ -254,6 +264,7 @@ pub(crate) mod items {
             self.max_unidirectional_compound_reference_count = max_unidirectional_compound_reference_count;
             self
         }
+        #[inline]
         pub fn max_unidirectional_compound_group1_reference_count(
             mut self,
             max_unidirectional_compound_group1_reference_count: u32,
@@ -261,6 +272,7 @@ pub(crate) mod items {
             self.max_unidirectional_compound_group1_reference_count = max_unidirectional_compound_group1_reference_count;
             self
         }
+        #[inline]
         pub fn unidirectional_compound_reference_name_mask(
             mut self,
             unidirectional_compound_reference_name_mask: u32,
@@ -268,6 +280,7 @@ pub(crate) mod items {
             self.unidirectional_compound_reference_name_mask = unidirectional_compound_reference_name_mask;
             self
         }
+        #[inline]
         pub fn max_bidirectional_compound_reference_count(
             mut self,
             max_bidirectional_compound_reference_count: u32,
@@ -275,6 +288,7 @@ pub(crate) mod items {
             self.max_bidirectional_compound_reference_count = max_bidirectional_compound_reference_count;
             self
         }
+        #[inline]
         pub fn max_bidirectional_compound_group1_reference_count(
             mut self,
             max_bidirectional_compound_group1_reference_count: u32,
@@ -282,6 +296,7 @@ pub(crate) mod items {
             self.max_bidirectional_compound_group1_reference_count = max_bidirectional_compound_group1_reference_count;
             self
         }
+        #[inline]
         pub fn max_bidirectional_compound_group2_reference_count(
             mut self,
             max_bidirectional_compound_group2_reference_count: u32,
@@ -289,6 +304,7 @@ pub(crate) mod items {
             self.max_bidirectional_compound_group2_reference_count = max_bidirectional_compound_group2_reference_count;
             self
         }
+        #[inline]
         pub fn bidirectional_compound_reference_name_mask(
             mut self,
             bidirectional_compound_reference_name_mask: u32,
@@ -296,6 +312,7 @@ pub(crate) mod items {
             self.bidirectional_compound_reference_name_mask = bidirectional_compound_reference_name_mask;
             self
         }
+        #[inline]
         pub fn max_temporal_layer_count(
             mut self,
             max_temporal_layer_count: u32,
@@ -303,22 +320,27 @@ pub(crate) mod items {
             self.max_temporal_layer_count = max_temporal_layer_count;
             self
         }
+        #[inline]
         pub fn max_spatial_layer_count(mut self, max_spatial_layer_count: u32) -> Self {
             self.max_spatial_layer_count = max_spatial_layer_count;
             self
         }
+        #[inline]
         pub fn max_operating_points(mut self, max_operating_points: u32) -> Self {
             self.max_operating_points = max_operating_points;
             self
         }
+        #[inline]
         pub fn min_q_index(mut self, min_q_index: u32) -> Self {
             self.min_q_index = min_q_index;
             self
         }
+        #[inline]
         pub fn max_q_index(mut self, max_q_index: u32) -> Self {
             self.max_q_index = max_q_index;
             self
         }
+        #[inline]
         pub fn prefers_gop_remaining_frames(
             mut self,
             prefers_gop_remaining_frames: bool,
@@ -326,6 +348,7 @@ pub(crate) mod items {
             self.prefers_gop_remaining_frames = prefers_gop_remaining_frames.into();
             self
         }
+        #[inline]
         pub fn requires_gop_remaining_frames(
             mut self,
             requires_gop_remaining_frames: bool,
@@ -333,6 +356,7 @@ pub(crate) mod items {
             self.requires_gop_remaining_frames = requires_gop_remaining_frames.into();
             self
         }
+        #[inline]
         pub fn std_syntax_flags(
             mut self,
             std_syntax_flags: vk::VideoEncodeAV1StdFlagsKHR,
@@ -398,6 +422,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1QualityLevelPropertiesKHR<'a> {
+        #[inline]
         pub fn preferred_rate_control_flags(
             mut self,
             preferred_rate_control_flags: vk::VideoEncodeAV1RateControlFlagsKHR,
@@ -405,6 +430,7 @@ pub(crate) mod items {
             self.preferred_rate_control_flags = preferred_rate_control_flags;
             self
         }
+        #[inline]
         pub fn preferred_gop_frame_count(
             mut self,
             preferred_gop_frame_count: u32,
@@ -412,6 +438,7 @@ pub(crate) mod items {
             self.preferred_gop_frame_count = preferred_gop_frame_count;
             self
         }
+        #[inline]
         pub fn preferred_key_frame_period(
             mut self,
             preferred_key_frame_period: u32,
@@ -419,6 +446,7 @@ pub(crate) mod items {
             self.preferred_key_frame_period = preferred_key_frame_period;
             self
         }
+        #[inline]
         pub fn preferred_consecutive_bipredictive_frame_count(
             mut self,
             preferred_consecutive_bipredictive_frame_count: u32,
@@ -426,6 +454,7 @@ pub(crate) mod items {
             self.preferred_consecutive_bipredictive_frame_count = preferred_consecutive_bipredictive_frame_count;
             self
         }
+        #[inline]
         pub fn preferred_temporal_layer_count(
             mut self,
             preferred_temporal_layer_count: u32,
@@ -433,6 +462,7 @@ pub(crate) mod items {
             self.preferred_temporal_layer_count = preferred_temporal_layer_count;
             self
         }
+        #[inline]
         pub fn preferred_constant_q_index(
             mut self,
             preferred_constant_q_index: vk::VideoEncodeAV1QIndexKHR,
@@ -440,6 +470,7 @@ pub(crate) mod items {
             self.preferred_constant_q_index = preferred_constant_q_index;
             self
         }
+        #[inline]
         pub fn preferred_max_single_reference_count(
             mut self,
             preferred_max_single_reference_count: u32,
@@ -447,6 +478,7 @@ pub(crate) mod items {
             self.preferred_max_single_reference_count = preferred_max_single_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_single_reference_name_mask(
             mut self,
             preferred_single_reference_name_mask: u32,
@@ -454,6 +486,7 @@ pub(crate) mod items {
             self.preferred_single_reference_name_mask = preferred_single_reference_name_mask;
             self
         }
+        #[inline]
         pub fn preferred_max_unidirectional_compound_reference_count(
             mut self,
             preferred_max_unidirectional_compound_reference_count: u32,
@@ -461,6 +494,7 @@ pub(crate) mod items {
             self.preferred_max_unidirectional_compound_reference_count = preferred_max_unidirectional_compound_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_max_unidirectional_compound_group1_reference_count(
             mut self,
             preferred_max_unidirectional_compound_group1_reference_count: u32,
@@ -468,6 +502,7 @@ pub(crate) mod items {
             self.preferred_max_unidirectional_compound_group1_reference_count = preferred_max_unidirectional_compound_group1_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_unidirectional_compound_reference_name_mask(
             mut self,
             preferred_unidirectional_compound_reference_name_mask: u32,
@@ -475,6 +510,7 @@ pub(crate) mod items {
             self.preferred_unidirectional_compound_reference_name_mask = preferred_unidirectional_compound_reference_name_mask;
             self
         }
+        #[inline]
         pub fn preferred_max_bidirectional_compound_reference_count(
             mut self,
             preferred_max_bidirectional_compound_reference_count: u32,
@@ -482,6 +518,7 @@ pub(crate) mod items {
             self.preferred_max_bidirectional_compound_reference_count = preferred_max_bidirectional_compound_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_max_bidirectional_compound_group1_reference_count(
             mut self,
             preferred_max_bidirectional_compound_group1_reference_count: u32,
@@ -489,6 +526,7 @@ pub(crate) mod items {
             self.preferred_max_bidirectional_compound_group1_reference_count = preferred_max_bidirectional_compound_group1_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_max_bidirectional_compound_group2_reference_count(
             mut self,
             preferred_max_bidirectional_compound_group2_reference_count: u32,
@@ -496,6 +534,7 @@ pub(crate) mod items {
             self.preferred_max_bidirectional_compound_group2_reference_count = preferred_max_bidirectional_compound_group2_reference_count;
             self
         }
+        #[inline]
         pub fn preferred_bidirectional_compound_reference_name_mask(
             mut self,
             preferred_bidirectional_compound_reference_name_mask: u32,
@@ -535,6 +574,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVideoEncodeAV1FeaturesKHR<'a> {
+        #[inline]
         pub fn video_encode_av1(mut self, video_encode_av1: bool) -> Self {
             self.video_encode_av1 = video_encode_av1.into();
             self
@@ -571,10 +611,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1SessionCreateInfoKHR<'a> {
+        #[inline]
         pub fn use_max_level(mut self, use_max_level: bool) -> Self {
             self.use_max_level = use_max_level.into();
             self
         }
+        #[inline]
         pub fn max_level(mut self, max_level: vk::AV1Level) -> Self {
             self.max_level = max_level;
             self
@@ -616,6 +658,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1SessionParametersCreateInfoKHR<'a> {
+        #[inline]
         pub fn std_sequence_header(
             mut self,
             std_sequence_header: &'a vk::AV1SequenceHeader<'a>,
@@ -623,6 +666,7 @@ pub(crate) mod items {
             self.p_std_sequence_header = std_sequence_header;
             self
         }
+        #[inline]
         pub fn std_decoder_model_info(
             mut self,
             std_decoder_model_info: &'a vk::EncodeAV1DecoderModelInfo,
@@ -630,6 +674,7 @@ pub(crate) mod items {
             self.p_std_decoder_model_info = std_decoder_model_info;
             self
         }
+        #[inline]
         pub fn std_operating_points(
             mut self,
             std_operating_points: &'a [vk::EncodeAV1OperatingPointInfo],
@@ -668,6 +713,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1DpbSlotInfoKHR<'a> {
+        #[inline]
         pub fn std_reference_info(
             mut self,
             std_reference_info: &'a vk::EncodeAV1ReferenceInfo<'a>,
@@ -718,6 +764,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1PictureInfoKHR<'a> {
+        #[inline]
         pub fn prediction_mode(
             mut self,
             prediction_mode: vk::VideoEncodeAV1PredictionModeKHR,
@@ -725,6 +772,7 @@ pub(crate) mod items {
             self.prediction_mode = prediction_mode;
             self
         }
+        #[inline]
         pub fn rate_control_group(
             mut self,
             rate_control_group: vk::VideoEncodeAV1RateControlGroupKHR,
@@ -732,10 +780,12 @@ pub(crate) mod items {
             self.rate_control_group = rate_control_group;
             self
         }
+        #[inline]
         pub fn constant_q_index(mut self, constant_q_index: u32) -> Self {
             self.constant_q_index = constant_q_index;
             self
         }
+        #[inline]
         pub fn std_picture_info(
             mut self,
             std_picture_info: &'a vk::EncodeAV1PictureInfo<'a>,
@@ -743,6 +793,7 @@ pub(crate) mod items {
             self.p_std_picture_info = std_picture_info;
             self
         }
+        #[inline]
         pub fn reference_name_slot_indices(
             mut self,
             reference_name_slot_indices: [i32; vk::MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR
@@ -751,6 +802,7 @@ pub(crate) mod items {
             self.reference_name_slot_indices = reference_name_slot_indices;
             self
         }
+        #[inline]
         pub fn primary_reference_cdf_only(
             mut self,
             primary_reference_cdf_only: bool,
@@ -758,6 +810,7 @@ pub(crate) mod items {
             self.primary_reference_cdf_only = primary_reference_cdf_only.into();
             self
         }
+        #[inline]
         pub fn generate_obu_extension_header(
             mut self,
             generate_obu_extension_header: bool,
@@ -797,6 +850,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1ProfileInfoKHR<'a> {
+        #[inline]
         pub fn std_profile(mut self, std_profile: vk::AV1Profile) -> Self {
             self.std_profile = std_profile;
             self
@@ -841,18 +895,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1RateControlInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoEncodeAV1RateControlFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn gop_frame_count(mut self, gop_frame_count: u32) -> Self {
             self.gop_frame_count = gop_frame_count;
             self
         }
+        #[inline]
         pub fn key_frame_period(mut self, key_frame_period: u32) -> Self {
             self.key_frame_period = key_frame_period;
             self
         }
+        #[inline]
         pub fn consecutive_bipredictive_frame_count(
             mut self,
             consecutive_bipredictive_frame_count: u32,
@@ -860,6 +918,7 @@ pub(crate) mod items {
             self.consecutive_bipredictive_frame_count = consecutive_bipredictive_frame_count;
             self
         }
+        #[inline]
         pub fn temporal_layer_count(mut self, temporal_layer_count: u32) -> Self {
             self.temporal_layer_count = temporal_layer_count;
             self
@@ -878,14 +937,17 @@ pub(crate) mod items {
     unsafe impl Send for VideoEncodeAV1QIndexKHR {}
     unsafe impl Sync for VideoEncodeAV1QIndexKHR {}
     impl VideoEncodeAV1QIndexKHR {
+        #[inline]
         pub fn intra_q_index(mut self, intra_q_index: u32) -> Self {
             self.intra_q_index = intra_q_index;
             self
         }
+        #[inline]
         pub fn predictive_q_index(mut self, predictive_q_index: u32) -> Self {
             self.predictive_q_index = predictive_q_index;
             self
         }
+        #[inline]
         pub fn bipredictive_q_index(mut self, bipredictive_q_index: u32) -> Self {
             self.bipredictive_q_index = bipredictive_q_index;
             self
@@ -904,14 +966,17 @@ pub(crate) mod items {
     unsafe impl Send for VideoEncodeAV1FrameSizeKHR {}
     unsafe impl Sync for VideoEncodeAV1FrameSizeKHR {}
     impl VideoEncodeAV1FrameSizeKHR {
+        #[inline]
         pub fn intra_frame_size(mut self, intra_frame_size: u32) -> Self {
             self.intra_frame_size = intra_frame_size;
             self
         }
+        #[inline]
         pub fn predictive_frame_size(mut self, predictive_frame_size: u32) -> Self {
             self.predictive_frame_size = predictive_frame_size;
             self
         }
+        #[inline]
         pub fn bipredictive_frame_size(mut self, bipredictive_frame_size: u32) -> Self {
             self.bipredictive_frame_size = bipredictive_frame_size;
             self
@@ -952,6 +1017,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1GopRemainingFrameInfoKHR<'a> {
+        #[inline]
         pub fn use_gop_remaining_frames(
             mut self,
             use_gop_remaining_frames: bool,
@@ -959,10 +1025,12 @@ pub(crate) mod items {
             self.use_gop_remaining_frames = use_gop_remaining_frames.into();
             self
         }
+        #[inline]
         pub fn gop_remaining_intra(mut self, gop_remaining_intra: u32) -> Self {
             self.gop_remaining_intra = gop_remaining_intra;
             self
         }
+        #[inline]
         pub fn gop_remaining_predictive(
             mut self,
             gop_remaining_predictive: u32,
@@ -970,6 +1038,7 @@ pub(crate) mod items {
             self.gop_remaining_predictive = gop_remaining_predictive;
             self
         }
+        #[inline]
         pub fn gop_remaining_bipredictive(
             mut self,
             gop_remaining_bipredictive: u32,
@@ -1017,26 +1086,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoEncodeAV1RateControlLayerInfoKHR<'a> {
+        #[inline]
         pub fn use_min_q_index(mut self, use_min_q_index: bool) -> Self {
             self.use_min_q_index = use_min_q_index.into();
             self
         }
+        #[inline]
         pub fn min_q_index(mut self, min_q_index: vk::VideoEncodeAV1QIndexKHR) -> Self {
             self.min_q_index = min_q_index;
             self
         }
+        #[inline]
         pub fn use_max_q_index(mut self, use_max_q_index: bool) -> Self {
             self.use_max_q_index = use_max_q_index.into();
             self
         }
+        #[inline]
         pub fn max_q_index(mut self, max_q_index: vk::VideoEncodeAV1QIndexKHR) -> Self {
             self.max_q_index = max_q_index;
             self
         }
+        #[inline]
         pub fn use_max_frame_size(mut self, use_max_frame_size: bool) -> Self {
             self.use_max_frame_size = use_max_frame_size.into();
             self
         }
+        #[inline]
         pub fn max_frame_size(
             mut self,
             max_frame_size: vk::VideoEncodeAV1FrameSizeKHR,

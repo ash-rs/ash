@@ -78,6 +78,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetSampleLocationsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_sample_locations(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -140,6 +141,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceMultisamplePropertiesEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_multisample_properties(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -169,10 +171,12 @@ pub(crate) mod items {
     unsafe impl Send for SampleLocationEXT {}
     unsafe impl Sync for SampleLocationEXT {}
     impl SampleLocationEXT {
+        #[inline]
         pub fn x(mut self, x: ffi::c_float) -> Self {
             self.x = x;
             self
         }
+        #[inline]
         pub fn y(mut self, y: ffi::c_float) -> Self {
             self.y = y;
             self
@@ -213,6 +217,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SampleLocationsInfoEXT<'a> {
+        #[inline]
         pub fn sample_locations_per_pixel(
             mut self,
             sample_locations_per_pixel: vk::SampleCountFlagBits,
@@ -220,6 +225,7 @@ pub(crate) mod items {
             self.sample_locations_per_pixel = sample_locations_per_pixel;
             self
         }
+        #[inline]
         pub fn sample_location_grid_size(
             mut self,
             sample_location_grid_size: vk::Extent2D,
@@ -227,6 +233,7 @@ pub(crate) mod items {
             self.sample_location_grid_size = sample_location_grid_size;
             self
         }
+        #[inline]
         pub fn sample_locations(
             mut self,
             sample_locations: &'a [vk::SampleLocationEXT],
@@ -249,10 +256,12 @@ pub(crate) mod items {
     unsafe impl Send for AttachmentSampleLocationsEXT<'_> {}
     unsafe impl Sync for AttachmentSampleLocationsEXT<'_> {}
     impl<'a> AttachmentSampleLocationsEXT<'a> {
+        #[inline]
         pub fn attachment_index(mut self, attachment_index: u32) -> Self {
             self.attachment_index = attachment_index;
             self
         }
+        #[inline]
         pub fn sample_locations_info(
             mut self,
             sample_locations_info: vk::SampleLocationsInfoEXT<'a>,
@@ -274,10 +283,12 @@ pub(crate) mod items {
     unsafe impl Send for SubpassSampleLocationsEXT<'_> {}
     unsafe impl Sync for SubpassSampleLocationsEXT<'_> {}
     impl<'a> SubpassSampleLocationsEXT<'a> {
+        #[inline]
         pub fn subpass_index(mut self, subpass_index: u32) -> Self {
             self.subpass_index = subpass_index;
             self
         }
+        #[inline]
         pub fn sample_locations_info(
             mut self,
             sample_locations_info: vk::SampleLocationsInfoEXT<'a>,
@@ -323,6 +334,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> RenderPassSampleLocationsBeginInfoEXT<'a> {
+        #[inline]
         pub fn attachment_initial_sample_locations(
             mut self,
             attachment_initial_sample_locations: &'a [vk::AttachmentSampleLocationsEXT<
@@ -335,6 +347,7 @@ pub(crate) mod items {
                 .as_ptr();
             self
         }
+        #[inline]
         pub fn post_subpass_sample_locations(
             mut self,
             post_subpass_sample_locations: &'a [vk::SubpassSampleLocationsEXT<'a>],
@@ -378,10 +391,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineSampleLocationsStateCreateInfoEXT<'a> {
+        #[inline]
         pub fn sample_locations_enable(mut self, sample_locations_enable: bool) -> Self {
             self.sample_locations_enable = sample_locations_enable.into();
             self
         }
+        #[inline]
         pub fn sample_locations_info(
             mut self,
             sample_locations_info: vk::SampleLocationsInfoEXT<'a>,
@@ -428,6 +443,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceSampleLocationsPropertiesEXT<'a> {
+        #[inline]
         pub fn sample_location_sample_counts(
             mut self,
             sample_location_sample_counts: vk::SampleCountFlags,
@@ -435,6 +451,7 @@ pub(crate) mod items {
             self.sample_location_sample_counts = sample_location_sample_counts;
             self
         }
+        #[inline]
         pub fn max_sample_location_grid_size(
             mut self,
             max_sample_location_grid_size: vk::Extent2D,
@@ -442,6 +459,7 @@ pub(crate) mod items {
             self.max_sample_location_grid_size = max_sample_location_grid_size;
             self
         }
+        #[inline]
         pub fn sample_location_coordinate_range(
             mut self,
             sample_location_coordinate_range: [ffi::c_float; 2 as _],
@@ -449,6 +467,7 @@ pub(crate) mod items {
             self.sample_location_coordinate_range = sample_location_coordinate_range;
             self
         }
+        #[inline]
         pub fn sample_location_sub_pixel_bits(
             mut self,
             sample_location_sub_pixel_bits: u32,
@@ -456,6 +475,7 @@ pub(crate) mod items {
             self.sample_location_sub_pixel_bits = sample_location_sub_pixel_bits;
             self
         }
+        #[inline]
         pub fn variable_sample_locations(
             mut self,
             variable_sample_locations: bool,
@@ -491,6 +511,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MultisamplePropertiesEXT<'a> {
+        #[inline]
         pub fn max_sample_location_grid_size(
             mut self,
             max_sample_location_grid_size: vk::Extent2D,

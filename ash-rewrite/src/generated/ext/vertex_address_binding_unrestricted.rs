@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT<'a> {
+        #[inline]
         pub fn vertex_address_binding_unrestricted(
             mut self,
             vertex_address_binding_unrestricted: bool,

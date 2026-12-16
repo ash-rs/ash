@@ -87,6 +87,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMaintenance11FeaturesKHR<'a> {
+        #[inline]
         pub fn maintenance11(mut self, maintenance11: bool) -> Self {
             self.maintenance11 = maintenance11.into();
             self
@@ -122,6 +123,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> QueueFamilyOptimalImageTransferGranularityPropertiesKHR<'a> {
+        #[inline]
         pub fn optimal_image_transfer_granularity(
             mut self,
             optimal_image_transfer_granularity: vk::Extent3D,

@@ -48,6 +48,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderSplitBarrierFeaturesEXT<'a> {
+        #[inline]
         pub fn shader_split_barrier(mut self, shader_split_barrier: bool) -> Self {
             self.shader_split_barrier = shader_split_barrier.into();
             self
@@ -83,6 +84,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderSplitBarrierPropertiesEXT<'a> {
+        #[inline]
         pub fn split_barrier_reserved_shared_memory(
             mut self,
             split_barrier_reserved_shared_memory: u32,

@@ -55,6 +55,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingInvocationReorderFeaturesEXT<'a> {
+        #[inline]
         pub fn ray_tracing_invocation_reorder(
             mut self,
             ray_tracing_invocation_reorder: bool,
@@ -95,6 +96,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingInvocationReorderPropertiesEXT<'a> {
+        #[inline]
         pub fn ray_tracing_invocation_reorder_reordering_hint(
             mut self,
             ray_tracing_invocation_reorder_reordering_hint: vk::RayTracingInvocationReorderModeEXT,
@@ -102,6 +104,7 @@ pub(crate) mod items {
             self.ray_tracing_invocation_reorder_reordering_hint = ray_tracing_invocation_reorder_reordering_hint;
             self
         }
+        #[inline]
         pub fn max_shader_binding_table_record_index(
             mut self,
             max_shader_binding_table_record_index: u32,

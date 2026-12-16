@@ -69,28 +69,34 @@ pub(crate) mod items {
         }
     }
     impl<'a> FrameBoundaryEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::FrameBoundaryFlagsEXT) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn frame_id(mut self, frame_id: u64) -> Self {
             self.frame_id = frame_id;
             self
         }
+        #[inline]
         pub fn images(mut self, images: &'a [vk::Image]) -> Self {
             self.image_count = images.len() as _;
             self.p_images = images.as_ptr();
             self
         }
+        #[inline]
         pub fn buffers(mut self, buffers: &'a [vk::Buffer]) -> Self {
             self.buffer_count = buffers.len() as _;
             self.p_buffers = buffers.as_ptr();
             self
         }
+        #[inline]
         pub fn tag_name(mut self, tag_name: u64) -> Self {
             self.tag_name = tag_name;
             self
         }
+        #[inline]
         pub fn tag(mut self, tag: &'a [u8]) -> Self {
             self.tag_size = tag.len() as _;
             self.p_tag = tag.as_ptr().cast();
@@ -128,6 +134,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceFrameBoundaryFeaturesEXT<'a> {
+        #[inline]
         pub fn frame_boundary(mut self, frame_boundary: bool) -> Self {
             self.frame_boundary = frame_boundary.into();
             self

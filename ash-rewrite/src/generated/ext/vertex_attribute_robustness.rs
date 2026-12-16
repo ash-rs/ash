@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceVertexAttributeRobustnessFeaturesEXT<'a> {
+        #[inline]
         pub fn vertex_attribute_robustness(
             mut self,
             vertex_attribute_robustness: bool,

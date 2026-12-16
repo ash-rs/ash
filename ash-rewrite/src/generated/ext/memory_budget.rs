@@ -44,6 +44,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceMemoryBudgetPropertiesEXT<'a> {
+        #[inline]
         pub fn heap_budget(
             mut self,
             heap_budget: [vk::DeviceSize; vk::MAX_MEMORY_HEAPS as _],
@@ -51,6 +52,7 @@ pub(crate) mod items {
             self.heap_budget = heap_budget;
             self
         }
+        #[inline]
         pub fn heap_usage(
             mut self,
             heap_usage: [vk::DeviceSize; vk::MAX_MEMORY_HEAPS as _],

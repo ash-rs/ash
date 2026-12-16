@@ -93,6 +93,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdTraceRaysIndirect2KHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_trace_rays_indirect2(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -127,6 +128,7 @@ pub(crate) mod items {
     unsafe impl Send for TraceRaysIndirectCommand2KHR {}
     unsafe impl Sync for TraceRaysIndirectCommand2KHR {}
     impl TraceRaysIndirectCommand2KHR {
+        #[inline]
         pub fn raygen_shader_record_address(
             mut self,
             raygen_shader_record_address: vk::DeviceAddress,
@@ -134,6 +136,7 @@ pub(crate) mod items {
             self.raygen_shader_record_address = raygen_shader_record_address;
             self
         }
+        #[inline]
         pub fn raygen_shader_record_size(
             mut self,
             raygen_shader_record_size: vk::DeviceSize,
@@ -141,6 +144,7 @@ pub(crate) mod items {
             self.raygen_shader_record_size = raygen_shader_record_size;
             self
         }
+        #[inline]
         pub fn miss_shader_binding_table_address(
             mut self,
             miss_shader_binding_table_address: vk::DeviceAddress,
@@ -148,6 +152,7 @@ pub(crate) mod items {
             self.miss_shader_binding_table_address = miss_shader_binding_table_address;
             self
         }
+        #[inline]
         pub fn miss_shader_binding_table_size(
             mut self,
             miss_shader_binding_table_size: vk::DeviceSize,
@@ -155,6 +160,7 @@ pub(crate) mod items {
             self.miss_shader_binding_table_size = miss_shader_binding_table_size;
             self
         }
+        #[inline]
         pub fn miss_shader_binding_table_stride(
             mut self,
             miss_shader_binding_table_stride: vk::DeviceSize,
@@ -162,6 +168,7 @@ pub(crate) mod items {
             self.miss_shader_binding_table_stride = miss_shader_binding_table_stride;
             self
         }
+        #[inline]
         pub fn hit_shader_binding_table_address(
             mut self,
             hit_shader_binding_table_address: vk::DeviceAddress,
@@ -169,6 +176,7 @@ pub(crate) mod items {
             self.hit_shader_binding_table_address = hit_shader_binding_table_address;
             self
         }
+        #[inline]
         pub fn hit_shader_binding_table_size(
             mut self,
             hit_shader_binding_table_size: vk::DeviceSize,
@@ -176,6 +184,7 @@ pub(crate) mod items {
             self.hit_shader_binding_table_size = hit_shader_binding_table_size;
             self
         }
+        #[inline]
         pub fn hit_shader_binding_table_stride(
             mut self,
             hit_shader_binding_table_stride: vk::DeviceSize,
@@ -183,6 +192,7 @@ pub(crate) mod items {
             self.hit_shader_binding_table_stride = hit_shader_binding_table_stride;
             self
         }
+        #[inline]
         pub fn callable_shader_binding_table_address(
             mut self,
             callable_shader_binding_table_address: vk::DeviceAddress,
@@ -190,6 +200,7 @@ pub(crate) mod items {
             self.callable_shader_binding_table_address = callable_shader_binding_table_address;
             self
         }
+        #[inline]
         pub fn callable_shader_binding_table_size(
             mut self,
             callable_shader_binding_table_size: vk::DeviceSize,
@@ -197,6 +208,7 @@ pub(crate) mod items {
             self.callable_shader_binding_table_size = callable_shader_binding_table_size;
             self
         }
+        #[inline]
         pub fn callable_shader_binding_table_stride(
             mut self,
             callable_shader_binding_table_stride: vk::DeviceSize,
@@ -204,14 +216,17 @@ pub(crate) mod items {
             self.callable_shader_binding_table_stride = callable_shader_binding_table_stride;
             self
         }
+        #[inline]
         pub fn width(mut self, width: u32) -> Self {
             self.width = width;
             self
         }
+        #[inline]
         pub fn height(mut self, height: u32) -> Self {
             self.height = height;
             self
         }
+        #[inline]
         pub fn depth(mut self, depth: u32) -> Self {
             self.depth = depth;
             self
@@ -251,6 +266,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingMaintenance1FeaturesKHR<'a> {
+        #[inline]
         pub fn ray_tracing_maintenance1(
             mut self,
             ray_tracing_maintenance1: bool,
@@ -258,6 +274,7 @@ pub(crate) mod items {
             self.ray_tracing_maintenance1 = ray_tracing_maintenance1.into();
             self
         }
+        #[inline]
         pub fn ray_tracing_pipeline_trace_rays_indirect2(
             mut self,
             ray_tracing_pipeline_trace_rays_indirect2: bool,

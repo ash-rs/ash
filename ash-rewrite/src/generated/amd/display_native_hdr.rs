@@ -66,6 +66,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkSetLocalDimmingAMD.html) · Device Function
+    #[inline]
     pub unsafe fn set_local_dimming(
         &self,
         swap_chain: vk::SwapchainKHR,
@@ -105,6 +106,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DisplayNativeHdrSurfaceCapabilitiesAMD<'a> {
+        #[inline]
         pub fn local_dimming_support(mut self, local_dimming_support: bool) -> Self {
             self.local_dimming_support = local_dimming_support.into();
             self
@@ -139,6 +141,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SwapchainDisplayNativeHdrCreateInfoAMD<'a> {
+        #[inline]
         pub fn local_dimming_enable(mut self, local_dimming_enable: bool) -> Self {
             self.local_dimming_enable = local_dimming_enable.into();
             self

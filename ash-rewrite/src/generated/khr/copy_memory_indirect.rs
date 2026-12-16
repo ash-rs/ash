@@ -112,6 +112,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryIndirectKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -120,6 +121,7 @@ impl Device {
         (self.fp.cmd_copy_memory_indirect)(command_buffer, copy_memory_indirect_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyMemoryToImageIndirectKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_memory_to_image_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -148,14 +150,17 @@ pub(crate) mod items {
     unsafe impl Send for CopyMemoryIndirectCommandKHR {}
     unsafe impl Sync for CopyMemoryIndirectCommandKHR {}
     impl CopyMemoryIndirectCommandKHR {
+        #[inline]
         pub fn src_address(mut self, src_address: vk::DeviceAddress) -> Self {
             self.src_address = src_address;
             self
         }
+        #[inline]
         pub fn dst_address(mut self, dst_address: vk::DeviceAddress) -> Self {
             self.dst_address = dst_address;
             self
         }
+        #[inline]
         pub fn size(mut self, size: vk::DeviceSize) -> Self {
             self.size = size;
             self
@@ -194,6 +199,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMemoryIndirectInfoKHR<'a> {
+        #[inline]
         pub fn src_copy_flags(
             mut self,
             src_copy_flags: vk::AddressCopyFlagsKHR,
@@ -201,6 +207,7 @@ pub(crate) mod items {
             self.src_copy_flags = src_copy_flags;
             self
         }
+        #[inline]
         pub fn dst_copy_flags(
             mut self,
             dst_copy_flags: vk::AddressCopyFlagsKHR,
@@ -208,10 +215,12 @@ pub(crate) mod items {
             self.dst_copy_flags = dst_copy_flags;
             self
         }
+        #[inline]
         pub fn copy_count(mut self, copy_count: u32) -> Self {
             self.copy_count = copy_count;
             self
         }
+        #[inline]
         pub fn copy_address_range(
             mut self,
             copy_address_range: vk::StridedDeviceAddressRangeKHR,
@@ -236,18 +245,22 @@ pub(crate) mod items {
     unsafe impl Send for CopyMemoryToImageIndirectCommandKHR {}
     unsafe impl Sync for CopyMemoryToImageIndirectCommandKHR {}
     impl CopyMemoryToImageIndirectCommandKHR {
+        #[inline]
         pub fn src_address(mut self, src_address: vk::DeviceAddress) -> Self {
             self.src_address = src_address;
             self
         }
+        #[inline]
         pub fn buffer_row_length(mut self, buffer_row_length: u32) -> Self {
             self.buffer_row_length = buffer_row_length;
             self
         }
+        #[inline]
         pub fn buffer_image_height(mut self, buffer_image_height: u32) -> Self {
             self.buffer_image_height = buffer_image_height;
             self
         }
+        #[inline]
         pub fn image_subresource(
             mut self,
             image_subresource: vk::ImageSubresourceLayers,
@@ -255,10 +268,12 @@ pub(crate) mod items {
             self.image_subresource = image_subresource;
             self
         }
+        #[inline]
         pub fn image_offset(mut self, image_offset: vk::Offset3D) -> Self {
             self.image_offset = image_offset;
             self
         }
+        #[inline]
         pub fn image_extent(mut self, image_extent: vk::Extent3D) -> Self {
             self.image_extent = image_extent;
             self
@@ -301,6 +316,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CopyMemoryToImageIndirectInfoKHR<'a> {
+        #[inline]
         pub fn src_copy_flags(
             mut self,
             src_copy_flags: vk::AddressCopyFlagsKHR,
@@ -308,6 +324,7 @@ pub(crate) mod items {
             self.src_copy_flags = src_copy_flags;
             self
         }
+        #[inline]
         pub fn copy_address_range(
             mut self,
             copy_address_range: vk::StridedDeviceAddressRangeKHR,
@@ -315,14 +332,17 @@ pub(crate) mod items {
             self.copy_address_range = copy_address_range;
             self
         }
+        #[inline]
         pub fn dst_image(mut self, dst_image: vk::Image) -> Self {
             self.dst_image = dst_image;
             self
         }
+        #[inline]
         pub fn dst_image_layout(mut self, dst_image_layout: vk::ImageLayout) -> Self {
             self.dst_image_layout = dst_image_layout;
             self
         }
+        #[inline]
         pub fn image_subresources(
             mut self,
             image_subresources: &'a [vk::ImageSubresourceLayers],
@@ -366,10 +386,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCopyMemoryIndirectFeaturesKHR<'a> {
+        #[inline]
         pub fn indirect_memory_copy(mut self, indirect_memory_copy: bool) -> Self {
             self.indirect_memory_copy = indirect_memory_copy.into();
             self
         }
+        #[inline]
         pub fn indirect_memory_to_image_copy(
             mut self,
             indirect_memory_to_image_copy: bool,
@@ -408,6 +430,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCopyMemoryIndirectPropertiesKHR<'a> {
+        #[inline]
         pub fn supported_queues(mut self, supported_queues: vk::QueueFlags) -> Self {
             self.supported_queues = supported_queues;
             self

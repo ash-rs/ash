@@ -48,10 +48,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DirectDriverLoadingInfoLUNARG<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::DirectDriverLoadingFlagsLUNARG) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pfn_get_instance_proc_addr(
             mut self,
             pfn_get_instance_proc_addr: vk::PFN_vkGetInstanceProcAddrLUNARG,
@@ -93,10 +95,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> DirectDriverLoadingListLUNARG<'a> {
+        #[inline]
         pub fn mode(mut self, mode: vk::DirectDriverLoadingModeLUNARG) -> Self {
             self.mode = mode;
             self
         }
+        #[inline]
         pub fn drivers(
             mut self,
             drivers: &'a [vk::DirectDriverLoadingInfoLUNARG<'a>],

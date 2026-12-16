@@ -79,6 +79,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDecompressMemoryNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_decompress_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -93,6 +94,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDecompressMemoryIndirectCountNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_decompress_memory_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -127,22 +129,27 @@ pub(crate) mod items {
     unsafe impl Send for DecompressMemoryRegionNV {}
     unsafe impl Sync for DecompressMemoryRegionNV {}
     impl DecompressMemoryRegionNV {
+        #[inline]
         pub fn src_address(mut self, src_address: vk::DeviceAddress) -> Self {
             self.src_address = src_address;
             self
         }
+        #[inline]
         pub fn dst_address(mut self, dst_address: vk::DeviceAddress) -> Self {
             self.dst_address = dst_address;
             self
         }
+        #[inline]
         pub fn compressed_size(mut self, compressed_size: vk::DeviceSize) -> Self {
             self.compressed_size = compressed_size;
             self
         }
+        #[inline]
         pub fn decompressed_size(mut self, decompressed_size: vk::DeviceSize) -> Self {
             self.decompressed_size = decompressed_size;
             self
         }
+        #[inline]
         pub fn decompression_method(
             mut self,
             decompression_method: vk::MemoryDecompressionMethodFlagsEXT,

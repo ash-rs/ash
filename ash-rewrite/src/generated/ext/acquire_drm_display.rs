@@ -70,6 +70,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkAcquireDrmDisplayEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn acquire_drm_display(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -79,6 +80,7 @@ impl Instance {
         (self.fp.acquire_drm_display)(physical_device, drm_fd, display).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetDrmDisplayEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_drm_display(
         &self,
         physical_device: vk::PhysicalDevice,

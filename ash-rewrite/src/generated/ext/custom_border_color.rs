@@ -53,6 +53,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerCustomBorderColorCreateInfoEXT<'a> {
+        #[inline]
         pub fn custom_border_color(
             mut self,
             custom_border_color: vk::ClearColorValue,
@@ -60,6 +61,7 @@ pub(crate) mod items {
             self.custom_border_color = custom_border_color;
             self
         }
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
@@ -95,6 +97,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCustomBorderColorPropertiesEXT<'a> {
+        #[inline]
         pub fn max_custom_border_color_samplers(
             mut self,
             max_custom_border_color_samplers: u32,
@@ -137,10 +140,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCustomBorderColorFeaturesEXT<'a> {
+        #[inline]
         pub fn custom_border_colors(mut self, custom_border_colors: bool) -> Self {
             self.custom_border_colors = custom_border_colors.into();
             self
         }
+        #[inline]
         pub fn custom_border_color_without_format(
             mut self,
             custom_border_color_without_format: bool,

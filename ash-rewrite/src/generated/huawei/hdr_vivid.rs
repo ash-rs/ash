@@ -45,6 +45,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> HdrVividDynamicMetadataHUAWEI<'a> {
+        #[inline]
         pub fn dynamic_metadata(mut self, dynamic_metadata: &'a [u8]) -> Self {
             self.dynamic_metadata_size = dynamic_metadata.len() as _;
             self.p_dynamic_metadata = dynamic_metadata.as_ptr().cast();
@@ -82,6 +83,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceHdrVividFeaturesHUAWEI<'a> {
+        #[inline]
         pub fn hdr_vivid(mut self, hdr_vivid: bool) -> Self {
             self.hdr_vivid = hdr_vivid.into();
             self

@@ -97,6 +97,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT<'a> {
+        #[inline]
         pub fn graphics_pipeline_library(
             mut self,
             graphics_pipeline_library: bool,
@@ -137,6 +138,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT<'a> {
+        #[inline]
         pub fn graphics_pipeline_library_fast_linking(
             mut self,
             graphics_pipeline_library_fast_linking: bool,
@@ -145,6 +147,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn graphics_pipeline_library_independent_interpolation_decoration(
             mut self,
             graphics_pipeline_library_independent_interpolation_decoration: bool,
@@ -183,6 +186,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> GraphicsPipelineLibraryCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::GraphicsPipelineLibraryFlagsEXT) -> Self {
             self.flags = flags;
             self

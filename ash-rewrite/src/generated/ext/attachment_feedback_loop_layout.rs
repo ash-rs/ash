@@ -85,6 +85,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT<'a> {
+        #[inline]
         pub fn attachment_feedback_loop_layout(
             mut self,
             attachment_feedback_loop_layout: bool,

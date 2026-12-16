@@ -45,6 +45,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderConstantDataFeaturesKHR<'a> {
+        #[inline]
         pub fn shader_constant_data(mut self, shader_constant_data: bool) -> Self {
             self.shader_constant_data = shader_constant_data.into();
             self

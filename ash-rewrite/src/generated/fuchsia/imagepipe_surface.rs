@@ -62,6 +62,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateImagePipeSurfaceFUCHSIA.html) · Instance Function
+    #[inline]
     pub unsafe fn create_image_pipe_surface(
         &self,
         create_info: &vk::ImagePipeSurfaceCreateInfoFUCHSIA<'_>,
@@ -113,10 +114,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImagePipeSurfaceCreateInfoFUCHSIA<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::ImagePipeSurfaceCreateFlagsFUCHSIA) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn image_pipe_handle(mut self, image_pipe_handle: vk::zx_handle_t) -> Self {
             self.image_pipe_handle = image_pipe_handle;
             self

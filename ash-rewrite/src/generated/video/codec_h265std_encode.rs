@@ -23,18 +23,22 @@ pub(crate) mod items {
     unsafe impl Send for EncodeH265WeightTableFlags {}
     unsafe impl Sync for EncodeH265WeightTableFlags {}
     impl EncodeH265WeightTableFlags {
+        #[inline]
         pub fn luma_weight_l0_flag(mut self, luma_weight_l0_flag: u16) -> Self {
             self.luma_weight_l0_flag = luma_weight_l0_flag;
             self
         }
+        #[inline]
         pub fn chroma_weight_l0_flag(mut self, chroma_weight_l0_flag: u16) -> Self {
             self.chroma_weight_l0_flag = chroma_weight_l0_flag;
             self
         }
+        #[inline]
         pub fn luma_weight_l1_flag(mut self, luma_weight_l1_flag: u16) -> Self {
             self.luma_weight_l1_flag = luma_weight_l1_flag;
             self
         }
+        #[inline]
         pub fn chroma_weight_l1_flag(mut self, chroma_weight_l1_flag: u16) -> Self {
             self.chroma_weight_l1_flag = chroma_weight_l1_flag;
             self
@@ -82,14 +86,17 @@ pub(crate) mod items {
         }
     }
     impl EncodeH265WeightTable {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeH265WeightTableFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn luma_log2_weight_denom(mut self, luma_log2_weight_denom: u8) -> Self {
             self.luma_log2_weight_denom = luma_log2_weight_denom;
             self
         }
+        #[inline]
         pub fn delta_chroma_log2_weight_denom(
             mut self,
             delta_chroma_log2_weight_denom: i8,
@@ -97,6 +104,7 @@ pub(crate) mod items {
             self.delta_chroma_log2_weight_denom = delta_chroma_log2_weight_denom;
             self
         }
+        #[inline]
         pub fn delta_luma_weight_l0(
             mut self,
             delta_luma_weight_l0: [i8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -104,6 +112,7 @@ pub(crate) mod items {
             self.delta_luma_weight_l0 = delta_luma_weight_l0;
             self
         }
+        #[inline]
         pub fn luma_offset_l0(
             mut self,
             luma_offset_l0: [i8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -111,6 +120,7 @@ pub(crate) mod items {
             self.luma_offset_l0 = luma_offset_l0;
             self
         }
+        #[inline]
         pub fn delta_chroma_weight_l0(
             mut self,
             delta_chroma_weight_l0: [[i8; vk::H265_MAX_CHROMA_PLANES
@@ -119,6 +129,7 @@ pub(crate) mod items {
             self.delta_chroma_weight_l0 = delta_chroma_weight_l0;
             self
         }
+        #[inline]
         pub fn delta_chroma_offset_l0(
             mut self,
             delta_chroma_offset_l0: [[i8; vk::H265_MAX_CHROMA_PLANES
@@ -127,6 +138,7 @@ pub(crate) mod items {
             self.delta_chroma_offset_l0 = delta_chroma_offset_l0;
             self
         }
+        #[inline]
         pub fn delta_luma_weight_l1(
             mut self,
             delta_luma_weight_l1: [i8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -134,6 +146,7 @@ pub(crate) mod items {
             self.delta_luma_weight_l1 = delta_luma_weight_l1;
             self
         }
+        #[inline]
         pub fn luma_offset_l1(
             mut self,
             luma_offset_l1: [i8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -141,6 +154,7 @@ pub(crate) mod items {
             self.luma_offset_l1 = luma_offset_l1;
             self
         }
+        #[inline]
         pub fn delta_chroma_weight_l1(
             mut self,
             delta_chroma_weight_l1: [[i8; vk::H265_MAX_CHROMA_PLANES
@@ -149,6 +163,7 @@ pub(crate) mod items {
             self.delta_chroma_weight_l1 = delta_chroma_weight_l1;
             self
         }
+        #[inline]
         pub fn delta_chroma_offset_l1(
             mut self,
             delta_chroma_offset_l1: [[i8; vk::H265_MAX_CHROMA_PLANES
@@ -188,14 +203,17 @@ pub(crate) mod items {
         }
     }
     impl EncodeH265LongTermRefPics {
+        #[inline]
         pub fn num_long_term_sps(mut self, num_long_term_sps: u8) -> Self {
             self.num_long_term_sps = num_long_term_sps;
             self
         }
+        #[inline]
         pub fn num_long_term_pics(mut self, num_long_term_pics: u8) -> Self {
             self.num_long_term_pics = num_long_term_pics;
             self
         }
+        #[inline]
         pub fn lt_idx_sps(
             mut self,
             lt_idx_sps: [u8; vk::H265_MAX_LONG_TERM_REF_PICS_SPS as _],
@@ -203,6 +221,7 @@ pub(crate) mod items {
             self.lt_idx_sps = lt_idx_sps;
             self
         }
+        #[inline]
         pub fn poc_lsb_lt(
             mut self,
             poc_lsb_lt: [u8; vk::H265_MAX_LONG_TERM_PICS as _],
@@ -210,6 +229,7 @@ pub(crate) mod items {
             self.poc_lsb_lt = poc_lsb_lt;
             self
         }
+        #[inline]
         pub fn used_by_curr_pic_lt_flag(
             mut self,
             used_by_curr_pic_lt_flag: u16,
@@ -217,6 +237,7 @@ pub(crate) mod items {
             self.used_by_curr_pic_lt_flag = used_by_curr_pic_lt_flag;
             self
         }
+        #[inline]
         pub fn delta_poc_msb_present_flag(
             mut self,
             delta_poc_msb_present_flag: [u8; vk::H265_MAX_DELTA_POC as _],
@@ -224,6 +245,7 @@ pub(crate) mod items {
             self.delta_poc_msb_present_flag = delta_poc_msb_present_flag;
             self
         }
+        #[inline]
         pub fn delta_poc_msb_cycle_lt(
             mut self,
             delta_poc_msb_cycle_lt: [u8; vk::H265_MAX_DELTA_POC as _],
@@ -466,62 +488,77 @@ pub(crate) mod items {
         }
     }
     impl<'a> EncodeH265SliceSegmentHeader<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeH265SliceSegmentHeaderFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn slice_type(mut self, slice_type: vk::H265SliceType) -> Self {
             self.slice_type = slice_type;
             self
         }
+        #[inline]
         pub fn slice_segment_address(mut self, slice_segment_address: u32) -> Self {
             self.slice_segment_address = slice_segment_address;
             self
         }
+        #[inline]
         pub fn collocated_ref_idx(mut self, collocated_ref_idx: u8) -> Self {
             self.collocated_ref_idx = collocated_ref_idx;
             self
         }
+        #[inline]
         pub fn max_num_merge_cand(mut self, max_num_merge_cand: u8) -> Self {
             self.max_num_merge_cand = max_num_merge_cand;
             self
         }
+        #[inline]
         pub fn slice_cb_qp_offset(mut self, slice_cb_qp_offset: i8) -> Self {
             self.slice_cb_qp_offset = slice_cb_qp_offset;
             self
         }
+        #[inline]
         pub fn slice_cr_qp_offset(mut self, slice_cr_qp_offset: i8) -> Self {
             self.slice_cr_qp_offset = slice_cr_qp_offset;
             self
         }
+        #[inline]
         pub fn slice_beta_offset_div2(mut self, slice_beta_offset_div2: i8) -> Self {
             self.slice_beta_offset_div2 = slice_beta_offset_div2;
             self
         }
+        #[inline]
         pub fn slice_tc_offset_div2(mut self, slice_tc_offset_div2: i8) -> Self {
             self.slice_tc_offset_div2 = slice_tc_offset_div2;
             self
         }
+        #[inline]
         pub fn slice_act_y_qp_offset(mut self, slice_act_y_qp_offset: i8) -> Self {
             self.slice_act_y_qp_offset = slice_act_y_qp_offset;
             self
         }
+        #[inline]
         pub fn slice_act_cb_qp_offset(mut self, slice_act_cb_qp_offset: i8) -> Self {
             self.slice_act_cb_qp_offset = slice_act_cb_qp_offset;
             self
         }
+        #[inline]
         pub fn slice_act_cr_qp_offset(mut self, slice_act_cr_qp_offset: i8) -> Self {
             self.slice_act_cr_qp_offset = slice_act_cr_qp_offset;
             self
         }
+        #[inline]
         pub fn slice_qp_delta(mut self, slice_qp_delta: i8) -> Self {
             self.slice_qp_delta = slice_qp_delta;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u16) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn weight_table(
             mut self,
             weight_table: &'a vk::EncodeH265WeightTable,
@@ -611,10 +648,12 @@ pub(crate) mod items {
         }
     }
     impl EncodeH265ReferenceListsInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeH265ReferenceListsInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l0_active_minus1(
             mut self,
             num_ref_idx_l0_active_minus1: u8,
@@ -622,6 +661,7 @@ pub(crate) mod items {
             self.num_ref_idx_l0_active_minus1 = num_ref_idx_l0_active_minus1;
             self
         }
+        #[inline]
         pub fn num_ref_idx_l1_active_minus1(
             mut self,
             num_ref_idx_l1_active_minus1: u8,
@@ -629,6 +669,7 @@ pub(crate) mod items {
             self.num_ref_idx_l1_active_minus1 = num_ref_idx_l1_active_minus1;
             self
         }
+        #[inline]
         pub fn ref_pic_list0(
             mut self,
             ref_pic_list0: [u8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -636,6 +677,7 @@ pub(crate) mod items {
             self.ref_pic_list0 = ref_pic_list0;
             self
         }
+        #[inline]
         pub fn ref_pic_list1(
             mut self,
             ref_pic_list1: [u8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -643,6 +685,7 @@ pub(crate) mod items {
             self.ref_pic_list1 = ref_pic_list1;
             self
         }
+        #[inline]
         pub fn list_entry_l0(
             mut self,
             list_entry_l0: [u8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -650,6 +693,7 @@ pub(crate) mod items {
             self.list_entry_l0 = list_entry_l0;
             self
         }
+        #[inline]
         pub fn list_entry_l1(
             mut self,
             list_entry_l1: [u8; vk::H265_MAX_NUM_LIST_REF as _],
@@ -836,14 +880,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> EncodeH265PictureInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeH265PictureInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pic_type(mut self, pic_type: vk::H265PictureType) -> Self {
             self.pic_type = pic_type;
             self
         }
+        #[inline]
         pub fn sps_video_parameter_set_id(
             mut self,
             sps_video_parameter_set_id: u8,
@@ -851,14 +898,17 @@ pub(crate) mod items {
             self.sps_video_parameter_set_id = sps_video_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pps_seq_parameter_set_id(mut self, pps_seq_parameter_set_id: u8) -> Self {
             self.pps_seq_parameter_set_id = pps_seq_parameter_set_id;
             self
         }
+        #[inline]
         pub fn pps_pic_parameter_set_id(mut self, pps_pic_parameter_set_id: u8) -> Self {
             self.pps_pic_parameter_set_id = pps_pic_parameter_set_id;
             self
         }
+        #[inline]
         pub fn short_term_ref_pic_set_idx(
             mut self,
             short_term_ref_pic_set_idx: u8,
@@ -866,18 +916,22 @@ pub(crate) mod items {
             self.short_term_ref_pic_set_idx = short_term_ref_pic_set_idx;
             self
         }
+        #[inline]
         pub fn pic_order_cnt_val(mut self, pic_order_cnt_val: i32) -> Self {
             self.pic_order_cnt_val = pic_order_cnt_val;
             self
         }
+        #[inline]
         pub fn temporal_id(mut self, temporal_id: u8) -> Self {
             self.temporal_id = temporal_id;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u8; 7 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn ref_lists(
             mut self,
             ref_lists: &'a vk::EncodeH265ReferenceListsInfo,
@@ -885,6 +939,7 @@ pub(crate) mod items {
             self.p_ref_lists = ref_lists;
             self
         }
+        #[inline]
         pub fn short_term_ref_pic_set(
             mut self,
             short_term_ref_pic_set: &'a vk::H265ShortTermRefPicSet,
@@ -892,6 +947,7 @@ pub(crate) mod items {
             self.p_short_term_ref_pic_set = short_term_ref_pic_set;
             self
         }
+        #[inline]
         pub fn long_term_ref_pics(
             mut self,
             long_term_ref_pics: &'a vk::EncodeH265LongTermRefPics,
@@ -958,18 +1014,22 @@ pub(crate) mod items {
     unsafe impl Send for EncodeH265ReferenceInfo {}
     unsafe impl Sync for EncodeH265ReferenceInfo {}
     impl EncodeH265ReferenceInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::EncodeH265ReferenceInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn pic_type(mut self, pic_type: vk::H265PictureType) -> Self {
             self.pic_type = pic_type;
             self
         }
+        #[inline]
         pub fn pic_order_cnt_val(mut self, pic_order_cnt_val: i32) -> Self {
             self.pic_order_cnt_val = pic_order_cnt_val;
             self
         }
+        #[inline]
         pub fn temporal_id(mut self, temporal_id: u8) -> Self {
             self.temporal_id = temporal_id;
             self

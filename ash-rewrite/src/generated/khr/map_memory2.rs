@@ -73,6 +73,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkMapMemory2.html) · Device Function
+    #[inline]
     pub unsafe fn map_memory2(
         &self,
         memory_map_info: &vk::MemoryMapInfo<'_>,
@@ -82,6 +83,7 @@ impl Device {
             .assume_init_on_success(data)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUnmapMemory2.html) · Device Function
+    #[inline]
     pub unsafe fn unmap_memory2(
         &self,
         memory_unmap_info: &vk::MemoryUnmapInfo<'_>,

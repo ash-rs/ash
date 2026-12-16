@@ -188,6 +188,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDecodeVideoKHR.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_decode_video(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -227,6 +228,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeCapabilitiesKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoDecodeCapabilityFlagsKHR) -> Self {
             self.flags = flags;
             self
@@ -263,6 +265,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeUsageInfoKHR<'a> {
+        #[inline]
         pub fn video_usage_hints(
             mut self,
             video_usage_hints: vk::VideoDecodeUsageFlagsKHR,
@@ -312,22 +315,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> VideoDecodeInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::VideoDecodeFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn src_buffer(mut self, src_buffer: vk::Buffer) -> Self {
             self.src_buffer = src_buffer;
             self
         }
+        #[inline]
         pub fn src_buffer_offset(mut self, src_buffer_offset: vk::DeviceSize) -> Self {
             self.src_buffer_offset = src_buffer_offset;
             self
         }
+        #[inline]
         pub fn src_buffer_range(mut self, src_buffer_range: vk::DeviceSize) -> Self {
             self.src_buffer_range = src_buffer_range;
             self
         }
+        #[inline]
         pub fn dst_picture_resource(
             mut self,
             dst_picture_resource: vk::VideoPictureResourceInfoKHR<'a>,
@@ -335,6 +343,7 @@ pub(crate) mod items {
             self.dst_picture_resource = dst_picture_resource;
             self
         }
+        #[inline]
         pub fn setup_reference_slot(
             mut self,
             setup_reference_slot: &'a vk::VideoReferenceSlotInfoKHR<'a>,
@@ -342,6 +351,7 @@ pub(crate) mod items {
             self.p_setup_reference_slot = setup_reference_slot;
             self
         }
+        #[inline]
         pub fn reference_slots(
             mut self,
             reference_slots: &'a [vk::VideoReferenceSlotInfoKHR<'a>],

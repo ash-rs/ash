@@ -47,6 +47,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceCooperativeMatrixLayoutsFeaturesARM<'a> {
+        #[inline]
         pub fn cooperative_matrix_arm_layouts(
             mut self,
             cooperative_matrix_arm_layouts: bool,

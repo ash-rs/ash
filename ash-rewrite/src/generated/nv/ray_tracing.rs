@@ -448,6 +448,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCompileDeferredNV.html) · Device Function
+    #[inline]
     pub unsafe fn compile_deferred(
         &self,
         pipeline: vk::Pipeline,
@@ -456,6 +457,7 @@ impl Device {
         (self.fp.compile_deferred)(self.handle, pipeline, shader).result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateAccelerationStructureNV.html) · Device Function
+    #[inline]
     pub unsafe fn create_acceleration_structure(
         &self,
         create_info: &vk::AccelerationStructureCreateInfoNV<'_>,
@@ -476,6 +478,7 @@ impl Device {
             .assume_init_on_success(acceleration_structure)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkDestroyAccelerationStructureNV.html) · Device Function
+    #[inline]
     pub unsafe fn destroy_acceleration_structure(
         &self,
         acceleration_structure: vk::AccelerationStructureNV,
@@ -493,6 +496,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureMemoryRequirementsNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_acceleration_structure_memory_requirements(
         &self,
         info: &vk::AccelerationStructureMemoryRequirementsInfoNV<'_>,
@@ -507,6 +511,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkBindAccelerationStructureMemoryNV.html) · Device Function
+    #[inline]
     pub unsafe fn bind_acceleration_structure_memory(
         &self,
         bind_infos: &[vk::BindAccelerationStructureMemoryInfoNV<'_>],
@@ -521,6 +526,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdCopyAccelerationStructureNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_copy_acceleration_structure(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -531,6 +537,7 @@ impl Device {
         (self.fp.cmd_copy_acceleration_structure)(command_buffer, dst, src, mode)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdWriteAccelerationStructuresPropertiesNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_write_acceleration_structures_properties(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -551,6 +558,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBuildAccelerationStructureNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_build_acceleration_structure(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -578,6 +586,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdTraceRaysNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_trace_rays(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -617,6 +626,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetAccelerationStructureHandleNV.html) · Device Function
+    #[inline]
     pub unsafe fn get_acceleration_structure_handle(
         &self,
         acceleration_structure: vk::AccelerationStructureNV,
@@ -634,6 +644,7 @@ impl Device {
             .set_vec_len_on_success(data, data_size)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateRayTracingPipelinesNV.html) · Device Function
+    #[inline]
     pub unsafe fn create_ray_tracing_pipelines(
         &self,
         pipeline_cache: vk::PipelineCache,
@@ -661,6 +672,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetRayTracingShaderGroupHandlesKHR.html) · Device Function
+    #[inline]
     pub unsafe fn get_ray_tracing_shader_group_handles(
         &self,
         pipeline: vk::Pipeline,
@@ -719,22 +731,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingShaderGroupCreateInfoNV<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::RayTracingShaderGroupTypeKHR) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn general_shader(mut self, general_shader: u32) -> Self {
             self.general_shader = general_shader;
             self
         }
+        #[inline]
         pub fn closest_hit_shader(mut self, closest_hit_shader: u32) -> Self {
             self.closest_hit_shader = closest_hit_shader;
             self
         }
+        #[inline]
         pub fn any_hit_shader(mut self, any_hit_shader: u32) -> Self {
             self.any_hit_shader = any_hit_shader;
             self
         }
+        #[inline]
         pub fn intersection_shader(mut self, intersection_shader: u32) -> Self {
             self.intersection_shader = intersection_shader;
             self
@@ -783,10 +800,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> RayTracingPipelineCreateInfoNV<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PipelineCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn stages(
             mut self,
             stages: &'a [vk::PipelineShaderStageCreateInfo<'a>],
@@ -795,6 +814,7 @@ pub(crate) mod items {
             self.p_stages = stages.as_ptr();
             self
         }
+        #[inline]
         pub fn groups(
             mut self,
             groups: &'a [vk::RayTracingShaderGroupCreateInfoNV<'a>],
@@ -803,14 +823,17 @@ pub(crate) mod items {
             self.p_groups = groups.as_ptr();
             self
         }
+        #[inline]
         pub fn max_recursion_depth(mut self, max_recursion_depth: u32) -> Self {
             self.max_recursion_depth = max_recursion_depth;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn base_pipeline_handle(
             mut self,
             base_pipeline_handle: vk::Pipeline,
@@ -818,6 +841,7 @@ pub(crate) mod items {
             self.base_pipeline_handle = base_pipeline_handle;
             self
         }
+        #[inline]
         pub fn base_pipeline_index(mut self, base_pipeline_index: i32) -> Self {
             self.base_pipeline_index = base_pipeline_index;
             self
@@ -870,46 +894,57 @@ pub(crate) mod items {
         }
     }
     impl<'a> GeometryTrianglesNV<'a> {
+        #[inline]
         pub fn vertex_data(mut self, vertex_data: vk::Buffer) -> Self {
             self.vertex_data = vertex_data;
             self
         }
+        #[inline]
         pub fn vertex_offset(mut self, vertex_offset: vk::DeviceSize) -> Self {
             self.vertex_offset = vertex_offset;
             self
         }
+        #[inline]
         pub fn vertex_count(mut self, vertex_count: u32) -> Self {
             self.vertex_count = vertex_count;
             self
         }
+        #[inline]
         pub fn vertex_stride(mut self, vertex_stride: vk::DeviceSize) -> Self {
             self.vertex_stride = vertex_stride;
             self
         }
+        #[inline]
         pub fn vertex_format(mut self, vertex_format: vk::Format) -> Self {
             self.vertex_format = vertex_format;
             self
         }
+        #[inline]
         pub fn index_data(mut self, index_data: vk::Buffer) -> Self {
             self.index_data = index_data;
             self
         }
+        #[inline]
         pub fn index_offset(mut self, index_offset: vk::DeviceSize) -> Self {
             self.index_offset = index_offset;
             self
         }
+        #[inline]
         pub fn index_count(mut self, index_count: u32) -> Self {
             self.index_count = index_count;
             self
         }
+        #[inline]
         pub fn index_type(mut self, index_type: vk::IndexType) -> Self {
             self.index_type = index_type;
             self
         }
+        #[inline]
         pub fn transform_data(mut self, transform_data: vk::Buffer) -> Self {
             self.transform_data = transform_data;
             self
         }
+        #[inline]
         pub fn transform_offset(mut self, transform_offset: vk::DeviceSize) -> Self {
             self.transform_offset = transform_offset;
             self
@@ -948,18 +983,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> GeometryAABBNV<'a> {
+        #[inline]
         pub fn aabb_data(mut self, aabb_data: vk::Buffer) -> Self {
             self.aabb_data = aabb_data;
             self
         }
+        #[inline]
         pub fn num_aab_bs(mut self, num_aab_bs: u32) -> Self {
             self.num_aab_bs = num_aab_bs;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: u32) -> Self {
             self.stride = stride;
             self
         }
+        #[inline]
         pub fn offset(mut self, offset: vk::DeviceSize) -> Self {
             self.offset = offset;
             self
@@ -978,10 +1017,12 @@ pub(crate) mod items {
     unsafe impl Send for GeometryDataNV<'_> {}
     unsafe impl Sync for GeometryDataNV<'_> {}
     impl<'a> GeometryDataNV<'a> {
+        #[inline]
         pub fn triangles(mut self, triangles: vk::GeometryTrianglesNV<'a>) -> Self {
             self.triangles = triangles;
             self
         }
+        #[inline]
         pub fn aabbs(mut self, aabbs: vk::GeometryAABBNV<'a>) -> Self {
             self.aabbs = aabbs;
             self
@@ -1018,14 +1059,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> GeometryNV<'a> {
+        #[inline]
         pub fn geometry_type(mut self, geometry_type: vk::GeometryTypeKHR) -> Self {
             self.geometry_type = geometry_type;
             self
         }
+        #[inline]
         pub fn geometry(mut self, geometry: vk::GeometryDataNV<'a>) -> Self {
             self.geometry = geometry;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::GeometryFlagsKHR) -> Self {
             self.flags = flags;
             self
@@ -1066,18 +1110,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureInfoNV<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::AccelerationStructureTypeNV) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn flags(mut self, flags: vk::BuildAccelerationStructureFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn instance_count(mut self, instance_count: u32) -> Self {
             self.instance_count = instance_count;
             self
         }
+        #[inline]
         pub fn geometries(mut self, geometries: &'a [vk::GeometryNV<'a>]) -> Self {
             self.geometry_count = geometries.len() as _;
             self.p_geometries = geometries.as_ptr();
@@ -1113,10 +1161,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureCreateInfoNV<'a> {
+        #[inline]
         pub fn compacted_size(mut self, compacted_size: vk::DeviceSize) -> Self {
             self.compacted_size = compacted_size;
             self
         }
+        #[inline]
         pub fn info(mut self, info: vk::AccelerationStructureInfoNV<'a>) -> Self {
             self.info = info;
             self
@@ -1157,6 +1207,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindAccelerationStructureMemoryInfoNV<'a> {
+        #[inline]
         pub fn acceleration_structure(
             mut self,
             acceleration_structure: vk::AccelerationStructureNV,
@@ -1164,14 +1215,17 @@ pub(crate) mod items {
             self.acceleration_structure = acceleration_structure;
             self
         }
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn memory_offset(mut self, memory_offset: vk::DeviceSize) -> Self {
             self.memory_offset = memory_offset;
             self
         }
+        #[inline]
         pub fn device_indices(mut self, device_indices: &'a [u32]) -> Self {
             self.device_index_count = device_indices.len() as _;
             self.p_device_indices = device_indices.as_ptr();
@@ -1210,6 +1264,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> WriteDescriptorSetAccelerationStructureNV<'a> {
+        #[inline]
         pub fn acceleration_structures(
             mut self,
             acceleration_structures: &'a [vk::AccelerationStructureNV],
@@ -1249,6 +1304,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> AccelerationStructureMemoryRequirementsInfoNV<'a> {
+        #[inline]
         pub fn ty(
             mut self,
             ty: vk::AccelerationStructureMemoryRequirementsTypeNV,
@@ -1256,6 +1312,7 @@ pub(crate) mod items {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn acceleration_structure(
             mut self,
             acceleration_structure: vk::AccelerationStructureNV,
@@ -1307,6 +1364,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceRayTracingPropertiesNV<'a> {
+        #[inline]
         pub fn shader_group_handle_size(
             mut self,
             shader_group_handle_size: u32,
@@ -1314,14 +1372,17 @@ pub(crate) mod items {
             self.shader_group_handle_size = shader_group_handle_size;
             self
         }
+        #[inline]
         pub fn max_recursion_depth(mut self, max_recursion_depth: u32) -> Self {
             self.max_recursion_depth = max_recursion_depth;
             self
         }
+        #[inline]
         pub fn max_shader_group_stride(mut self, max_shader_group_stride: u32) -> Self {
             self.max_shader_group_stride = max_shader_group_stride;
             self
         }
+        #[inline]
         pub fn shader_group_base_alignment(
             mut self,
             shader_group_base_alignment: u32,
@@ -1329,18 +1390,22 @@ pub(crate) mod items {
             self.shader_group_base_alignment = shader_group_base_alignment;
             self
         }
+        #[inline]
         pub fn max_geometry_count(mut self, max_geometry_count: u64) -> Self {
             self.max_geometry_count = max_geometry_count;
             self
         }
+        #[inline]
         pub fn max_instance_count(mut self, max_instance_count: u64) -> Self {
             self.max_instance_count = max_instance_count;
             self
         }
+        #[inline]
         pub fn max_triangle_count(mut self, max_triangle_count: u64) -> Self {
             self.max_triangle_count = max_triangle_count;
             self
         }
+        #[inline]
         pub fn max_descriptor_set_acceleration_structures(
             mut self,
             max_descriptor_set_acceleration_structures: u32,

@@ -190,6 +190,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindTransformFeedbackBuffersEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_bind_transform_feedback_buffers(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -213,6 +214,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginTransformFeedbackEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_begin_transform_feedback(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -233,6 +235,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndTransformFeedbackEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_end_transform_feedback(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -252,6 +255,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBeginQueryIndexedEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_begin_query_indexed(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -265,6 +269,7 @@ impl Device {
             .cmd_begin_query_indexed)(command_buffer, query_pool, query, flags, index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdEndQueryIndexedEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_end_query_indexed(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -276,6 +281,7 @@ impl Device {
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDrawIndirectByteCountEXT.html) · Device Function
     ///Deprecated: <https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-buffer-commands>
+    #[inline]
     pub unsafe fn cmd_draw_indirect_byte_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -335,10 +341,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTransformFeedbackFeaturesEXT<'a> {
+        #[inline]
         pub fn transform_feedback(mut self, transform_feedback: bool) -> Self {
             self.transform_feedback = transform_feedback.into();
             self
         }
+        #[inline]
         pub fn geometry_streams(mut self, geometry_streams: bool) -> Self {
             self.geometry_streams = geometry_streams.into();
             self
@@ -392,6 +400,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceTransformFeedbackPropertiesEXT<'a> {
+        #[inline]
         pub fn max_transform_feedback_streams(
             mut self,
             max_transform_feedback_streams: u32,
@@ -399,6 +408,7 @@ pub(crate) mod items {
             self.max_transform_feedback_streams = max_transform_feedback_streams;
             self
         }
+        #[inline]
         pub fn max_transform_feedback_buffers(
             mut self,
             max_transform_feedback_buffers: u32,
@@ -406,6 +416,7 @@ pub(crate) mod items {
             self.max_transform_feedback_buffers = max_transform_feedback_buffers;
             self
         }
+        #[inline]
         pub fn max_transform_feedback_buffer_size(
             mut self,
             max_transform_feedback_buffer_size: vk::DeviceSize,
@@ -413,6 +424,7 @@ pub(crate) mod items {
             self.max_transform_feedback_buffer_size = max_transform_feedback_buffer_size;
             self
         }
+        #[inline]
         pub fn max_transform_feedback_stream_data_size(
             mut self,
             max_transform_feedback_stream_data_size: u32,
@@ -420,6 +432,7 @@ pub(crate) mod items {
             self.max_transform_feedback_stream_data_size = max_transform_feedback_stream_data_size;
             self
         }
+        #[inline]
         pub fn max_transform_feedback_buffer_data_size(
             mut self,
             max_transform_feedback_buffer_data_size: u32,
@@ -427,6 +440,7 @@ pub(crate) mod items {
             self.max_transform_feedback_buffer_data_size = max_transform_feedback_buffer_data_size;
             self
         }
+        #[inline]
         pub fn max_transform_feedback_buffer_data_stride(
             mut self,
             max_transform_feedback_buffer_data_stride: u32,
@@ -434,6 +448,7 @@ pub(crate) mod items {
             self.max_transform_feedback_buffer_data_stride = max_transform_feedback_buffer_data_stride;
             self
         }
+        #[inline]
         pub fn transform_feedback_queries(
             mut self,
             transform_feedback_queries: bool,
@@ -441,6 +456,7 @@ pub(crate) mod items {
             self.transform_feedback_queries = transform_feedback_queries.into();
             self
         }
+        #[inline]
         pub fn transform_feedback_streams_lines_triangles(
             mut self,
             transform_feedback_streams_lines_triangles: bool,
@@ -449,6 +465,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn transform_feedback_rasterization_stream_select(
             mut self,
             transform_feedback_rasterization_stream_select: bool,
@@ -457,6 +474,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn transform_feedback_draw(mut self, transform_feedback_draw: bool) -> Self {
             self.transform_feedback_draw = transform_feedback_draw.into();
             self
@@ -494,6 +512,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineRasterizationStateStreamCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineRasterizationStateStreamCreateFlagsEXT,
@@ -501,6 +520,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn rasterization_stream(mut self, rasterization_stream: u32) -> Self {
             self.rasterization_stream = rasterization_stream;
             self

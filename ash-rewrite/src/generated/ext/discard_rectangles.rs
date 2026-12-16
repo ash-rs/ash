@@ -104,6 +104,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDiscardRectangleEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_discard_rectangle(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -120,6 +121,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDiscardRectangleEnableEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_discard_rectangle_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -133,6 +135,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetDiscardRectangleModeEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_discard_rectangle_mode(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -173,6 +176,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDiscardRectanglePropertiesEXT<'a> {
+        #[inline]
         pub fn max_discard_rectangles(mut self, max_discard_rectangles: u32) -> Self {
             self.max_discard_rectangles = max_discard_rectangles;
             self
@@ -214,6 +218,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineDiscardRectangleStateCreateInfoEXT<'a> {
+        #[inline]
         pub fn flags(
             mut self,
             flags: vk::PipelineDiscardRectangleStateCreateFlagsEXT,
@@ -221,6 +226,7 @@ pub(crate) mod items {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn discard_rectangle_mode(
             mut self,
             discard_rectangle_mode: vk::DiscardRectangleModeEXT,
@@ -228,6 +234,7 @@ pub(crate) mod items {
             self.discard_rectangle_mode = discard_rectangle_mode;
             self
         }
+        #[inline]
         pub fn discard_rectangles(
             mut self,
             discard_rectangles: &'a [vk::Rect2D],

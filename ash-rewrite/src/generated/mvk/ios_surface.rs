@@ -62,6 +62,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateIOSSurfaceMVK.html) · Instance Function
+    #[inline]
     pub unsafe fn create_ios_surface(
         &self,
         create_info: &vk::IOSSurfaceCreateInfoMVK<'_>,
@@ -113,10 +114,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> IOSSurfaceCreateInfoMVK<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::IOSSurfaceCreateFlagsMVK) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn view(mut self, view: *const ffi::c_void) -> Self {
             self.p_view = view;
             self

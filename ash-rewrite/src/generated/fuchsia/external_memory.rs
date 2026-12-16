@@ -90,6 +90,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryZirconHandleFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_zircon_handle(
         &self,
         get_zircon_handle_info: &vk::MemoryGetZirconHandleInfoFUCHSIA<'_>,
@@ -105,6 +106,7 @@ impl Device {
             .assume_init_on_success(zircon_handle)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetMemoryZirconHandlePropertiesFUCHSIA.html) · Device Function
+    #[inline]
     pub unsafe fn get_memory_zircon_handle_properties(
         &self,
         handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -155,6 +157,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImportMemoryZirconHandleInfoFUCHSIA<'a> {
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,
@@ -162,6 +165,7 @@ pub(crate) mod items {
             self.handle_type = handle_type;
             self
         }
+        #[inline]
         pub fn handle(mut self, handle: vk::zx_handle_t) -> Self {
             self.handle = handle;
             self
@@ -194,6 +198,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryZirconHandlePropertiesFUCHSIA<'a> {
+        #[inline]
         pub fn memory_type_bits(mut self, memory_type_bits: u32) -> Self {
             self.memory_type_bits = memory_type_bits;
             self
@@ -228,10 +233,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> MemoryGetZirconHandleInfoFUCHSIA<'a> {
+        #[inline]
         pub fn memory(mut self, memory: vk::DeviceMemory) -> Self {
             self.memory = memory;
             self
         }
+        #[inline]
         pub fn handle_type(
             mut self,
             handle_type: vk::ExternalMemoryHandleTypeFlagBits,

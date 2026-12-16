@@ -200,6 +200,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetExecutionGraphPipelineScratchSizeAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn get_execution_graph_pipeline_scratch_size(
         &self,
         execution_graph: vk::Pipeline,
@@ -215,6 +216,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetExecutionGraphPipelineNodeIndexAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn get_execution_graph_pipeline_node_index(
         &self,
         execution_graph: vk::Pipeline,
@@ -232,6 +234,7 @@ impl Device {
             .assume_init_on_success(node_index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateExecutionGraphPipelinesAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn create_execution_graph_pipelines(
         &self,
         pipeline_cache: vk::PipelineCache,
@@ -259,6 +262,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdInitializeGraphScratchMemoryAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_initialize_graph_scratch_memory(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -276,6 +280,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchGraphAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_graph(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -286,6 +291,7 @@ impl Device {
         (self.fp.cmd_dispatch_graph)(command_buffer, scratch, scratch_size, count_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchGraphIndirectAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_graph_indirect(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -303,6 +309,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdDispatchGraphIndirectCountAMDX.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_dispatch_graph_indirect_count(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -364,6 +371,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderEnqueuePropertiesAMDX<'a> {
+        #[inline]
         pub fn max_execution_graph_depth(
             mut self,
             max_execution_graph_depth: u32,
@@ -371,6 +379,7 @@ pub(crate) mod items {
             self.max_execution_graph_depth = max_execution_graph_depth;
             self
         }
+        #[inline]
         pub fn max_execution_graph_shader_output_nodes(
             mut self,
             max_execution_graph_shader_output_nodes: u32,
@@ -378,6 +387,7 @@ pub(crate) mod items {
             self.max_execution_graph_shader_output_nodes = max_execution_graph_shader_output_nodes;
             self
         }
+        #[inline]
         pub fn max_execution_graph_shader_payload_size(
             mut self,
             max_execution_graph_shader_payload_size: u32,
@@ -385,6 +395,7 @@ pub(crate) mod items {
             self.max_execution_graph_shader_payload_size = max_execution_graph_shader_payload_size;
             self
         }
+        #[inline]
         pub fn max_execution_graph_shader_payload_count(
             mut self,
             max_execution_graph_shader_payload_count: u32,
@@ -392,6 +403,7 @@ pub(crate) mod items {
             self.max_execution_graph_shader_payload_count = max_execution_graph_shader_payload_count;
             self
         }
+        #[inline]
         pub fn execution_graph_dispatch_address_alignment(
             mut self,
             execution_graph_dispatch_address_alignment: u32,
@@ -399,6 +411,7 @@ pub(crate) mod items {
             self.execution_graph_dispatch_address_alignment = execution_graph_dispatch_address_alignment;
             self
         }
+        #[inline]
         pub fn max_execution_graph_workgroup_count(
             mut self,
             max_execution_graph_workgroup_count: [u32; 3 as _],
@@ -406,6 +419,7 @@ pub(crate) mod items {
             self.max_execution_graph_workgroup_count = max_execution_graph_workgroup_count;
             self
         }
+        #[inline]
         pub fn max_execution_graph_workgroups(
             mut self,
             max_execution_graph_workgroups: u32,
@@ -447,10 +461,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderEnqueueFeaturesAMDX<'a> {
+        #[inline]
         pub fn shader_enqueue(mut self, shader_enqueue: bool) -> Self {
             self.shader_enqueue = shader_enqueue.into();
             self
         }
+        #[inline]
         pub fn shader_mesh_enqueue(mut self, shader_mesh_enqueue: bool) -> Self {
             self.shader_mesh_enqueue = shader_mesh_enqueue.into();
             self
@@ -497,10 +513,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExecutionGraphPipelineCreateInfoAMDX<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::PipelineCreateFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn stages(
             mut self,
             stages: &'a [vk::PipelineShaderStageCreateInfo<'a>],
@@ -509,6 +527,7 @@ pub(crate) mod items {
             self.p_stages = stages.as_ptr();
             self
         }
+        #[inline]
         pub fn library_info(
             mut self,
             library_info: &'a vk::PipelineLibraryCreateInfoKHR<'a>,
@@ -516,10 +535,12 @@ pub(crate) mod items {
             self.p_library_info = library_info;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::PipelineLayout) -> Self {
             self.layout = layout;
             self
         }
+        #[inline]
         pub fn base_pipeline_handle(
             mut self,
             base_pipeline_handle: vk::Pipeline,
@@ -527,6 +548,7 @@ pub(crate) mod items {
             self.base_pipeline_handle = base_pipeline_handle;
             self
         }
+        #[inline]
         pub fn base_pipeline_index(mut self, base_pipeline_index: i32) -> Self {
             self.base_pipeline_index = base_pipeline_index;
             self
@@ -563,13 +585,16 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineShaderStageNodeCreateInfoAMDX<'a> {
+        #[inline]
         pub fn name(mut self, name: &'a CStr) -> Self {
             self.p_name = name.as_ptr();
             self
         }
+        #[inline]
         pub unsafe fn name_as_c_str(&self) -> Option<&CStr> {
             if self.p_name.is_null() { None } else { Some(CStr::from_ptr(self.p_name)) }
         }
+        #[inline]
         pub fn index(mut self, index: u32) -> Self {
             self.index = index;
             self
@@ -606,14 +631,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> ExecutionGraphPipelineScratchSizeAMDX<'a> {
+        #[inline]
         pub fn min_size(mut self, min_size: vk::DeviceSize) -> Self {
             self.min_size = min_size;
             self
         }
+        #[inline]
         pub fn max_size(mut self, max_size: vk::DeviceSize) -> Self {
             self.max_size = max_size;
             self
         }
+        #[inline]
         pub fn size_granularity(mut self, size_granularity: vk::DeviceSize) -> Self {
             self.size_granularity = size_granularity;
             self
@@ -633,18 +661,22 @@ pub(crate) mod items {
     unsafe impl Send for DispatchGraphInfoAMDX {}
     unsafe impl Sync for DispatchGraphInfoAMDX {}
     impl DispatchGraphInfoAMDX {
+        #[inline]
         pub fn node_index(mut self, node_index: u32) -> Self {
             self.node_index = node_index;
             self
         }
+        #[inline]
         pub fn payload_count(mut self, payload_count: u32) -> Self {
             self.payload_count = payload_count;
             self
         }
+        #[inline]
         pub fn payloads(mut self, payloads: vk::DeviceOrHostAddressConstAMDX) -> Self {
             self.payloads = payloads;
             self
         }
+        #[inline]
         pub fn payload_stride(mut self, payload_stride: u64) -> Self {
             self.payload_stride = payload_stride;
             self
@@ -663,14 +695,17 @@ pub(crate) mod items {
     unsafe impl Send for DispatchGraphCountInfoAMDX {}
     unsafe impl Sync for DispatchGraphCountInfoAMDX {}
     impl DispatchGraphCountInfoAMDX {
+        #[inline]
         pub fn count(mut self, count: u32) -> Self {
             self.count = count;
             self
         }
+        #[inline]
         pub fn infos(mut self, infos: vk::DeviceOrHostAddressConstAMDX) -> Self {
             self.infos = infos;
             self
         }
+        #[inline]
         pub fn stride(mut self, stride: u64) -> Self {
             self.stride = stride;
             self

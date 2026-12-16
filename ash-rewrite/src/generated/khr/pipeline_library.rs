@@ -52,6 +52,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineLibraryCreateInfoKHR<'a> {
+        #[inline]
         pub fn libraries(mut self, libraries: &'a [vk::Pipeline]) -> Self {
             self.library_count = libraries.len() as _;
             self.p_libraries = libraries.as_ptr();

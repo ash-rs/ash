@@ -329,6 +329,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteSamplerDescriptorsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn write_sampler_descriptors(
         &self,
         samplers: &[vk::SamplerCreateInfo<'_>],
@@ -346,6 +347,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkWriteResourceDescriptorsEXT.html) · Device Function
+    #[inline]
     pub unsafe fn write_resource_descriptors(
         &self,
         resources: &[vk::ResourceDescriptorInfoEXT<'_>],
@@ -363,6 +365,7 @@ impl Device {
             .result()
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindSamplerHeapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_sampler_heap(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -371,6 +374,7 @@ impl Device {
         (self.fp.cmd_bind_sampler_heap)(command_buffer, bind_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdBindResourceHeapEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_bind_resource_heap(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -379,6 +383,7 @@ impl Device {
         (self.fp.cmd_bind_resource_heap)(command_buffer, bind_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdPushDataEXT.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_push_data(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -387,6 +392,7 @@ impl Device {
         (self.fp.cmd_push_data)(command_buffer, push_data_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkRegisterCustomBorderColorEXT.html) · Device Function
+    #[inline]
     pub unsafe fn register_custom_border_color(
         &self,
         border_color: &vk::SamplerCustomBorderColorCreateInfoEXT<'_>,
@@ -404,10 +410,12 @@ impl Device {
             .assume_init_on_success(index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkUnregisterCustomBorderColorEXT.html) · Device Function
+    #[inline]
     pub unsafe fn unregister_custom_border_color(&self, index: u32) {
         (self.fp.unregister_custom_border_color)(self.handle, index)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetImageOpaqueCaptureDataEXT.html) · Device Function
+    #[inline]
     pub unsafe fn get_image_opaque_capture_data(
         &self,
         images: &[vk::Image],
@@ -431,6 +439,7 @@ impl Device {
         }
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetTensorOpaqueCaptureDataARM.html) · Device Function
+    #[inline]
     pub unsafe fn get_tensor_opaque_capture_data(
         &self,
         tensors: &[vk::TensorARM],
@@ -507,6 +516,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceDescriptorSizeEXT.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_descriptor_size(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -548,14 +558,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> TensorViewCreateInfoARM<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::TensorViewCreateFlagsARM) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn tensor(mut self, tensor: vk::TensorARM) -> Self {
             self.tensor = tensor;
             self
         }
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
@@ -583,6 +596,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> HostAddressRangeEXT<'a> {
+        #[inline]
         pub fn address(mut self, address: &'a mut [u8]) -> Self {
             self.size = address.len() as _;
             self.address = address.as_mut_ptr().cast();
@@ -611,6 +625,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> HostAddressRangeConstEXT<'a> {
+        #[inline]
         pub fn address(mut self, address: &'a [u8]) -> Self {
             self.size = address.len() as _;
             self.address = address.as_ptr().cast();
@@ -646,10 +661,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> TexelBufferDescriptorInfoEXT<'a> {
+        #[inline]
         pub fn format(mut self, format: vk::Format) -> Self {
             self.format = format;
             self
         }
+        #[inline]
         pub fn address_range(
             mut self,
             address_range: vk::DeviceAddressRangeEXT,
@@ -687,10 +704,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ImageDescriptorInfoEXT<'a> {
+        #[inline]
         pub fn view(mut self, view: &'a vk::ImageViewCreateInfo<'a>) -> Self {
             self.p_view = view;
             self
         }
+        #[inline]
         pub fn layout(mut self, layout: vk::ImageLayout) -> Self {
             self.layout = layout;
             self
@@ -725,10 +744,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> ResourceDescriptorInfoEXT<'a> {
+        #[inline]
         pub fn ty(mut self, ty: vk::DescriptorType) -> Self {
             self.ty = ty;
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::ResourceDescriptorDataEXT<'a>) -> Self {
             self.data = data;
             self
@@ -765,10 +786,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> BindHeapInfoEXT<'a> {
+        #[inline]
         pub fn heap_range(mut self, heap_range: vk::DeviceAddressRangeEXT) -> Self {
             self.heap_range = heap_range;
             self
         }
+        #[inline]
         pub fn reserved_range_offset(
             mut self,
             reserved_range_offset: vk::DeviceSize,
@@ -776,6 +799,7 @@ pub(crate) mod items {
             self.reserved_range_offset = reserved_range_offset;
             self
         }
+        #[inline]
         pub fn reserved_range_size(
             mut self,
             reserved_range_size: vk::DeviceSize,
@@ -813,10 +837,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PushDataInfoEXT<'a> {
+        #[inline]
         pub fn offset(mut self, offset: u32) -> Self {
             self.offset = offset;
             self
         }
+        #[inline]
         pub fn data(mut self, data: vk::HostAddressRangeConstEXT<'a>) -> Self {
             self.data = data;
             self
@@ -850,14 +876,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorMappingSourceConstantOffsetEXT<'a> {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn heap_array_stride(mut self, heap_array_stride: u32) -> Self {
             self.heap_array_stride = heap_array_stride;
             self
         }
+        #[inline]
         pub fn embedded_sampler(
             mut self,
             embedded_sampler: &'a vk::SamplerCreateInfo<'a>,
@@ -865,10 +894,12 @@ pub(crate) mod items {
             self.p_embedded_sampler = embedded_sampler;
             self
         }
+        #[inline]
         pub fn sampler_heap_offset(mut self, sampler_heap_offset: u32) -> Self {
             self.sampler_heap_offset = sampler_heap_offset;
             self
         }
+        #[inline]
         pub fn sampler_heap_array_stride(
             mut self,
             sampler_heap_array_stride: u32,
@@ -915,22 +946,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorMappingSourcePushIndexEXT<'a> {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn push_offset(mut self, push_offset: u32) -> Self {
             self.push_offset = push_offset;
             self
         }
+        #[inline]
         pub fn heap_index_stride(mut self, heap_index_stride: u32) -> Self {
             self.heap_index_stride = heap_index_stride;
             self
         }
+        #[inline]
         pub fn heap_array_stride(mut self, heap_array_stride: u32) -> Self {
             self.heap_array_stride = heap_array_stride;
             self
         }
+        #[inline]
         pub fn embedded_sampler(
             mut self,
             embedded_sampler: &'a vk::SamplerCreateInfo<'a>,
@@ -938,6 +974,7 @@ pub(crate) mod items {
             self.p_embedded_sampler = embedded_sampler;
             self
         }
+        #[inline]
         pub fn use_combined_image_sampler_index(
             mut self,
             use_combined_image_sampler_index: bool,
@@ -946,14 +983,17 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sampler_heap_offset(mut self, sampler_heap_offset: u32) -> Self {
             self.sampler_heap_offset = sampler_heap_offset;
             self
         }
+        #[inline]
         pub fn sampler_push_offset(mut self, sampler_push_offset: u32) -> Self {
             self.sampler_push_offset = sampler_push_offset;
             self
         }
+        #[inline]
         pub fn sampler_heap_index_stride(
             mut self,
             sampler_heap_index_stride: u32,
@@ -961,6 +1001,7 @@ pub(crate) mod items {
             self.sampler_heap_index_stride = sampler_heap_index_stride;
             self
         }
+        #[inline]
         pub fn sampler_heap_array_stride(
             mut self,
             sampler_heap_array_stride: u32,
@@ -1011,26 +1052,32 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorMappingSourceIndirectIndexEXT<'a> {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn push_offset(mut self, push_offset: u32) -> Self {
             self.push_offset = push_offset;
             self
         }
+        #[inline]
         pub fn address_offset(mut self, address_offset: u32) -> Self {
             self.address_offset = address_offset;
             self
         }
+        #[inline]
         pub fn heap_index_stride(mut self, heap_index_stride: u32) -> Self {
             self.heap_index_stride = heap_index_stride;
             self
         }
+        #[inline]
         pub fn heap_array_stride(mut self, heap_array_stride: u32) -> Self {
             self.heap_array_stride = heap_array_stride;
             self
         }
+        #[inline]
         pub fn embedded_sampler(
             mut self,
             embedded_sampler: &'a vk::SamplerCreateInfo<'a>,
@@ -1038,6 +1085,7 @@ pub(crate) mod items {
             self.p_embedded_sampler = embedded_sampler;
             self
         }
+        #[inline]
         pub fn use_combined_image_sampler_index(
             mut self,
             use_combined_image_sampler_index: bool,
@@ -1046,18 +1094,22 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sampler_heap_offset(mut self, sampler_heap_offset: u32) -> Self {
             self.sampler_heap_offset = sampler_heap_offset;
             self
         }
+        #[inline]
         pub fn sampler_push_offset(mut self, sampler_push_offset: u32) -> Self {
             self.sampler_push_offset = sampler_push_offset;
             self
         }
+        #[inline]
         pub fn sampler_address_offset(mut self, sampler_address_offset: u32) -> Self {
             self.sampler_address_offset = sampler_address_offset;
             self
         }
+        #[inline]
         pub fn sampler_heap_index_stride(
             mut self,
             sampler_heap_index_stride: u32,
@@ -1065,6 +1117,7 @@ pub(crate) mod items {
             self.sampler_heap_index_stride = sampler_heap_index_stride;
             self
         }
+        #[inline]
         pub fn sampler_heap_array_stride(
             mut self,
             sampler_heap_array_stride: u32,
@@ -1111,22 +1164,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorMappingSourceIndirectIndexArrayEXT<'a> {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn push_offset(mut self, push_offset: u32) -> Self {
             self.push_offset = push_offset;
             self
         }
+        #[inline]
         pub fn address_offset(mut self, address_offset: u32) -> Self {
             self.address_offset = address_offset;
             self
         }
+        #[inline]
         pub fn heap_index_stride(mut self, heap_index_stride: u32) -> Self {
             self.heap_index_stride = heap_index_stride;
             self
         }
+        #[inline]
         pub fn embedded_sampler(
             mut self,
             embedded_sampler: &'a vk::SamplerCreateInfo<'a>,
@@ -1134,6 +1192,7 @@ pub(crate) mod items {
             self.p_embedded_sampler = embedded_sampler;
             self
         }
+        #[inline]
         pub fn use_combined_image_sampler_index(
             mut self,
             use_combined_image_sampler_index: bool,
@@ -1142,18 +1201,22 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sampler_heap_offset(mut self, sampler_heap_offset: u32) -> Self {
             self.sampler_heap_offset = sampler_heap_offset;
             self
         }
+        #[inline]
         pub fn sampler_push_offset(mut self, sampler_push_offset: u32) -> Self {
             self.sampler_push_offset = sampler_push_offset;
             self
         }
+        #[inline]
         pub fn sampler_address_offset(mut self, sampler_address_offset: u32) -> Self {
             self.sampler_address_offset = sampler_address_offset;
             self
         }
+        #[inline]
         pub fn sampler_heap_index_stride(
             mut self,
             sampler_heap_index_stride: u32,
@@ -1174,10 +1237,12 @@ pub(crate) mod items {
     unsafe impl Send for DescriptorMappingSourceHeapDataEXT {}
     unsafe impl Sync for DescriptorMappingSourceHeapDataEXT {}
     impl DescriptorMappingSourceHeapDataEXT {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn push_offset(mut self, push_offset: u32) -> Self {
             self.push_offset = push_offset;
             self
@@ -1221,22 +1286,27 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorMappingSourceShaderRecordIndexEXT<'a> {
+        #[inline]
         pub fn heap_offset(mut self, heap_offset: u32) -> Self {
             self.heap_offset = heap_offset;
             self
         }
+        #[inline]
         pub fn shader_record_offset(mut self, shader_record_offset: u32) -> Self {
             self.shader_record_offset = shader_record_offset;
             self
         }
+        #[inline]
         pub fn heap_index_stride(mut self, heap_index_stride: u32) -> Self {
             self.heap_index_stride = heap_index_stride;
             self
         }
+        #[inline]
         pub fn heap_array_stride(mut self, heap_array_stride: u32) -> Self {
             self.heap_array_stride = heap_array_stride;
             self
         }
+        #[inline]
         pub fn embedded_sampler(
             mut self,
             embedded_sampler: &'a vk::SamplerCreateInfo<'a>,
@@ -1244,6 +1314,7 @@ pub(crate) mod items {
             self.p_embedded_sampler = embedded_sampler;
             self
         }
+        #[inline]
         pub fn use_combined_image_sampler_index(
             mut self,
             use_combined_image_sampler_index: bool,
@@ -1252,10 +1323,12 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn sampler_heap_offset(mut self, sampler_heap_offset: u32) -> Self {
             self.sampler_heap_offset = sampler_heap_offset;
             self
         }
+        #[inline]
         pub fn sampler_shader_record_offset(
             mut self,
             sampler_shader_record_offset: u32,
@@ -1263,6 +1336,7 @@ pub(crate) mod items {
             self.sampler_shader_record_offset = sampler_shader_record_offset;
             self
         }
+        #[inline]
         pub fn sampler_heap_index_stride(
             mut self,
             sampler_heap_index_stride: u32,
@@ -1270,6 +1344,7 @@ pub(crate) mod items {
             self.sampler_heap_index_stride = sampler_heap_index_stride;
             self
         }
+        #[inline]
         pub fn sampler_heap_array_stride(
             mut self,
             sampler_heap_array_stride: u32,
@@ -1290,10 +1365,12 @@ pub(crate) mod items {
     unsafe impl Send for DescriptorMappingSourceIndirectAddressEXT {}
     unsafe impl Sync for DescriptorMappingSourceIndirectAddressEXT {}
     impl DescriptorMappingSourceIndirectAddressEXT {
+        #[inline]
         pub fn push_offset(mut self, push_offset: u32) -> Self {
             self.push_offset = push_offset;
             self
         }
+        #[inline]
         pub fn address_offset(mut self, address_offset: u32) -> Self {
             self.address_offset = address_offset;
             self
@@ -1336,18 +1413,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> DescriptorSetAndBindingMappingEXT<'a> {
+        #[inline]
         pub fn descriptor_set(mut self, descriptor_set: u32) -> Self {
             self.descriptor_set = descriptor_set;
             self
         }
+        #[inline]
         pub fn first_binding(mut self, first_binding: u32) -> Self {
             self.first_binding = first_binding;
             self
         }
+        #[inline]
         pub fn binding_count(mut self, binding_count: u32) -> Self {
             self.binding_count = binding_count;
             self
         }
+        #[inline]
         pub fn resource_mask(
             mut self,
             resource_mask: vk::SpirvResourceTypeFlagsEXT,
@@ -1355,10 +1436,12 @@ pub(crate) mod items {
             self.resource_mask = resource_mask;
             self
         }
+        #[inline]
         pub fn source(mut self, source: vk::DescriptorMappingSourceEXT) -> Self {
             self.source = source;
             self
         }
+        #[inline]
         pub fn source_data(
             mut self,
             source_data: vk::DescriptorMappingSourceDataEXT<'a>,
@@ -1401,6 +1484,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> ShaderDescriptorSetAndBindingMappingInfoEXT<'a> {
+        #[inline]
         pub fn mappings(
             mut self,
             mappings: &'a [vk::DescriptorSetAndBindingMappingEXT<'a>],
@@ -1440,6 +1524,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SamplerCustomBorderColorIndexCreateInfoEXT<'a> {
+        #[inline]
         pub fn index(mut self, index: u32) -> Self {
             self.index = index;
             self
@@ -1476,6 +1561,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> OpaqueCaptureDataCreateInfoEXT<'a> {
+        #[inline]
         pub fn data(mut self, data: &'a vk::HostAddressRangeConstEXT<'a>) -> Self {
             self.p_data = data;
             self
@@ -1512,10 +1598,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> IndirectCommandsLayoutPushDataTokenNV<'a> {
+        #[inline]
         pub fn push_data_offset(mut self, push_data_offset: u32) -> Self {
             self.push_data_offset = push_data_offset;
             self
         }
+        #[inline]
         pub fn push_data_size(mut self, push_data_size: u32) -> Self {
             self.push_data_size = push_data_size;
             self
@@ -1550,6 +1638,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> SubsampledImageFormatPropertiesEXT<'a> {
+        #[inline]
         pub fn subsampled_image_descriptor_count(
             mut self,
             subsampled_image_descriptor_count: u32,
@@ -1591,10 +1680,12 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorHeapFeaturesEXT<'a> {
+        #[inline]
         pub fn descriptor_heap(mut self, descriptor_heap: bool) -> Self {
             self.descriptor_heap = descriptor_heap.into();
             self
         }
+        #[inline]
         pub fn descriptor_heap_capture_replay(
             mut self,
             descriptor_heap_capture_replay: bool,
@@ -1669,6 +1760,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorHeapPropertiesEXT<'a> {
+        #[inline]
         pub fn sampler_heap_alignment(
             mut self,
             sampler_heap_alignment: vk::DeviceSize,
@@ -1676,6 +1768,7 @@ pub(crate) mod items {
             self.sampler_heap_alignment = sampler_heap_alignment;
             self
         }
+        #[inline]
         pub fn resource_heap_alignment(
             mut self,
             resource_heap_alignment: vk::DeviceSize,
@@ -1683,6 +1776,7 @@ pub(crate) mod items {
             self.resource_heap_alignment = resource_heap_alignment;
             self
         }
+        #[inline]
         pub fn max_sampler_heap_size(
             mut self,
             max_sampler_heap_size: vk::DeviceSize,
@@ -1690,6 +1784,7 @@ pub(crate) mod items {
             self.max_sampler_heap_size = max_sampler_heap_size;
             self
         }
+        #[inline]
         pub fn max_resource_heap_size(
             mut self,
             max_resource_heap_size: vk::DeviceSize,
@@ -1697,6 +1792,7 @@ pub(crate) mod items {
             self.max_resource_heap_size = max_resource_heap_size;
             self
         }
+        #[inline]
         pub fn min_sampler_heap_reserved_range(
             mut self,
             min_sampler_heap_reserved_range: vk::DeviceSize,
@@ -1704,6 +1800,7 @@ pub(crate) mod items {
             self.min_sampler_heap_reserved_range = min_sampler_heap_reserved_range;
             self
         }
+        #[inline]
         pub fn min_sampler_heap_reserved_range_with_embedded(
             mut self,
             min_sampler_heap_reserved_range_with_embedded: vk::DeviceSize,
@@ -1711,6 +1808,7 @@ pub(crate) mod items {
             self.min_sampler_heap_reserved_range_with_embedded = min_sampler_heap_reserved_range_with_embedded;
             self
         }
+        #[inline]
         pub fn min_resource_heap_reserved_range(
             mut self,
             min_resource_heap_reserved_range: vk::DeviceSize,
@@ -1718,6 +1816,7 @@ pub(crate) mod items {
             self.min_resource_heap_reserved_range = min_resource_heap_reserved_range;
             self
         }
+        #[inline]
         pub fn sampler_descriptor_size(
             mut self,
             sampler_descriptor_size: vk::DeviceSize,
@@ -1725,6 +1824,7 @@ pub(crate) mod items {
             self.sampler_descriptor_size = sampler_descriptor_size;
             self
         }
+        #[inline]
         pub fn image_descriptor_size(
             mut self,
             image_descriptor_size: vk::DeviceSize,
@@ -1732,6 +1832,7 @@ pub(crate) mod items {
             self.image_descriptor_size = image_descriptor_size;
             self
         }
+        #[inline]
         pub fn buffer_descriptor_size(
             mut self,
             buffer_descriptor_size: vk::DeviceSize,
@@ -1739,6 +1840,7 @@ pub(crate) mod items {
             self.buffer_descriptor_size = buffer_descriptor_size;
             self
         }
+        #[inline]
         pub fn sampler_descriptor_alignment(
             mut self,
             sampler_descriptor_alignment: vk::DeviceSize,
@@ -1746,6 +1848,7 @@ pub(crate) mod items {
             self.sampler_descriptor_alignment = sampler_descriptor_alignment;
             self
         }
+        #[inline]
         pub fn image_descriptor_alignment(
             mut self,
             image_descriptor_alignment: vk::DeviceSize,
@@ -1753,6 +1856,7 @@ pub(crate) mod items {
             self.image_descriptor_alignment = image_descriptor_alignment;
             self
         }
+        #[inline]
         pub fn buffer_descriptor_alignment(
             mut self,
             buffer_descriptor_alignment: vk::DeviceSize,
@@ -1760,10 +1864,12 @@ pub(crate) mod items {
             self.buffer_descriptor_alignment = buffer_descriptor_alignment;
             self
         }
+        #[inline]
         pub fn max_push_data_size(mut self, max_push_data_size: vk::DeviceSize) -> Self {
             self.max_push_data_size = max_push_data_size;
             self
         }
+        #[inline]
         pub fn image_capture_replay_opaque_data_size(
             mut self,
             image_capture_replay_opaque_data_size: usize,
@@ -1771,6 +1877,7 @@ pub(crate) mod items {
             self.image_capture_replay_opaque_data_size = image_capture_replay_opaque_data_size;
             self
         }
+        #[inline]
         pub fn max_descriptor_heap_embedded_samplers(
             mut self,
             max_descriptor_heap_embedded_samplers: u32,
@@ -1778,6 +1885,7 @@ pub(crate) mod items {
             self.max_descriptor_heap_embedded_samplers = max_descriptor_heap_embedded_samplers;
             self
         }
+        #[inline]
         pub fn sampler_ycbcr_conversion_count(
             mut self,
             sampler_ycbcr_conversion_count: u32,
@@ -1785,10 +1893,12 @@ pub(crate) mod items {
             self.sampler_ycbcr_conversion_count = sampler_ycbcr_conversion_count;
             self
         }
+        #[inline]
         pub fn sparse_descriptor_heaps(mut self, sparse_descriptor_heaps: bool) -> Self {
             self.sparse_descriptor_heaps = sparse_descriptor_heaps.into();
             self
         }
+        #[inline]
         pub fn protected_descriptor_heaps(
             mut self,
             protected_descriptor_heaps: bool,
@@ -1829,6 +1939,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> CommandBufferInheritanceDescriptorHeapInfoEXT<'a> {
+        #[inline]
         pub fn sampler_heap_bind_info(
             mut self,
             sampler_heap_bind_info: &'a vk::BindHeapInfoEXT<'a>,
@@ -1836,6 +1947,7 @@ pub(crate) mod items {
             self.p_sampler_heap_bind_info = sampler_heap_bind_info;
             self
         }
+        #[inline]
         pub fn resource_heap_bind_info(
             mut self,
             resource_heap_bind_info: &'a vk::BindHeapInfoEXT<'a>,
@@ -1878,6 +1990,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceDescriptorHeapTensorPropertiesARM<'a> {
+        #[inline]
         pub fn tensor_descriptor_size(
             mut self,
             tensor_descriptor_size: vk::DeviceSize,
@@ -1885,6 +1998,7 @@ pub(crate) mod items {
             self.tensor_descriptor_size = tensor_descriptor_size;
             self
         }
+        #[inline]
         pub fn tensor_descriptor_alignment(
             mut self,
             tensor_descriptor_alignment: vk::DeviceSize,
@@ -1892,6 +2006,7 @@ pub(crate) mod items {
             self.tensor_descriptor_alignment = tensor_descriptor_alignment;
             self
         }
+        #[inline]
         pub fn tensor_capture_replay_opaque_data_size(
             mut self,
             tensor_capture_replay_opaque_data_size: usize,

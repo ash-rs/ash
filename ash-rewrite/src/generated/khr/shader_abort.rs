@@ -46,6 +46,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderAbortFeaturesKHR<'a> {
+        #[inline]
         pub fn shader_abort(mut self, shader_abort: bool) -> Self {
             self.shader_abort = shader_abort.into();
             self
@@ -80,6 +81,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceShaderAbortPropertiesKHR<'a> {
+        #[inline]
         pub fn max_shader_abort_message_size(
             mut self,
             max_shader_abort_message_size: u64,
@@ -119,6 +121,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> DeviceFaultShaderAbortMessageInfoKHR<'a> {
+        #[inline]
         pub fn message_data(mut self, message_data: &'a mut [u8]) -> Self {
             self.message_data_size = message_data.len() as _;
             self.p_message_data = message_data.as_mut_ptr().cast();

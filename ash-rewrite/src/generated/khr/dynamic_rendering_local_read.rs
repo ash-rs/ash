@@ -85,6 +85,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRenderingAttachmentLocations.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rendering_attachment_locations(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -93,6 +94,7 @@ impl Device {
         (self.fp.cmd_set_rendering_attachment_locations)(command_buffer, location_info)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetRenderingInputAttachmentIndices.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_rendering_input_attachment_indices(
         &self,
         command_buffer: vk::CommandBuffer,

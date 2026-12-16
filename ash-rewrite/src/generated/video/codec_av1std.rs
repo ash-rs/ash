@@ -234,26 +234,32 @@ pub(crate) mod items {
     unsafe impl Send for AV1ColorConfig {}
     unsafe impl Sync for AV1ColorConfig {}
     impl AV1ColorConfig {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1ColorConfigFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn bit_depth(mut self, bit_depth: u8) -> Self {
             self.bit_depth = bit_depth;
             self
         }
+        #[inline]
         pub fn subsampling_x(mut self, subsampling_x: u8) -> Self {
             self.subsampling_x = subsampling_x;
             self
         }
+        #[inline]
         pub fn subsampling_y(mut self, subsampling_y: u8) -> Self {
             self.subsampling_y = subsampling_y;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: u8) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn color_primaries(
             mut self,
             color_primaries: vk::AV1ColorPrimaries,
@@ -261,6 +267,7 @@ pub(crate) mod items {
             self.color_primaries = color_primaries;
             self
         }
+        #[inline]
         pub fn transfer_characteristics(
             mut self,
             transfer_characteristics: vk::AV1TransferCharacteristics,
@@ -268,6 +275,7 @@ pub(crate) mod items {
             self.transfer_characteristics = transfer_characteristics;
             self
         }
+        #[inline]
         pub fn matrix_coefficients(
             mut self,
             matrix_coefficients: vk::AV1MatrixCoefficients,
@@ -275,6 +283,7 @@ pub(crate) mod items {
             self.matrix_coefficients = matrix_coefficients;
             self
         }
+        #[inline]
         pub fn chroma_sample_position(
             mut self,
             chroma_sample_position: vk::AV1ChromaSamplePosition,
@@ -325,10 +334,12 @@ pub(crate) mod items {
     unsafe impl Send for AV1TimingInfo {}
     unsafe impl Sync for AV1TimingInfo {}
     impl AV1TimingInfo {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1TimingInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn num_units_in_display_tick(
             mut self,
             num_units_in_display_tick: u32,
@@ -336,10 +347,12 @@ pub(crate) mod items {
             self.num_units_in_display_tick = num_units_in_display_tick;
             self
         }
+        #[inline]
         pub fn time_scale(mut self, time_scale: u32) -> Self {
             self.time_scale = time_scale;
             self
         }
+        #[inline]
         pub fn num_ticks_per_picture_minus_1(
             mut self,
             num_ticks_per_picture_minus_1: u32,
@@ -641,18 +654,22 @@ pub(crate) mod items {
         }
     }
     impl<'a> AV1SequenceHeader<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1SequenceHeaderFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn seq_profile(mut self, seq_profile: vk::AV1Profile) -> Self {
             self.seq_profile = seq_profile;
             self
         }
+        #[inline]
         pub fn frame_width_bits_minus_1(mut self, frame_width_bits_minus_1: u8) -> Self {
             self.frame_width_bits_minus_1 = frame_width_bits_minus_1;
             self
         }
+        #[inline]
         pub fn frame_height_bits_minus_1(
             mut self,
             frame_height_bits_minus_1: u8,
@@ -660,10 +677,12 @@ pub(crate) mod items {
             self.frame_height_bits_minus_1 = frame_height_bits_minus_1;
             self
         }
+        #[inline]
         pub fn max_frame_width_minus_1(mut self, max_frame_width_minus_1: u16) -> Self {
             self.max_frame_width_minus_1 = max_frame_width_minus_1;
             self
         }
+        #[inline]
         pub fn max_frame_height_minus_1(
             mut self,
             max_frame_height_minus_1: u16,
@@ -671,6 +690,7 @@ pub(crate) mod items {
             self.max_frame_height_minus_1 = max_frame_height_minus_1;
             self
         }
+        #[inline]
         pub fn delta_frame_id_length_minus_2(
             mut self,
             delta_frame_id_length_minus_2: u8,
@@ -678,6 +698,7 @@ pub(crate) mod items {
             self.delta_frame_id_length_minus_2 = delta_frame_id_length_minus_2;
             self
         }
+        #[inline]
         pub fn additional_frame_id_length_minus_1(
             mut self,
             additional_frame_id_length_minus_1: u8,
@@ -685,14 +706,17 @@ pub(crate) mod items {
             self.additional_frame_id_length_minus_1 = additional_frame_id_length_minus_1;
             self
         }
+        #[inline]
         pub fn order_hint_bits_minus_1(mut self, order_hint_bits_minus_1: u8) -> Self {
             self.order_hint_bits_minus_1 = order_hint_bits_minus_1;
             self
         }
+        #[inline]
         pub fn seq_force_integer_mv(mut self, seq_force_integer_mv: u8) -> Self {
             self.seq_force_integer_mv = seq_force_integer_mv;
             self
         }
+        #[inline]
         pub fn seq_force_screen_content_tools(
             mut self,
             seq_force_screen_content_tools: u8,
@@ -700,14 +724,17 @@ pub(crate) mod items {
             self.seq_force_screen_content_tools = seq_force_screen_content_tools;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u8; 5 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn color_config(mut self, color_config: &'a vk::AV1ColorConfig) -> Self {
             self.p_color_config = color_config;
             self
         }
+        #[inline]
         pub fn timing_info(mut self, timing_info: &'a vk::AV1TimingInfo) -> Self {
             self.p_timing_info = timing_info;
             self
@@ -790,10 +817,12 @@ pub(crate) mod items {
         }
     }
     impl AV1LoopFilter {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1LoopFilterFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn loop_filter_level(
             mut self,
             loop_filter_level: [u8; vk::AV1_MAX_LOOP_FILTER_STRENGTHS as _],
@@ -801,14 +830,17 @@ pub(crate) mod items {
             self.loop_filter_level = loop_filter_level;
             self
         }
+        #[inline]
         pub fn loop_filter_sharpness(mut self, loop_filter_sharpness: u8) -> Self {
             self.loop_filter_sharpness = loop_filter_sharpness;
             self
         }
+        #[inline]
         pub fn update_ref_delta(mut self, update_ref_delta: u8) -> Self {
             self.update_ref_delta = update_ref_delta;
             self
         }
+        #[inline]
         pub fn loop_filter_ref_deltas(
             mut self,
             loop_filter_ref_deltas: [i8; vk::AV1_TOTAL_REFS_PER_FRAME as _],
@@ -816,10 +848,12 @@ pub(crate) mod items {
             self.loop_filter_ref_deltas = loop_filter_ref_deltas;
             self
         }
+        #[inline]
         pub fn update_mode_delta(mut self, update_mode_delta: u8) -> Self {
             self.update_mode_delta = update_mode_delta;
             self
         }
+        #[inline]
         pub fn loop_filter_mode_deltas(
             mut self,
             loop_filter_mode_deltas: [i8; vk::AV1_LOOP_FILTER_ADJUSTMENTS as _],
@@ -886,42 +920,52 @@ pub(crate) mod items {
     unsafe impl Send for AV1Quantization {}
     unsafe impl Sync for AV1Quantization {}
     impl AV1Quantization {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1QuantizationFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn base_q_idx(mut self, base_q_idx: u8) -> Self {
             self.base_q_idx = base_q_idx;
             self
         }
+        #[inline]
         pub fn delta_qy_dc(mut self, delta_qy_dc: i8) -> Self {
             self.delta_qy_dc = delta_qy_dc;
             self
         }
+        #[inline]
         pub fn delta_qu_dc(mut self, delta_qu_dc: i8) -> Self {
             self.delta_qu_dc = delta_qu_dc;
             self
         }
+        #[inline]
         pub fn delta_qu_ac(mut self, delta_qu_ac: i8) -> Self {
             self.delta_qu_ac = delta_qu_ac;
             self
         }
+        #[inline]
         pub fn delta_qv_dc(mut self, delta_qv_dc: i8) -> Self {
             self.delta_qv_dc = delta_qv_dc;
             self
         }
+        #[inline]
         pub fn delta_qv_ac(mut self, delta_qv_ac: i8) -> Self {
             self.delta_qv_ac = delta_qv_ac;
             self
         }
+        #[inline]
         pub fn qm_y(mut self, qm_y: u8) -> Self {
             self.qm_y = qm_y;
             self
         }
+        #[inline]
         pub fn qm_u(mut self, qm_u: u8) -> Self {
             self.qm_u = qm_u;
             self
         }
+        #[inline]
         pub fn qm_v(mut self, qm_v: u8) -> Self {
             self.qm_v = qm_v;
             self
@@ -947,6 +991,7 @@ pub(crate) mod items {
         }
     }
     impl AV1Segmentation {
+        #[inline]
         pub fn feature_enabled(
             mut self,
             feature_enabled: [u8; vk::AV1_MAX_SEGMENTS as _],
@@ -954,6 +999,7 @@ pub(crate) mod items {
             self.feature_enabled = feature_enabled;
             self
         }
+        #[inline]
         pub fn feature_data(
             mut self,
             feature_data: [[i16; vk::AV1_SEG_LVL_MAX as _]; vk::AV1_MAX_SEGMENTS as _],
@@ -1034,37 +1080,45 @@ pub(crate) mod items {
         }
     }
     impl<'a> AV1TileInfo<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1TileInfoFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn context_update_tile_id(mut self, context_update_tile_id: u16) -> Self {
             self.context_update_tile_id = context_update_tile_id;
             self
         }
+        #[inline]
         pub fn tile_size_bytes_minus_1(mut self, tile_size_bytes_minus_1: u8) -> Self {
             self.tile_size_bytes_minus_1 = tile_size_bytes_minus_1;
             self
         }
+        #[inline]
         pub fn reserved1(mut self, reserved1: [u8; 7 as _]) -> Self {
             self.reserved1 = reserved1;
             self
         }
+        #[inline]
         pub fn mi_col_starts(mut self, mi_col_starts: &'a [u16]) -> Self {
             self.tile_cols = mi_col_starts.len() as _;
             self.p_mi_col_starts = mi_col_starts.as_ptr();
             self
         }
+        #[inline]
         pub fn mi_row_starts(mut self, mi_row_starts: &'a [u16]) -> Self {
             self.tile_rows = mi_row_starts.len() as _;
             self.p_mi_row_starts = mi_row_starts.as_ptr();
             self
         }
+        #[inline]
         pub fn width_in_sbs_minus1(mut self, width_in_sbs_minus1: &'a [u16]) -> Self {
             self.tile_cols = width_in_sbs_minus1.len() as _;
             self.p_width_in_sbs_minus1 = width_in_sbs_minus1.as_ptr();
             self
         }
+        #[inline]
         pub fn height_in_sbs_minus1(mut self, height_in_sbs_minus1: &'a [u16]) -> Self {
             self.tile_rows = height_in_sbs_minus1.len() as _;
             self.p_height_in_sbs_minus1 = height_in_sbs_minus1.as_ptr();
@@ -1099,14 +1153,17 @@ pub(crate) mod items {
         }
     }
     impl AV1CDEF {
+        #[inline]
         pub fn cdef_damping_minus_3(mut self, cdef_damping_minus_3: u8) -> Self {
             self.cdef_damping_minus_3 = cdef_damping_minus_3;
             self
         }
+        #[inline]
         pub fn cdef_bits(mut self, cdef_bits: u8) -> Self {
             self.cdef_bits = cdef_bits;
             self
         }
+        #[inline]
         pub fn cdef_y_pri_strength(
             mut self,
             cdef_y_pri_strength: [u8; vk::AV1_MAX_CDEF_FILTER_STRENGTHS as _],
@@ -1114,6 +1171,7 @@ pub(crate) mod items {
             self.cdef_y_pri_strength = cdef_y_pri_strength;
             self
         }
+        #[inline]
         pub fn cdef_y_sec_strength(
             mut self,
             cdef_y_sec_strength: [u8; vk::AV1_MAX_CDEF_FILTER_STRENGTHS as _],
@@ -1121,6 +1179,7 @@ pub(crate) mod items {
             self.cdef_y_sec_strength = cdef_y_sec_strength;
             self
         }
+        #[inline]
         pub fn cdef_uv_pri_strength(
             mut self,
             cdef_uv_pri_strength: [u8; vk::AV1_MAX_CDEF_FILTER_STRENGTHS as _],
@@ -1128,6 +1187,7 @@ pub(crate) mod items {
             self.cdef_uv_pri_strength = cdef_uv_pri_strength;
             self
         }
+        #[inline]
         pub fn cdef_uv_sec_strength(
             mut self,
             cdef_uv_sec_strength: [u8; vk::AV1_MAX_CDEF_FILTER_STRENGTHS as _],
@@ -1157,6 +1217,7 @@ pub(crate) mod items {
         }
     }
     impl AV1LoopRestoration {
+        #[inline]
         pub fn frame_restoration_type(
             mut self,
             frame_restoration_type: [vk::AV1FrameRestorationType; vk::AV1_MAX_NUM_PLANES
@@ -1165,6 +1226,7 @@ pub(crate) mod items {
             self.frame_restoration_type = frame_restoration_type;
             self
         }
+        #[inline]
         pub fn loop_restoration_size(
             mut self,
             loop_restoration_size: [u16; vk::AV1_MAX_NUM_PLANES as _],
@@ -1194,10 +1256,12 @@ pub(crate) mod items {
         }
     }
     impl AV1GlobalMotion {
+        #[inline]
         pub fn gm_type(mut self, gm_type: [u8; vk::AV1_NUM_REF_FRAMES as _]) -> Self {
             self.gm_type = gm_type;
             self
         }
+        #[inline]
         pub fn gm_params(
             mut self,
             gm_params: [[i32; vk::AV1_GLOBAL_MOTION_PARAMS
@@ -1337,30 +1401,37 @@ pub(crate) mod items {
         }
     }
     impl AV1FilmGrain {
+        #[inline]
         pub fn flags(mut self, flags: vk::AV1FilmGrainFlags) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn grain_scaling_minus_8(mut self, grain_scaling_minus_8: u8) -> Self {
             self.grain_scaling_minus_8 = grain_scaling_minus_8;
             self
         }
+        #[inline]
         pub fn ar_coeff_lag(mut self, ar_coeff_lag: u8) -> Self {
             self.ar_coeff_lag = ar_coeff_lag;
             self
         }
+        #[inline]
         pub fn ar_coeff_shift_minus_6(mut self, ar_coeff_shift_minus_6: u8) -> Self {
             self.ar_coeff_shift_minus_6 = ar_coeff_shift_minus_6;
             self
         }
+        #[inline]
         pub fn grain_scale_shift(mut self, grain_scale_shift: u8) -> Self {
             self.grain_scale_shift = grain_scale_shift;
             self
         }
+        #[inline]
         pub fn grain_seed(mut self, grain_seed: u16) -> Self {
             self.grain_seed = grain_seed;
             self
         }
+        #[inline]
         pub fn film_grain_params_ref_idx(
             mut self,
             film_grain_params_ref_idx: u8,
@@ -1368,10 +1439,12 @@ pub(crate) mod items {
             self.film_grain_params_ref_idx = film_grain_params_ref_idx;
             self
         }
+        #[inline]
         pub fn num_y_points(mut self, num_y_points: u8) -> Self {
             self.num_y_points = num_y_points;
             self
         }
+        #[inline]
         pub fn point_y_value(
             mut self,
             point_y_value: [u8; vk::AV1_MAX_NUM_Y_POINTS as _],
@@ -1379,6 +1452,7 @@ pub(crate) mod items {
             self.point_y_value = point_y_value;
             self
         }
+        #[inline]
         pub fn point_y_scaling(
             mut self,
             point_y_scaling: [u8; vk::AV1_MAX_NUM_Y_POINTS as _],
@@ -1386,10 +1460,12 @@ pub(crate) mod items {
             self.point_y_scaling = point_y_scaling;
             self
         }
+        #[inline]
         pub fn num_cb_points(mut self, num_cb_points: u8) -> Self {
             self.num_cb_points = num_cb_points;
             self
         }
+        #[inline]
         pub fn point_cb_value(
             mut self,
             point_cb_value: [u8; vk::AV1_MAX_NUM_CB_POINTS as _],
@@ -1397,6 +1473,7 @@ pub(crate) mod items {
             self.point_cb_value = point_cb_value;
             self
         }
+        #[inline]
         pub fn point_cb_scaling(
             mut self,
             point_cb_scaling: [u8; vk::AV1_MAX_NUM_CB_POINTS as _],
@@ -1404,10 +1481,12 @@ pub(crate) mod items {
             self.point_cb_scaling = point_cb_scaling;
             self
         }
+        #[inline]
         pub fn num_cr_points(mut self, num_cr_points: u8) -> Self {
             self.num_cr_points = num_cr_points;
             self
         }
+        #[inline]
         pub fn point_cr_value(
             mut self,
             point_cr_value: [u8; vk::AV1_MAX_NUM_CR_POINTS as _],
@@ -1415,6 +1494,7 @@ pub(crate) mod items {
             self.point_cr_value = point_cr_value;
             self
         }
+        #[inline]
         pub fn point_cr_scaling(
             mut self,
             point_cr_scaling: [u8; vk::AV1_MAX_NUM_CR_POINTS as _],
@@ -1422,6 +1502,7 @@ pub(crate) mod items {
             self.point_cr_scaling = point_cr_scaling;
             self
         }
+        #[inline]
         pub fn ar_coeffs_y_plus_128(
             mut self,
             ar_coeffs_y_plus_128: [i8; vk::AV1_MAX_NUM_POS_LUMA as _],
@@ -1429,6 +1510,7 @@ pub(crate) mod items {
             self.ar_coeffs_y_plus_128 = ar_coeffs_y_plus_128;
             self
         }
+        #[inline]
         pub fn ar_coeffs_cb_plus_128(
             mut self,
             ar_coeffs_cb_plus_128: [i8; vk::AV1_MAX_NUM_POS_CHROMA as _],
@@ -1436,6 +1518,7 @@ pub(crate) mod items {
             self.ar_coeffs_cb_plus_128 = ar_coeffs_cb_plus_128;
             self
         }
+        #[inline]
         pub fn ar_coeffs_cr_plus_128(
             mut self,
             ar_coeffs_cr_plus_128: [i8; vk::AV1_MAX_NUM_POS_CHROMA as _],
@@ -1443,26 +1526,32 @@ pub(crate) mod items {
             self.ar_coeffs_cr_plus_128 = ar_coeffs_cr_plus_128;
             self
         }
+        #[inline]
         pub fn cb_mult(mut self, cb_mult: u8) -> Self {
             self.cb_mult = cb_mult;
             self
         }
+        #[inline]
         pub fn cb_luma_mult(mut self, cb_luma_mult: u8) -> Self {
             self.cb_luma_mult = cb_luma_mult;
             self
         }
+        #[inline]
         pub fn cb_offset(mut self, cb_offset: u16) -> Self {
             self.cb_offset = cb_offset;
             self
         }
+        #[inline]
         pub fn cr_mult(mut self, cr_mult: u8) -> Self {
             self.cr_mult = cr_mult;
             self
         }
+        #[inline]
         pub fn cr_luma_mult(mut self, cr_luma_mult: u8) -> Self {
             self.cr_luma_mult = cr_luma_mult;
             self
         }
+        #[inline]
         pub fn cr_offset(mut self, cr_offset: u16) -> Self {
             self.cr_offset = cr_offset;
             self

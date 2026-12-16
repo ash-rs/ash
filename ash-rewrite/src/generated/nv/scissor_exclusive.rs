@@ -87,6 +87,7 @@ impl Device {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetExclusiveScissorNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_exclusive_scissor(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -103,6 +104,7 @@ impl Device {
         )
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCmdSetExclusiveScissorEnableNV.html) · Device Function
+    #[inline]
     pub unsafe fn cmd_set_exclusive_scissor_enable(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -153,6 +155,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceExclusiveScissorFeaturesNV<'a> {
+        #[inline]
         pub fn exclusive_scissor(mut self, exclusive_scissor: bool) -> Self {
             self.exclusive_scissor = exclusive_scissor.into();
             self
@@ -190,6 +193,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PipelineViewportExclusiveScissorStateCreateInfoNV<'a> {
+        #[inline]
         pub fn exclusive_scissors(
             mut self,
             exclusive_scissors: &'a [vk::Rect2D],

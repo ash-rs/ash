@@ -53,6 +53,7 @@ pub(crate) mod items {
         }
     }
     impl<'a> PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR<'a> {
+        #[inline]
         pub fn workgroup_memory_explicit_layout(
             mut self,
             workgroup_memory_explicit_layout: bool,
@@ -61,6 +62,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn workgroup_memory_explicit_layout_scalar_block_layout(
             mut self,
             workgroup_memory_explicit_layout_scalar_block_layout: bool,
@@ -69,6 +71,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn workgroup_memory_explicit_layout8_bit_access(
             mut self,
             workgroup_memory_explicit_layout8_bit_access: bool,
@@ -77,6 +80,7 @@ pub(crate) mod items {
                 .into();
             self
         }
+        #[inline]
         pub fn workgroup_memory_explicit_layout16_bit_access(
             mut self,
             workgroup_memory_explicit_layout16_bit_access: bool,

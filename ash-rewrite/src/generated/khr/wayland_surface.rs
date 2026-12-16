@@ -80,6 +80,7 @@ impl Instance {
         self.handle
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkCreateWaylandSurfaceKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn create_wayland_surface(
         &self,
         create_info: &vk::WaylandSurfaceCreateInfoKHR<'_>,
@@ -100,6 +101,7 @@ impl Instance {
             .assume_init_on_success(surface)
     }
     ///[Reference Page](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPhysicalDeviceWaylandPresentationSupportKHR.html) · Instance Function
+    #[inline]
     pub unsafe fn get_physical_device_wayland_presentation_support(
         &self,
         physical_device: vk::PhysicalDevice,
@@ -148,14 +150,17 @@ pub(crate) mod items {
         }
     }
     impl<'a> WaylandSurfaceCreateInfoKHR<'a> {
+        #[inline]
         pub fn flags(mut self, flags: vk::WaylandSurfaceCreateFlagsKHR) -> Self {
             self.flags = flags;
             self
         }
+        #[inline]
         pub fn display(mut self, display: *mut vk::wl_display) -> Self {
             self.display = display;
             self
         }
+        #[inline]
         pub fn surface(mut self, surface: *mut vk::wl_surface) -> Self {
             self.surface = surface;
             self
