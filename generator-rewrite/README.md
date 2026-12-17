@@ -59,7 +59,7 @@ cargo run -p generator-rewrite                                          # from t
 
 - The paths in `main.rs` are relative, so the generator has to run from the repository root.
 - A run takes a few seconds, and the generator itself prints nothing. It rewrites all of
-  `ash-rewrite/src/generated/` (527 files at the moment). The output is deterministic.
+  `ash-rewrite/src/generated/` (534 files at the moment). The output is deterministic.
 - Logging goes through `tracing` and is configured with `RUST_LOG`:
 
   | `RUST_LOG` | Shows |
@@ -155,7 +155,7 @@ Before pushing, run what CI (`.github/workflows/ci.yml`) runs:
 | `check` | `cargo check --workspace --all-targets --all-features` |
 | `test` | `cargo test --workspace --all-targets` and `cargo test --workspace --doc`, each also with `-F provisional` |
 | `fmt` | `cargo fmt --all -- --check` |
-| `clippy` | `cargo clippy -p ash --no-default-features -- -D warnings`, `cargo clippy --workspace --all-targets --all-features -- -D warnings` and `cargo clippy --workspace --all-targets -- -D warnings`, for the targets of the job's matrix (the last two not for `aarch64-apple-ios`) |
+| `clippy` | `cargo clippy -p ash -p ash-window --no-default-features -- -D warnings`, `cargo clippy --workspace --all-targets --all-features -- -D warnings` and `cargo clippy --workspace --all-targets -- -D warnings`, for the targets of the job's matrix (the last two not for `aarch64-apple-ios`) |
 | `docs` | `RUSTDOCFLAGS=-Dwarnings cargo doc --all --all-features --no-deps --document-private-items` |
 | `check_msrv` | `cargo check` of a copy of `ash-rewrite` with Rust 1.81.0, with `--all-features` and with `--no-default-features` |
 
@@ -483,6 +483,8 @@ are not taken from `vk.xml`. `analysis/src/platform-types.xml` lists them in the
 the `<types>` of `vk.xml`; `PLATFORM_TYPES` in `analysis/src/platform_types.rs` parses it, and
 `generator-rewrite/src/platform_types.rs` emits one `pub type` per entry into
 `generated/platform_types.rs`, re-exported by `vk`. The Rust name is the registry name, unchanged.
+Some of them are declared in `vk.xml` as well (`IOSurfaceRef`, the `MTL*_id` types); the table takes
+precedence over those declarations.
 
 When a new external type appears in `vk.xml`, the generator panics with `unknown type "…"` as soon
 as a required struct, command or function pointer uses it. Add a `<type>` element for it to
