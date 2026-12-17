@@ -28,6 +28,11 @@ use winit::{
 // The maximum number of frames we allow to be in flight at any given time
 pub const MAX_FRAME_LATENCY: usize = 3;
 
+// The name of `VK_KHR_portability_subset`, which MoltenVK requires to be enabled. It is spelled
+// out here because the Vulkan registry has disabled the extension.
+#[cfg(any(target_os = "macos", target_os = "ios"))]
+const PORTABILITY_SUBSET_NAME: &ffi::CStr = c"VK_KHR_portability_subset";
+
 // Simple offset_of macro akin to C++ offsetof
 #[macro_export]
 macro_rules! offset_of {
@@ -85,7 +90,7 @@ pub fn record_submit_commandbuffer<F: FnOnce(&Device, vk::CommandBuffer)>(
 }
 
 unsafe extern "system" fn vulkan_debug_callback(
-    message_severity: vk::DebugUtilsMessageSeverityFlagsEXT,
+    message_severity: vk::DebugUtilsMessageSeverityFlagBitsEXT,
     message_type: vk::DebugUtilsMessageTypeFlagsEXT,
     p_callback_data: *const vk::DebugUtilsMessengerCallbackDataEXT<'_>,
     _user_data: *mut std::os::raw::c_void,
@@ -328,7 +333,7 @@ impl ExampleBase {
             let device_extension_names_raw = [
                 swapchain::NAME.as_ptr(),
                 #[cfg(any(target_os = "macos", target_os = "ios"))]
-                ash::khr::portability_subset::NAME.as_ptr(),
+                PORTABILITY_SUBSET_NAME.as_ptr(),
             ];
             let features = vk::PhysicalDeviceFeatures {
                 shader_clip_distance: 1,
@@ -375,7 +380,7 @@ impl ExampleBase {
                 .supported_transforms
                 .contains(vk::SurfaceTransformFlagsKHR::IDENTITY)
             {
-                vk::SurfaceTransformFlagsKHR::IDENTITY
+                vk::SurfaceTransformFlagBitsKHR::IDENTITY
             } else {
                 surface_capabilities.current_transform
             };
@@ -398,7 +403,7 @@ impl ExampleBase {
                 .image_usage(vk::ImageUsageFlags::COLOR_ATTACHMENT)
                 .image_sharing_mode(vk::SharingMode::EXCLUSIVE)
                 .pre_transform(pre_transform)
-                .composite_alpha(vk::CompositeAlphaFlagsKHR::OPAQUE)
+                .composite_alpha(vk::CompositeAlphaFlagBitsKHR::OPAQUE)
                 .present_mode(present_mode)
                 .clipped(true)
                 .image_array_layers(1);
@@ -458,7 +463,7 @@ impl ExampleBase {
                 .extent(surface_resolution.into())
                 .mip_levels(1)
                 .array_layers(1)
-                .samples(vk::SampleCountFlags::TYPE_1)
+                .samples(vk::SampleCountFlagBits::TYPE_1)
                 .tiling(vk::ImageTiling::OPTIMAL)
                 .usage(vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT)
                 .sharing_mode(vk::SharingMode::EXCLUSIVE);

@@ -32,7 +32,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         let renderpass_attachments = [
             vk::AttachmentDescription {
                 format: base.surface_format.format,
-                samples: vk::SampleCountFlags::TYPE_1,
+                samples: vk::SampleCountFlagBits::TYPE_1,
                 load_op: vk::AttachmentLoadOp::CLEAR,
                 store_op: vk::AttachmentStoreOp::STORE,
                 final_layout: vk::ImageLayout::PRESENT_SRC_KHR,
@@ -40,7 +40,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             },
             vk::AttachmentDescription {
                 format: vk::Format::D16_UNORM,
-                samples: vk::SampleCountFlags::TYPE_1,
+                samples: vk::SampleCountFlagBits::TYPE_1,
                 load_op: vk::AttachmentLoadOp::CLEAR,
                 initial_layout: vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
                 final_layout: vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
@@ -319,7 +319,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             extent: image_extent.into(),
             mip_levels: 1,
             array_layers: 1,
-            samples: vk::SampleCountFlags::TYPE_1,
+            samples: vk::SampleCountFlagBits::TYPE_1,
             tiling: vk::ImageTiling::OPTIMAL,
             usage: vk::ImageUsageFlags::TRANSFER_DST | vk::ImageUsageFlags::SAMPLED,
             sharing_mode: vk::SharingMode::EXCLUSIVE,
@@ -572,13 +572,13 @@ fn main() -> Result<(), Box<dyn Error>> {
             vk::PipelineShaderStageCreateInfo {
                 module: vertex_shader_module,
                 p_name: shader_entry_name.as_ptr(),
-                stage: vk::ShaderStageFlags::VERTEX,
+                stage: vk::ShaderStageFlagBits::VERTEX,
                 ..Default::default()
             },
             vk::PipelineShaderStageCreateInfo {
                 module: fragment_shader_module,
                 p_name: shader_entry_name.as_ptr(),
-                stage: vk::ShaderStageFlags::FRAGMENT,
+                stage: vk::ShaderStageFlagBits::FRAGMENT,
                 ..Default::default()
             },
         ];
@@ -630,7 +630,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         };
 
         let multisample_state_info = vk::PipelineMultisampleStateCreateInfo::default()
-            .rasterization_samples(vk::SampleCountFlags::TYPE_1);
+            .rasterization_samples(vk::SampleCountFlagBits::TYPE_1);
 
         let noop_stencil_state = vk::StencilOpState {
             fail_op: vk::StencilOp::KEEP,
