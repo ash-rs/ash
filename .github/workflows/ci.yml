@@ -83,9 +83,9 @@ jobs:
       - name: Add Rust target ${{ matrix.target }}
         run: rustup target add ${{ matrix.target }}
       - name: Clippy lint without features
-        # Only test the core `ash` crate, where the features reside.  The examples crate would
-        # otherwise enable all default features again, making this test moot.
-        run: cargo clippy --target ${{ matrix.target }} -p ash --no-default-features -- -D warnings
+        # Only test the core `ash` and `ash-window` crates, where the features reside.  The
+        # examples crate would otherwise enable all default features again, making this test moot.
+        run: cargo clippy --target ${{ matrix.target }} -p ash -p ash-window --no-default-features -- -D warnings
       - name: Clippy lint with all features
         # Examples don't compile for iOS currently due to lacking run_return()
         if: ${{ matrix.target != 'aarch64-apple-ios' }}
