@@ -169,25 +169,15 @@ impl SurfaceFactory {
 
             #[cfg(target_os = "macos")]
             (SurfaceExtension::AppKit(surface_fn), RawWindowHandle::AppKit(window)) => {
-                use raw_window_metal::{appkit, Layer};
-
-                let layer = match appkit::metal_layer_from_handle(window) {
-                    Layer::Existing(layer) | Layer::Allocated(layer) => layer.cast(),
-                };
-
-                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(&*layer);
+                let layer = raw_window_metal::Layer::from_ns_view(window.ns_view).as_ptr();
+                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(layer.as_ptr());
                 surface_fn.create_metal_surface(&surface_desc, allocation_callbacks)
             }
 
             #[cfg(target_os = "ios")]
             (SurfaceExtension::UiKit(surface_fn), RawWindowHandle::UiKit(window)) => {
-                use raw_window_metal::{uikit, Layer};
-
-                let layer = match uikit::metal_layer_from_handle(window) {
-                    Layer::Existing(layer) | Layer::Allocated(layer) => layer.cast(),
-                };
-
-                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(&*layer);
+                let layer = raw_window_metal::Layer::from_ui_view(window.ui_view).as_ptr();
+                let surface_desc = vk::MetalSurfaceCreateInfoEXT::default().layer(layer.as_ptr());
                 surface_fn.create_metal_surface(&surface_desc, allocation_callbacks)
             }
 

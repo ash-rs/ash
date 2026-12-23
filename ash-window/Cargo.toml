@@ -13,22 +13,14 @@ categories = [
     "api-bindings",
     "game-development",
     "graphics",
-    "rendering::graphics-api"
+    "rendering::graphics-api",
 ]
 edition = "2021"
-rust-version = "1.69.0"
+rust-version = "1.88.0"
 
 [dependencies]
-ash = { path = "../ash", version = "0.38", default-features = false, features = ["std"] }
+ash = { path = "../ash", version = "0.38", default-features = false }
 raw-window-handle = "0.6.2"
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
-raw-window-metal = "0.4"
-
-[dev-dependencies]
-winit = { version = "0.29", features = ["rwh_06"] }
-ash = { path = "../ash", version = "0.38", default-features = false, features = ["linked"] }
-
-[[example]]
-name = "winit"
-required-features = ["ash/linked"]
+raw-window-metal = "1"
