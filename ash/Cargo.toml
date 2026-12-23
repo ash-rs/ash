@@ -1,11 +1,6 @@
 [package]
 name = "ash"
-version = "0.38.0+1.4.352"
-authors = [
-    "Maik Klein <maikklein@googlemail.com>",
-    "Benjamin Saunders <ben.e.saunders@gmail.com>",
-    "Marijn Suijten <marijn@traverseresearch.nl>",
-]
+version = "0.38.0+1.4.372"
 description = "Vulkan bindings for Rust"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ash-rs/ash"
@@ -16,26 +11,24 @@ categories = [
     "external-ffi-bindings",
     "game-development",
     "graphics",
-    "rendering::graphics-api"
+    "rendering::graphics-api",
 ]
 edition = "2021"
-rust-version = "1.69.0"
+# remember to also update the README, ash-window, ash-window's README, and the CI workflow
+rust-version = "1.88.0"
 
 [dependencies]
-libloading = { version = "0.8", optional = true }
-
-[dev-dependencies]
-trybuild = "1.0"
+libloading = { version = "0.9", optional = true }
 
 [features]
 default = ["loaded", "debug", "std"]
 # Link the Vulkan loader at compile time.
 linked = []
-# Support searching for the Vulkan loader manually at runtime.
+# Support searching for the Vulkan loader at runtime.
 loaded = ["libloading", "std"]
-# Whether Vulkan structs should implement Debug.
+# Whether Vulkan structs should implement `Debug`.
 debug = []
-# Whether the standard library should be required
+# Whether the standard library should be required.
 std = []
 # Enable provisional Vulkan extensions. May see *semver-breaking* code changes in non-breaking releases!
 provisional = []
@@ -49,3 +42,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [hints]
 mostly-unused = true
+
+[[example]]
+name = "basic"
+required-features = ["debug"]

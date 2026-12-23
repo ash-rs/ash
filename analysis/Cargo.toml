@@ -1,0 +1,25 @@
+[package]
+name = "analysis"
+version = "2.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+roxmltree = "0.21"
+tracing = "0.1"
+indexmap = "2"
+proc-macro2 = { version = "1", optional = true, default-features = false }
+quote = { version = "1", optional = true, default-features = false }
+syn = { version = "3", optional = true, default-features = false, features = [
+    "parsing",
+    "full",
+] }
+tinyvec = "1.10.0"
+
+[features]
+default = ["rust"]
+rust = ["quote", "syn", "proc-macro2"]
+
+[dev-dependencies]
+tracing-test = "0.2"
+tracing-subscriber = "0.3"

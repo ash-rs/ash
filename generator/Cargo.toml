@@ -1,28 +1,24 @@
 [package]
 name = "generator"
-version = "0.1.0"
-authors = [
-    "Maik Klein <maikklein@googlemail.com>",
-    "Benjamin Saunders <ben.e.saunders@gmail.com>",
-    "Marijn Suijten <marijn@traverseresearch.nl>",
-]
-edition = "2021"
+version = "2.0.0"
+edition = "2024"
 publish = false
 
 [dependencies]
-# Pin version to have control over how ash/src/vk/native.rs
-# is generated (there is a CI check that validates that this
-# file is generated as currently checked in): 
-bindgen = "=0.69.4"
+analysis = { path = "../analysis" }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+proc-macro2 = { version = "1", default-features = false }
+quote = { version = "1", default-features = false }
+syn = { version = "3", default-features = false, features = [
+    "parsing",
+    "visit",
+    "clone-impls",
+    "printing",
+] }
+prettyplease = "0.3"
+indexmap = "2.11"
 heck = "0.5"
-itertools = "0.14"
-nom = "8"
-proc-macro2 = "1.0"
-quote = "1.0"
-regex = "1.4"
-vk-parse = { version = "0.20", features = ["vkxml-convert"] }
-vkxml = "0.3"
-
-[dependencies.syn]
-version = "2.0"
-features = ["full", "extra-traits"]
+itertools = "0.15"
+regex = "1.13.1"
+anyhow = "1.0.105"
